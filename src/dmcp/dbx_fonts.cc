@@ -51,7 +51,11 @@ extern const byte IosevkaFixed23Font_sparse_font_data[];
 //
 // ============================================================================
 
-#if DBX_FONT_RAM_KB == 0
+#ifndef DBX_FONT_ROM_FALLBACK
+#define DBX_FONT_ROM_FALLBACK   0       // 1 : ROM font when /fonts/FogNN.dbf is missing
+#endif
+
+#if DBX_FONT_RAM_KB == 0 || DBX_FONT_ROM_FALLBACK
 
 extern const byte HelpFont_sparse_font_data[];
 extern const byte Fog24Font_sparse_font_data[];
@@ -75,7 +79,7 @@ static const struct
 };
 
 
-static bool font_probe(uint h, uint32_t *size)
+static bool rom_probe(uint h, uint32_t *size)
 // ----------------------------------------------------------------------------
 //   Check that a ROM font of that height exists (no RAM used)
 // ----------------------------------------------------------------------------
@@ -92,7 +96,7 @@ static bool font_probe(uint h, uint32_t *size)
 }
 
 
-static font_p font_read(uint h, byte *dst, uint32_t size)
+static font_p rom_read(uint h, byte *dst, uint32_t size)
 // ----------------------------------------------------------------------------
 //   Return the ROM font of that height
 // ----------------------------------------------------------------------------
@@ -105,9 +109,15 @@ static font_p font_read(uint h, byte *dst, uint32_t size)
     return nullptr;
 }
 
+#endif // DBX_FONT_RAM_KB == 0 || DBX_FONT_ROM_FALLBACK
+
+#if DBX_FONT_RAM_KB == 0
+
 #define ARENA_SIZE      0xFFFFFFFFu
 #define FONT_MISSING    "Font %u not in ROM"
 #define ARENA_AT(off)   ((byte *) nullptr)
+#define font_probe      rom_probe
+#define font_read       rom_read
 
 #else // DBX_FONT_RAM_KB
 
@@ -198,7 +208,7 @@ static bool font_open(uint h, dbx_file_t *f, dbf_header *hdr)
 }
 
 
-static bool font_probe(uint h, uint32_t *size)
+static bool file_probe(uint h, uint32_t *size)
 // ----------------------------------------------------------------------------
 //   Check that /fonts/FogNN.dbf exists and is valid, return its RAM size
 // ----------------------------------------------------------------------------
@@ -213,7 +223,7 @@ static bool font_probe(uint h, uint32_t *size)
 }
 
 
-static font_p font_read(uint h, byte *dst, uint32_t size)
+static font_p file_read(uint h, byte *dst, uint32_t size)
 // ----------------------------------------------------------------------------
 //   Read /fonts/FogNN.dbf into dst (size from font_probe), check its CRC
 // ----------------------------------------------------------------------------
@@ -233,6 +243,29 @@ static font_p font_read(uint h, byte *dst, uint32_t size)
     dst[1] = byte(uint(object::ID_sparse_font) >> 7);
     return (font_p) dst;
 }
+
+
+#if DBX_FONT_ROM_FALLBACK
+static bool font_probe(uint h, uint32_t *size)
+// ----------------------------------------------------------------------------
+//   /fonts/FogNN.dbf if present (RAM size), else the ROM font (no RAM)
+// ----------------------------------------------------------------------------
+{
+    return file_probe(h, size) || rom_probe(h, size);
+}
+
+
+static font_p font_read(uint h, byte *dst, uint32_t size)
+// ----------------------------------------------------------------------------
+//   Size 0 from font_probe : ROM font, else read the file into dst
+// ----------------------------------------------------------------------------
+{
+    return size ? file_read(h, dst, size) : rom_read(h, dst, size);
+}
+#else
+#define font_probe      file_probe
+#define font_read       file_read
+#endif // DBX_FONT_ROM_FALLBACK
 
 #endif // DBX_FONT_RAM_KB
 
