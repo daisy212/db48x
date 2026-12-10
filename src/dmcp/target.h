@@ -31,6 +31,7 @@
 
 #include "blitter.h"
 #include "dmcp.h"
+#include "lcd-profile.h"
 
 
 enum target
@@ -39,18 +40,11 @@ enum target
 // ----------------------------------------------------------------------------
 {
 #if (KBD_CASIO_50 == 1)
-//  LCD_W          = 536,
-//  LCD_H          = 336,
-//  LCD_SCANLINE   = 536,
-  LCD_W          = 640,
-  LCD_H          = 480,
-  LCD_SCANLINE   = 640,
-  #define CONFIG_COLOR 1
-  #ifndef CONFIG_COLOR
-    BITS_PER_PIXEL = 1,
-  #else
-    BITS_PER_PIXEL = 16,
-  #endif
+    // Screen chosen by LCD_PROFILE (lcd-profile.h, set by the sim50* targets)
+    LCD_W          = LCD_PROFILE_WIDTH,
+    LCD_H          = LCD_PROFILE_HEIGHT,
+    LCD_SCANLINE   = LCD_PROFILE_SCANLINE,
+    BITS_PER_PIXEL = LCD_PROFILE_BPP,
 #else
   #ifndef CONFIG_COLOR
     LCD_W          = 400,

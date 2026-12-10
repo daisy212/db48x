@@ -32,6 +32,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "lcd-profile.h"
+
 
 // ============================================================================
 //
@@ -47,15 +49,11 @@ enum simulated_target
 
     
 #if (KBD_CASIO_50 == 1)
-    SIM_LCD_W          = 640,
-    SIM_LCD_H          = 480,
-    SIM_LCD_SCANLINE   = 640,
-#define SIM_CONFIG_COLOR 1   
-    #ifndef CONFIG_COLOR
-        SIM_BITS_PER_PIXEL = 1,
-    #else
-        SIM_BITS_PER_PIXEL = 16,
-    #endif
+    // Same screen as target.h, from LCD_PROFILE (lcd-profile.h)
+    SIM_LCD_W          = LCD_PROFILE_WIDTH,
+    SIM_LCD_H          = LCD_PROFILE_HEIGHT,
+    SIM_LCD_SCANLINE   = LCD_PROFILE_SCANLINE,
+    SIM_BITS_PER_PIXEL = LCD_PROFILE_BPP,
 #else
     #ifndef CONFIG_COLOR
         SIM_BITS_PER_PIXEL = 1,

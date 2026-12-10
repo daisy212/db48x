@@ -27,9 +27,13 @@
 ##    make debug          : Build for debugging
 ##
 ## Target prefix can be used to combine configurations:
-##    make color-dm32-sim   : Build color simulator for dm32 (db50x)
-##    make color-dm32-sim50 : Build color simulator for dm32 with Casio Graph75 keyboard (db50c)
-##    make sim-debug        : Build debug simulator
+##    make color-dm32-sim : Build color simulator for dm32 (db50x)
+##    make sim50          : Casio 50-key keyboard, 536x336 monochrome (db50c)
+##    make sim50casio     : Casio 50-key keyboard, 396x224 color, fx-CG50 (db50c-casio)
+##    make sim50vs        : Casio 50-key keyboard, 640x360 color (db50c-vs)
+##    make sim50vga       : Casio 50-key keyboard, 640x480 color (db50c-vga)
+##    make sims50         : All four Casio 50-key keyboard simulators
+##    make sim-debug      : Build debug simulator
 #
 #******************************************************************************
 #  (C) 2026 Christophe de Dinechin <christophe@dinechin.org>
@@ -51,7 +55,7 @@
 
 # all: dm32 dm42 dm42-sim color-dm32-sim dm42-android color-dm32-android
 all:		fw sims
-sims:		dm42-sim  color-dm32-sim color-dm32-sim50
+sims:		dm42-sim color-dm32-sim sim50
 fw:		dm32 dm42
 androids:	android color-dm32-android
 
@@ -340,7 +344,6 @@ dm42:		dm42-fw-$(TARGET)
 dm32:		dm32-fw-$(TARGET)
 dm42n:		dm42n-fw-$(TARGET)
 sim:		sim-$(TARGET)
-sim50:		sim50-$(TARGET)
 android:	android-$(TARGET)
 wasm:		wasm-$(TARGET)
 
@@ -349,14 +352,52 @@ fw-%:
 ifeq ($(filter $(KIND),sim wasm),)
 sim-%:
 	$(PRINT_COMMAND) $(MAKE) qt-$* KIND=sim BUILDENV=auto RECURSE=.config
-sim50-%:
-	$(PRINT_COMMAND) $(MAKE) qt-$* \
-		KIND=sim \
-		BUILDENV=auto \
-		RECURSE=.config \
-		QT_DEFINES=KBD_CASIO_50=1 \
-		QT_TARGET=db50c \
-		VARIANT=$(COLOR:%=%-)$(MODEL)-sim50
+
+# Simulators with the 50-key Casio keyboard (KBD_CASIO_50), one per screen.
+# The screen is LCD_PROFILE (src/dmcp/lcd-profile.h); colour or monochrome
+# follows from it, whatever the color- prefix. Each has its own build
+# directory, qmake file and executable, so they can live side by side.
+#    make sim50       (= dm32-sim50)       536x336 monochrome     -> db50c
+#    make sim50casio  (= dm32-sim50casio)  396x224 colour, fx-CG50 -> db50c-casio
+#    make sim50vs     (= dm32-sim50vs)     640x360 colour          -> db50c-vs
+#    make sim50vga    (= dm32-sim50vga)    640x480 colour          -> db50c-vga
+#    make sims50                           all four
+SIM50_VARIANTS = sim50 sim50casio sim50vs sim50vga
+
+SIM50_PROFILE_sim50      = 1
+SIM50_PROFILE_sim50casio = 2
+SIM50_PROFILE_sim50vs    = 3
+SIM50_PROFILE_sim50vga   = 4
+
+SIM50_EXE_sim50          = db50c
+SIM50_EXE_sim50casio     = db50c-casio
+SIM50_EXE_sim50vs        = db50c-vs
+SIM50_EXE_sim50vga       = db50c-vga
+
+# qmake assignments made after the .pro files (db50x.pro always sets
+# CONFIG += color, db48x.pro never does)
+SIM50_COLOR_OFF          = DEFINES-=CONFIG_COLOR
+SIM50_COLOR_ON           = DEFINES*=CONFIG_COLOR
+SIM50_AFTER_sim50        = $(SIM50_COLOR_OFF)
+SIM50_AFTER_sim50casio   = $(SIM50_COLOR_ON)
+SIM50_AFTER_sim50vs      = $(SIM50_COLOR_ON)
+SIM50_AFTER_sim50vga     = $(SIM50_COLOR_ON)
+
+define SIM50_RULES
+$(1):	dm32-$(1)-$$(TARGET)
+$(1)-%:
+	$$(PRINT_COMMAND) $$(MAKE) qt-$$* 			\
+		KIND=sim					\
+		BUILDENV=auto					\
+		RECURSE=.config					\
+		QT_DEFINES="KBD_CASIO_50=1 LCD_PROFILE=$$(SIM50_PROFILE_$(1))" \
+		QT_TARGET=$$(SIM50_EXE_$(1))			\
+		QT_AFTER="$$(SIM50_AFTER_$(1))"			\
+		VARIANT=$$(MODEL)-$(1)
+endef
+$(foreach v,$(SIM50_VARIANTS),$(eval $(call SIM50_RULES,$(v))))
+sims50:	$(SIM50_VARIANTS)
+.PHONY: $(SIM50_VARIANTS) sims50
 endif
 ifneq ($(KIND),android)
 android-%:
@@ -541,7 +582,8 @@ $(QMAKEFILE): sim/$(NAME).pro $(QRC_FILES) $(MIQ_MAKEDEPS) $(CHUCK_H) .config
 		OBJECTS_DIR=$(abspath $(MIQ_OBJDIR))		\
 		RCC_DIR=$(abspath $(MIQ_OBJDIR))		\
 		MOC_DIR=$(abspath $(MIQ_OBJDIR))		\
-		UI_DIR=$(abspath $(MIQ_OBJDIR))
+		UI_DIR=$(abspath $(MIQ_OBJDIR))			\
+		$(if $(strip $(QT_AFTER)),-after $(QT_AFTER))
 
 # Generation of Qt resource files
 sim/help-$(NAME).qrc: help/$(NAME).md help/$(NAME).idx
