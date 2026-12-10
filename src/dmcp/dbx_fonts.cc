@@ -40,7 +40,11 @@ extern settings Settings;
 extern const byte IosevkaFixed20Font_sparse_font_data[];
 extern const byte IosevkaFixed23Font_sparse_font_data[];
 
-#define FONT_MIN_H      20              // smallest FogSans font, always needed
+#define FONT_HELP_H     20              // help text font, always needed
+#ifndef DBX_FONT_MIN_H
+#define DBX_FONT_MIN_H  FONT_HELP_H     // smallest height a font setting may use
+#endif
+#define FONT_MIN_H      DBX_FONT_MIN_H
 #define FONT_MAX_WANT   16              // heights wanted at most
 #define FONT_ROLES      8               // font settings
 
@@ -407,8 +411,8 @@ font_p dbx_font_cursor(uint id)
     id = dbx_font_from_index(id);
     if (id >= settings::MONO)
         return iosevka(20);
-    if (id <= FONT_MIN_H)
-        return dbx_font(FONT_MIN_H);
+    if (id <= FONT_HELP_H)
+        return dbx_font(id < FONT_MIN_H ? FONT_MIN_H : id);
     return dbx_font(dbx_font_smaller(id));
 }
 
@@ -513,11 +517,11 @@ static void want_chain(font_want *w, uint *n, uint h)
 {
     if (h >= settings::MONO)
         return;
-    while (h > FONT_MIN_H)
+    while (h > FONT_HELP_H)
     {
         h = h * 3 / 4;
-        if (h < FONT_MIN_H)
-            h = FONT_MIN_H;
+        if (h < FONT_HELP_H)
+            h = FONT_HELP_H;
         want_add(w, n, h, false);
     }
 }
@@ -529,7 +533,7 @@ static uint want_build(font_want *w)
 // ----------------------------------------------------------------------------
 {
     uint n = 0;
-    want_add(w, &n, FONT_MIN_H, true);              // help text, menus
+    want_add(w, &n, FONT_HELP_H, true);             // help text, menus
     for (uint r = 0; r <= 5; r++)                   // result .. header
         want_add(w, &n, role_get(r), true);
     want_chain(w, &n, Settings.StackFont());

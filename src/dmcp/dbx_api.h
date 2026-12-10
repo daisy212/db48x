@@ -22,6 +22,9 @@
 #ifndef DBX_FONT_RAM_KB
 #  define DBX_FONT_RAM_KB       (4096)  // fonts/FogNN.dbf read into a RAM arena (KB)
 #endif
+#ifndef DBX_FONT_MIN_H
+#  define DBX_FONT_MIN_H        (15)    // font settings down to Fog15.dbf (help stays 20)
+#endif
 #ifndef DBX_FONT_ROM_FALLBACK
 #  define DBX_FONT_ROM_FALLBACK (1)     // missing FogNN.dbf : ROM font (20 24 27 32 36 54)
 #endif
