@@ -73,6 +73,7 @@ struct program : list
     static ularge        display_time;
     static ularge        stack_display_time;
     static ularge        refresh_time;
+    static ularge        stamp_time;
 
 #if SIMULATOR
     static INLINE bool   animated()     { return true; }

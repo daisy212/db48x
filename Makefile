@@ -390,7 +390,7 @@ $(1)-%:
 		KIND=sim					\
 		BUILDENV=auto					\
 		RECURSE=.config					\
-		QT_DEFINES="KBD_CASIO_50=1 LCD_PROFILE=$$(SIM50_PROFILE_$(1))" \
+		QT_DEFINES="KBD_CASIO_50=1 DBX_FONTS=1 LCD_PROFILE=$$(SIM50_PROFILE_$(1))" \
 		QT_TARGET=$$(SIM50_EXE_$(1))			\
 		QT_AFTER="$$(SIM50_AFTER_$(1))"			\
 		VARIANT=$$(MODEL)-$(1)

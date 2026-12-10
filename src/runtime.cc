@@ -2397,6 +2397,11 @@ object_p cleaner::adjust(object_p temp)
                temp - temporaries, sz, temp, temporaries,
                rt.Temporaries, temporaries + sz);
         rt.GCCleared += temp - temporaries;
+#ifdef DBX_STACK_CACHE
+        // Invalider seulement les entrees du cache pile qui pointent dans
+        // la zone recuperee (au lieu de tout le cache, cf. stack.cc)
+        rt.uncache(temporaries, rt.Temporaries - temporaries);
+#endif // DBX_STACK_CACHE
         memmove((void *) temporaries, temp, sz);
         if (size_t scsz = rt.Editing + rt.Scratch)
             rt.move(temporaries + sz, rt.Temporaries, scsz, 1, 1);

@@ -98,6 +98,18 @@ SOURCES +=                                      \
         ../src/util.cc                          \
         ../src/variables.cc
 
+# DBxxxx fonts (sim50* targets, DBX_FONTS=1): font settings in pixels,
+# MenuFont, FogSans 24 / 32 and Iosevka Fixed, as on the STM32 boards
+contains(DEFINES, DBX_FONTS=1) {
+    SOURCES +=                                  \
+        ../src/dmcp/dbx_fonts.cc                \
+        ../src/dmcp/dbx_api_sim.cc              \
+        ../fonts/Fog24Font.cc                   \
+        ../fonts/Fog32Font.cc                   \
+        ../fonts/IosevkaFixed20Font.cc          \
+        ../fonts/IosevkaFixed23Font.cc
+}
+
 HEADERS +=                                      \
         sim-install.h                           \
 	sim-window.h                            \

@@ -2930,6 +2930,148 @@ size_t constant::do_rendering(config_r cfg, constant_p o, renderer &r)
 }
 
 
+#ifdef DBX_CONFIG_INDEX
+// ============================================================================
+//
+//   DBX_CONFIG_INDEX : index des noms des fichiers config/*.csv
+//
+// ============================================================================
+//   Sans index, chaque recherche de nom (analyse d'un etat, affichage d'un nom)
+//   relit tout le fichier (config/library.csv : 25 Ko en 0.10) et cree un
+//   symbole par entree. L'index (nom -> numero d'entree) est construit une fois
+//   par fichier, avec le meme parcours que l'original (unit_file::next).
+//   Il est vide quand l'etat USB change (fichiers modifiables par le PC) ou
+//   quand db48x ouvre en ecriture un fichier de config/ (file_mod.cc).
+//   Hors memoire db48x (pas de GC). Si les tables debordent : recherche
+//   d'origine dans le fichier.
+#include "dbx_api.h"
+
+#ifndef DBX_CIDX_FILES
+#define DBX_CIDX_FILES    6             // fichiers indexes
+#endif
+#ifndef DBX_CIDX_ENTRIES
+#define DBX_CIDX_ENTRIES  2048          // noms, tous fichiers
+#endif
+#ifndef DBX_CIDX_POOL
+#define DBX_CIDX_POOL     (24*1024)     // octets de noms, tous fichiers
+#endif
+
+struct dbx_cidx_file
+{
+    cstring file;                       // nullptr : emplacement libre
+    uint    first;                      // premiere entree dans dbx_cidx_ent
+    uint    count;                      // nombre de noms
+    bool    usable;                     // false : debordement, chemin d'origine
+};
+
+struct dbx_cidx_entry
+{
+    uint32_t off;                       // dans dbx_cidx_names
+    uint16_t len;
+};
+
+static dbx_cidx_file  dbx_cidx[DBX_CIDX_FILES];
+static dbx_cidx_entry dbx_cidx_ent[DBX_CIDX_ENTRIES];
+static byte           dbx_cidx_names[DBX_CIDX_POOL];
+static uint           dbx_cidx_nent  = 0;
+static uint           dbx_cidx_npool = 0;
+static int            dbx_cidx_usb   = -1;
+
+
+void dbx_cindex_invalidate()
+// ----------------------------------------------------------------------------
+//   Oublier tous les index (appele aussi par file_mod.cc)
+// ----------------------------------------------------------------------------
+{
+    for (uint i = 0; i < DBX_CIDX_FILES; i++)
+        dbx_cidx[i].file = nullptr;
+    dbx_cidx_nent  = 0;
+    dbx_cidx_npool = 0;
+}
+
+
+static dbx_cidx_file *dbx_cindex(cstring file)
+// ----------------------------------------------------------------------------
+//   Index du fichier, construit si besoin ; nullptr : utiliser le fichier
+// ----------------------------------------------------------------------------
+{
+    int usb = usb_powered() ? 1 : 0;
+    if (usb != dbx_cidx_usb)
+    {
+        dbx_cindex_invalidate();
+        dbx_cidx_usb = usb;
+    }
+
+    dbx_cidx_file *slot = nullptr;
+    for (uint i = 0; i < DBX_CIDX_FILES; i++)
+    {
+        dbx_cidx_file &f = dbx_cidx[i];
+        if (f.file && (f.file == file || strcmp(f.file, file) == 0))
+            return f.usable ? &f : nullptr;
+        if (!f.file && !slot)
+            slot = &f;
+    }
+    if (!slot)
+        return nullptr;
+
+    // Construction : meme parcours que constant::do_lookup d'origine
+    uint first     = dbx_cidx_nent;
+    uint pool0     = dbx_cidx_npool;
+    bool ok        = true;
+    bool had_error = rt.error() != nullptr;
+    {
+        unit_file cfile(file);
+        if (cfile.valid())
+        {
+            cfile.seek(0);
+            while (ok && cfile.next(true))                  // Category
+            {
+                while (symbol_p sym = cfile.next(false))
+                {
+                    size_t len = 0;
+                    utf8   txt = sym->value(&len);
+                    if (dbx_cidx_nent >= DBX_CIDX_ENTRIES ||
+                        len > 0xFFFF ||
+                        dbx_cidx_npool + len > DBX_CIDX_POOL)
+                    {
+                        ok = false;
+                        break;
+                    }
+                    memcpy(dbx_cidx_names + dbx_cidx_npool, txt, len);
+                    dbx_cidx_ent[dbx_cidx_nent].off = dbx_cidx_npool;
+                    dbx_cidx_ent[dbx_cidx_nent].len = uint16_t(len);
+                    dbx_cidx_nent++;
+                    dbx_cidx_npool += len;
+                }
+            }
+        }
+    }
+
+    // Erreur pendant la lecture (memoire...) : ne pas garder d'index partiel
+    if (!had_error && rt.error())
+    {
+        dbx_cidx_nent  = first;
+        dbx_cidx_npool = pool0;
+        return nullptr;
+    }
+
+    slot->file   = file;
+    slot->first  = first;
+    slot->usable = ok;
+    slot->count  = ok ? dbx_cidx_nent - first : 0;
+    if (!ok)
+    {
+        dbx_cidx_nent  = first;
+        dbx_cidx_npool = pool0;
+    }
+    RTT_vprintf_cr_time("Index %s : %u noms, %u octets%s", file,
+                        slot->count, dbx_cidx_npool - pool0,
+                        ok ? "" : " (deborde : lecture fichier)");
+    return ok ? slot : nullptr;
+}
+#endif // DBX_CONFIG_INDEX
+
+
 constant_p constant::do_lookup(config_r cfg, utf8 txt, size_t len, bool error)
 // ----------------------------------------------------------------------------
 //   Scan the table and file to see if there is matching constant
@@ -2937,6 +3079,45 @@ constant_p constant::do_lookup(config_r cfg, utf8 txt, size_t len, bool error)
 {
     if (unit::mode)
         return nullptr;
+
+#ifdef DBX_CONFIG_INDEX
+    gcutf8 gtxt = txt;          // la construction de l'index peut faire un GC
+    dbx_cidx_file *ix = dbx_cindex(cfg.file);
+    txt = +gtxt;
+    if (ix)
+    {
+        gcutf8 name  = txt;
+        bool   icase = cfg.ignore_case && Settings.IgnoreSymbolCase();
+        settings::SaveIgnoreSymbolCase isc(icase);
+
+        // Noms du fichier (index)
+        for (uint i = 0; i < ix->count; i++)
+        {
+            const dbx_cidx_entry &e = dbx_cidx_ent[ix->first + i];
+            if (len == e.len &&
+                symbol::compare(name, dbx_cidx_names + e.off, len) == 0)
+                return constant::make(cfg.type, i);
+        }
+
+        // Constantes internes : comme l'original, numerotees apres le fichier
+        uint   idx      = ix->count;
+        size_t maxb     = cfg.nbuiltins;
+        auto   builtins = cfg.builtins;
+        for (size_t b = 0; b < maxb; b += 2)
+        {
+            if (builtins[b+1] && *builtins[b+1])
+            {
+                utf8 ctxt = utf8(builtins[b]);
+                if (ctxt[len] == 0 && symbol::compare(ctxt, name, len) == 0)
+                    return constant::make(cfg.type, idx);
+                idx++;
+            }
+        }
+        if (error)
+            cfg.error().source(name, len);
+        return nullptr;
+    }
+#endif // DBX_CONFIG_INDEX
 
     gcutf8    name     = txt;
     unit_file cfile(cfg.file);
@@ -2989,11 +3170,49 @@ utf8 constant::do_name(config_r cfg, size_t *len) const
 //   Return the name for the constant
 // ----------------------------------------------------------------------------
 {
+#ifdef DBX_CONFIG_INDEX
+    uint           idx0 = index();      // avant un GC eventuel (index)
+    dbx_cidx_file *ix   = dbx_cindex(cfg.file);
+    if (ix)
+    {
+        uint idx = idx0;
+        if (idx < ix->count)
+        {
+            const dbx_cidx_entry &e = dbx_cidx_ent[ix->first + idx];
+            if (len)
+                *len = e.len;
+            return dbx_cidx_names + e.off;      // memoire statique, stable
+        }
+        idx -= ix->count;
+        size_t maxb     = cfg.nbuiltins;
+        auto   builtins = cfg.builtins;
+        for (size_t b = 0; b < maxb; b += 2)
+        {
+            if (builtins[b+1] && *builtins[b+1])
+            {
+                cstring ctxt = builtins[b];
+                if (!idx)
+                {
+                    if (len)
+                        *len = strlen(ctxt);
+                    return utf8(ctxt);
+                }
+                idx--;
+            }
+        }
+        return nullptr;
+    }
+#endif // DBX_CONFIG_INDEX
+
     unit_file cfile(cfg.file);
     size_t    maxb     = cfg.nbuiltins;
     auto      builtins = cfg.builtins;
     cstring   ctxt     = nullptr;
+#ifdef DBX_CONFIG_INDEX
+    uint      idx      = idx0;
+#else
     uint      idx      = index();
+#endif // DBX_CONFIG_INDEX
 
     // Check in-file constants
     if (cfile.valid())

@@ -9,7 +9,7 @@
 //     Programs are lists with a special way to execute
 //
 //
-//jjj
+//
 //
 //
 // ****************************************************************************
@@ -329,10 +329,10 @@ uint program::read_time()
 //   Read real-time clock time
 // ----------------------------------------------------------------------------
 //   The sys_current_ms() function stops running when timers are off.
-//   DBx_rd_ticks32 : use RTC->SSR rtc sub second register, 32b, clk = 1024Hz, set to 0 at PowerOn
+//   sys_current_ms : use RTC->SSR rtc sub second register, 32b, clk = 1024Hz, set to 0 at PowerOn
 {
 	#if DBxxxx
-		return DBx_rd_ticks32();
+		return sys_current_ms();
 	#else //DBxxxx
 		dt_t date;
 	    tm_t time;
@@ -547,6 +547,7 @@ ularge program::sleeping_time      = 0;
 ularge program::display_time       = 0;
 ularge program::stack_display_time = 0;
 ularge program::refresh_time       = 0;
+ularge program::stamp_time       = 0;
 
 COMMAND_BODY(RuntimeStatistics)
 // ----------------------------------------------------------------------------

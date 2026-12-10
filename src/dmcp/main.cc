@@ -312,6 +312,11 @@ static void handle_key(int key, bool repeating, bool talpha)
     if (!consumed)
         beep(1835, 125);
 
+#if DBX_FONTS
+    // Font settings changed without a font command (ResetModes, purge...)
+    dbx_fonts_check();
+#endif // DBX_FONTS
+
     // Key repeat timer
     if (ui.repeating())
         sys_timer_start(TIMER0, repeating ? 80 : 500);
@@ -426,7 +431,13 @@ void program_init()
     rt.memory(memory, size);
 
     // Check if we have a state file to load
+#if DBX_FONTS
+    dbx_fonts_lenient(true);        // fonts loaded once after the state
+#endif // DBX_FONTS
     load_system_state();
+#if DBX_FONTS
+    dbx_fonts_lenient(false);
+#endif // DBX_FONTS
     load_saved_keymap();
 
     // Enable wakeup each minute (for clock update)

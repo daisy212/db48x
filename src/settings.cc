@@ -289,6 +289,12 @@ font_p settings::font(font_id size)
 // ----------------------------------------------------------------------------
 //   Return a font based on a font size
 // ----------------------------------------------------------------------------
+#if DBxxxx || DBX_FONTS
+// DBxxxx : loaded font of that height, else nearest smaller (db48x/dbx_fonts.cc)
+{
+    return dbx_font(uint(size));
+}
+#else
 {
     switch (size)
     {
@@ -311,12 +317,19 @@ font_p settings::font(font_id size)
     case FREE42:        return ::Free42Font;
     }
 }
+#endif // DBxxxx
 
 
 font_p settings::cursor_font(font_id size)
 // ----------------------------------------------------------------------------
 //   Return a cursor font based on a font size
 // ----------------------------------------------------------------------------
+#if DBxxxx || DBX_FONTS
+// DBxxxx : next smaller loaded font (db48x/dbx_fonts.cc)
+{
+    return dbx_font_cursor(uint(size));
+}
+#else
 {
     switch (size)
     {
@@ -339,6 +352,7 @@ font_p settings::cursor_font(font_id size)
     case FREE42:        return ::Free42Font;
     }
 }
+#endif // DBxxxx
 
 
 unicode settings::digit_separator(uint index)
@@ -719,6 +733,19 @@ cstring setting::label(object::id ty)
         return printf("Exp %u", s.StandardExponent());
     case ID_MinimumSignificantDigits:
         return printf("Dig %d", s.MinimumSignificantDigits());
+#if DBxxxx || DBX_FONTS
+    // DBxxxx : font height in pixels (setting value), M prefix for Iosevka
+    case ID_ResultFont:
+        return printf("Result %s", dbx_font_label(s.ResultFont()));
+    case ID_StackFont:
+        return printf("Stack %s", dbx_font_label(s.StackFont()));
+    case ID_EditorFont:
+        return printf("Edit %s", dbx_font_label(s.EditorFont()));
+    case ID_MultilineEditorFont:
+        return printf("MLEd %s", dbx_font_label(s.MultilineEditorFont()));
+    case ID_MenuFont:
+        return printf("Menu %s", dbx_font_label(s.MenuFont()));
+#else
     case ID_ResultFont:
         return printf("Result %u", s.ResultFont());
     case ID_StackFont:
@@ -727,6 +754,7 @@ cstring setting::label(object::id ty)
         return printf("Edit %u", s.EditorFont());
     case ID_MultilineEditorFont:
         return printf("MLEd %u", s.MultilineEditorFont());
+#endif // DBxxxx
     case ID_CursorBlinkRate:
         return printf("Blink %u", s.CursorBlinkRate());
     case ID_MaxNumberBits:

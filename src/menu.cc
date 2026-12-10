@@ -1515,9 +1515,8 @@ MENU(ModesMenu,
      "Display", ID_DisplayModesMenu,
      "Seps",    ID_SeparatorModesMenu,
 
-     "Modes",   ID_Modes,
-     "Reset",   ID_ResetModes,
-     "System",  ID_SystemSetup);
+     "Reset",   ID_ResetModes,        // DBxxxx : "Modes" (ID_Modes) retire
+     "State",   ID_StateMenu);       // DBxxxx : ex "System", ID_SystemSetup
 #endif
 
 #if (KBD_CASIO_50 == 1)
@@ -1535,12 +1534,11 @@ MENU(ModesMenu,
 	"About",    ID_About_,
      "Beep",    ID_BeepOn,
      "Flash",   ID_SilentBeepOn,
-     "Modes",   ID_Modes,
-     "Reset",   ID_ResetModes,
+     "Reset",   ID_ResetModes,        // DBxxxx : "Modes" (ID_Modes) retire
 
      "DBxxxx",	ID_DBxxxxMenu,
 
-	"System",  ID_SystemSetup);
+	"State",   ID_StateMenu);          // DBxxxx : ex "System", ID_SystemSetup
 #endif
 
 #if (DBxxxx == 1)
@@ -1557,14 +1555,28 @@ MENU(DBxxxxMenu,
 // shift
 	"→Time",				ID_SetTime,
 	"→Date",				ID_SetDate,
-	"SetStateName",		ID_SetStateName,
-	"Save",				ID_SaveState,
-	"Merge",				ID_MergeState,
-	"Load",				ID_LoadState,
-// 2nd shift
 	"Voltage",			ID_BatteryVoltage,
-	"Temp",				ID_Temp
+	"Temp",				ID_Temp,
+    MinimumBatteryVoltage::label,   ID_MinimumBatteryVoltage,   // ex I/O menu
+    "USB?",                         ID_USBPowered,              // ex I/O menu
+    "Low?",                         ID_LowBattery               // ex I/O menu
+// SetStateName, Save, Merge, Load, Clean, StList : deplaces dans StateMenu
+);
 
+MENU(StateMenu,
+// ----------------------------------------------------------------------------
+//   DBxxxx : gestion des etats (Modes > State, remplace System)
+// ----------------------------------------------------------------------------
+    "StSetName",    ID_SetStateName,
+    "StSave",       ID_SaveState,
+    "StSaveUpV",    ID_SaveUpV,
+    "StList",       ID_StList,
+    "Get",          ID_Get,             // from List menu : pick a name in StList result
+    "StLoad",       ID_LoadState,
+// shift
+    "StClean",      ID_CleanState,
+    "StDelete",     ID_DeleteState,
+    "StMerge",      ID_MergeState
 );
 #else
 MENU(DBxxxxMenu,
@@ -1577,13 +1589,19 @@ MENU(DBxxxxMenu,
 // shift
 	"→Time",				ID_SetTime,
 	"→Date",				ID_SetDate,
-	"SetStateName",		ID_Unimplemented,
-	"Save",				ID_SaveState,
-	"Merge",				ID_Unimplemented,
-	"Load",				ID_Unimplemented,
-// 2nd shift
 	"Voltage",			ID_BatteryVoltage,
 	"Temp",				ID_Unimplemented
+);
+
+MENU(StateMenu,
+	"Save",				ID_SaveState,
+	"SaveUpV",			ID_Unimplemented,
+	"List",				ID_Unimplemented,
+	"SetName",			ID_Unimplemented,
+	"Load",				ID_Unimplemented,
+	"Merge",				ID_Unimplemented,
+	"Clean",			ID_Unimplemented,
+	"Delete",			ID_Unimplemented
 );
 #endif
 
@@ -1652,6 +1670,71 @@ MENU(SeparatorModesMenu,
      "1→1.0",           ID_ShowAsDecimal,
      "Fixed0",          ID_FixedWidthDigits);
 
+#if DBxxxx || DBX_FONTS
+// DBxxxx : MenuFont a la place de CursorBlinkRate, deplace a la fin
+MENU(UserInterfaceModesMenu,
+// ----------------------------------------------------------------------------
+//   Mode setting for user interface
+// ----------------------------------------------------------------------------
+     "GrRes",                                   ID_GraphicResultDisplay,
+     "GrStk",                                   ID_GraphicStackDisplay,
+     "Beep",                                    ID_BeepOn,
+     "Flash",                                   ID_SilentBeepOn,
+     "User",                                    ID_UserModeMenu,
+
+     ResultFont::label,                         ID_ResultFont,
+     StackFont::label,                          ID_StackFont,
+     EditorFont::label,                         ID_EditorFont,
+     MultilineEditorFont::label,                ID_MultilineEditorFont,
+     MenuFont::label,                           ID_MenuFont,
+
+     "3-lines",                                 ID_ThreeRowsMenus,
+     "1-line",                                  ID_SingleRowMenus,
+     "Flat",                                    ID_FlatMenus,
+     "Round",                                   ID_RoundedMenus,
+     "Hide",                                    ID_HideEmptyMenu,
+
+     "cmd",                                     ID_LowerCase,
+     "CMD",                                     ID_UpperCase,
+     "Cmd",                                     ID_Capitalized,
+     "Command",                                 ID_LongForm,
+     ErrorBeepDuration::label,                  ID_ErrorBeepDuration,
+
+     EditorWrapColumn::label,                   ID_EditorWrapColumn,
+     TabWidth::label,                           ID_TabWidth,
+     MaximumShowWidth::label,                   ID_MaximumShowWidth,
+     MaximumShowHeight::label,                  ID_MaximumShowHeight,
+     ErrorBeepFrequency::label,                 ID_ErrorBeepFrequency,
+
+     "Fixed0",                                  ID_FixedWidthDigits,
+     "VProg",                                   ID_VerticalProgramRendering,
+     BusyIndicatorRefresh::label,               ID_BusyIndicatorRefresh,
+     "ExitMenu",                                ID_ExitClearsMenu,
+     "ListEval",                                ID_ListAsProgram,
+
+     "Units",                                   ID_ShowBuiltinUnits,
+     "Const",                                   ID_ShowBuiltinConstants,
+     "Eqns",                                    ID_ShowBuiltinEquations,
+     "Libs",                                    ID_ShowBuiltinLibrary,
+     "Chars",                                   ID_ShowBuiltinCharacters,
+
+     ResultGraphingTimeLimit::label,            ID_ResultGraphingTimeLimit,
+     StackGraphingTimeLimit::label,             ID_StackGraphingTimeLimit,
+     GraphingTimeLimit::label,                  ID_GraphingTimeLimit,
+     ShowTimeLimit::label,                      ID_ShowTimeLimit,
+     MinimumBatteryVoltage::label,              ID_MinimumBatteryVoltage,
+
+     TextRenderingSizeLimit::label,             ID_TextRenderingSizeLimit,
+     GraphRenderingSizeLimit::label,            ID_GraphRenderingSizeLimit,
+     PlotRefreshRate::label,                    ID_PlotRefreshRate,
+     "AllVars",                                 ID_AllEquationVariables,
+     "SIPrefixCycle",                           ID_UnitsSIPrefixCycle,
+
+     "Header",                                  ID_Header,
+     CustomHeaderRefresh::label,                ID_CustomHeaderRefresh,
+     CursorBlinkRate::label,                    ID_CursorBlinkRate
+);
+#else
 MENU(UserInterfaceModesMenu,
 // ----------------------------------------------------------------------------
 //   Mode setting for user interface
@@ -1713,6 +1796,7 @@ MENU(UserInterfaceModesMenu,
      "Header",                                  ID_Header,
      CustomHeaderRefresh::label,                ID_CustomHeaderRefresh
 );
+#endif // DBxxxx
 
 MENU(UserModeMenu,
 // ----------------------------------------------------------------------------
@@ -1763,6 +1847,30 @@ MENU(PrintingMenu,
      "Disk",    ID_Unimplemented,
      "IR",      ID_Unimplemented);
 
+#if DBxxxx
+MENU(IOMenu,
+// ----------------------------------------------------------------------------
+//   I/O operations
+//   DBxxxx : Save state and Voltage removed (in State / DBxxxx menus),
+//   MinimumBatteryVoltage, USB? and Low? moved to the end of the DBxxxx menu.
+//   File commands on the /data tree of the file system ("name" STO / RCL)
+// ----------------------------------------------------------------------------
+     "Pwd",                             ID_Pwd,
+     "Cd",                              ID_Cd,
+     "Cd..",                            ID_CdUp,
+     "Ls",                              ID_Ls,
+     "Get",                             ID_Get,
+     "Recall",                          ID_Rcl,
+// shift
+     "MkDir",                           ID_FMkDir,
+     "RmDir",                           ID_FRmDir,
+     "Purge",                           ID_Purge,       // "name.ext" Purge : delete a file
+     "DiskFree",                        ID_DiskFree,
+     "DiskSize",                        ID_DiskSize,
+     "FlashId",                         ID_FlashId,     // NOR JEDEC ID and size
+// second shift
+     "Format",                          ID_FFormat);    // format the file system, ENTER to confirm
+#else
 MENU(IOMenu,
 // ----------------------------------------------------------------------------
 //   I/O operations
@@ -1775,6 +1883,7 @@ MENU(IOMenu,
      "Low?",                            ID_LowBattery,
      "Save",                            ID_SaveState,
      MinimumBatteryVoltage::label,      ID_MinimumBatteryVoltage);
+#endif // DBxxxx
 
 MENU(FilesMenu,
 // ----------------------------------------------------------------------------

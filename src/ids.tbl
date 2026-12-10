@@ -1156,6 +1156,21 @@ SETTING_VALUE(Dec, "Decimal",           Base, 10)
 SETTING_VALUE(Hex, "Hexadecimal",       Base, 16)
 SETTING_BITS(Base, uint,  6,            2, 36, 16)
 
+#if DBxxxx || DBX_FONTS
+#if !DBxxxx && !defined(DBX_LCD_DPI)
+#define DBX_LCD_DPI     0               // simulator : menus in HELP (20 px) by default
+#endif
+// DBxxxx : font setting = FogSans line height in px, or MONO + h for Iosevka (7 bits, settings.h)
+// Menu font default depends on the display density (DBX_LCD_DPI, board_cfg.h)
+SETTING_BITS(ResultFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
+SETTING_BITS(StackFont,           settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
+SETTING_BITS(EditorFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
+SETTING_BITS(MultilineEditorFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
+SETTING_BITS(CursorFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::HELP)
+SETTING_BITS(MultilineCursorFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::HELP)
+SETTING_BITS(HeaderFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::LIB25)   // status bar in Iosevka Fixed 23 px
+SETTING_BITS(MenuFont,   settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, (DBX_LCD_DPI >= 225 ? settings::FOG24 : settings::HELP))
+#else
 SETTING_BITS(ResultFont,          settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
 SETTING_BITS(StackFont,           settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
 SETTING_BITS(EditorFont,          settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
@@ -1163,6 +1178,7 @@ SETTING_BITS(MultilineEditorFont, settings::font_id, 4,   settings::FIRST_FONT, 
 SETTING_BITS(CursorFont,          settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::HELP)
 SETTING_BITS(MultilineCursorFont, settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::HELP)
 SETTING_BITS(HeaderFont, settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::LIB17)
+#endif // DBxxxx
 
 SETTING_ENUM(NumberSpaces,      nullptr,        NumberSeparatorCommand)
 SETTING_ENUM(NumberDotOrComma,  nullptr,        NumberSeparatorCommand)
@@ -1292,7 +1308,11 @@ SETTING(BLTime,                 uint(0),    uint(60),      uint(10))
 SETTING(TMzone,                 uint(0),    uint(29),      uint(5))
 SETTING(MySetting,              uint(0),    uint(32),      uint(13))
 SETTING(PoffTime,               uint(120),  uint(7200),    uint(600))
+#if DBxxxx
+SETTING(CpuFreq,                uint(60),   uint(DBX_CPU_FREQ_MAX), uint(160))   // board_cfg.h
+#else
 SETTING(CpuFreq,                uint(60),   uint(240),     uint(160))
+#endif // DBxxxx
 
 SETTING_ENUM(DateSlash,         nullptr,        DateSeparatorCommand)
 SETTING_ENUM(DateDash,          nullptr,        DateSeparatorCommand)
@@ -1353,6 +1373,20 @@ CMD(MergeState)
 CMD(LoadState)
 CMD(About)
 CMD(HardReset)
+CMD(CleanState)
+CMD(StList)
+CMD(SaveUpV)
+CMD(DeleteState)
+CMD(Pwd)
+CMD(Ls)
+CMD(Cd)
+CMD(CdUp)
+CMD(FMkDir)
+CMD(FRmDir)
+CMD(DiskFree)
+CMD(DiskSize)
+CMD(FlashId)
+CMD(FFormat)
 #endif // DBxxxx
 
 CMD(Unimplemented)              // Last command in catalog
@@ -1429,6 +1463,7 @@ MENU(IOMenu)
 
 MENU(DBxxxxMenu)
 MENU(StatusBarMenu)
+MENU(StateMenu)                     // DBxxxx : gestion des etats (Modes > State)
 
 MENU(FilesMenu)
 MENU(TimeMenu)

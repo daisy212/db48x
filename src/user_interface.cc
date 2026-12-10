@@ -1688,6 +1688,10 @@ bool user_interface::draw_menus()
         animating = false;
     }
 
+#if DBxxxx || DBX_FONTS
+    // DBxxxx : police des menus reglable (MenuFont), defaut selon DBX_LCD_DPI
+    MenuFont = settings::font(Settings.MenuFont());
+#endif // DBxxxx
     font_p font          = MenuFont;
     bool   square        = Settings.SquareMenus();
     int    mh            = font->height() + 5 - square;
@@ -1940,6 +1944,9 @@ bool user_interface::draw_menus()
 
 
 static const size header_width = 248;
+#if DBxxxx
+static coord dbx_busy_zone_left(coord batteryLeft);   // defini apres alpha_width
+#endif
 
 
 bool user_interface::draw_header()
@@ -2039,7 +2046,13 @@ bool user_interface::draw_header()
     {
         const font_p hdr_font   = Settings.header_font();
         const size   h          = hdr_font->height() + 1;
+#if DBxxxx
+        // DBxxxx : le texte de la barre va jusqu'a la zone du curseur running,
+        // a position fixe (et non plus jusqu'a 248 px, valeur DM42)
+        const coord  hdr_right  = dbx_busy_zone_left(batteryLeft) - 1;
+#else
         const coord  hdr_right  = header_width - 1;
+#endif
         const coord  hdr_bottom = h - 1;
         rect         clip       = Screen.clip();
         rect         header     = rect(0, 0, hdr_right, hdr_bottom);
@@ -2149,8 +2162,13 @@ bool user_interface::draw_header()
         Screen.clip(clip);
         draw_dirty(header);
 
+#if DBxxxx
+        if (x > hdr_right + 1)
+            x = hdr_right + 1;
+#else
         if (x > coord(header_width))
             x = header_width;
+#endif
         busyLeft = x;
 
         if (h != size(stackTop))
@@ -2178,6 +2196,26 @@ bool user_interface::draw_header()
 static const uint ann_width   = 15;
 static const uint ann_height  = 12;
 static const uint alpha_width = 30;
+
+#if DBxxxx
+static coord dbx_busy_zone_left(coord batteryLeft)
+// ----------------------------------------------------------------------------
+//   Bord gauche (fixe) de la zone du curseur running dans la barre d'etat
+// ----------------------------------------------------------------------------
+//   La zone fait DBX_BUSY_WIDTH_CHARS largeurs de 'M' et se termine a gauche
+//   des indicateurs shift / alpha. Tout ce qui est a gauche appartient au
+//   texte de la barre (date, heure, nom d'etat), efface a chaque redessin.
+{
+    if (batteryLeft <= 0)
+        return header_width;            // batterie pas encore dessinee
+    font_p f     = Settings.header_font();
+    coord  right = batteryLeft - coord(alpha_width + ann_width);
+    coord  left  = right - coord(DBX_BUSY_WIDTH_CHARS * f->width('M'));
+    if (left < 1)
+        left = 1;
+    return left;
+}
+#endif
 
 // U'…' (char32_t) for Unicode codepoints; portable on all platforms.
 
@@ -2438,9 +2476,21 @@ rect user_interface::draw_busy_background()
     const font_p hdr_font = Settings.header_font();
     const size   h        = hdr_font->height() + 1;
     pattern      bg       = Settings.HeaderBackground();
+#if DBxxxx
+    // DBxxxx : zone du curseur a position fixe (dbx_busy_zone_left), quelle
+    // que soit la longueur du nom d'etat. L'espace a sa gauche est efface par
+    // draw_header(), dont le texte s'arrete a cette meme limite.
+    coord        left     = dbx_busy_zone_left(batteryLeft);
+    if (left > busyRight)
+        left = busyRight;
+    rect         busy(left, 0, busyRight, h - 1);
+    Screen.fill(busy, bg);
+    return busy;
+#else
     rect         busy(busyLeft, 0, busyRight, h - 1);
     Screen.fill(busy, bg);
     return busy;
+#endif
 }
 
 
@@ -3063,7 +3113,11 @@ bool user_interface::draw_message(utf8 header, uint count, utf8 msgs[])
     if (freezeStack)
         return false;
 
+#if DBxxxx
+    font_p font   = Fog24Font;          // DBxxxx : boites de message en FogSans 24 px
+#else
     font_p font   = LibMonoFont10x17;
+#endif
     size   h      = font->height();
     size   ch     = h * 5 / 2 + h * count + 10;
     coord  top    = stackTop + 9;
@@ -6967,18 +7021,14 @@ static const byte defaultSecondShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_G4,		menu::ID_NumbersMenu),
     OP2BYTES(K_G5,		menu::ID_NumbersMenu),
 
-#if (DBxxx)
-    OP2BYTES(K_H1,		menu::ID_DBxxxxMenu),
-#else
-    OP2BYTES(K_H1,		0), 
-#endif
+    OP2BYTES(K_H1,		0),                                   // DBxxxx : no menu
     OP2BYTES(K_H2,		0),
     OP2BYTES(K_H3,		0),
     OP2BYTES(K_H4,		0),
     OP2BYTES(K_H5,		0),
 
     OP2BYTES(K_I1,		0),
-    OP2BYTES(K_I2,		menu::ID_FilesMenu),
+    OP2BYTES(K_I2,		0),                                   // DBxxxx : ex FilesMenu
     OP2BYTES(K_I3,		0),
     OP2BYTES(K_I4,		0),
     OP2BYTES(K_I5,		0),

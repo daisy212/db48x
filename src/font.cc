@@ -46,6 +46,46 @@ RECORDER(fonts_error,   16, "Information about fonts");
 RECORDER(font_cache,    16, "Font cache data");
 
 
+#if DBxxxx || DBX_FONTS
+// DBxxxx : polices DMCP supprimees, remplacees dans font_defaults() par
+// Iosevka Fixed SemiBold (chasse fixe, OFL), generee par ttf2font -t 80 depuis
+// db48x/fonts/IosevkaFixed-SemiBold-db48x.ttf (sous-ensemble = caracteres de HelpFont).
+// NN = hauteur en pixels. Format sparse (choisi par ttf2font, plus compact).
+extern const byte IosevkaFixed20Font_sparse_font_data[];
+extern const byte IosevkaFixed23Font_sparse_font_data[];
+
+static font_p dbx_mono_fallback(const font *f)
+// ----------------------------------------------------------------------------
+//   Police de secours pour un caractere absent d'Iosevka
+// ----------------------------------------------------------------------------
+{
+    font_p alt = nullptr;
+    if (f == (font_p) IosevkaFixed20Font_sparse_font_data)
+        alt = HelpFont;                 // 20 px
+    else if (f == (font_p) IosevkaFixed23Font_sparse_font_data)
+        alt = Fog24Font;                // 24 px
+    // No FogSans font loaded (empty /fonts) : HelpFont may be Iosevka itself
+    if (alt == (font_p) IosevkaFixed20Font_sparse_font_data ||
+        alt == (font_p) IosevkaFixed23Font_sparse_font_data)
+        alt = nullptr;
+    return alt;
+}
+
+font_p Fog24Font;                       // FogSans 24 px (db48x/fonts/Fog24Font.cc)
+font_p Fog32Font;                       // FogSans 32 px (db48x/fonts/Fog32Font.cc)
+#endif // DBxxxx || DBX_FONTS
+
+#if DBxxxx
+font_p LibMonoFont10x17;
+font_p LibMonoFont11x18;
+font_p LibMonoFont12x20;
+font_p LibMonoFont14x22;
+font_p LibMonoFont17x25;
+font_p LibMonoFont17x28;
+font_p Free42Font;
+font_p SkrMono13x18;
+font_p SkrMono18x24;
+#else
 static const byte dmcpFontRPL[]
 // ----------------------------------------------------------------------------
 //   RPL object representing the various DMCP fonts
@@ -77,6 +117,7 @@ const dmcp_font_p LibMonoFont17x28 = (dmcp_font_p) (dmcpFontRPL + 15);
 const dmcp_font_p Free42Font       = (dmcp_font_p) (dmcpFontRPL + 18);
 const dmcp_font_p SkrMono13x18     = (dmcp_font_p) (dmcpFontRPL + 21);
 const dmcp_font_p SkrMono18x24     = (dmcp_font_p) (dmcpFontRPL + 24);
+#endif // DBxxxx
 
 
 font_p EditorFont;
@@ -96,6 +137,12 @@ void font_defaults()
 // ----------------------------------------------------------------------------
 //    Initialize the fonts for the user interface
 // ----------------------------------------------------------------------------
+#if DBxxxx || DBX_FONTS
+// DBxxxx : Iosevka in ROM, FogSans from /fonts or ROM (db48x/dbx_fonts.cc)
+{
+    dbx_fonts_init();
+}
+#else
 {
 #define GENERATED_FONT(name)                    \
     extern byte name##_sparse_font_data[];      \
@@ -115,6 +162,7 @@ void font_defaults()
     HelpTitleFont    = StackFont;
     HelpSubTitleFont = ReducedFont;
 }
+#endif // DBxxxx
 
 
 struct font_cache
@@ -226,6 +274,17 @@ private:
 } FontCache;
 
 
+#if DBxxxx || DBX_FONTS
+void font_cache_clear()
+// ----------------------------------------------------------------------------
+//   DBxxxx : flush the glyph cache after fonts were reloaded in RAM
+// ----------------------------------------------------------------------------
+{
+    FontCache.clear();
+}
+#endif // DBxxxx
+
+
 bool font::glyph(unicode codepoint, glyph_info &g) const
 // ----------------------------------------------------------------------------
 //   Dynamic dispatch to the available font classes
@@ -240,8 +299,24 @@ bool font::glyph(unicode codepoint, glyph_info &g) const
 
     switch(type())
     {
+#if DBxxxx || DBX_FONTS
+    // Caractere absent d'Iosevka : police de secours (dbx_mono_fallback)
+    case ID_sparse_font:
+        if (((sparse_font *)this)->glyph(codepoint, g))
+            return true;
+        if (font_p alt = dbx_mono_fallback(this))
+            return alt->glyph(codepoint, g);
+        return false;
+    case ID_dense_font:
+        if (((dense_font *)this)->glyph(codepoint, g))
+            return true;
+        if (font_p alt = dbx_mono_fallback(this))
+            return alt->glyph(codepoint, g);
+        return false;
+#else
     case ID_sparse_font: return ((sparse_font *)this)->glyph(codepoint, g);
     case ID_dense_font:  return ((dense_font *)this)->glyph(codepoint, g);
+#endif // DBxxxx
     case ID_dmcp_font:   return ((dmcp_font *)this)->glyph(codepoint, g);
     default:
         record(fonts_error, "Unexpected font type %d", type());
@@ -424,6 +499,10 @@ font::fuint dmcp_font::height()
 //   Return the font height from its data
 // ----------------------------------------------------------------------------
 {
+#if DBxxxx
+    // Plus d'objets dmcp_font (polices DMCP supprimees) : repli sur HelpFont
+    return HelpFont->height();
+#else
     // Switch to the correct DMCP font
     int fontnr = index();
     if (fontnr >= 11 && fontnr <= 16) // Use special DMCP index for Free42 fonts
@@ -433,6 +512,7 @@ font::fuint dmcp_font::height()
     // Check if codepoint is within font range
     const line_font_t *f        = fReg->f;
     return f->height;
+#endif // DBxxxx
 }
 
 
@@ -472,6 +552,10 @@ bool dmcp_font::glyph(unicode utf8cp, glyph_info &g) const
 //   The DMCP font does not spoil the cache, keeping it for the other two types.
 //   That's because it has a single range and a direct access already.
 {
+#if DBxxxx
+    // Plus d'objets dmcp_font (polices DMCP supprimees) : repli sur HelpFont
+    return HelpFont->glyph(utf8cp, g);
+#else
     // Map Unicode code points to corresonding entry in DMCP charset
     unicode codepoint = utf8cp;
     switch(codepoint)
@@ -572,6 +656,7 @@ bool dmcp_font::glyph(unicode utf8cp, glyph_info &g) const
     g.height = height;
 
     return true;
+#endif // DBxxxx
 }
 
 

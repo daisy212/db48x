@@ -148,7 +148,15 @@ uint stack::draw_stack()
     static uint   settingsHash    = 0;
     static size_t gcclearedAtDraw = 0;
     uint          hash = Settings.hash() ^ (interactive ? 0x4242 : 0);
+#ifdef DBX_STACK_CACHE
+    // Le nettoyage des temporaires invalide deja les seules entrees
+    // concernees (cleaner::adjust) : ne pas vider tout le cache ici,
+    // sinon chaque niveau visible est re-graphe (jusqu'a 250 ms chacun)
+    (void) gcclearedAtDraw;
+    if (hash != settingsHash)
+#else
     if (hash != settingsHash || rt.gc_cleared() != gcclearedAtDraw)
+#endif // DBX_STACK_CACHE
     {
         if (hash != settingsHash)
             font::clear_cache();

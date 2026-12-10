@@ -234,16 +234,29 @@ COMMAND_DECLARE(UIDelete,-1);           // Action related to delete
 COMMAND_DECLARE(About_, 0);				// Return version informations
 
 #if DBxxxx
-COMMAND_DECLARE(BL_increase,-1);        // Backlight increase
-COMMAND_DECLARE(BL_decrease,-1);        // Backlight decrease
-COMMAND_DECLARE(Temp, 0);			    // Return battery voltage
+COMMAND_DECLARE(BL_increase,-1);           // Backlight increase
+COMMAND_DECLARE(BL_decrease,-1);           // Backlight decrease
+COMMAND_DECLARE(Temp, 0);				// Return battery voltage
 COMMAND_DECLARE(SetStateName,1);        // change state name
-COMMAND_DECLARE(MergeState,1);		    // merge current state with the state name on top of stack
-COMMAND_DECLARE(LoadState,1);		    // load state with std name
-COMMAND_DECLARE(About, 0);	            // Return version informations
-COMMAND_DECLARE(HardReset, 0);	        // reset the stm32
+COMMAND_DECLARE(MergeState,1);			// merge current state with the state name on top of stack
+COMMAND_DECLARE(LoadState,1);			// load state with std name
+COMMAND_DECLARE(About, 0);				// Return version informations
+COMMAND_DECLARE(HardReset, 0);				// reset the stm32
+COMMAND_DECLARE(CleanState, 0);			// restart with a clean state (ex DMCP State > Clean)
+COMMAND_DECLARE(SaveUpV, 0);				// sauve l'etat, incremente le nom (St3 -> St4, Stb -> Stc), sauve a nouveau
+COMMAND_DECLARE(DeleteState, 1);			// supprime /state/<nom>.48S (nom au sommet de la pile)
+COMMAND_DECLARE(StList, 0);				// { "St1" "St3" } : etats /state/*.48S sans extension
+COMMAND_DECLARE(Pwd, 0);                // "/data/..." : current data directory
+COMMAND_DECLARE(Ls, 0);                 // { "a.txt" "sub/" } : content of the current data directory
+COMMAND_DECLARE(Cd, 1);                 // change data directory ("sub", "../x", "/data/x")
+COMMAND_DECLARE(CdUp, 0);               // data directory : go to parent (not above /data)
+COMMAND_DECLARE(FMkDir, 1);             // create a directory in the current data directory
+COMMAND_DECLARE(FRmDir, 1);             // remove an empty directory in the current data directory
+COMMAND_DECLARE(DiskFree, 0);           // free space of the file system, in KiB
+COMMAND_DECLARE(DiskSize, 0);           // total size of the file system, in KiB
+COMMAND_DECLARE(FlashId, 0);            // "MT25QL128 128 Mbit" : NOR name (or JEDEC ID) and SFDP size
+COMMAND_DECLARE(FFormat, 0);            // format the file system (ENTER to confirm), then reset
 #endif // DBxxxx
-
 
 #ifdef HAS_CHUCK
 COMMAND_DECLARE(ChuckNorris,0);         // Return a Chuck Norris quote

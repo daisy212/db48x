@@ -550,8 +550,14 @@ COMMAND_BODY(Disp)
                 {
                     if (object_p fontid = args->at(2))
                     {
+#if DBxxxx || DBX_FONTS
+                        // DBxxxx : old font number 0..14, or height in px
+                        uint32_t i = fontid->as_uint32(2, false);
+                        font = settings::font(settings::font_id(dbx_font_from_index(i)));
+#else
                         uint32_t i = fontid->as_uint32(settings::STACK, false);
                         font = settings::font(settings::font_id(i));
+#endif // DBxxxx
                     }
                     if (object_p eflag = args->at(3))
                         erase = eflag->as_truth(true);
@@ -685,7 +691,12 @@ COMMAND_BODY(DispXY)
         uint fsz = fsize->as_uint32(0, true);
         if (!rt.error())
         {
+#if DBxxxx || DBX_FONTS
+            // DBxxxx : old font number 0..14, or height in px
+            settings::font_id fid = settings::font_id(dbx_font_from_index(fsz));
+#else
             settings::font_id fid = settings::font_id(fsz);
+#endif // DBxxxx
             settings::SaveStackFont ssf(fid);
             return Disp::evaluate();
         }
@@ -1398,15 +1409,27 @@ object::result show(object_r obj)
                 // Key repeat rate
                 int remains = 60;
 
+#if !DBxxxx
                 // Refresh screen after the requested period
                 set_timer(TIMER1, remains);
+#endif // !DBxxxx
 
                 // Do not switch off if on USB power
                 if (usb_powered())
                     reset_auto_off();
 
                 // Honor auto-off while waiting, do not erase drawn image
+#if DBxxxx
+                // Key held : repeat after the period, plain delay, no STOP2 (DMCP :
+                // an active timer forbids STOP2). No key : wait for a key, STOP2 and
+                // auto power off allowed (PoffTime in s, +1 s so auto off fires first).
+                if (key)
+                    sys_delay(remains);
+                else
+                    power_check(DBX_WAIT_STOP2_POFF, Settings.PoffTime() * 1000u + 1000u);
+#else // !DBxxxx
                 power_check(true);
+#endif // DBxxxx
 
                 if (!key_empty())
                 {
@@ -1434,8 +1457,10 @@ object::result show(object_r obj)
         }
         show_x = 0;
         show_y = 0;
+#if !DBxxxx
         sys_timer_disable(TIMER0);
         sys_timer_disable(TIMER1);
+#endif // !DBxxxx
         redraw_lcd(true);
     }
     return object::OK;
@@ -1451,9 +1476,16 @@ COMMAND_BODY(ToGrob)
     if (!rt.error())
     {
         object_p obj = rt.stack(1);
+#if DBxxxx || DBX_FONTS
+        // DBxxxx : size 1..15 = old font number + 1, above = height in px
+        settings::font_id fid = size
+            ? settings::font_id(dbx_font_from_index(size <= 15 ? size - 1 : size))
+            : Settings.StackFont();
+#else
         settings::font_id fid = size
             ? settings::font_id(size-1)
             : Settings.StackFont();
+#endif // DBxxxx
         grapher g(Settings.MaximumShowWidth(), Settings.MaximumShowHeight(),
                   fid,
                   Settings.Foreground(), Settings.Background(),

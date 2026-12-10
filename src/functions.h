@@ -361,8 +361,9 @@ NFUNCTION_EXT(Max, 2,
 NFUNCTION(Percent, 2);
 NFUNCTION(PercentChange, 2);
 NFUNCTION(PercentTotal, 2);
+
 #if DBxxxx
-    NFUNCTION(testnfct, 2 );
+NFUNCTION(testnfct, 2 );
 #endif // DBxxxx
 
 #endif // FUNCTIONS_H

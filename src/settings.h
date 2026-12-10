@@ -39,6 +39,13 @@ struct renderer;
 
 RECORDER_DECLARE(settings);
 
+#if DBxxxx || DBX_FONTS
+// DBxxxx : fonts loaded from /fonts into RAM (db48x/dbx_fonts.cc)
+uint dbx_font_smaller(uint id);
+uint dbx_font_from_index(uint index);
+bool dbx_fonts_setting(object::id ty);
+#endif // DBxxxx
+
 #define DB48X_MAXDIGITS    9999
 #define DB48X_MAXEXPONENT  (1LL<<60)
 
@@ -121,6 +128,33 @@ public:
     // ------------------------------------------------------------------------
     //  Selection of font size for the stack
     // ------------------------------------------------------------------------
+#if DBxxxx || DBX_FONTS
+    // DBxxxx : the value is the FogSans line height in pixels (file
+    // /fonts/FogNN.dbf, or ROM font when DBX_FONT_RAM_KB is 0), and MONO + h
+    // is Iosevka Fixed h px in STM32 flash (h = 20 or 23). Old font numbers
+    // 0..14 are converted by dbx_font_from_index() (db48x/dbx_fonts.cc).
+    {
+        HELP    = 20,
+        FOG24   = 24,
+        REDUCED = 27,
+        FOG32   = 32,
+        STACK   = 36,
+        EDITOR  = 54,
+        MONO    = 100,
+        LIB17   = MONO + 20,
+        LIB18   = MONO + 20,
+        LIB20   = MONO + 20,
+        SKR18   = MONO + 20,
+        FREE42  = MONO + 20,
+        LIB22   = MONO + 23,
+        LIB25   = MONO + 23,
+        LIB28   = MONO + 23,
+        SKR24   = MONO + 23,
+        FIRST_FONT = 0,
+        LAST_FONT  = 127,
+        NUM_FONTS
+    };
+#else
     {
         HELP, REDUCED, STACK, EDITOR,
         LIB28, LIB25, LIB22, LIB20, LIB18, LIB17,
@@ -130,12 +164,19 @@ public:
         LAST_FONT = FREE42,
         NUM_FONTS
     };
+#endif // DBxxxx
 
 
     static font_id smaller_font(font_id f)
     // ------------------------------------------------------------------------
     //   Find the next smaller font
     // ------------------------------------------------------------------------
+#if DBxxxx || DBX_FONTS
+    // DBxxxx : next smaller font actually loaded (db48x/dbx_fonts.cc)
+    {
+        return font_id(dbx_font_smaller(uint(f)));
+    }
+#else
     {
         switch (f)
         {
@@ -155,6 +196,7 @@ public:
         case FREE42:    return FREE42;
         }
     }
+#endif // DBxxxx
 
 #define ID(i)   static const object::id ID_##i = object::ID_##i;
 #include "ids.tbl"
@@ -333,8 +375,15 @@ struct setting : command
     static result update(id ty)
     {
         rt.command(static_object(ty));
+#if DBxxxx || DBX_FONTS
+        // DBxxxx : a font setting reloads /fonts, restored if it fails
+        bool ok = dbx_fonts_setting(ty);
+        ui.menu_refresh();
+        return ok ? OK : ERROR;
+#else
         ui.menu_refresh();
         return OK;
+#endif // DBxxxx
     }
 
     template<typename T>
@@ -419,6 +468,13 @@ struct Disable : setting                                                \
 };
 
 
+#if DBxxxx || DBX_FONTS
+// DBxxxx : the result of update() is returned (font load error)
+#define SETTING_UPDATE_RESULT(ty)       return update(ty)
+#else
+#define SETTING_UPDATE_RESULT(ty)       update(ty); return OK
+#endif // DBxxxx
+
 #define SETTING(Name, Low, High, Init)                                  \
                                                                         \
 struct Name : setting                                                   \
@@ -434,8 +490,7 @@ struct Name : setting                                                   \
         if (!validate(ID_##Name, value, type(Low), type(High)))         \
             return ERROR;                                               \
         Settings.Name(value);                                           \
-        update(ID_##Name);                                              \
-        return OK;                                                      \
+        SETTING_UPDATE_RESULT(ID_##Name);                               \
     }                                                                   \
 };
 

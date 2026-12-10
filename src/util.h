@@ -31,20 +31,20 @@
 
 #include "types.h"
 #include <cstring>
-#if  DBxxxx
-#include "RTOS.h"
-#endif // DBxxxx
+
+// DBxxxx : plus de RTOS.h ici, power_check renvoie un masque d'evenements
+// (dbx_events_t == uint32_t, cf api/dbx_api.h), implemente dans db48x/dbx_port.cc
+
 
 void beep(uint frequency, uint duration);
 void click(uint frequency = 4400);
 bool screenshot();
 bool exit_key_pressed();
-#if !DBxxxx
+#if DBxxxx
+// wait_mode : DBX_WAIT_ONLY / DBX_WAIT_STOP2 / DBX_WAIT_STOP2_POFF (api/dbx_api.h)
+uint32_t power_check(uint8_t wait_mode, uint32_t max_wait);
+#else // !DBxxxx
 void power_check(bool running, bool offimage = true);
-#endif // !DBxxxx
-
-#if  DBxxxx
-OS_TASKEVENT power_check(bool running, bool offimage = true,  uint32_t max_wait = 120000);
 #endif // DBxxxx
 
 

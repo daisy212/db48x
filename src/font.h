@@ -186,6 +186,37 @@ extern font_p HelpSubTitleFont;
 
 void font_defaults();
 
+#if DBxxxx || DBX_FONTS
+// DBxxxx : tailles intermediaires FogSans (reglages de police 13 et 14)
+extern font_p Fog24Font;
+extern font_p Fog32Font;
+
+// DBxxxx : FogSans fonts loaded from /fonts into a static RAM arena, or ROM
+// fonts when DBX_FONT_RAM_KB is 0 (db48x/dbx_fonts.cc). Ids: settings::font_id
+font_p  dbx_font(uint id);              // font of that height, else nearest smaller
+font_p  dbx_font_cursor(uint id);       // cursor font for that setting
+uint    dbx_font_from_index(uint index);// old font numbers 0..14 -> font_id
+cstring dbx_font_label(uint id);        // "36" or "M23" for Modes menu labels
+void    dbx_fonts_init();               // called by font_defaults()
+void    dbx_fonts_check();              // main loop: reload if settings changed
+void    dbx_fonts_lenient(bool on);     // state load: one font load at its end
+void    font_cache_clear();             // font.cc : glyph cache flush after a reload
+#endif // DBxxxx || DBX_FONTS
+
+#if DBxxxx
+// DBxxxx : pas de polices DMCP (dmcp_fonts.c supprime). Les noms sont gardes
+// pour le reste du code, et pointent vers Iosevka Fixed SemiBold 18/23 px (db48x/fonts)
+// (affectees dans font_defaults()).
+extern font_p LibMonoFont10x17;
+extern font_p LibMonoFont11x18;
+extern font_p LibMonoFont12x20;
+extern font_p LibMonoFont14x22;
+extern font_p LibMonoFont17x25;
+extern font_p LibMonoFont17x28;
+extern font_p SkrMono13x18;
+extern font_p SkrMono18x24;
+extern font_p Free42Font;
+#else
 // In the DM42 DMCP - Not fully Unicode capable
 extern const dmcp_font_p LibMonoFont10x17;
 extern const dmcp_font_p LibMonoFont11x18;
@@ -196,5 +227,6 @@ extern const dmcp_font_p LibMonoFont17x28;
 extern const dmcp_font_p SkrMono13x18;
 extern const dmcp_font_p SkrMono18x24;
 extern const dmcp_font_p Free42Font;
+#endif // DBxxxx
 
 #endif // FONT_H

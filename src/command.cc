@@ -877,11 +877,11 @@ COMMAND_BODY(Wait)
 						break;
 					}  
 					if (remains < 50) {
-						OS_TASK_Delay_ms(remains);
+						sys_delay(remains);		// ex OS_TASK_Delay_ms
 						break;
 					}  
 					RTC3_AlarmAfterMs(remains);
-					OS_TASKEVENT Db48xEvents = power_check(false, false, remains);
+					uint32_t Db48xEvents = power_check(DBX_WAIT_STOP2, remains);
 					if (EV_DBx_RTCALA == Db48xEvents)
 					{	// end of wait time
 						break;
@@ -894,7 +894,7 @@ COMMAND_BODY(Wait)
 					if (EV_DBx_KBD == Db48xEvents)
 					{
 						st_key_data drcvd;
-						if ( OS_MAILBOX_Get(&Mb_Keyboard, &drcvd) == 0)
+						if ( dbx_kbd_get(&drcvd) == 0)	// ex OS_MAILBOX_Get(&Mb_Keyboard,..)
 						{
 							uint32_t t_key = key_DB_to_DM(drcvd.key);
 							if ((drcvd.released == true) && (t_key == KEY_SHIFT))
@@ -913,7 +913,7 @@ COMMAND_BODY(Wait)
 		                        program::stepping = 0;
 								key = t_key;
 							}
-							OS_MAILBOX_Clear(&Mb_Keyboard);
+							dbx_kbd_clear();		// ex OS_MAILBOX_Clear(&Mb_Keyboard)
 						}
 					}
                 }
@@ -1917,3 +1917,4 @@ COMMAND_BODY(About_){
     redraw_lcd(true);
 	return OK;
 }
+

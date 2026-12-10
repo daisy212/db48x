@@ -232,7 +232,11 @@ object_p directory::store(object_g name, object_g value)
     case ID_text:
     {
         // Deal with storing to file
+#if DBxxxx
+        files_g disk = files::make(dbx_data_dir());
+#else
         files_g disk = files::make("data");
+#endif // DBxxxx
         return disk->store(text_p(+name), value) ? value : nullptr;
     }
 
@@ -591,7 +595,11 @@ object_p directory::recall(object_p name) const
     case ID_text:
     {
         // Deal with storing to file
+#if DBxxxx
+        files_g disk = files::make(dbx_data_dir());
+#else
         files_g disk = files::make("data");
+#endif // DBxxxx
         return disk->recall(text_p(name));
     }
 
@@ -740,7 +748,11 @@ size_t directory::purge(object_p name, bool allowdir)
     case ID_text:
     {
         // Deal with storing to file
+#if DBxxxx
+        files_g disk = files::make(dbx_data_dir());
+#else
         files_g disk = files::make("data");
+#endif // DBxxxx
         return disk->purge(text_p(name));
     }
 
