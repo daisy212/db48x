@@ -1168,7 +1168,8 @@ SETTING_BITS(EditorFont,          settings::font_id, 7,   settings::FIRST_FONT, 
 SETTING_BITS(MultilineEditorFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
 SETTING_BITS(CursorFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::HELP)
 SETTING_BITS(MultilineCursorFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::HELP)
-SETTING_BITS(HeaderFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::LIB25)   // status bar in Iosevka Fixed 23 px
+// Status bar in Iosevka Fixed 23 px, 20 px on screens narrower than 400 px (fx-CG50 396x224)
+SETTING_BITS(HeaderFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, (LCD_W < 400 ? settings::LIB20 : settings::LIB25))
 SETTING_BITS(MenuFont,   settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, (DBX_LCD_DPI >= 225 ? settings::FOG24 : settings::HELP))
 #else
 SETTING_BITS(ResultFont,          settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
