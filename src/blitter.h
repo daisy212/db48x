@@ -824,8 +824,18 @@ struct blitter
     //   being bit n % 8 of byte n / 8: that is bit n of a little-endian word.
     //   On a big-endian CPU (SH4 of the fx-CG50) every pixel word is swapped
     //   on load and store, so the bytes in memory are the same as on ARM.
+    //   Grob bitmaps live inside RPL objects at any byte address: the ARM
+    //   reads unaligned words, the SH4 traps, so those are read byte-wise.
     {
 #if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+        if (uintptr_t(p) & 3)
+        {
+            const uint8_t *b = (const uint8_t *) p;
+            return pixword(b[0])
+                | (pixword(b[1]) << 8)
+                | (pixword(b[2]) << 16)
+                | (pixword(b[3]) << 24);
+        }
         return __builtin_bswap32(*p);
 #else
         return *p;
@@ -838,6 +848,15 @@ struct blitter
     // ------------------------------------------------------------------------
     {
 #if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+        if (uintptr_t(p) & 3)
+        {
+            uint8_t *b = (uint8_t *) p;
+            b[0] = uint8_t(value);
+            b[1] = uint8_t(value >> 8);
+            b[2] = uint8_t(value >> 16);
+            b[3] = uint8_t(value >> 24);
+            return;
+        }
         *p = __builtin_bswap32(value);
 #else
         *p = value;
