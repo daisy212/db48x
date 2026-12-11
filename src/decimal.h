@@ -74,7 +74,13 @@ struct decimal : algebraic
 // ----------------------------------------------------------------------------
 {
     // A number between 0 and 1000 fits in 16 bits
+#if defined(__sh__) || DB48X_STRICT_ALIGN
+    // Kigit buffers are carved from the scratchpad at any byte address:
+    // CPUs that trap on unaligned loads (SH4 of the fx-CG50) read them byte-wise
+    typedef uint16_t kint __attribute__((aligned(1)));
+#else
     using kint = uint16_t;
+#endif
 
     decimal(id type, size_t len, gcbytes bytes): algebraic(type)
     // ------------------------------------------------------------------------
