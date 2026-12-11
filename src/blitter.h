@@ -490,7 +490,7 @@ struct blitter
                 offset   po = pixel_offset(x, y);
                 pixword *pa = pixel_address(po);
                 offset   ps = pixel_shift(po);
-                pixword  pw = *pa;
+                pixword  pw = blitter::load(pa);
                 pixword  pc = (pw >> ps) & ~(~0U << BPP);
                 return color(pc);
             }
@@ -815,6 +815,34 @@ struct blitter
     //   Helper routines
     //
     // ========================================================================
+
+    static inline pixword load(const pixword *p)
+    // ------------------------------------------------------------------------
+    //   Read a pixel word, stored little-endian on every CPU
+    // ------------------------------------------------------------------------
+    //   Glyph and grob bitmaps are byte arrays read as 32-bit words, pixel n
+    //   being bit n % 8 of byte n / 8: that is bit n of a little-endian word.
+    //   On a big-endian CPU (SH4 of the fx-CG50) every pixel word is swapped
+    //   on load and store, so the bytes in memory are the same as on ARM.
+    {
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+        return __builtin_bswap32(*p);
+#else
+        return *p;
+#endif
+    }
+
+    static inline void store(pixword *p, pixword value)
+    // ------------------------------------------------------------------------
+    //   Write a pixel word, stored little-endian on every CPU (see load)
+    // ------------------------------------------------------------------------
+    {
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+        *p = __builtin_bswap32(value);
+#else
+        *p = value;
+#endif
+    }
 
     static inline pixword shl(pixword value, unsigned shift)
     // -------------------------------------------------------------------------
@@ -1579,7 +1607,7 @@ void blitter::blit(Dst           &dst,
         pixword *dp2   = dst.pixel_address(do2);
         pixword *sp    = skip_src ? dp1 : src.pixel_address(so);
         pixword *dp    = dp1;
-        pixword  smem  = sp[0];
+        pixword  smem  = load(sp);
         pixword  snew  = smem;
 
         if (xback)
@@ -1602,7 +1630,7 @@ void blitter::blit(Dst           &dst,
                     sp += xdir;
                     smem = snew;
                     ASSERT(sp >= src.pixels);
-                    snew = sp[0];
+                    snew = load(sp);
                 }
 
                 nextsadj %= BPW;
@@ -1625,11 +1653,11 @@ void blitter::blit(Dst           &dst,
 
             ASSERT(dp >= dst.pixels);
             ASSERT(dp <= dst.pixels + (dst.scanline*dst.h*DBPP+(BPW-1))/BPW);
-            pixword ddata = dp[0];
+            pixword ddata = load(dp);
             pixword sdc = skip_src ? sdata : convert<DMode, SMode>(sdata);
             pixword cdc = skip_col ? cdata64 : convert<DMode, CMode>(cdata);
             pixword tdata = op(ddata, sdc, cdc);
-            *dp           = (tdata & dmask) | (ddata & ~dmask);
+            store(dp, (tdata & dmask) | (ddata & ~dmask));
 
             dp += xdir;
             dmask = ~0U;

@@ -90,7 +90,7 @@ extern surface Screen;
 #define MENU_TAB_HEIGHT     (FONT_HEIGHT(FONT_MENU) + 2 * MENU_TAB_INSET)
 
 // Put slow-changing data in the QSPI
-#if SIMULATOR
+#if SIMULATOR || CG50
 #  define FONT_QSPI
 #else
 #  define FONT_QSPI __attribute__((section(".fonts")))

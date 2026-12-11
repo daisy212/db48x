@@ -117,7 +117,7 @@ void mark_dirty(uint row)
 {
     if (row < LCD_H)
     {
-#ifndef SIMULATOR
+#if !defined(SIMULATOR) && !CG50
         if (Settings.DMCPDisplayRefresh())
         {
             bitblt24(0, 8, row, 0, BLT_XOR, BLT_NONE);
@@ -167,7 +167,7 @@ void refresh_dirty()
 // ----------------------------------------------------------------------------
 {
     uint start = sys_current_ms();
-#ifndef SIMULATOR
+#if !defined(SIMULATOR) && !CG50
     if (ST(STAT_OFF))
         return;
 
@@ -578,7 +578,7 @@ void power_check(bool running, bool showimage)
     CLR_ST(STAT_SUSPENDED);
 }
 
-#ifndef SIMULATOR
+#if !defined(SIMULATOR) && !CG50
 extern const uint prog_build_id;
 extern const uint qspi_build_id;
 #endif
@@ -592,7 +592,7 @@ extern "C" void program_main()
     int  key        = 0;
     bool transalpha = false;
 
-#ifndef SIMULATOR
+#if !defined(SIMULATOR) && !CG50
     if (prog_build_id != qspi_build_id)
     {
         static const char __attribute__((section(".flash"))) msg[] =
@@ -647,7 +647,7 @@ extern "C" void program_main()
                 if (key == tests::EXIT_PGM)
                     break;
             }
-#else // Real hardware
+#elif !CG50 // Real hardware
 #define read_key __sysfn_read_key
 #endif // SIMULATOR
 #endif // !WASM
