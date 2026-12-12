@@ -25,7 +25,13 @@
 //  Old font numbers 0..14 (state files, DISP, ->GROB) : dbx_font_from_index.
 // ****************************************************************************
 
+#if DBxxxx
+// STM32: api/dbx_api.h through the include path, not the simulator's copy
+// next to this file (quoted includes search this directory first)
+#include <dbx_api.h>
+#else // !DBxxxx
 #include "dbx_api.h"
+#endif // DBxxxx
 
 #include "font.h"
 #include "runtime.h"
