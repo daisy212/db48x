@@ -125,10 +125,18 @@ static font_p rom_read(uint h, byte *dst, uint32_t size)
 
 #else // DBX_FONT_RAM_KB
 
-#define ARENA_SIZE      (uint32_t(DBX_FONT_RAM_KB) * 1024u)
 #define FONT_MISSING    "Font %u not in /fonts"
+#if CG50
+// fx-CG50: arena allocated by the platform (OS heap), size 0 if it failed
+extern byte    *dbx_cg_font_arena;
+extern uint32_t dbx_cg_font_arena_size;
+#define ARENA_SIZE      dbx_cg_font_arena_size
+#define ARENA_AT(off)   (dbx_cg_font_arena + (off))
+#else // !CG50
+#define ARENA_SIZE      (uint32_t(DBX_FONT_RAM_KB) * 1024u)
 static byte arena[ARENA_SIZE] __attribute__((aligned(4)));
 #define ARENA_AT(off)   (arena + (off))
+#endif // CG50
 
 struct dbf_header
 {

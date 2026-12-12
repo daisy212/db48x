@@ -1367,13 +1367,21 @@ CMD(USBPowered)
 CMD(DMCPLowBattery)
 CMD(LowBattery)
 
+// DBX_FILES: state and file commands, also outside DBxxxx (fx-CG50).
+// Same order as DBxxxx alone, so that DBxxxx builds keep their ids.
 #if DBxxxx
 CMD(Temp)
+#endif // DBxxxx
+#if DBxxxx || DBX_FILES
 CMD(SetStateName)
 CMD(MergeState)
 CMD(LoadState)
+#endif // DBxxxx || DBX_FILES
+#if DBxxxx
 CMD(About)
 CMD(HardReset)
+#endif // DBxxxx
+#if DBxxxx || DBX_FILES
 CMD(CleanState)
 CMD(StList)
 CMD(SaveUpV)
@@ -1386,6 +1394,8 @@ CMD(FMkDir)
 CMD(FRmDir)
 CMD(DiskFree)
 CMD(DiskSize)
+#endif // DBxxxx || DBX_FILES
+#if DBxxxx
 CMD(FlashId)
 CMD(FFormat)
 #endif // DBxxxx

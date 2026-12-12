@@ -894,3 +894,71 @@ void system_setup()
     if (ret != MRET_EXIT)
         wait_for_key_release(-1);
 }
+
+
+#if DBX_FILES && !DBxxxx
+// ============================================================================
+//
+//   State commands of the State menu (LoadState, MergeState, CleanState...)
+//   for platforms using this file (fx-CG50). DBxxxx has its own sysmenu.cc.
+//
+// ============================================================================
+
+bool dbx_is_state_file(cstring path)
+// ----------------------------------------------------------------------------
+//   A .48S / .48s file name
+// ----------------------------------------------------------------------------
+{
+    return is_valid_state_file(path);
+}
+
+
+bool dbx_state_load(cstring path, bool merge)
+// ----------------------------------------------------------------------------
+//   Load (replace the state) or merge a state file, without dialog
+// ----------------------------------------------------------------------------
+{
+    if (!merge)
+    {
+        rt.reset();
+        Settings = settings();
+        load_saved_keymap();
+    }
+    bool ok = ui_wrap_io(state_load_callback, path, STATE_IO_SILENT, false)
+        == MRET_EXIT;
+    if (ok && !merge)
+        set_reset_state_file(path);
+    return ok;
+}
+
+
+bool dbx_state_save(cstring path)
+// ----------------------------------------------------------------------------
+//   Save the state silently, true on success
+// ----------------------------------------------------------------------------
+//   (save_state_file_silent returns !MRET_EXIT, i.e. false on success)
+{
+    return ui_wrap_io(state_save_callback, path, STATE_IO_SILENT, true)
+        == MRET_EXIT;
+}
+
+
+bool dbx_state_clean()
+// ----------------------------------------------------------------------------
+//   Start again from a clean state, after confirmation
+// ----------------------------------------------------------------------------
+//   The state name is cleared: the next automatic save uses the default name.
+{
+    if (!danger_will_robinson("Clear DB48X state",
+                              "You are about to reset the DB48X",
+                              "program to factory state.",
+                              "",
+                              "WARNING: Current state will be lost"))
+        return false;
+    set_reset_state_file("");
+    rt.reset();
+    Settings = settings();
+    load_saved_keymap();
+    return true;
+}
+#endif // DBX_FILES && !DBxxxx

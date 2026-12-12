@@ -1563,21 +1563,6 @@ MENU(DBxxxxMenu,
 // SetStateName, Save, Merge, Load, Clean, StList : deplaces dans StateMenu
 );
 
-MENU(StateMenu,
-// ----------------------------------------------------------------------------
-//   DBxxxx : gestion des etats (Modes > State, remplace System)
-// ----------------------------------------------------------------------------
-    "StSetName",    ID_SetStateName,
-    "StSave",       ID_SaveState,
-    "StSaveUpV",    ID_SaveUpV,
-    "StList",       ID_StList,
-    "Get",          ID_Get,             // from List menu : pick a name in StList result
-    "StLoad",       ID_LoadState,
-// shift
-    "StClean",      ID_CleanState,
-    "StDelete",     ID_DeleteState,
-    "StMerge",      ID_MergeState
-);
 #else
 MENU(DBxxxxMenu,
 	PoffTime::label,		ID_PoffTime,
@@ -1593,6 +1578,25 @@ MENU(DBxxxxMenu,
 	"Temp",				ID_Unimplemented
 );
 
+#endif
+
+#if DBxxxx || DBX_FILES
+MENU(StateMenu,
+// ----------------------------------------------------------------------------
+//   DBxxxx : gestion des etats (Modes > State, remplace System)
+// ----------------------------------------------------------------------------
+    "StSetName",    ID_SetStateName,
+    "StSave",       ID_SaveState,
+    "StSaveUpV",    ID_SaveUpV,
+    "StList",       ID_StList,
+    "Get",          ID_Get,             // from List menu : pick a name in StList result
+    "StLoad",       ID_LoadState,
+// shift
+    "StClean",      ID_CleanState,
+    "StDelete",     ID_DeleteState,
+    "StMerge",      ID_MergeState
+);
+#else // !DBxxxx && !DBX_FILES
 MENU(StateMenu,
 	"Save",				ID_SaveState,
 	"SaveUpV",			ID_Unimplemented,
@@ -1603,7 +1607,7 @@ MENU(StateMenu,
 	"Clean",			ID_Unimplemented,
 	"Delete",			ID_Unimplemented
 );
-#endif
+#endif // DBxxxx || DBX_FILES
 
 MENU(StatusBarMenu,
 	"ShowDate",		ID_HideDate,
@@ -1870,6 +1874,24 @@ MENU(IOMenu,
      "FlashId",                         ID_FlashId,     // NOR JEDEC ID and size
 // second shift
      "Format",                          ID_FFormat);    // format the file system, ENTER to confirm
+#elif DBX_FILES
+MENU(IOMenu,
+// ----------------------------------------------------------------------------
+//   File commands on the /data tree ("name" STO / RCL), as on DBxxxx
+// ----------------------------------------------------------------------------
+     "Pwd",                             ID_Pwd,
+     "Cd",                              ID_Cd,
+     "Cd..",                            ID_CdUp,
+     "Ls",                              ID_Ls,
+     "Get",                             ID_Get,
+     "Recall",                          ID_Rcl,
+// shift
+     "MkDir",                           ID_FMkDir,
+     "RmDir",                           ID_FRmDir,
+     "Purge",                           ID_Purge,       // "name.ext" Purge : delete a file
+     "DiskFree",                        ID_DiskFree,
+     "DiskSize",                        ID_DiskSize,
+     "Save",                            ID_SaveState);
 #else
 MENU(IOMenu,
 // ----------------------------------------------------------------------------

@@ -36,7 +36,7 @@
 GCP(files);
 GCP(grob);
 
-#if DBxxxx
+#if DBxxxx || DBX_FILES
 // Current data directory for "name" STO / RCL / PURGE ("data", "data/sub"...),
 // changed by Cd / Cd.. (db48x/new_fcts.cpp)
 const char *dbx_data_dir();

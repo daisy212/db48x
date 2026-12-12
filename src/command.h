@@ -237,11 +237,17 @@ COMMAND_DECLARE(About_, 0);				// Return version informations
 COMMAND_DECLARE(BL_increase,-1);           // Backlight increase
 COMMAND_DECLARE(BL_decrease,-1);           // Backlight decrease
 COMMAND_DECLARE(Temp, 0);				// Return battery voltage
+#endif // DBxxxx
+#if DBxxxx || DBX_FILES
 COMMAND_DECLARE(SetStateName,1);        // change state name
 COMMAND_DECLARE(MergeState,1);			// merge current state with the state name on top of stack
 COMMAND_DECLARE(LoadState,1);			// load state with std name
+#endif // DBxxxx || DBX_FILES
+#if DBxxxx
 COMMAND_DECLARE(About, 0);				// Return version informations
 COMMAND_DECLARE(HardReset, 0);				// reset the stm32
+#endif // DBxxxx
+#if DBxxxx || DBX_FILES
 COMMAND_DECLARE(CleanState, 0);			// restart with a clean state (ex DMCP State > Clean)
 COMMAND_DECLARE(SaveUpV, 0);				// sauve l'etat, incremente le nom (St3 -> St4, Stb -> Stc), sauve a nouveau
 COMMAND_DECLARE(DeleteState, 1);			// supprime /state/<nom>.48S (nom au sommet de la pile)
@@ -254,6 +260,8 @@ COMMAND_DECLARE(FMkDir, 1);             // create a directory in the current dat
 COMMAND_DECLARE(FRmDir, 1);             // remove an empty directory in the current data directory
 COMMAND_DECLARE(DiskFree, 0);           // free space of the file system, in KiB
 COMMAND_DECLARE(DiskSize, 0);           // total size of the file system, in KiB
+#endif // DBxxxx || DBX_FILES
+#if DBxxxx
 COMMAND_DECLARE(FlashId, 0);            // "MT25QL128 128 Mbit" : NOR name (or JEDEC ID) and SFDP size
 COMMAND_DECLARE(FFormat, 0);            // format the file system (ENTER to confirm), then reset
 #endif // DBxxxx
