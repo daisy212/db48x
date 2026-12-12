@@ -745,6 +745,8 @@ cstring setting::label(object::id ty)
         return printf("MLEd %s", dbx_font_label(s.MultilineEditorFont()));
     case ID_MenuFont:
         return printf("Menu %s", dbx_font_label(s.MenuFont()));
+    case ID_HeaderFont:
+        return printf("Header %s", dbx_font_label(s.HeaderFont()));
 #else
     case ID_ResultFont:
         return printf("Result %u", s.ResultFont());
