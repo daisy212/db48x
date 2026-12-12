@@ -1,3 +1,8 @@
+#if DBxxxx
+// STM32 (DBxxxx): the port layer's file.h (db48x_ses/db48x/file.h, emFile
+// through dbx_fopen). It must come before db48x_ref/src on the include path.
+#include <file.h>
+#else // !DBxxxx
 #ifndef FILE_H
 #  define FILE_H
 // ****************************************************************************
@@ -183,3 +188,4 @@ inline bool file::eof()
 }
 
 #endif // FILE_H
+#endif // DBxxxx
