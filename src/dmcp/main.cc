@@ -107,6 +107,10 @@ RECORDER(refresh,       16, "Refresh requests");
 
 
 static byte *lcd_buffer = nullptr;
+#if CG50
+void cg_refresh_rows(uint first, uint last);    // dbx-cg2/src/cg_ui.cc
+#endif // CG50
+
 static uint  row_min    = ~0;
 static uint  row_max    = 0;
 
@@ -131,6 +135,12 @@ void mark_dirty(uint row)
             if (row_max < row)
                 row_max = row;
         }
+#elif CG50
+        // fx-CG50: refresh_dirty() sends only the rows between these
+        if (row_min > row)
+            row_min = row;
+        if (row_max < row)
+            row_max = row;
 #endif // SIMULATOR
     }
 }
@@ -187,6 +197,10 @@ void refresh_dirty()
             }
         }
     }
+#elif CG50
+    // fx-CG50: convert and send the dirty band only (cg_ui.cc)
+    if (row_min <= row_max)
+        cg_refresh_rows(row_min, row_max);
 #else
     lcd_refresh();
 #endif
