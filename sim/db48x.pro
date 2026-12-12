@@ -110,6 +110,12 @@ contains(DEFINES, DBX_FONTS=1) {
         ../fonts/IosevkaFixed23Font.cc
 }
 
+# DBxxxx State and File menus (sim50* targets, DBX_FILES=1)
+contains(DEFINES, DBX_FILES=1) {
+    SOURCES +=                                  \
+        ../src/dmcp/dbx_files.cc
+}
+
 HEADERS +=                                      \
         sim-install.h                           \
 	sim-window.h                            \

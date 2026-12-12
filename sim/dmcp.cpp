@@ -667,13 +667,19 @@ int lcd_for_calc(int what)
     coord x = 0;
     coord y = 0;
     size  h = font->height();
+#if (KBD_CASIO_50 == 1)
+    // Top of the About screen: the calculator model only, as on the fx-CG50
+#  if LCD_PROFILE == 2
+    Screen.text(x, y, utf8("Casio CG50/Graph90"), font);
+#  else
+    char model[48];
+    snprintf(model, sizeof(model), "Simulator %ux%u", unsigned(LCD_W), unsigned(LCD_H));
+    Screen.text(x, y, utf8(model), font);
+#  endif
+#else
     Screen.text(x, y, utf8("About"), font);
     Screen.invert(x, y, LCD_W, h);
     y += 3*h/2;
-#if (KBD_CASIO_50 == 1)
-    Screen.text(x, y, utf8("DMCP Simulator "), font);
-    Screen.text(x, y+h+2, utf8("Casio fx-9860GII/Graph75 50 keys keyboard "), font);
-#else
     Screen.text(x, y, utf8("DMCP Simulator"), font);
 #endif
     return 0;

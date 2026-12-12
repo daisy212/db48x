@@ -36,4 +36,19 @@ int      dbx_fclose(dbx_file_t f);
 uint32_t dbx_fread(void *buf, uint32_t size, uint32_t n, dbx_file_t f);
 void     RTT_vprintf_cr_time(const char *format, ...);
 
+#if DBX_FILES
+// Directories (DBX_FILES: State and File menus, src/dmcp/dbx_files.cc)
+// Same contract as api/dbx_api.h of DBxxxx. Paths without leading '/'
+// are relative to the file system root (simulator: current directory).
+typedef int (*dbx_dir_fn)(const char *name, uint32_t size, void *ctx);
+int      dbx_dir_list(const char *dir, const char *ext, dbx_dir_fn fn, void *ctx);
+typedef int (*dbx_dir_entry_fn)(const char *name, uint32_t size, int is_dir, void *ctx);
+int      dbx_dir_entries(const char *dir, dbx_dir_entry_fn fn, void *ctx);
+int      dbx_mkdir(const char *dir);            // One level, parent exists
+int      dbx_rmdir(const char *dir);            // Empty directory only
+int      dbx_is_dir(const char *path);          // 1 if an existing directory
+uint32_t dbx_disk_free_kb(void);                // 0 if unknown
+uint32_t dbx_disk_size_kb(void);                // 0 if unknown
+#endif // DBX_FILES
+
 #endif // DBX_API_SIM_H
