@@ -45,10 +45,12 @@ enum simulated_target
 // ----------------------------------------------------------------------------
 {
 
+    
 #if (KBD_CASIO_50 == 1)
-    SIM_LCD_W          = 536,
-    SIM_LCD_H          = 336,
-    SIM_LCD_SCANLINE   = 536,
+    SIM_LCD_W          = 640,
+    SIM_LCD_H          = 480,
+    SIM_LCD_SCANLINE   = 640,
+#define SIM_CONFIG_COLOR 1   
     #ifndef CONFIG_COLOR
         SIM_BITS_PER_PIXEL = 1,
     #else

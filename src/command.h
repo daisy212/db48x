@@ -233,6 +233,17 @@ COMMAND_DECLARE(UIDelete,-1);           // Action related to delete
 
 COMMAND_DECLARE(About_, 0);				// Return version informations
 
+#if DBxxxx
+COMMAND_DECLARE(BL_increase,-1);        // Backlight increase
+COMMAND_DECLARE(BL_decrease,-1);        // Backlight decrease
+COMMAND_DECLARE(Temp, 0);			    // Return battery voltage
+COMMAND_DECLARE(SetStateName,1);        // change state name
+COMMAND_DECLARE(MergeState,1);		    // merge current state with the state name on top of stack
+COMMAND_DECLARE(LoadState,1);		    // load state with std name
+COMMAND_DECLARE(About, 0);	            // Return version informations
+COMMAND_DECLARE(HardReset, 0);	        // reset the stm32
+#endif // DBxxxx
+
 
 #ifdef HAS_CHUCK
 COMMAND_DECLARE(ChuckNorris,0);         // Return a Chuck Norris quote

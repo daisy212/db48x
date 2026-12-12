@@ -678,7 +678,11 @@ NAMED(errn, "ErrorNumber")
 NAMED(err0, "ClearError")
 NAMED(doerr, "DoError")
 
-
+#if DBxxxx
+NAMED(testnfct, "Fct1")
+CMD(BL_increase)                    ALIAS(BL_increase, "BLp")
+CMD(BL_decrease)                    ALIAS(BL_decrease, "BLm")
+#endif // DBxxxx
 
 // ============================================================================
 //
@@ -1342,6 +1346,15 @@ CMD(USBPowered)
 CMD(DMCPLowBattery)
 CMD(LowBattery)
 
+#if DBxxxx
+CMD(Temp)
+CMD(SetStateName)
+CMD(MergeState)
+CMD(LoadState)
+CMD(About)
+CMD(HardReset)
+#endif // DBxxxx
+
 CMD(Unimplemented)              // Last command in catalog
 
 
@@ -1434,14 +1447,14 @@ CMD(CustomMenu)                 ALIAS(CustomMenu, "Cst")
 CMD(ToggleCustomMenu)
 
 // added toggle keys
-CMD(Main_Math_Tool)                
-CMD(Cat_Mem_Lib)                 
+CMD(Main_Mem)                
+CMD(Cat_Lib)                 
 CMD(Prg_Dbg_Mem)                 // prg menu toggle
 CMD(Trig_Ang_Hypb)
 CMD(Base_Numb_Frac)
 CMD(Pow_Real_Cplx)
-CMD(Solv_Eq_Fin)
-CMD(STK_Cte_Parts)
+CMD(Solver_Eq_Solving)
+CMD(STK_List_Matrix)
 CMD(Unit_Cnv_Cte)
 
 CMD(SolvingMenu)
@@ -1455,6 +1468,7 @@ NAMED(Off, "PowerOff")
 NAMED(OffWithImage, "PowerOffWithImage")
 CMD(SystemSetup)
 CMD(About_)
+
 
 
 // ============================================================================

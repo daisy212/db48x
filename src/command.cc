@@ -742,7 +742,7 @@ COMMAND_BODY(Ticks)
     return ERROR;
 }
 
-
+#if !DBxxxx
 COMMAND_BODY(Wait)
 // ----------------------------------------------------------------------------
 //   Wait the specified amount of seconds
@@ -845,7 +845,109 @@ COMMAND_BODY(Wait)
     }
     return ERROR;
 }
+#endif // !DBxxxx
 
+#if  DBxxxx
+COMMAND_BODY(Wait)
+// ----------------------------------------------------------------------------
+//   Wait the specified amount of seconds
+// ----------------------------------------------------------------------------
+{
+    if (object_p obj = rt.top())
+    {
+        if (algebraic_g wtime = obj->as_algebraic())
+        {
+            rt.drop();
+            algebraic_g scale = integer::make(1000);
+            wtime = wtime * scale;
+            if (wtime)
+            {
+                bool     negative = wtime->is_negative();
+                uint32_t msec     = negative ? 0 : wtime->as_uint32(1000, true);
+                uint32_t end      = program::read_time() + msec;
+                bool     infinite = msec == 0 || negative;
+                int      key      = 0;
+
+                if (negative)
+                    ui.draw_menus();
+                while (!key)
+                {
+                    int remains = int(end - program::read_time());
+					if (remains <= 0) {
+						break;
+					}  
+					if (remains < 50) {
+						OS_TASK_Delay_ms(remains);
+						break;
+					}  
+					RTC3_AlarmAfterMs(remains);
+					OS_TASKEVENT Db48xEvents = power_check(false, false, remains);
+					if (EV_DBx_RTCALA == Db48xEvents)
+					{	// end of wait time
+						break;
+					}
+					if (EV_DBx_RTC == Db48xEvents)
+					{	// each minute	
+						ui.draw_header();
+						refresh_dirty();
+					}				
+					if (EV_DBx_KBD == Db48xEvents)
+					{
+						st_key_data drcvd;
+						if ( OS_MAILBOX_Get(&Mb_Keyboard, &drcvd) == 0)
+						{
+							uint32_t t_key = key_DB_to_DM(drcvd.key);
+							if ((drcvd.released == true) && (t_key == KEY_SHIFT))
+							{
+								ui.key(key, false, false);
+								ui.draw_start(false);
+								ui.draw_header();   // new
+								ui.draw_annunciators();
+								ui.draw_battery();
+								refresh_dirty();
+								key = 0;
+							}
+							if ((drcvd.released == true) && (t_key == KEY_EXIT))
+							{
+								program::halted = true;
+		                        program::stepping = 0;
+								key = t_key;
+							}
+							OS_MAILBOX_Clear(&Mb_Keyboard);
+						}
+					}
+                }
+                if (infinite)
+                {
+                    uint sp = ui.shift_plane();
+                    uint ap = ui.alpha_plane();
+                    bool ls = sp==1;
+                    bool rs = sp==2;
+                    bool al = ap & 1;
+                    bool lc = ap & 2;
+                    bool tr = ap & 4;
+                    key = platform_keyid(key, ls, rs, al, lc, tr);
+                    ui.clear_shift();
+                    ui.draw_start(false);
+                    ui.draw_annunciators();
+                    ui.draw_battery();
+                    ui.refresh();
+                    if (object_p keyid = compatible_key_id(key))
+                        if (rt.push(keyid))
+                            return OK;
+                    return ERROR;
+                }
+                return OK;
+            }
+        }
+        else
+        {
+            rt.type_error();
+        }
+    }
+    return ERROR;
+}
+#endif // DBxxxx
 
 COMMAND_BODY(KeyEval)
 // ----------------------------------------------------------------------------

@@ -32,15 +32,20 @@
 #include "blitter.h"
 #include "dmcp.h"
 
+
 enum target
 // ----------------------------------------------------------------------------
 //   Constants for a given target
 // ----------------------------------------------------------------------------
 {
 #if (KBD_CASIO_50 == 1)
-  LCD_W          = 536,
-  LCD_H          = 336,
-  LCD_SCANLINE   = 536,
+//  LCD_W          = 536,
+//  LCD_H          = 336,
+//  LCD_SCANLINE   = 536,
+  LCD_W          = 640,
+  LCD_H          = 480,
+  LCD_SCANLINE   = 640,
+  #define CONFIG_COLOR 1
   #ifndef CONFIG_COLOR
     BITS_PER_PIXEL = 1,
   #else
@@ -97,15 +102,15 @@ extern surface Screen;
 #  define FONT_QSPI __attribute__((section(".fonts")))
 #endif // SIMULATOR
 
-// Keyboard, toggles functions keys
-extern uint8_t MemT_Main_Math_Tool;
-extern uint8_t MemT_Cat_Mem_Lib;
+// Keyboard, toggles functions keys, declared in main.cc
+extern uint8_t MemT_Main_Mem;
+extern uint8_t MemT_Cat_Lib;
 extern uint8_t MemT_Prg_Dbg_Mem;
 extern uint8_t MemT_Trig_Ang_Hypb;
 extern uint8_t MemT_Base_Numb_Frac;
 extern uint8_t MemT_Pow_Real_Cplx;
-extern uint8_t MemT_Solv_Eq_Fin;
-extern uint8_t MemT_STK_Cte_Parts;
+extern uint8_t MemT_Solv_Eq_Solving;
+extern uint8_t MemT_STK_Lst_Mat;
 extern uint8_t MemT_Unit_Cnv_Cte;
 
 

@@ -9,7 +9,7 @@
 //     Programs are lists with a special way to execute
 //
 //
-//
+//jjj
 //
 //
 // ****************************************************************************
@@ -329,16 +329,21 @@ uint program::read_time()
 //   Read real-time clock time
 // ----------------------------------------------------------------------------
 //   The sys_current_ms() function stops running when timers are off.
+//   DBx_rd_ticks32 : use RTC->SSR rtc sub second register, 32b, clk = 1024Hz, set to 0 at PowerOn
 {
-    dt_t date;
-    tm_t time;
-    rtc_read(&time, &date);
-    int jd = julian_day(&date);
-    ticks = ((time.sec +
-             time.min * 60 +
-             time.hour * 3600 +
-              jd * 86400) * 100 + time.csec) * 10;
-    return ticks;
+	#if DBxxxx
+		return DBx_rd_ticks32();
+	#else //DBxxxx
+		dt_t date;
+	    tm_t time;
+	    rtc_read(&time, &date);
+	    int jd = julian_day(&date);
+	    ticks = ((time.sec +
+	             time.min * 60 +
+	             time.hour * 3600 +
+	              jd * 86400) * 100 + time.csec) * 10;
+	    return ticks;
+	#endif //DBxxxx
 }
 
 

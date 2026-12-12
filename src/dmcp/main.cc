@@ -59,14 +59,14 @@ using std::max;
 using std::min;
 
 // Keyboard, toggles functions keys
-uint8_t MemT_Main_Math_Tool;
-uint8_t MemT_Cat_Mem_Lib;
+uint8_t MemT_Main_Mem;
+uint8_t MemT_Cat_Lib;
 uint8_t MemT_Prg_Dbg_Mem;
 uint8_t MemT_Trig_Ang_Hypb;
 uint8_t MemT_Base_Numb_Frac;
 uint8_t MemT_Pow_Real_Cplx;
-uint8_t MemT_Solv_Eq_Fin;
-uint8_t MemT_STK_Cte_Parts;
+uint8_t MemT_Solv_Eq_Solving;
+uint8_t MemT_STK_Lst_Mat;
 uint8_t MemT_Unit_Cnv_Cte;
 
 

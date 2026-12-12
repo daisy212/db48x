@@ -677,11 +677,11 @@ bool user_interface::key(int key, bool repeating, bool talpha)
     #if (KBD_CASIO_50 == 1)
     if (( key != K_Cat_Mem_Lib)
         &&( key != 0))
-            MemT_Cat_Mem_Lib = 0;
+            MemT_Cat_Lib = 0;
       
 	  if (( key != K_Main_Math_Tool)
         &&( key != 0))
-            MemT_Main_Math_Tool = 0;
+            MemT_Main_Mem = 0;
 
     if (( key != K_Prg_Dbg_Mem)
         &&( key != 0))
@@ -701,7 +701,7 @@ bool user_interface::key(int key, bool repeating, bool talpha)
 
     if (( key != K_STK_Cte_Parts)
         &&( key != 0))
-            MemT_STK_Cte_Parts = 0;
+            MemT_STK_Lst_Mat = 0;
 
     if (( key != K_Unit_Cnv_Cte)
         &&( key != 0))
@@ -709,7 +709,7 @@ bool user_interface::key(int key, bool repeating, bool talpha)
 
     if (( key != K_Solv_Eq_Fin)
         &&( key != 0))  
-            MemT_Solv_Eq_Fin = 0;
+            MemT_Solv_Eq_Solving = 0;
     #endif
 
     // Handle keys
@@ -6687,8 +6687,8 @@ static const byte defaultUnshiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_B6,	    0),                                 // up
 
     OP2BYTES(K_C1,		0),                                 // alpha
-    OP2BYTES(K_C2,		command::ID_Main_Math_Tool),        // quick menu
-    OP2BYTES(K_C3,		command::ID_Cat_Mem_Lib),         // catalog
+    OP2BYTES(K_C2,		command::ID_Main_Mem),              // quick menu
+    OP2BYTES(K_C3,		command::ID_Cat_Lib),               // catalog
     OP2BYTES(K_C4,		0),                                 // exit
     OP2BYTES(K_C5,		0),                                 // down
     OP2BYTES(K_C6,		menu::ID_CharactersMenu),           // right
@@ -6701,9 +6701,9 @@ static const byte defaultUnshiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_D6,		function::ID_inv),                  // 1/x
 
     OP2BYTES(K_E1,		command::ID_Unit_Cnv_Cte),          // unit
-    OP2BYTES(K_E2,		command::ID_Solv_Eq_Fin),           // solv
+    OP2BYTES(K_E2,		command::ID_Solver_Eq_Solving),     // solv
     OP2BYTES(K_E3,		command::ID_Prg_Dbg_Mem),           // prg
-    OP2BYTES(K_E4,		command::ID_STK_Cte_Parts),         // stk
+    OP2BYTES(K_E4,		command::ID_STK_List_Matrix),       // stk
     OP2BYTES(K_E5,		function::ID_Swap),                 // x<>y
     OP2BYTES(K_E6,		command::ID_UIAlgebraic),           // '()
 
@@ -6804,15 +6804,15 @@ static const byte defaultShiftedCommand[2*user_interface::NUM_KEYS] =
 #endif
  #if KBD_CASIO_50   == (1)
     OP2BYTES(K_B1,		0),                                 // shift
-	OP2BYTES(K_B2,		menu::ID_FilesMenu ),				// files menu
+	OP2BYTES(K_B2,		menu::ID_ModesMenu ),				// files menu
     OP2BYTES(K_B3,		command::ID_UpDir),			        // current path
     OP2BYTES(K_B4,		0),                                 // shift2
     OP2BYTES(K_B5,		menu::ID_LastMenu),                 // left     , last menu
     OP2BYTES(K_B6,		command::ID_EditorHistory),         // up       , hist
 
     OP2BYTES(K_C1,		command::ID_ToggleUserMode),        // alpha      , usr
-    OP2BYTES(K_C2,		menu::ID_MainMenu),                 // quick menu , main
-    OP2BYTES(K_C3,		command::ID_MemoryMenu),            // catalog    , mem, lib
+    OP2BYTES(K_C2,		command::ID_MemoryMenu),            // quick menu , memory
+    OP2BYTES(K_C3,		command::ID_Library),               // catalog    , lib
     OP2BYTES(K_C4,		command::ID_OffWithImage),          // exit       , off
     OP2BYTES(K_C5,		menu::ID_EditMenu),					// down       , edit
     OP2BYTES(K_C6,		menu::ID_CharactersMenu),           // right      , char
@@ -6828,7 +6828,7 @@ static const byte defaultShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_E2,		menu::ID_EquationsMenu),            // solv   , equations
     OP2BYTES(K_E3,		menu::ID_DebugMenu),				// prg    , debug
 
-    OP2BYTES(K_E4,		menu::ID_PartsMenu),	             // stk   , Parts
+    OP2BYTES(K_E4,		menu::ID_ListMenu),	             // stk   , Parts
     OP2BYTES(K_E5,		function::ID_LastArg),               // x<>y  , lastx
     OP2BYTES(K_E6,		command::ID_ToDecimal),              // '()   , >num
 
@@ -6844,14 +6844,14 @@ static const byte defaultShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_G4,		menu::ID_ProbabilitiesMenu),         // x     , prob
     OP2BYTES(K_G5,		menu::ID_FinanceSolverMenu ),        // /     , fin
 
-    OP2BYTES(K_H1,		menu::ID_ModesMenu),				 // 1     , mode
+    OP2BYTES(K_H1,		menu::ID_PartsMenu),				 // 1     , mode
     OP2BYTES(K_H2,		menu::ID_SymbolicMenu),              // 2     , symb
     OP2BYTES(K_H3,		menu::ID_AlgebraMenu),               // 3     , algb
     OP2BYTES(K_H4,		menu::ID_PolynomialsMenu),           // +     , poly
     OP2BYTES(K_H5,		menu::ID_ObjectMenu),                // -     , object
  
-    OP2BYTES(K_I1,		menu::ID_MatrixMenu),                // 0      , matrix
-    OP2BYTES(K_I2,		menu::ID_ListMenu),                  // .      , list
+    OP2BYTES(K_I1,		menu::ID_MathMenu),                // 0      , math
+    OP2BYTES(K_I2,		menu::ID_IOMenu),                  // .      , list
     OP2BYTES(K_I3,		command::ID_Show),                   // 10^x   , show
     OP2BYTES(K_I4,		menu::ID_RangeMenu),                 // chs    , range
     OP2BYTES(K_I5,		menu::ID_Help),				        // run    ,spc, =, help
@@ -6928,15 +6928,15 @@ static const byte defaultSecondShiftedCommand[2*user_interface::NUM_KEYS] =
 #endif
  #if KBD_CASIO_50 == (1)
     OP2BYTES(K_B1,      0  ),                                // shift
-    OP2BYTES(K_B2,      menu::ID_IOMenu),                    // STO    , mem   , io
+    OP2BYTES(K_B2,      0),                    // STO    , mem   , io
     OP2BYTES(K_B3,      command::ID_Path),                   // var      , up   , path
     OP2BYTES(K_B4,      0),                                  // shift2
     OP2BYTES(K_B5,      0),                                  //left      , last menu
     OP2BYTES(K_B6,      0),                                  // up       , hist    , (system)
 
     OP2BYTES(K_C1,      0),                                  // alpha      , usr
-    OP2BYTES(K_C2,      menu::ID_MathMenu),                  // quick menu , main    , math
-    OP2BYTES(K_C3,      command::ID_Library ),              // catalog    , Mem      , lib
+    OP2BYTES(K_C2,      0),                  // quick menu , main    , math
+    OP2BYTES(K_C3,      0 ),                                // catalog,    lib
     OP2BYTES(K_C4,      menu::ID_SaveState),
     OP2BYTES(K_C5,      0),                                  // down       , edit    , (show)
     OP2BYTES(K_C6,      0),                                  // right      , char    , (xxx)
@@ -6949,9 +6949,9 @@ static const byte defaultSecondShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_D6,      function::ID_ln),
 
     OP2BYTES(K_E1,      menu::ID_ConstantsMenu),
-    OP2BYTES(K_E2,      menu::ID_FinanceSolverMenu),         // Alpha
-    OP2BYTES(K_E3,      command::ID_MemoryMenu),             // Alpha
-    OP2BYTES(K_E4,      0),                                  // prg        , debug   , memory
+    OP2BYTES(K_E2,      menu::ID_SolvingMenu),         // Alpha
+    OP2BYTES(K_E3,      command::ID_MemoryMenu),                       // prg        , debug   , memory
+    OP2BYTES(K_E4,      menu::ID_MatrixMenu),                          // stack, list, matrix
     OP2BYTES(K_E5,      function::ID_Undo),
     OP2BYTES(K_E6,      menu::ID_NumbersMenu),
 
@@ -6978,7 +6978,7 @@ static const byte defaultSecondShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_H5,		0),
 
     OP2BYTES(K_I1,		0),
-    OP2BYTES(K_I2,		0),
+    OP2BYTES(K_I2,		menu::ID_FilesMenu),
     OP2BYTES(K_I3,		0),
     OP2BYTES(K_I4,		0),
     OP2BYTES(K_I5,		0),
@@ -8475,65 +8475,51 @@ void debug_wait(int delay)
 
 
 // Toggle C2
-COMMAND_BODY(Main_Math_Tool)
+COMMAND_BODY(Main_Mem)
 {
    if (menu_p m = ui.menu())
    {
-      if (m->type() == ID_MainMenu)
-         MemT_Main_Math_Tool = 2;
-      else if  (m->type() == ID_MathMenu)
-         MemT_Main_Math_Tool = 0;
-      else if  (m->type() == ID_ToolsMenu)
-         MemT_Main_Math_Tool = 1;
+        if  (m->type() == ID_MemoryMenu)
+            MemT_Main_Mem = 0;
+        else if  (m->type() == ID_ToolsMenu)
+            MemT_Main_Mem = 1;
    }
 
-   if (MemT_Main_Math_Tool == 0)
+   if (MemT_Main_Mem == 0)
    {      
-      MemT_Main_Math_Tool = 1;
+      MemT_Main_Mem = 1;
       return run<ToolsMenu>();
    }
-   if (MemT_Main_Math_Tool == 1)
+   if (MemT_Main_Mem == 1)
    {      
-      MemT_Main_Math_Tool = 2;
-      return run<MainMenu>();
-   }
-   if (MemT_Main_Math_Tool == 2)
-   {      
-      MemT_Main_Math_Tool = 0;
-      return run<MathMenu>();
+      MemT_Main_Mem = 0;
+      return run<MemoryMenu>();
    }
    return OK;
 }
 
 // Toggle C3
-COMMAND_BODY(Cat_Mem_Lib)
+COMMAND_BODY(Cat_Lib)
 {
    if (menu_p m = ui.menu())
    {
-      if (m->type() == ID_MemoryMenu)
-         MemT_Cat_Mem_Lib = 2;
-      else if  (m->type() == ID_Library)
-         MemT_Cat_Mem_Lib = 0;
-      else if  (m->type() == ID_Catalog )
-         MemT_Cat_Mem_Lib = 1;
+        if  (m->type() == ID_Library)
+            MemT_Cat_Lib = 0;
+        else if  (m->type() == ID_Catalog )
+            MemT_Cat_Lib = 1;
    }
 
-   if (MemT_Cat_Mem_Lib == 0)
+   if (MemT_Cat_Lib == 0)
    {      
-      MemT_Cat_Mem_Lib = 1;
+      MemT_Cat_Lib = 1;
       object_p cat = command::static_object(menu::ID_Catalog);
       cat->evaluate();
       return OK;
 
    }
-   if (MemT_Cat_Mem_Lib == 1)
+   if (MemT_Cat_Lib == 1)
    {      
-      MemT_Cat_Mem_Lib = 2;
-      return run<MemoryMenu>();
-   }
-   if (MemT_Cat_Mem_Lib == 2)
-   {      
-      MemT_Cat_Mem_Lib = 0;
+      MemT_Cat_Lib = 0;
       return run<Library>();
    }
    return OK;
@@ -8572,63 +8558,64 @@ COMMAND_BODY(Prg_Dbg_Mem)
 }
 
 // ToggleE2
-COMMAND_BODY(STK_Cte_Parts)
+COMMAND_BODY(STK_List_Matrix)
 {
    if (menu_p m = ui.menu())
    {
       if (m->type() == ID_StackMenu)
-         MemT_STK_Cte_Parts = 1;
-      else if  (m->type() == ID_ConstantsMenu)
-         MemT_STK_Cte_Parts = 2;
-      else if  (m->type() == ID_PartsMenu)
-         MemT_STK_Cte_Parts = 0;
+         MemT_STK_Lst_Mat = 1;
+      else if  (m->type() == ID_ListMenu)
+         MemT_STK_Lst_Mat = 2;
+      else if  (m->type() == ID_MatrixMenu)
+         MemT_STK_Lst_Mat = 0;
    }
-   if (MemT_STK_Cte_Parts == 0)
+   if (MemT_STK_Lst_Mat == 0)
    {
-      MemT_STK_Cte_Parts = 1;
+      MemT_STK_Lst_Mat = 1;
       return run<StackMenu>();
    }
-   if (MemT_STK_Cte_Parts == 1)
+   if (MemT_STK_Lst_Mat == 1)
    {
-      MemT_STK_Cte_Parts = 2;
-      return run<ConstantsMenu>();
+      MemT_STK_Lst_Mat = 2;
+      return run<ListMenu>();
    }
-   if (MemT_STK_Cte_Parts == 2)
+   if (MemT_STK_Lst_Mat == 2)
    {
-      MemT_STK_Cte_Parts = 0;
-      return run<PartsMenu>();
+      MemT_STK_Lst_Mat = 0;
+      return run<MatrixMenu>();
    }
    return OK;
 }
 
 // ToggleE1
-COMMAND_BODY(Solv_Eq_Fin)
+COMMAND_BODY(Solver_Eq_Solving)
 {
    if (menu_p m = ui.menu())
    {
       if (m->type() == ID_SolverMenu)
-         MemT_Solv_Eq_Fin = 1;
+         MemT_Solv_Eq_Solving = 1;
       else if  (m->type() == ID_EquationsMenu)
-         MemT_Solv_Eq_Fin = 2;
-      else if  (m->type() == ID_FinanceSolverMenu)
-         MemT_Solv_Eq_Fin = 0;
+         MemT_Solv_Eq_Solving = 2;
+      else if  (m->type() == ID_SolvingMenu)
+         MemT_Solv_Eq_Solving = 0;
    }
-   if (MemT_Solv_Eq_Fin == 0)
+   if (MemT_Solv_Eq_Solving == 0)
    {
-      MemT_Solv_Eq_Fin = 1;
+      MemT_Solv_Eq_Solving = 1;
       return run<SolverMenu>();
    }
-   if (MemT_Solv_Eq_Fin == 1)
+   if (MemT_Solv_Eq_Solving == 1)
    {
-      MemT_Solv_Eq_Fin = 2;
+      MemT_Solv_Eq_Solving = 2;
       return run<EquationsMenu>();
    }
-   if (MemT_Solv_Eq_Fin == 2)
+   if (MemT_Solv_Eq_Solving == 2)
    {
-      MemT_Solv_Eq_Fin = 0;
-      object_p cat = command::static_object(menu::ID_FinanceSolverMenu);
+      MemT_Solv_Eq_Solving = 0;
+      object_p cat = command::static_object(menu::ID_SolvingMenu);
       cat->evaluate();
-      return OK;
+    return OK;
+    
    }
    return OK;
 }
