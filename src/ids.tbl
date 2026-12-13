@@ -1307,7 +1307,7 @@ SETTING(GraphRenderingSizeLimit,uint(32),   uint(0x10000), uint(256))
 SETTING(StatsPlotBins,          uint(2),    uint(LCD_W),   uint(25))
 SETTING(XYPlotBins,             uint(2),    uint(512),     uint(64))
 SETTING(PlotRefreshRate,        50U,        1000000U,      500U)
-SETTING(BLlevel,                uint(10),   uint(1000),    uint(250))
+SETTING(BLlevel,                uint(1),    uint(5),       uint(3))    // Casio levels 1 .. 5
 SETTING(BLTime,                 uint(0),    uint(60),      uint(10))
 SETTING(TMzone,                 uint(0),    uint(29),      uint(5))
 SETTING(MySetting,              uint(0),    uint(32),      uint(13))
