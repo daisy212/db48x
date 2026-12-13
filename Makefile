@@ -19,6 +19,7 @@
 ##    make color-dm32-android-install: Install DB50x APK to connected Android device
 ##    make wasm           : Build WebAssembly (Emscripten: wasm/$(NAME).js)
 ##    make tools          : Build the tools (decimize, crc32, etc)
+##    make dbf            : DBxxxx /fonts/FogNN.dbf files in fonts/dbf/
 ##    make help           : List all targets
 ##
 ## Optimization levels:
@@ -442,6 +443,15 @@ TOOLS=$(foreach t,$(TOOLS_BUILDS),$t$(notdir $(t:%/=%)))
 tools: $(TOOLS)
 tools/%:
 	$(PRINT_COMMAND) cd tools/$(*D) && $(MAKE) BUILDENV=auto TIME= DO_INSTALL= VARIANT=$(*D) OUTPUT=./
+
+# ------------------------------------------------------------------------------
+# FogSans fonts for the DBxxxx file system (/fonts/FogNN.dbf, tools/dbf)
+# ------------------------------------------------------------------------------
+
+DBF_DIR = fonts/dbf
+dbf: $(TTF2FONT)
+	$(PRINT_GENERATE) python3 tools/dbf/mkdbf.py $(TTF2FONT) $(BASE_FONT) $(DBF_DIR)
+.PHONY: dbf
 
 clangdb: clangdb-color-dm32-sim
 clangdb-%: .ALWAYS
