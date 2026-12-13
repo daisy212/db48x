@@ -53,6 +53,16 @@ RECORDER_DECLARE(debug);
 #define BLITTER_WORD_INLINE     inline
 #endif
 
+// RGB16 surfaces in display order (fx-CG50): each pixel a big-endian RGB565
+// halfword, as the display controller reads it. Rows stay mirrored (pixel 0
+// on the right, see horizontal_adjust): the controller scans its columns in
+// reverse. The screen buffer then goes to the display by DMA as it is.
+#if defined(CG50) && CG50
+#define BLITTER_RGB16_DISPLAY_ORDER     1
+#else
+#define BLITTER_RGB16_DISPLAY_ORDER     0
+#endif
+
 
 struct blitter
 // ----------------------------------------------------------------------------
@@ -500,7 +510,7 @@ struct blitter
                 offset   po = pixel_offset(x, y);
                 pixword *pa = pixel_address(po);
                 offset   ps = pixel_shift(po);
-                pixword  pw = blitter::load(pa);
+                pixword  pw = blitter::load<Mode>(pa);
                 pixword  pc = (pw >> ps) & ~(~0U << BPP);
                 return color(pc);
             }
@@ -826,6 +836,7 @@ struct blitter
     //
     // ========================================================================
 
+    template <mode Mode>
     static BLITTER_WORD_INLINE pixword load(const pixword *p)
     // ------------------------------------------------------------------------
     //   Read a pixel word, stored little-endian on every CPU
@@ -836,7 +847,22 @@ struct blitter
     //   on load and store, so the bytes in memory are the same as on ARM.
     //   Grob bitmaps live inside RPL objects at any byte address: the ARM
     //   reads unaligned words, the SH4 traps, so those are read byte-wise.
+    //   RGB16 in display order: pixel 2n is the big-endian halfword at byte
+    //   4n, pixel 2n+1 the one at byte 4n+2 (bits 0..15 and 16..31).
     {
+        if (BLITTER_RGB16_DISPLAY_ORDER && Mode == RGB_16BPP)
+        {
+            const uint8_t *b = (const uint8_t *) p;
+            if (uintptr_t(p) & 3)
+                return pixword((b[0] << 8) | b[1])
+                    | (pixword((b[2] << 8) | b[3]) << 16);
+            pixword w = *p;
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+            return (w << 16) | (w >> 16);       // SH4: swap.w
+#else
+            return ((w & 0x00FF00FFU) << 8) | ((w >> 8) & 0x00FF00FFU);
+#endif
+        }
 #if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
         if (uintptr_t(p) & 3)
         {
@@ -852,11 +878,30 @@ struct blitter
 #endif
     }
 
+    template <mode Mode>
     static BLITTER_WORD_INLINE void store(pixword *p, pixword value)
     // ------------------------------------------------------------------------
     //   Write a pixel word, stored little-endian on every CPU (see load)
     // ------------------------------------------------------------------------
     {
+        if (BLITTER_RGB16_DISPLAY_ORDER && Mode == RGB_16BPP)
+        {
+            if (uintptr_t(p) & 3)
+            {
+                uint8_t *b = (uint8_t *) p;
+                b[0] = uint8_t(value >> 8);
+                b[1] = uint8_t(value);
+                b[2] = uint8_t(value >> 24);
+                b[3] = uint8_t(value >> 16);
+                return;
+            }
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+            *p = (value << 16) | (value >> 16);
+#else
+            *p = ((value & 0x00FF00FFU) << 8) | ((value >> 8) & 0x00FF00FFU);
+#endif
+            return;
+        }
 #if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
         if (uintptr_t(p) & 3)
         {
@@ -1636,7 +1681,7 @@ void blitter::blit(Dst           &dst,
         pixword *dp2   = dst.pixel_address(do2);
         pixword *sp    = skip_src ? dp1 : src.pixel_address(so);
         pixword *dp    = dp1;
-        pixword  smem  = load(sp);
+        pixword  smem  = load<SMode>(sp);
         pixword  snew  = smem;
 
         if (xback)
@@ -1659,7 +1704,7 @@ void blitter::blit(Dst           &dst,
                     sp += xdir;
                     smem = snew;
                     ASSERT(sp >= src.pixels);
-                    snew = load(sp);
+                    snew = load<SMode>(sp);
                 }
 
                 nextsadj %= BPW;
@@ -1682,11 +1727,11 @@ void blitter::blit(Dst           &dst,
 
             ASSERT(dp >= dst.pixels);
             ASSERT(dp <= dst.pixels + (dst.scanline*dst.h*DBPP+(BPW-1))/BPW);
-            pixword ddata = load(dp);
+            pixword ddata = load<DMode>(dp);
             pixword sdc = skip_src ? sdata : convert<DMode, SMode>(sdata);
             pixword cdc = skip_col ? cdata64 : convert<DMode, CMode>(cdata);
             pixword tdata = op(ddata, sdc, cdc);
-            store(dp, (tdata & dmask) | (ddata & ~dmask));
+            store<DMode>(dp, (tdata & dmask) | (ddata & ~dmask));
 
             dp += xdir;
             dmask = ~0U;
