@@ -1542,6 +1542,29 @@ MENU(ModesMenu,
 #endif
 
 #if (DBxxxx == 1)
+#if defined(DBX_BAT_ALK_VMIN)
+MENU(DBxxxxMenu,
+// ----------------------------------------------------------------------------
+//   DBxxx operations, replace System from DMCP
+//   Board with battery levels in board_cfg.h (DBX_BAT_*): no MinimumBatteryVoltage
+// ----------------------------------------------------------------------------
+	PoffTime::label,		ID_PoffTime,
+	BLlevel::label,		ID_BLlevel,
+	BLTime::label,			ID_BLTime,
+	TMzone::label,			ID_TMzone,
+	CpuFreq::label,		ID_CpuFreq,
+	"HardReset",			ID_HardReset,
+// shift
+	"→Time",				ID_SetTime,
+	"→Date",				ID_SetDate,
+	"Voltage",			ID_BatteryVoltage,
+	"Temp",				ID_Temp,
+    "USB?",                         ID_USBPowered,              // ex I/O menu
+    "Low?",                         ID_LowBattery,              // ex I/O menu
+    "NiMH",                         ID_NiMHBatteries            // board_cfg.h DBX_BAT_*
+// SetStateName, Save, Merge, Load, Clean, StList : deplaces dans StateMenu
+);
+#else // !DBX_BAT_ALK_VMIN
 MENU(DBxxxxMenu,
 // ----------------------------------------------------------------------------
 //   DBxxx operations, replace System from DMCP
@@ -1563,6 +1586,7 @@ MENU(DBxxxxMenu,
     "NiMH",                         ID_NiMHBatteries            // board_cfg.h DBX_BAT_*
 // SetStateName, Save, Merge, Load, Clean, StList : deplaces dans StateMenu
 );
+#endif // DBX_BAT_ALK_VMIN
 
 #else
 MENU(DBxxxxMenu,
