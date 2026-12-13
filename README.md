@@ -9,6 +9,10 @@ The project in this repository is presently targeting the
 [SwissMicro DM42](https://www.swissmicros.com/product/dm42),
 [DM32](https://www.swissmicros.com/product/model-dm32) and
 [DM42n](https://www.swissmicros.com/product/model-dm42n) calculators.
+This `dbx` branch also runs DB48X on DBxxxx boards (STM32U5) and on the
+Casio fx-CG50 / Graph 90+E, with the 50-key Casio keyboard: see
+[DBXXXX.md](DBXXXX.md).
+
 You can [order keyboard overlays](https://www.hpmuseum.org/forum/thread-20113.html) to adjust the calculator's faceplates to DB48X.
 DB48X leverages SwissMicros's built-in software platform, known as
 [DMCP](https://technical.swissmicros.com/dmcp/doc/DMCP-ifc-html/).
