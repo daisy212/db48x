@@ -44,6 +44,16 @@ RECORDER_DECLARE(debug);
 #define PACKED __attribute__((packed))
 
 
+// Pixel word access: on the big-endian SH4 (fx-CG50), load() and store() are
+// a few instructions more than a plain access (alignment test, swap); -Os
+// then makes them out-of-line calls, once per pixel word in every blit.
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+#define BLITTER_WORD_INLINE     inline __attribute__((always_inline))
+#else
+#define BLITTER_WORD_INLINE     inline
+#endif
+
+
 struct blitter
 // ----------------------------------------------------------------------------
 //    The graphics class managing bitmap operations
@@ -816,7 +826,7 @@ struct blitter
     //
     // ========================================================================
 
-    static inline pixword load(const pixword *p)
+    static BLITTER_WORD_INLINE pixword load(const pixword *p)
     // ------------------------------------------------------------------------
     //   Read a pixel word, stored little-endian on every CPU
     // ------------------------------------------------------------------------
@@ -842,7 +852,7 @@ struct blitter
 #endif
     }
 
-    static inline void store(pixword *p, pixword value)
+    static BLITTER_WORD_INLINE void store(pixword *p, pixword value)
     // ------------------------------------------------------------------------
     //   Write a pixel word, stored little-endian on every CPU (see load)
     // ------------------------------------------------------------------------
