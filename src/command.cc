@@ -1132,7 +1132,11 @@ COMMAND_BODY(LowBattery)
     uint vdd  = read_power_voltage();
     uint vmin, vwarn, vmax;
     program::battery_levels(vmin, vwarn, vmax);
+#if DBxxxx
+    uint vlow = vwarn;                      // same low level as the battery icon
+#else
     uint vlow = (vmax + 3 * vmin) / 4;
+#endif // DBxxxx
     bool low  = vdd < vlow;
     program::battery_voltage = vdd;
     if (object_p value = object::static_object(low ? ID_True : ID_False))
