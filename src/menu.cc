@@ -1542,7 +1542,26 @@ MENU(ModesMenu,
 #endif
 
 #if (DBxxxx == 1)
-#if defined(DBX_BAT_ALK_VMIN)
+#if defined(CG50)
+MENU(DBxxxxMenu,
+// ----------------------------------------------------------------------------
+//   DBxxx operations, fx-CG50 / Graph 90+E add-in (cg50)
+//   No HardReset (only the calculator's RESET button recovers from it),
+//   no Temp, no CpuFreq (OS clock kept), no MinimumBatteryVoltage (DBX_BAT_*)
+// ----------------------------------------------------------------------------
+	PoffTime::label,		ID_PoffTime,
+	BLlevel::label,		ID_BLlevel,
+	BLTime::label,			ID_BLTime,
+	TMzone::label,			ID_TMzone,
+	"→Time",				ID_SetTime,
+	"→Date",				ID_SetDate,
+// shift
+	"Voltage",			ID_BatteryVoltage,
+    "USB?",                         ID_USBPowered,              // ex I/O menu
+    "Low?",                         ID_LowBattery,              // ex I/O menu
+    "NiMH",                         ID_NiMHBatteries            // board_cfg.h DBX_BAT_*
+);
+#elif defined(DBX_BAT_ALK_VMIN)
 MENU(DBxxxxMenu,
 // ----------------------------------------------------------------------------
 //   DBxxx operations, replace System from DMCP
