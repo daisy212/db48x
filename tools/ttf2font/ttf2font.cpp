@@ -53,6 +53,7 @@ int verbose = 0;
 int ascenderPct = 100;
 int descenderPct = 100;
 int heightPct = 100;
+int forceSparse = 0;     // DBxxxx : -p force le format sparse (seul format qui applique -a/-d/-S)
 int yAdjustPixels = 0;
 
 
@@ -409,6 +410,8 @@ void processFont(cstring fontName,
                 colsGlyph += colsBeforeGlyph;
                 colsBeforeGlyph = 0;
             }
+            if (colsGlyph < 0)          // DBxxxx : glyphe entierement a gauche
+                colsGlyph = 0;          // de l'origine (sinon bad_alloc)
             if (false && rowsAboveGlyph < 0)
             {
                 rowsGlyph += rowsAboveGlyph;
@@ -586,7 +589,7 @@ void processFont(cstring fontName,
             "\n",
             fontName, ttfName);
 
-    if (denseSize < sparseSize || verbose)
+    if ((denseSize < sparseSize && !forceSparse) || verbose)
     {
         fprintf(output,
                 "extern const unsigned char %s_dense_font_data[];\n",
@@ -608,7 +611,7 @@ void processFont(cstring fontName,
         fprintf(output, "\n};\n");
     }
 
-    if (sparseSize <= denseSize || verbose)
+    if (sparseSize <= denseSize || forceSparse || verbose)
     {
         fprintf(output,
                 "extern const unsigned char %s_sparse_font_data[];\n",
@@ -652,6 +655,7 @@ void usage(cstring prog)
            "  ttf: TrueType input font\n"
            "  output: C source file to be generated\n"
            "  -h: Display this usage message\n"
+           "  -p: Force sparse format (needed for -a, -d, -S to apply)\n"
            "  -a: Adjust ascender (percentage)\n"
            "  -d: Adjust descender (percentage)\n"
            "  -s <size>: Force font size to s pixels\n"
@@ -670,7 +674,7 @@ int main(int argc, char *argv[])
     int opt;
     int fontSize = 0;
     int threshold = 0;
-    while ((opt = getopt(argc, argv, "a:d:hs:S:t:vy:")) != -1)
+    while ((opt = getopt(argc, argv, "a:d:hps:S:t:vy:")) != -1)
     {
         switch (opt)
         {
@@ -682,6 +686,9 @@ int main(int argc, char *argv[])
             break;
         case 'v':
             verbose = 1;
+            break;
+        case 'p':
+            forceSparse = 1;
             break;
         case 's':
             fontSize = atoi(optarg);
