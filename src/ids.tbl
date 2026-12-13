@@ -1107,6 +1107,9 @@ FLAG(EchelonFormKeepLastColumn, EchelonFormReduceLastColumn)
 FLAG(ExplicitConstants,         AutomaticConstants)
 FLAG(ExplicitXLibs,             AutomaticXLibs)
 FLAG(HideAmbiguousNames,        ShowAmbiguousNames)
+#if DBxxxx
+FLAG(NiMHBatteries,             AlkalineBatteries)  // board_cfg.h DBX_BAT_*
+#endif // DBxxxx
 
 SETTING_BITS(ListRecursionDepth, uint, 16, 0U, 65535U,    1U)
 

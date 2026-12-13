@@ -55,6 +55,7 @@ struct program : list
 
     static bool          interrupted(); // Program interrupted e.g. by EXIT key
     static bool          low_battery();
+    static void          battery_levels(uint &vmin, uint &vlow, uint &vmax);
     static uint          read_battery();
     static uint          read_time();
 

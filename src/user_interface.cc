@@ -2255,9 +2255,8 @@ bool user_interface::draw_battery(bool now)
     }
 
     // Experimentally, battery voltage below 2.6V cause calculator flakiness
-    const uint vmax  = BATTERY_VMAX;
-    const uint vmin  = Settings.MinimumBatteryVoltage();
-    const uint vlow  = (vmax + 7 * vmin) / 8;
+    uint       vmin, vlow, vmax;
+    program::battery_levels(vmin, vlow, vmax);
     const uint vhalf = (vmax + 3 * vmin) / 4;
 
     pattern    vpat  = usb          ? Settings.ChargingForeground()
@@ -2318,7 +2317,8 @@ bool user_interface::draw_battery(bool now)
     }
 
     size batw = bat_body.width();
-    float ratio = float(vdd - vmin) / (vmax - vmin);
+    uint  vbar  = vdd < vmin ? vmin : vdd > vmax ? vmax : vdd;  // unsigned
+    float ratio = float(vbar - vmin) / (vmax - vmin);
     ratio = 1-ratio;
     ratio = ratio * ratio;
     ratio = 1 - ratio;

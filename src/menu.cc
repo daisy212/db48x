@@ -1559,7 +1559,8 @@ MENU(DBxxxxMenu,
 	"Temp",				ID_Temp,
     MinimumBatteryVoltage::label,   ID_MinimumBatteryVoltage,   // ex I/O menu
     "USB?",                         ID_USBPowered,              // ex I/O menu
-    "Low?",                         ID_LowBattery               // ex I/O menu
+    "Low?",                         ID_LowBattery,              // ex I/O menu
+    "NiMH",                         ID_NiMHBatteries            // board_cfg.h DBX_BAT_*
 // SetStateName, Save, Merge, Load, Clean, StList : deplaces dans StateMenu
 );
 

@@ -294,6 +294,35 @@ uint program::ticks = 0;
 uint program::battery_voltage = 999;
 uint program::power_voltage = 999;
 
+void program::battery_levels(uint &vmin, uint &vlow, uint &vmax)
+// ----------------------------------------------------------------------------
+//    Empty, low and full voltages, mV
+// ----------------------------------------------------------------------------
+//    DBxxxx boards with 4 cells (board_cfg.h DBX_BAT_*): levels of the cell
+//    type selected by NiMHBatteries. Otherwise MinimumBatteryVoltage and
+//    BATTERY_VMAX, as before.
+{
+#if DBxxxx && defined(DBX_BAT_ALK_VMIN)
+    if (Settings.NiMHBatteries())
+    {
+        vmin = DBX_BAT_NIMH_VMIN;
+        vlow = DBX_BAT_NIMH_VLOW;
+        vmax = DBX_BAT_NIMH_VMAX;
+    }
+    else
+    {
+        vmin = DBX_BAT_ALK_VMIN;
+        vlow = DBX_BAT_ALK_VLOW;
+        vmax = DBX_BAT_ALK_VMAX;
+    }
+#else
+    vmax = BATTERY_VMAX;
+    vmin = Settings.MinimumBatteryVoltage();
+    vlow = (vmax + 7 * vmin) / 8;
+#endif
+}
+
+
 bool program::low_battery()
 // ----------------------------------------------------------------------------
 //    Return true if we are running low on battery
@@ -304,7 +333,8 @@ bool program::low_battery()
     uint now = program::read_time();
     if (now - last_power_check >= Settings.BatteryRefresh())
         read_battery();
-    uint vlow = Settings.MinimumBatteryVoltage();
+    uint vlow, vwarn, vmax;
+    battery_levels(vlow, vwarn, vmax);  // power off below the empty level
     return !animated() &&
         (battery_low || battery_voltage < vlow || power_voltage < vlow);
 }

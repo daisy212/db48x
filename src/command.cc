@@ -1130,8 +1130,8 @@ COMMAND_BODY(LowBattery)
 // ----------------------------------------------------------------------------
 {
     uint vdd  = read_power_voltage();
-    uint vmax = BATTERY_VMAX;
-    uint vmin = Settings.MinimumBatteryVoltage();
+    uint vmin, vwarn, vmax;
+    program::battery_levels(vmin, vwarn, vmax);
     uint vlow = (vmax + 3 * vmin) / 4;
     bool low  = vdd < vlow;
     program::battery_voltage = vdd;
