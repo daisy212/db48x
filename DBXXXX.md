@@ -97,6 +97,18 @@ How it works (`src/dmcp/dbx_fonts.cc`):
 * The file header is little endian, and is read byte by byte so that it also
   works on the big-endian SH4 of the fx-CG50.
 
+### Font numbers
+
+The font settings (`StackFont`, `ResultFont`, `EditorFont`,
+`MultilineEditorFont`, `CursorFont`, `MultilineCursorFont`, `HeaderFont`,
+`MenuFont`) take a font number, for instance `22 StackFont`:
+
+| Number | Font |
+|---|---|
+| 0 … 12 | the DB48X font numbers: 0 help (20), 1 reduced (27), 2 stack (36), 3 editor (54), 4 … 12 the LIB / SKR / FREE42 fonts, shown in Iosevka Fixed 20 or 23 |
+| 13, 14 | FogSans 32 and 24 |
+| 15 … 50, 54 | FogSans of that line height, from `/fonts/FogNN.dbf` |
+
 File format (16-byte header, then the font):
 
 | Offset | Size | Contents |

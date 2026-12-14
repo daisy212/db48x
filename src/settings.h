@@ -129,27 +129,18 @@ public:
     //  Selection of font size for the stack
     // ------------------------------------------------------------------------
 #if DBxxxx || DBX_FONTS
-    // DBxxxx : the value is the FogSans line height in pixels (file
-    // /fonts/FogNN.dbf, or ROM font when DBX_FONT_RAM_KB is 0), and MONO + h
-    // is Iosevka Fixed h px in STM32 flash (h = 20 or 23). Old font numbers
-    // 0..14 are converted by dbx_font_from_index() (db48x/dbx_fonts.cc).
+    // DBxxxx : 0 .. 12 are the DB48X font numbers (the LIB / SKR / FREE42
+    // fonts are Iosevka Fixed 20 or 23 px), 13 FOG32, 14 FOG24, and 15 .. 54
+    // the FogSans line height in pixels (file /fonts/FogNN.dbf, 15 .. 50 and
+    // 54). src/dmcp/dbx_fonts.cc: dbx_font_from_index(). MONO + h (100 ..
+    // 127) is Iosevka h px, kept for states saved by older DBxxxx versions.
     {
-        HELP    = 20,
-        FOG24   = 24,
-        REDUCED = 27,
-        FOG32   = 32,
-        STACK   = 36,
-        EDITOR  = 54,
+        HELP, REDUCED, STACK, EDITOR,
+        LIB28, LIB25, LIB22, LIB20, LIB18, LIB17,
+        SKR24, SKR18,
+        FREE42,
+        FOG32, FOG24,
         MONO    = 100,
-        LIB17   = MONO + 20,
-        LIB18   = MONO + 20,
-        LIB20   = MONO + 20,
-        SKR18   = MONO + 20,
-        FREE42  = MONO + 20,
-        LIB22   = MONO + 23,
-        LIB25   = MONO + 23,
-        LIB28   = MONO + 23,
-        SKR24   = MONO + 23,
         FIRST_FONT = 0,
         LAST_FONT  = 127,
         NUM_FONTS

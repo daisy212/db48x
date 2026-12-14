@@ -330,20 +330,25 @@ static font_p iosevka(uint h)
 
 uint dbx_font_from_index(uint index)
 // ----------------------------------------------------------------------------
-//   Old font numbers 0..14 (HELP .. FOG24) -> font_id, others unchanged
+//   Font number -> FogSans height, or MONO + h for Iosevka Fixed h px
 // ----------------------------------------------------------------------------
+//   0 .. 14 : DB48X font numbers (HELP .. FREE42), FOG32, FOG24
+//   15 .. 99 : FogSans line height. 100 .. 127 : Iosevka (older states)
+//   Results are 15 or more: applying it again changes nothing.
 {
-    static const uint8_t old_ids[] =
+    static const uint8_t fonts[] =
     {
-        settings::HELP,   settings::REDUCED, settings::STACK, settings::EDITOR,
-        settings::LIB28,  settings::LIB25,   settings::LIB22, settings::LIB20,
-        settings::LIB18,  settings::LIB17,   settings::SKR24, settings::SKR18,
-        settings::FREE42, settings::FOG32,   settings::FOG24,
+        20,  27,  36,  54,                       // HELP REDUCED STACK EDITOR
+        123, 123, 123, 120, 120, 120,            // LIB28 .. LIB17
+        123, 120,                                // SKR24 SKR18
+        120,                                     // FREE42
+        32,  24,                                 // FOG32 FOG24
     };
-    if (index < sizeof(old_ids))
-        return old_ids[index];
+    if (index < sizeof(fonts))
+        return fonts[index];
     if (index >= settings::MONO)        // Iosevka : 20 or 23 px only
-        return index < settings::MONO + 23 ? settings::LIB20 : settings::LIB25;
+        return index < settings::MONO + 23 ? settings::MONO + 20
+                                           : settings::MONO + 23;
     return index;
 }
 
@@ -404,7 +409,7 @@ uint dbx_font_smaller(uint id)
 {
     id = dbx_font_from_index(id);
     if (id >= settings::MONO)
-        return settings::LIB20;
+        return settings::MONO + 20;
     uint eff  = effective_height(id);
     uint best = 0;
     for (uint i = 0; i < nslots; i++)
@@ -433,15 +438,11 @@ font_p dbx_font_cursor(uint id)
 
 cstring dbx_font_label(uint id)
 // ----------------------------------------------------------------------------
-//   Text for the Modes menu : "36", or "M23" for Iosevka
+//   Text for the Modes menu : the font number, as typed
 // ----------------------------------------------------------------------------
 {
     static char buf[8];
-    id = dbx_font_from_index(id);
-    if (id >= settings::MONO)
-        snprintf(buf, sizeof(buf), "M%u", id - settings::MONO);
-    else
-        snprintf(buf, sizeof(buf), "%u", id);
+    snprintf(buf, sizeof(buf), "%u", id);
     return buf;
 }
 
@@ -487,16 +488,9 @@ static void role_set(uint r, uint v)
 
 static void roles_normalize()
 // ----------------------------------------------------------------------------
-//   Convert old font numbers (state files saved before a10) to heights
+//   Font numbers are kept as typed (0 .. 14 are DB48X font numbers)
 // ----------------------------------------------------------------------------
 {
-    for (uint r = 0; r < FONT_ROLES; r++)
-    {
-        uint v = role_get(r);
-        uint n = dbx_font_from_index(v);
-        if (n != v)
-            role_set(r, n);
-    }
 }
 
 
@@ -549,11 +543,11 @@ static uint want_build(font_want *w)
     uint n = 0;
     want_add(w, &n, FONT_HELP_H, true);             // help text, menus
     for (uint r = 0; r <= 5; r++)                   // result .. header
-        want_add(w, &n, role_get(r), true);
-    want_chain(w, &n, Settings.StackFont());
-    want_chain(w, &n, Settings.ResultFont());
-    want_add(w, &n, settings::STACK, false);        // help title
-    want_add(w, &n, settings::REDUCED, false);      // help subtitle
+        want_add(w, &n, dbx_font_from_index(role_get(r)), true);
+    want_chain(w, &n, dbx_font_from_index(Settings.StackFont()));
+    want_chain(w, &n, dbx_font_from_index(Settings.ResultFont()));
+    want_add(w, &n, dbx_font_from_index(settings::STACK), false);   // help title
+    want_add(w, &n, dbx_font_from_index(settings::REDUCED), false); // subtitle
     return n;
 }
 
