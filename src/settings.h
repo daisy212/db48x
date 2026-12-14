@@ -130,16 +130,15 @@ public:
     // ------------------------------------------------------------------------
 #if DBxxxx || DBX_FONTS
     // DBxxxx : 0 .. 12 are the DB48X font numbers (the LIB / SKR / FREE42
-    // fonts are Iosevka Fixed 20 or 23 px), 13 FOG32, 14 FOG24, and 15 .. 54
-    // the FogSans line height in pixels (file /fonts/FogNN.dbf, 15 .. 50 and
-    // 54). src/dmcp/dbx_fonts.cc: dbx_font_from_index(). MONO + h (100 ..
-    // 127) is Iosevka h px, kept for states saved by older DBxxxx versions.
+    // fonts are Iosevka Fixed 20 or 23 px), 15 .. 54 the FogSans line height
+    // in pixels (file /fonts/FogNN.dbf, 15 .. 50 and 54).
+    // src/dmcp/dbx_fonts.cc: dbx_font_from_index(). MONO + h (100 .. 127) is
+    // Iosevka h px, kept for states saved by older DBxxxx versions.
     {
         HELP, REDUCED, STACK, EDITOR,
         LIB28, LIB25, LIB22, LIB20, LIB18, LIB17,
         SKR24, SKR18,
         FREE42,
-        FOG32, FOG24,
         MONO    = 100,
         FIRST_FONT = 0,
         LAST_FONT  = 127,

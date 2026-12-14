@@ -16,7 +16,7 @@
 //  kept, error shown. Only the two Iosevka fonts stay in STM32 flash.
 //
 //  DBX_FONT_RAM_KB == 0 : same logic, the FogSans fonts are the ROM fonts
-//  compiled in db48x/fonts (20, 24, 27, 32, 36, 54 px).
+//  compiled in db48x/fonts (20, 24, 27, 32, 36 px).
 //
 //  .dbf file (little endian) : "DBXF", version 1, height, 2 reserved,
 //  object size, CRC32 (zlib) of the object, then the db48x sparse_font
@@ -72,7 +72,6 @@ extern const byte Fog24Font_sparse_font_data[];
 extern const byte ReducedFont_sparse_font_data[];
 extern const byte Fog32Font_sparse_font_data[];
 extern const byte StackFont_sparse_font_data[];
-extern const byte EditorFont_sparse_font_data[];
 
 static const struct
 {
@@ -85,8 +84,7 @@ static const struct
     { 27, ReducedFont_sparse_font_data  },
     { 32, Fog32Font_sparse_font_data   },
     { 36, StackFont_sparse_font_data    },
-    { 54, EditorFont_sparse_font_data   },
-};
+};                                      // 54 px : /fonts/Fog54.dbf only
 
 
 static bool rom_probe(uint h, uint32_t *size)
@@ -332,17 +330,17 @@ uint dbx_font_from_index(uint index)
 // ----------------------------------------------------------------------------
 //   Font number -> FogSans height, or MONO + h for Iosevka Fixed h px
 // ----------------------------------------------------------------------------
-//   0 .. 14 : DB48X font numbers (HELP .. FREE42), FOG32, FOG24
-//   15 .. 99 : FogSans line height. 100 .. 127 : Iosevka (older states)
-//   Results are 15 or more: applying it again changes nothing.
+//   0 .. 12 : DB48X font numbers (HELP .. FREE42)
+//   13 .. 99 : FogSans line height (13 and 14 : the smallest loaded font)
+//   100 .. 127 : Iosevka (older states)
+//   Results are 13 or more: applying it again changes nothing.
 {
     static const uint8_t fonts[] =
     {
-        20,  27,  36,  54,                       // HELP REDUCED STACK EDITOR
+        20,  27,  36,  36,                       // HELP REDUCED STACK EDITOR
         123, 123, 123, 120, 120, 120,            // LIB28 .. LIB17
         123, 120,                                // SKR24 SKR18
         120,                                     // FREE42
-        32,  24,                                 // FOG32 FOG24
     };
     if (index < sizeof(fonts))
         return fonts[index];
@@ -561,8 +559,8 @@ static void globals_refresh()
     ReducedFont      = dbx_font(settings::REDUCED);
     StackFont        = dbx_font(settings::STACK);
     EditorFont       = dbx_font(settings::EDITOR);
-    Fog24Font        = dbx_font(settings::FOG24);
-    Fog32Font        = dbx_font(settings::FOG32);
+    Fog24Font        = dbx_font(24);
+    Fog32Font        = dbx_font(32);
     HelpBoldFont     = HelpFont;
     HelpItalicFont   = HelpFont;
     HelpTitleFont    = StackFont;

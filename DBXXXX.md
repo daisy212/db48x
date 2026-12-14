@@ -4,7 +4,7 @@ This branch (`dbx`) of [daisy212/db48x](https://github.com/daisy212/db48x)
 is DB48X running on calculators that are not SwissMicros machines:
 
 * **DBxxxx boards**: home-made STM32U5 boards (SEGGER embOS, emFile),
-  in a Casio Graph 75 / 85 case or with a larger screen;
+  in a Casio Graph 75 / 85 case, with a larger screen;
 * **Casio fx-CG50 / Graph 90+E**: DB48X as a Casio add-in (`DB50X.g3a`);
 * **Qt simulators** of these machines, with the Casio 50-key keyboard.
 
@@ -58,7 +58,7 @@ format:
 | `ReducedFont.cc` | FogSans | 27 |
 | `Fog32Font.cc` | FogSans | 32 |
 | `StackFont.cc` | FogSans | 36 |
-| `EditorFont.cc` | FogSans | 54 |
+| `EditorFont.cc` | FogSans | 54 (DM42 builds only: not used on DBxxxx) |
 | `IosevkaFixed20Font.cc`, `IosevkaFixed23Font.cc` | Iosevka Fixed | 20, 23 |
 
 `make` regenerates `HelpFont`, `ReducedFont`, `StackFont` and `EditorFont`
@@ -66,8 +66,8 @@ from `fonts/FogSans-ddd.ttf` with `tools/ttf2font`.
 
 ### Font files: `/fonts/FogNN.dbf`
 
-Fonts compiled into the program take flash or ROM space, so only six FogSans
-heights fit. The DBxxxx boards instead load FogSans from files
+Fonts compiled into the program take flash or ROM space, so only five FogSans
+heights are compiled for DBxxxx. The DBxxxx boards instead load FogSans from files
 `/fonts/FogNN.dbf`, where NN is the line height in pixels, from 15 to 50 and
 54. Any font setting can then use any of these heights.
 
@@ -99,15 +99,56 @@ How it works (`src/dmcp/dbx_fonts.cc`):
 
 ### Font numbers
 
-The font settings (`StackFont`, `ResultFont`, `EditorFont`,
-`MultilineEditorFont`, `CursorFont`, `MultilineCursorFont`, `HeaderFont`,
-`MenuFont`) take a font number, for instance `22 StackFont`:
+The font settings `StackFont`, `ResultFont`, `EditorFont`,
+`MultilineEditorFont`, `CursorFont`, `MultilineCursorFont`, `HeaderFont` and
+`MenuFont` take a font number, for instance `22 StackFont`.
 
-| Number | Font |
+Numbers 0 to 12 are the DB48X font numbers. The LIB, SKR and FREE42 fonts of
+the DM42 are not available on the DBxxxx boards, so they are shown in
+Iosevka Fixed of a close size:
+
+| Number | DB48X name | Font used |
+|---|---|---|
+| 0 | HELP | FogSans 20 |
+| 1 | REDUCED | FogSans 27 |
+| 2 | STACK | FogSans 36 |
+| 3 | EDITOR | FogSans 36 (same as STACK) |
+| 4 | LIB28 | Iosevka Fixed 23 |
+| 5 | LIB25 | Iosevka Fixed 23 |
+| 6 | LIB22 | Iosevka Fixed 23 |
+| 7 | LIB20 | Iosevka Fixed 20 |
+| 8 | LIB18 | Iosevka Fixed 20 |
+| 9 | LIB17 | Iosevka Fixed 20 |
+| 10 | SKR24 | Iosevka Fixed 23 |
+| 11 | SKR18 | Iosevka Fixed 20 |
+| 12 | FREE42 | Iosevka Fixed 20 |
+
+Numbers 15 to 50, and 54, are FogSans line heights in pixels, read from
+`/fonts/FogNN.dbf` (`make dbf`).
+
+Fonts compiled into the program (flash):
+
+| Font | Size | Boards |
+|---|---|---|
+| FogSans 20, 24, 27, 32, 36 | 16.5, 20.3, 24.5, 31.5, 40.4 KB | boards without font files (`DBX_FONT_RAM_KB` 0: u5g9, u585), simulators (when a file is missing) |
+| Iosevka Fixed 20, 23 | 15.4, 18.1 KB | all |
+
+FogSans 54 is only available as a file (`Fog54.dbf`, 82 KB).
+
+Default settings:
+
+| Setting | Default |
 |---|---|
-| 0 … 12 | the DB48X font numbers: 0 help (20), 1 reduced (27), 2 stack (36), 3 editor (54), 4 … 12 the LIB / SKR / FREE42 fonts, shown in Iosevka Fixed 20 or 23 |
-| 13, 14 | FogSans 32 and 24 |
-| 15 … 50, 54 | FogSans of that line height, from `/fonts/FogNN.dbf` |
+| `StackFont`, `ResultFont`, `EditorFont`, `MultilineEditorFont` | 2 (FogSans 36) |
+| `CursorFont`, `MultilineCursorFont` | 0 (FogSans 20) |
+| `HeaderFont` | 7 (Iosevka 20) on screens narrower than 400 pixels (fx-CG50), else 5 (Iosevka 23) |
+| `MenuFont` | 24 (FogSans 24) on screens of 225 dpi or more, else 0 (FogSans 20) |
+
+The fonts in use must fit together in the font memory
+(`DBX_FONT_RAM_KB`, 128 KB on the fx-CG50, 256 KB on the Lcd_u5g7), with
+FogSans 20 that is always loaded. A file is 11 KB (Fog15) to 82 KB (Fog54).
+If a new setting does not fit, it is refused with an error message and the
+previous fonts are kept.
 
 File format (16-byte header, then the font):
 
