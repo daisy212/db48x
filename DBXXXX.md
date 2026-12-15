@@ -38,6 +38,22 @@ make sims50
 can live side by side.
 
 
+## Keyboard
+
+<img src="keyb_50/DB50X-keyboard-300dpi.png" alt="DB50X keyboard of the fx-CG50 / Graph 90+E" width="420">
+
+The DB50X functions of the 50-key Casio keyboard (fx-CG50 / Graph 90+E, and
+the DBxxxx boards in a Graph 75 / 85 case). On each key is its direct
+function; above it are printed:
+
+* in **yellow** (left), the function with **Shift**;
+* in **blue**, the function with **Shift2**;
+* in **black** (right), the letter in **alpha** mode.
+
+The image is [`keyb_50/DB50X-keyboard-300dpi.png`](keyb_50/DB50X-keyboard-300dpi.png),
+at 300 dpi: printed at 100 % it measures about 84 × 109 mm, the size of the
+calculator keyboard. Key sizes are approximate.
+
 ## Fonts
 
 DB48X draws text with two font families:
