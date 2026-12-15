@@ -5615,6 +5615,13 @@ bool user_interface::handle_shifts(int &key, bool talpha)
                     alpha = true;
                 shift = false;
                 xshift = false;
+            #else
+                // Casio : a long press clears the shifts and keeps repeating.
+                // Each repeat redraws the screen, so the long menu labels
+                // keep scrolling while the key is held (no USB animation)
+                shift = false;
+                xshift = false;
+                repeat = true;
             #endif
         }
         else if (xshift)
