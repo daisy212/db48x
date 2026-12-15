@@ -1781,7 +1781,8 @@ MENU(UserInterfaceModesMenu,
      "Header",                                  ID_Header,
      CustomHeaderRefresh::label,                ID_CustomHeaderRefresh,
      CursorBlinkRate::label,                    ID_CursorBlinkRate,
-     HeaderFont::label,                         ID_HeaderFont
+     HeaderFont::label,                         ID_HeaderFont,
+     Speed::label,                              ID_Speed
 );
 #else
 MENU(UserInterfaceModesMenu,

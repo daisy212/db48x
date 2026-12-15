@@ -1230,6 +1230,7 @@ SETTING_BITS(MenuAppearance, id, 2, ID_SingleRowMenus, ID_ThreeRowsMenus, ID_Thr
 
 SETTING_BITS(LineWidth, uint, 8,0,  255,                1)
 SETTING(CursorBlinkRate,        10, 10000,              500)
+SETTING(Speed,                  100, 500,               256)    // Menu label scroll: ms per pixel
 
 SETTING(Background,             ularge(0), ~ularge(0), WHITE(255, 255, 255))
 SETTING(Foreground,             ularge(0), ~ularge(0), BLACK(  0,   0,   0))

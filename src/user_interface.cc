@@ -1674,7 +1674,8 @@ bool user_interface::draw_menus()
     if (freezeMenu)
         return false;
 
-    enum { SPEED = 256 };
+    // Menu label scroll speed in ms per pixel (Speed setting, 100 .. 500)
+    uint SPEED     = Settings.Speed();
     int  shplane   = shift_plane();
     uint period    = SPEED;
     bool animating = menuAnimate && (time - menuDrawn > period);

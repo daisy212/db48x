@@ -759,6 +759,8 @@ cstring setting::label(object::id ty)
 #endif // DBxxxx
     case ID_CursorBlinkRate:
         return printf("Blink %u", s.CursorBlinkRate());
+    case ID_Speed:
+        return printf("Speed %u", s.Speed());
     case ID_MaxNumberBits:
         return printf("Bits %u", s.MaxNumberBits());
     case ID_MaxRewrites:
