@@ -54,6 +54,116 @@ The image is [`keyb_50/DB50X-keyboard-300dpi.png`](keyb_50/DB50X-keyboard-300dpi
 at 300 dpi: printed at 100 % it measures about 84 × 109 mm, the size of the
 calculator keyboard. Key sizes are approximate.
 
+### Keys and menus
+
+Keys are named by row and column, as on the image: row A is F1 to F6, row B
+starts with SHIFT, row C with ALPHA, and so on down to row I (0, ., ×10ˣ,
+(−), EXE).
+
+* **[B2] Shift: Modes.** The Modes menu replaces the DMCP Settings with
+  **DBxxxx**, **StatusBar** and **State**, and includes **UI**.
+
+  <img src="keyb_50/menu-modes.png" alt="Modes menu" width="640">
+
+  The menu screenshots are those of a screen 640 pixels wide (VGA simulator,
+  `db50c-vga`), except DBxxxx (fx-CG50, 396 pixels).
+
+  | Key | Function |
+  |---|---|
+  | Display, Seps, Math, User | as in DB48X: number display, separators, math modes, user mode |
+  | UI | user interface: fonts, menus, editor, `Speed` (menu label scroll, at the end) |
+  | StatusBar | contents of the status bar (header) |
+  | About, Beep, Flash, Reset | About screen, beep and screen flash, reset the modes |
+  | DBxxxx | settings of the machine (below) |
+  | State | state files (below) |
+
+  **DBxxxx** (fx-CG50):
+
+  <img src="keyb_50/menu-dbxxxx.png" alt="DBxxxx menu" width="396">
+
+  | Key | Function |
+  |---|---|
+  | Poff | power-off time, in seconds |
+  | BL | backlight level (Casio levels 1 to 5) |
+  | BL s | time before the backlight dims, in seconds |
+  | TZ | time zone (city) |
+  | →Time, →Date | set the time and the date |
+  | Voltage, USB?, Low? | battery voltage, USB powered, low battery |
+  | NiMH | NiMH batteries instead of alkaline (battery gauge and low level) |
+
+  **State**:
+
+  <img src="keyb_50/menu-state.png" alt="State menu" width="640">
+
+  | Key | Function |
+  |---|---|
+  | StSetName | `"Name" StSetName`: name of the state used by the next saves |
+  | StSave | save the state under the current name |
+  | StSaveUpV | save, then save again under the next version (`StateV1` → `StateV2`) |
+  | StList | list of the states of `/state`, sorted |
+  | Get | pick a name in the `StList` result |
+  | StLoad, StMerge | load a state, merge a state into the current one |
+  | StClean, StDelete | start again from a clean state, delete a state file |
+
+  **StatusBar**:
+
+  <img src="keyb_50/menu-statusbar.png" alt="StatusBar menu" width="640">
+
+  | Key | Function |
+  |---|---|
+  | ShowDate, DayWeek, MonthName | date, day of the week, month name |
+  | ShowTime, Seconds, 24h | time, seconds, 24-hour clock |
+  | Date Sep | date separator: space, `-`, `.` or `/` |
+  | FirstYear, FirstMonth | date order |
+  | Volt | battery voltage (not shown on small screens) |
+
+  Fonts are chosen in UI: numbers 0 to 12 are the DB48X fonts, 15 to 50 (and
+  54) give the font height in pixels, see [Font numbers](#font-numbers).
+
+* **[B3] VARS**, with two related functions: `UpDirectory` (Shift) and
+  `DirectoryPath` (Shift2).
+* **[B5] LastMenu**, still available with Shift while editing (the key then
+  moves the cursor).
+* **[C4] EXIT**: `Off` (Shift) and `SaveState` (Shift2) are still available.
+* **[C6] CharactersMenu**, available with Shift while editing.
+* **[I2] Shift: IO.** File commands on the `/data` tree of the file system
+  (`"name" STO` / `RCL`).
+
+  <img src="keyb_50/menu-io.png" alt="IO menu" width="640">
+
+  | Key | Function |
+  |---|---|
+  | Pwd, Cd, Cd.. | current directory, change directory, parent directory |
+  | Ls | list of the current directory |
+  | Get | pick a name in the `Ls` result |
+  | Recall | recall a file |
+  | MkDir, RmDir | create, remove a directory |
+  | Purge | `"name.ext" Purge`: delete a file |
+  | DiskFree, DiskSize | free space and size of the file system |
+  | Save | save the state |
+
+### Menu keys that cycle
+
+Each menu key cycles through two or three related menus: I found it quicker to
+press the same key two or three times than Shift or Shift2 and the key. The
+next step was to replace Sin, Cos and Tan with Trig, Base and Pow. Shift and
+Shift2 still open the second and third menu directly.
+
+| Key | Press 1 | Press 2 | Press 3 |
+|---|---|---|---|
+| [C2] Tools | ToolsMenu | MemoryMenu | |
+| [C3] Catalog | Catalog | Library | |
+| [D1] Trig | CircularMenu | AnglesMenu | HyperbolicMenu |
+| [D2] Base | BasesMenu | NumbersMenu | FractionsMenu |
+| [D3] Pow | PowersMenu | RealMenu | ComplexMenu |
+| [E1] Unit | UnitsMenu | UnitsConversionsMenu | ConstantsMenu |
+| [E2] Solv | SolverMenu | EquationsMenu | SolvingMenu |
+| [E3] Prg | ProgramMenu | DebugMenu | MemoryMenu |
+| [E4] Stk | StackMenu | ListMenu | MatrixMenu |
+
+When the menu shown is one of the cycle, the key opens the next one; from
+another menu, it goes on from where the cycle was left.
+
 ## Fonts
 
 DB48X draws text with two font families:
