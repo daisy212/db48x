@@ -1706,6 +1706,7 @@ bool user_interface::draw_menus()
     bool   single        = menuStyle == object::ID_SingleRowMenus;
     bool   flat          = menuStyle == object::ID_FlatMenus;
     int    visiblePlanes = single ? 1 : planes;
+    int    firstPlane    = single && shplane < planes ? shplane : 0;
     uint   newMenuHeight = visiblePlanes * mh;
     if (newMenuHeight != menuHeight)
     {
@@ -1741,7 +1742,7 @@ bool user_interface::draw_menus()
     }
 
     settings::SaveTabWidth stw(0);
-    for (int plane = 0; plane < visiblePlanes; plane++)
+    for (int plane = firstPlane; plane < firstPlane + visiblePlanes; plane++)
     {
         cstring *labels = menuLabel[plane];
         if (help)
@@ -1763,10 +1764,6 @@ bool user_interface::draw_menus()
             labels = stackMenu + 6 * plane;
         }
 
-        if (single)
-            if (plane != shplane)
-                continue;
-
         int my = LCD_H - (plane * !single + 1) * mh + square;
         if (force || dirtyMenu)
         {
@@ -1785,7 +1782,7 @@ bool user_interface::draw_menus()
             if (animating)
                 draw_dirty(mrect);
 
-            bool alt = planes > 1 && plane != shplane;
+            bool alt = !single && planes > 1 && plane != shplane;
             pattern color = alt
                 ? Settings.RoundMenuBackground()
                 : Settings.RoundMenuForeground();
@@ -1925,7 +1922,7 @@ bool user_interface::draw_menus()
             }
         }
     }
-    if (square && shplane < visiblePlanes)
+    if (square && (single || shplane < visiblePlanes))
     {
         int my = LCD_H - (shplane * !single + 1) * mh;
         pattern sel = Settings.SelectedMenuForeground();
