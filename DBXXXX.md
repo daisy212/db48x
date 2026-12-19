@@ -402,6 +402,8 @@ three main FCPU levels, then the speed relative to the fx-CG50 at FCPU 1.
 | Casio fx-CG50 / Graph 90+E, FCPU 5 (189 MHz, bus 94 MHz) | 8644 | 640 | 737 | 10800 |
 | SwissMicros DM42, battery | 62720 | 5580 | 12710 | 62840 |
 | SwissMicros DM42, USB powered | 23730 | 1280 | 3310 | 18630 |
+| SwissMicros DM32, battery | 63910 | 2430 | 2180 | 44960 |
+| SwissMicros DM32, USB powered | 47080 | 680 | 610 | 9450 |
 | DBxxxx Lcd_u5g7 (STM32U5G7, 536 × 336 Sharp LCD) | 1882 | 254 | 249 | 5175 |
 | DBxxxx u5g9 (STM32U5G9, 640 × 480 16-bit TFT, DMA2D) | 2996 | 216 | 251 | 5116 |
 
@@ -412,13 +414,17 @@ three main FCPU levels, then the speed relative to the fx-CG50 at FCPU 1.
 | fx-CG50, FCPU 5 | 1.7 × | 1.7 × | 1.6 × | 1.7 × |
 | DM42, battery | 0.23 × | 0.19 × | 0.09 × | 0.28 × |
 | DM42, USB | 0.62 × | 0.84 × | 0.35 × | 0.96 × |
+| DM32, battery | 0.23 × | 0.44 × | 0.53 × | 0.40 × |
+| DM32, USB | 0.31 × | 1.6 × | 1.9 × | 1.9 × |
 | Lcd_u5g7 | 7.8 × | 4.2 × | 4.7 × | 3.5 × |
 | u5g9 | 4.9 × | 5.0 × | 4.6 × | 3.5 × |
 
 At FCPU 1 the fx-CG50 is 3.5 to 11 times faster than a DM42 on battery, and
-already faster than a DM42 on USB in the four tests. FCPU 5 beats FCPU 4
-although its CPU is slower: DB48X is limited by the bus (code in flash,
-objects in RAM, display). The STM32U5 boards are
+already faster than a DM42 on USB in the four tests. On battery it is also
+faster than a DM32 in the four tests. A DM32 on USB is faster than the
+fx-CG50 at FCPU 5 on Units and SumTest, close on NQueens, and much slower
+on Collatz (display). FCPU 5 beats FCPU 4 although its CPU is slower: DB48X
+is limited by the bus (code in flash, objects in RAM, display). The STM32U5 boards are
 3.5 to 8 times faster than the fx-CG50 at FCPU 1.
 
 
