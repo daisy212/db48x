@@ -1547,7 +1547,7 @@ MENU(DBxxxxMenu,
 // ----------------------------------------------------------------------------
 //   DBxxx operations, fx-CG50 / Graph 90+E add-in (cg50)
 //   No HardReset (only the calculator's RESET button recovers from it),
-//   no Temp, no CpuFreq (OS clock kept), no MinimumBatteryVoltage (DBX_BAT_*)
+//   no Temp, no CpuFreq (Ptune levels: FCPU), no MinimumBatteryVoltage (DBX_BAT_*)
 // ----------------------------------------------------------------------------
 	PoffTime::label,		ID_PoffTime,
 	BLlevel::label,		ID_BLlevel,
@@ -1559,7 +1559,9 @@ MENU(DBxxxxMenu,
 	"Voltage",			ID_BatteryVoltage,
     "USB?",                         ID_USBPowered,              // ex I/O menu
     "Low?",                         ID_LowBattery,              // ex I/O menu
-    "NiMH",                         ID_NiMHBatteries            // board_cfg.h DBX_BAT_*
+    "NiMH",                         ID_NiMHBatteries,           // board_cfg.h DBX_BAT_*
+    FCPU::label,                    ID_FCPU,                    // Ptune F1 .. F5
+    "SwEXE",                        ID_SwEXE                    // F5 <-> I5
 );
 #elif defined(DBX_BAT_ALK_VMIN)
 MENU(DBxxxxMenu,

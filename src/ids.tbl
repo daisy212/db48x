@@ -1109,6 +1109,7 @@ FLAG(ExplicitXLibs,             AutomaticXLibs)
 FLAG(HideAmbiguousNames,        ShowAmbiguousNames)
 #if DBxxxx
 FLAG(NiMHBatteries,             AlkalineBatteries)  // board_cfg.h DBX_BAT_*
+FLAG(SwEXE,                     NormalEXE)          // fx-CG50: EXE and AC/ON swapped
 #endif // DBxxxx
 
 SETTING_BITS(ListRecursionDepth, uint, 16, 0U, 65535U,    1U)
@@ -1313,6 +1314,7 @@ SETTING(BLTime,                 uint(0),    uint(60),      uint(10))
 SETTING(TMzone,                 uint(0),    uint(29),      uint(5))
 SETTING(MySetting,              uint(0),    uint(32),      uint(13))
 SETTING(PoffTime,               uint(120),  uint(7200),    uint(600))
+SETTING(FCPU,                   uint(1),    uint(5),       uint(1))    // fx-CG50: Ptune levels F1 .. F5
 #if DBxxxx
 SETTING(CpuFreq,                uint(60),   uint(DBX_CPU_FREQ_MAX), uint(160))   // board_cfg.h
 #else

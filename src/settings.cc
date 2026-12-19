@@ -820,6 +820,15 @@ cstring setting::label(object::id ty)
  #endif
         case ID_CpuFreq:
         return printf("Cpu%uMhz", s.CpuFreq());
+    case ID_FCPU:
+    {
+        // fx-CG50 CPU clock of the Ptune levels F1 .. F5 (gint clock.h)
+        static const uint mhz[] = { 116, 58, 94, 232, 189 };
+        uint level = s.FCPU();
+        if (level < 1 || level > 5)
+            level = 1;
+        return printf("F%u %uMhz", level, mhz[level - 1]);
+    }
     case ID_BLlevel:
         return printf("BL %u", s.BLlevel());
     case ID_BLTime:
