@@ -90,6 +90,21 @@ starts with SHIFT, row C with ALPHA, and so on down to row I (0, ., ×10ˣ,
   | →Time, →Date | set the time and the date |
   | Voltage, USB?, Low? | battery voltage, USB powered, low battery |
   | NiMH | NiMH batteries instead of alkaline (battery gauge and low level) |
+  | FCPU | `n FCPU`, n = 1 … 5: CPU clock, the Ptune / Ftune levels of gint, the label shows the CPU frequency (below) |
+  | SwEXE | EXE and AC/ON swapped: EXE becomes ENTER, AC/ON becomes EXE (SHIFT+AC/ON still powers off) |
+
+  | FCPU | CPU | Bus | |
+  |---|---|---|---|
+  | 1 | 116 MHz | 58 MHz | OS clock (default) |
+  | 2 | 58 MHz | 29 MHz | fx-CG10/20 speed |
+  | 3 | 94 MHz | 47 MHz | |
+  | 4 | 232 MHz | 58 MHz | fastest CPU |
+  | 5 | 189 MHz | 94 MHz | fastest bus: fastest DB50X |
+
+  The OS clock registers are saved when the add-in starts and restored
+  exactly for FCPU 1, before the OS menu, power off and exit: the OS and
+  the other add-ins always find their own clock. Overclocking increases the
+  battery consumption.
 
   **State**:
 
@@ -377,12 +392,14 @@ execution time:
 | Units | `UnitsBenchmark.48s` | 26 unit conversions in a loop: `i 1_m/s * 1_km/yr convert` for i = 0 … 25 |
 | SumTest | `SumTestWithFunction.48s` | Σ of `cbrt(exp(sin(atan(x))))` for x = 1 … 1000, in radians ([HP Museum forum thread 9750](https://www.hpmuseum.org/forum/thread-9750.html)) |
 
-Times in milliseconds (lower is better), then the speed relative to the
-fx-CG50.
+Times in milliseconds (lower is better), DB50X v3a on the fx-CG50 at the
+three main FCPU levels, then the speed relative to the fx-CG50 at FCPU 1.
 
 | Machine | Collatz | NQueens | Units | SumTest |
 |---|---|---|---|---|
-| Casio fx-CG50 / Graph 90+E (SH4A) | 14510 | 1190 | 1320 | 21200 |
+| Casio fx-CG50 / Graph 90+E, FCPU 1 (116 MHz, bus 58 MHz) | 14622 | 1078 | 1165 | 17896 |
+| Casio fx-CG50 / Graph 90+E, FCPU 4 (232 MHz, bus 58 MHz) | 10298 | 766 | 833 | 11580 |
+| Casio fx-CG50 / Graph 90+E, FCPU 5 (189 MHz, bus 94 MHz) | 8644 | 640 | 737 | 10800 |
 | SwissMicros DM42, battery | 62720 | 5580 | 12710 | 62840 |
 | SwissMicros DM42, USB powered | 23730 | 1280 | 3310 | 18630 |
 | DBxxxx Lcd_u5g7 (STM32U5G7, 536 × 336 Sharp LCD) | 1882 | 254 | 249 | 5175 |
@@ -390,14 +407,19 @@ fx-CG50.
 
 | Machine | Collatz | NQueens | Units | SumTest |
 |---|---|---|---|---|
-| Casio fx-CG50 | 1 × | 1 × | 1 × | 1 × |
-| DM42, battery | 0.23 × | 0.21 × | 0.10 × | 0.34 × |
-| DM42, USB | 0.61 × | 0.93 × | 0.40 × | 1.14 × |
-| Lcd_u5g7 | 7.7 × | 4.7 × | 5.3 × | 4.1 × |
-| u5g9 | 4.8 × | 5.5 × | 5.3 × | 4.1 × |
+| fx-CG50, FCPU 1 | 1 × | 1 × | 1 × | 1 × |
+| fx-CG50, FCPU 4 | 1.4 × | 1.4 × | 1.4 × | 1.5 × |
+| fx-CG50, FCPU 5 | 1.7 × | 1.7 × | 1.6 × | 1.7 × |
+| DM42, battery | 0.23 × | 0.19 × | 0.09 × | 0.28 × |
+| DM42, USB | 0.62 × | 0.84 × | 0.35 × | 0.96 × |
+| Lcd_u5g7 | 7.8 × | 4.2 × | 4.7 × | 3.5 × |
+| u5g9 | 4.9 × | 5.0 × | 4.6 × | 3.5 × |
 
-The fx-CG50 is several times faster than a DM42 on battery. The STM32U5
-boards are 4 to 8 times faster than the fx-CG50.
+At FCPU 1 the fx-CG50 is 3.5 to 11 times faster than a DM42 on battery, and
+already faster than a DM42 on USB in the four tests. FCPU 5 beats FCPU 4
+although its CPU is slower: DB48X is limited by the bus (code in flash,
+objects in RAM, display). The STM32U5 boards are
+3.5 to 8 times faster than the fx-CG50 at FCPU 1.
 
 
 ## License
