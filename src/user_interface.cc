@@ -4080,6 +4080,10 @@ static void help_log_line_endings(cstring path)
 //   Count raw CR/LF bytes in the help file (binary scan)
 // ----------------------------------------------------------------------------
 {
+    // Only when the help recorder traces: stdio reads the storage directly
+    if (!RECORDER_TRACE(help))
+        return;
+
     FILE *f = fopen(path, "rb");
     if (!f)
     {
@@ -4114,6 +4118,10 @@ static void help_log_raw(cstring path, uint pos, uint before, uint after,
 //   Log raw bytes around a file offset (binary read, independent of helpfile)
 // ----------------------------------------------------------------------------
 {
+    // Only when the help recorder traces: stdio reads the storage directly
+    if (!RECORDER_TRACE(help))
+        return;
+
     FILE *f = fopen(path, "rb");
     if (!f)
     {
