@@ -2972,7 +2972,16 @@ struct dbx_cidx_entry
 
 static dbx_cidx_file  dbx_cidx[DBX_CIDX_FILES];
 static dbx_cidx_entry dbx_cidx_ent[DBX_CIDX_ENTRIES];
+#if CG50
+// fx-CG50: name pool allocated by the platform (OS stack arena), size 0 if it failed
+extern byte    *dbx_cg_cidx_names;
+extern uint32_t dbx_cg_cidx_size;
+#define dbx_cidx_names      dbx_cg_cidx_names
+#define DBX_CIDX_POOL_SIZE  dbx_cg_cidx_size
+#else // !CG50
 static byte           dbx_cidx_names[DBX_CIDX_POOL];
+#define DBX_CIDX_POOL_SIZE  DBX_CIDX_POOL
+#endif // CG50
 static uint           dbx_cidx_nent  = 0;
 static uint           dbx_cidx_npool = 0;
 static int            dbx_cidx_usb   = -1;
@@ -3032,7 +3041,7 @@ static dbx_cidx_file *dbx_cindex(cstring file)
                     utf8   txt = sym->value(&len);
                     if (dbx_cidx_nent >= DBX_CIDX_ENTRIES ||
                         len > 0xFFFF ||
-                        dbx_cidx_npool + len > DBX_CIDX_POOL)
+                        dbx_cidx_npool + len > DBX_CIDX_POOL_SIZE)
                     {
                         ok = false;
                         break;
