@@ -75,17 +75,8 @@ font_p Fog24Font;                       // FogSans 24 px (db48x/fonts/Fog24Font.
 font_p Fog32Font;                       // FogSans 32 px (db48x/fonts/Fog32Font.cc)
 #endif // DBxxxx || DBX_FONTS
 
-#if DBxxxx
-font_p LibMonoFont10x17;
-font_p LibMonoFont11x18;
-font_p LibMonoFont12x20;
-font_p LibMonoFont14x22;
-font_p LibMonoFont17x25;
-font_p LibMonoFont17x28;
-font_p Free42Font;
-font_p SkrMono13x18;
-font_p SkrMono18x24;
-#else
+#if !DBxxxx
+// DBxxxx : no DMCP fonts (FogSans / Iosevka from db48x/fonts and /fonts)
 static const byte dmcpFontRPL[]
 // ----------------------------------------------------------------------------
 //   RPL object representing the various DMCP fonts

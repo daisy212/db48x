@@ -782,17 +782,6 @@ void dbx_fonts_init()
 {
     font_p iosevka20 = iosevka(20);
     font_p iosevka23 = iosevka(23);
-#if DBxxxx
-    LibMonoFont10x17 = iosevka20;
-    LibMonoFont11x18 = iosevka20;
-    LibMonoFont12x20 = iosevka20;
-    LibMonoFont14x22 = iosevka23;
-    LibMonoFont17x25 = iosevka23;
-    LibMonoFont17x28 = iosevka23;
-    SkrMono13x18     = iosevka20;
-    SkrMono18x24     = iosevka23;
-    Free42Font       = iosevka20;
-#endif // DBxxxx
     ErrorFont        = iosevka20;
     HelpCodeFont     = iosevka20;
 

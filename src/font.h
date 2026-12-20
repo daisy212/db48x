@@ -203,20 +203,8 @@ void    dbx_fonts_lenient(bool on);     // state load: one font load at its end
 void    font_cache_clear();             // font.cc : glyph cache flush after a reload
 #endif // DBxxxx || DBX_FONTS
 
-#if DBxxxx
-// DBxxxx : pas de polices DMCP (dmcp_fonts.c supprime). Les noms sont gardes
-// pour le reste du code, et pointent vers Iosevka Fixed SemiBold 18/23 px (db48x/fonts)
-// (affectees dans font_defaults()).
-extern font_p LibMonoFont10x17;
-extern font_p LibMonoFont11x18;
-extern font_p LibMonoFont12x20;
-extern font_p LibMonoFont14x22;
-extern font_p LibMonoFont17x25;
-extern font_p LibMonoFont17x28;
-extern font_p SkrMono13x18;
-extern font_p SkrMono18x24;
-extern font_p Free42Font;
-#else
+#if !DBxxxx
+// DBxxxx : no DMCP fonts (FogSans / Iosevka from db48x/fonts and /fonts)
 // In the DM42 DMCP - Not fully Unicode capable
 extern const dmcp_font_p LibMonoFont10x17;
 extern const dmcp_font_p LibMonoFont11x18;
