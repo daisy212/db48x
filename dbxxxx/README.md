@@ -11,6 +11,7 @@ the `DBxxxx` / `CG50` conditionals.
 | `part2/`      | Partie 2: the DB48X main loop (`main_db.cc`), the remaining  |
 |               | DMCP-style calls (`dmcp.cpp`), About (`sysmenu.cc`), files   |
 |               | (`file.cc`, `file_mod.cc`), `version.h`                      |
+| `fonts.mk`    | ROM fonts generated with `tools/ttf2font`                    |
 
 Each board provides partie 1: the functions of `api/dbx_api.h` and
 `sys_free_mem()`.
