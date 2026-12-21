@@ -635,6 +635,11 @@ extern "C" void DBx_Task_App()
                 }
                 else
                 {
+                    // What a program displayed stays until the next key, but
+                    // not if it ended with an error: the message would stay
+                    // hidden, as if the program still ran (src/dmcp/main.cc)
+                    if (rt.error())
+                        redraw_lcd(true);
                 RTT_vprintf_cr_T_F_L( DBx_Task_App, DL_keyboard, "Did key %d last %d, in %dmsec", key, last_key, sys_ellapsed_ms( st_handle));
                 }
             }
