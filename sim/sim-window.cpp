@@ -177,6 +177,10 @@ MainWindow::MainWindow(QWidget *parent, bool console)
 
     ui.keyboard->setAttribute(Qt::WA_AcceptTouchEvents);
     ui.keyboard->installEventFilter(this);
+#if DBX_FONTS
+    aspectTimer.setSingleShot(true);
+    connect(&aspectTimer, &QTimer::timeout, this, &MainWindow::fixAspect);
+#endif // DBX_FONTS
     ui.screen->setAttribute(Qt::WA_AcceptTouchEvents);
     ui.screen->installEventFilter(this);
 #if KBD_CASIO_50 == 1
@@ -362,6 +366,15 @@ void MainWindow::resizeEvent(QResizeEvent * event)
            "Resize   x=%d y=%d w=%d h=%d dw=%d dh=%d",
            nx, ny, nw, nh, dw, dh);
 
+#if DBX_FONTS
+    // sim50*: no resize here, the window follows the mouse and the content
+    // is scaled and centered; fixAspect() restores the proportions once,
+    // 300 ms after the last change of size
+    if (!aspectTimer.isActive())
+        aspectStart = oldSize;
+    if (!isMaximized() && !isFullScreen())
+        aspectTimer.start(300);
+#else // !DBX_FONTS
     // Preserve aspect ratio (420:800)
     const qreal r      = 420.0 / 800.0;
     bool        resize = false;
@@ -394,6 +407,7 @@ void MainWindow::resizeEvent(QResizeEvent * event)
         QMainWindow::resize(nw, nh);
 #endif
     }
+#endif // DBX_FONTS
 
     int   sw = ui.screen->screen_width;
     int   sh = ui.screen->screen_height + 5;
@@ -470,6 +484,45 @@ void MainWindow::resizeEvent(QResizeEvent * event)
     QRect kframe((nw - kw) / 2, yOffset + screenHeight, kw, kh);
     ui.keyboard->setGeometry(kframe);
 }
+
+
+#if DBX_FONTS
+void MainWindow::fixAspect()
+// ----------------------------------------------------------------------------
+//   Resize once to the proportions of this variant (screen + keyboard)
+// ----------------------------------------------------------------------------
+//   Height / width of the window when the screen uses the full width and the
+//   keyboard fills the rest, as laid out by resizeEvent(). The dimension that
+//   changed the most since the start of the resize is kept.
+{
+    if (isMaximized() || isFullScreen())
+        return;
+
+    qreal sw = ui.screen->screen_width;
+    qreal sh = ui.screen->screen_height + 5;
+    qreal hw = sh / sw + qreal(keyboard_height) / keyboard_width;
+
+    int w = width();
+    int h = height();
+    bool keepWidth = true;
+    if (aspectStart.isValid())
+        keepWidth = qAbs(w - aspectStart.width())
+                 >= qAbs(h - aspectStart.height());
+
+    int nw = w;
+    int nh = h;
+    if (keepWidth)
+        nh = qRound(w * hw);
+    else
+        nw = qRound(h / hw);
+
+    record(sim_window, "Aspect   w=%d h=%d -> w=%d h=%d (keep %s)",
+           w, h, nw, nh, keepWidth ? "width" : "height");
+    if (qAbs(nw - w) > 1 || qAbs(nh - h) > 1)
+        QMainWindow::resize(nw, nh);
+    aspectStart = QSize();
+}
+#endif // DBX_FONTS
 
 
 #ifdef ANDROID

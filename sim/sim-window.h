@@ -146,6 +146,13 @@ class MainWindow : public QMainWindow
 
     // Keep resize direction to preserve aspect ratio
     int                            resizeDirection;
+#if DBX_FONTS
+    // sim50*: proportions of the screen and keyboard of this variant,
+    // restored once, after the window stopped changing size
+    QTimer                         aspectTimer;
+    QSize                          aspectStart;
+    void                           fixAspect();
+#endif // DBX_FONTS
 
     // Audio support
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
