@@ -1,0 +1,19 @@
+{
+    // DB50X: CMake is driven by the fxSDK (tasks.json), not by CMake Tools
+    "cmake.configureOnOpen": false,
+    "cmake.automaticReconfigure": false,
+    "C_Cpp.default.configurationProvider": "",
+    "files.associations": {
+        "*.tbl": "cpp",
+        "*.h": "cpp"
+    },
+    "files.exclude": {
+        "build-cg": true
+    },
+    "search.exclude": {
+        "build-cg": true
+    },
+    "files.trimTrailingWhitespace": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+}

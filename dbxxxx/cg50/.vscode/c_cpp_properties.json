@@ -1,0 +1,43 @@
+{
+    // IntelliSense only (the build is fxsdk build-cg in WSL, tasks.json)
+    //   fxsdkSysroot: fxSDK headers (gint) seen from Windows, adjust the
+    //   distribution name and the WSL user if they differ
+    "env": {
+        "fxsdkSysroot": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\er12\\.local\\share\\fxsdk\\sysroot\\sh3eb-elf",
+        "ref": "${workspaceFolder}/../.."
+    },
+    "configurations": [
+        {
+            "name": "DB50X fx-CG50 (gint)",
+            "includePath": [
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/src/compat",
+                "${ref}/dbxxxx/api",
+                "${ref}/dbxxxx/part2",
+                "${ref}/src",
+                "${ref}",
+                "${fxsdkSysroot}/include",
+                "${fxsdkSysroot}/include/c++/**"
+            ],
+            "forcedInclude": [
+                "${workspaceFolder}/src/compat/cg_compat.h"
+            ],
+            "defines": [
+                "CG50=1",
+                "LGAMMA_CRASHES",
+                "CONFIG_FIXED_BASED_OBJECTS",
+                "DEOPTIMIZE_CATALOG",
+                "NDEBUG",
+                "OPTIMIZED",
+                "FXCG50",
+                "TARGET_FXCG50",
+                "__weak=__attribute__((weak))",
+                "__packed=__attribute__((__packed__))"
+            ],
+            "cStandard": "gnu11",
+            "cppStandard": "gnu++17",
+            "intelliSenseMode": "gcc-x86"
+        }
+    ],
+    "version": 4
+}

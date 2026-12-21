@@ -1,0 +1,45 @@
+{
+    // DB50X (fx-CG50 / Graph 90+E): fxSDK runs in WSL Ubuntu-24.04, user er12
+    //   Adjust "-d" (distribution, wsl -l -v) and "-u" (WSL user) if needed
+    //   Ctrl+Shift+B : build DB50X.g3a in this folder
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "fxsdk build-cg",
+            "type": "process",
+            "command": "wsl",
+            "args": [ "-d", "Ubuntu-24.04", "-u", "er12", "--cd", "${workspaceFolder}", "-e", "bash", "-lc", "fxsdk build-cg" ],
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": {
+                "owner": "cpp",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^(/.*?):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+                    "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+                }
+            }
+        },
+        {
+            "label": "fxsdk build-cg (verbose)",
+            "type": "process",
+            "command": "wsl",
+            "args": [ "-d", "Ubuntu-24.04", "-u", "er12", "--cd", "${workspaceFolder}", "-e", "bash", "-lc", "fxsdk build-cg VERBOSE=1" ],
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "clean (build-cg)",
+            "type": "process",
+            "command": "wsl",
+            "args": [ "-d", "Ubuntu-24.04", "-u", "er12", "--cd", "${workspaceFolder}", "-e", "bash", "-lc", "rm -rf build-cg DB50X.g3a" ],
+            "problemMatcher": []
+        },
+        {
+            "label": "md5 DB50X.g3a",
+            "type": "process",
+            "command": "wsl",
+            "args": [ "-d", "Ubuntu-24.04", "-u", "er12", "--cd", "${workspaceFolder}", "-e", "bash", "-lc", "md5sum DB50X.g3a && ls -l DB50X.g3a" ],
+            "problemMatcher": []
+        }
+    ]
+}

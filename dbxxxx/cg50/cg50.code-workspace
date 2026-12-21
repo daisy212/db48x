@@ -1,0 +1,13 @@
+{
+    // DB50X workspace: this board (partie 1), partie 2, the contract and the
+    // DB48x core, as the build sees them (CMakeLists.txt)
+    "folders": [
+        { "name": "cg50 (partie 1, fx-CG50)", "path": "." },
+        { "name": "part2 (partie 2)",         "path": "../part2" },
+        { "name": "api (dbx_api.h)",          "path": "../api" },
+        { "name": "src (DB48x core)",         "path": "../../src" }
+    ],
+    "settings": {
+        "files.exclude": { "**/build-cg": true }
+    }
+}
