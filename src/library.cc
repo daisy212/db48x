@@ -61,7 +61,7 @@ static const cstring basic_library[] =
     "LibraryHelp",  "\"To modify the library, edit the config/library.csv file\"",
     "Physics",          nullptr,
     "SiDensity", "« → T '√((2.81e19)*(1.83e19))*(1_(1/cm^3))*exp(-(1.12_eV)/(2*Ⓒk*UBASE(T_K)))' »",
-    "Fanning", "« → Roughness Reynolds 'IFTE(Reynolds≤2100;16/Reynolds;(4.781-((-2۰log((Roughness)/3.7+12/Reynolds)-4.781)^2/((-2۰log((Roughness)/3.7+2.51۰(-2۰log((Roughness)/3.7+12/Reynolds))/Reynolds))-2۰(-2۰log((Roughness)/3.7+12/Reynolds))+4.781)))^-2)' »",
+    "Fanning", "« → Roughness Reynolds 'IFTE(Reynolds≤2100;16/Reynolds;((4.781-((-2*log((Roughness)/3.7+12/Reynolds)-4.781)^2/((-2*log((Roughness)/3.7+2.51*(-2*log((Roughness)/3.7+12/Reynolds))/Reynolds))-2*(-2*log((Roughness)/3.7+12/Reynolds))+4.781)))^-2)/4)' »",
 };
 //   clang-format on
 
@@ -295,13 +295,39 @@ bool xlib::operation(object_p obj, object_p (xlib::*op)() const)
 }
 
 
+static uint library_name_plane()
+// ----------------------------------------------------------------------------
+//   The plane of the menu that holds the name of a library entry
+// ----------------------------------------------------------------------------
+//   In the menus of the library, names are in the unshifted row.
+//   A built-in menu can also place a library entry in a shifted row,
+//   in which case the name is the label of that row.
+{
+    uint plane = ui.shift_plane();
+    return plane < ui.menu_planes() ? plane : 0;
+}
+
+
+static utf8 library_key_help(uint plane)
+// ----------------------------------------------------------------------------
+//   Help topic for the library entry named in the given plane of the menu
+// ----------------------------------------------------------------------------
+{
+    int key = ui.evaluating;
+    if (object_p cstobj = xlib::do_key(xlib::library, key, plane))
+        if (xlib_p cst = cstobj->as<xlib>())
+            return cst->help();
+    return utf8("Library");
+}
+
+
 EVAL_BODY(library_menu_name)
 // ----------------------------------------------------------------------------
 //   Put the name of a xlib on the stack
 // ----------------------------------------------------------------------------
 {
     int key = ui.evaluating;
-    if (object_p cstobj = xlib::do_key(xlib::library, key))
+    if (object_p cstobj = xlib::do_key(xlib::library, key, library_name_plane()))
         if (xlib_p cst = cstobj->as<xlib>())
             return xlib::do_evaluate(cst);
     if (!rt.error())
@@ -316,7 +342,7 @@ INSERT_BODY(library_menu_name)
 // ----------------------------------------------------------------------------
 {
     int key = ui.evaluating;
-    return ui.insert_softkey(key, " Ⓛ", " ", false);
+    return ui.insert_softkey(key, " Ⓛ", " ", false, library_name_plane());
 }
 
 
@@ -325,12 +351,8 @@ HELP_BODY(library_menu_name)
 //   Put the help for a given xlib function key
 // ----------------------------------------------------------------------------
 {
-    int key = ui.evaluating;
     rt.command(o);
-    if (object_p cstobj = xlib::do_key(xlib::library, key))
-        if (xlib_p cst = cstobj->as<xlib>())
-            return cst->help();
-    return utf8("Library");
+    return library_key_help(library_name_plane());
 }
 
 
@@ -370,7 +392,9 @@ HELP_BODY(library_menu_value)
 //   Put the help for a given library function ley
 // ----------------------------------------------------------------------------
 {
-    return library_menu_name::do_help(nullptr);
+    // The value is in a shifted row, its name is in the unshifted row
+    rt.command(nullptr);
+    return library_key_help(0);
 }
 
 

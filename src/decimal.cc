@@ -541,7 +541,7 @@ RENDER_BODY(decimal)
 
             // Insert spacing on the left of the decimal mark
             bool more = (midx < nkigits || decade) || !sigmode || decpos > 0;
-            if (sep-- == 0 && more && decimals > 1)
+            if (sep-- == 0 && more && (decpos > 1 || decimals > 1))
             {
                 if (decpos)
                 {
@@ -875,8 +875,10 @@ decimal_p decimal::from_fraction(fraction_p value)
     id type = value->type();
     if (type == ID_big_fraction || type == ID_neg_big_fraction)
         return from_big_fraction(big_fraction_p(value));
-    decimal_g num = decimal::make(value->numerator_value());
-    decimal_g den = decimal::make(value->denominator_value());
+    ularge nv = value->numerator_value();
+    ularge dv = value->denominator_value();
+    decimal_g num = decimal::make(nv);
+    decimal_g den = decimal::make(dv);
     if (type == ID_neg_fraction)
         num = -num;
     return num / den;
@@ -889,8 +891,10 @@ decimal_p decimal::from_big_fraction(big_fraction_p value)
 //   Build a decimal number from a big fraction
 // ------------------------------------------------------------------------
 {
-    decimal_g num = decimal::from_bignum(value->numerator());
-    decimal_g den = decimal::from_bignum(value->denominator());
+    bignum_g n = value->numerator();
+    bignum_g d = value->denominator();
+    decimal_g num = decimal::from_bignum(n);
+    decimal_g den = decimal::from_bignum(d);
     return num / den;
 }
 
@@ -1853,12 +1857,18 @@ decimal_p decimal::subtract(decimal_r x, decimal_r y)
     }
 
     // Check if a carry remains above top, e.g. 0.5 - 0.6 = -0.1
+    // The complement is to 1000 for the lowest non-zero kigit, and to 999
+    // for those above it. The zero kigits below it remain zero: the
+    // complement to 1000 of zero is not a valid kigit, which gave an error
+    // for 0.123456 - 0.124456 and zero for 0.500001 - 0.600001
     if (carry)
     {
         ko = rs;
         uint rev = 1000;
         while (ko --> 0)
         {
+            if (rev == 1000 && rb[ko] == 0)
+                continue;
             rb[ko] = rev - rb[ko];
             rev = 999;
         }
@@ -3396,9 +3406,9 @@ decimal_p decimal::erf(decimal_r x)
         return -decimal_g(erf(-x));
 
     precision_adjust prec;
-    if (!x->is_magnitude_less_than(300, 1))
+    if (!x->is_magnitude_less_than(200, 1))
     {
-        // Use asymptotic expansion
+        // From 2, erfc is computed directly and does not lose digits
         decimal_g one = make(1);
         decimal_g rest = erfc(x);
         return prec(one - rest);
@@ -3448,49 +3458,81 @@ decimal_p decimal::erfc(decimal_r x)
     if (!x)
         return nullptr;
 
-    // Use erf() for values below 2
+    // Use erf() for negative values and for values below 2
     precision_adjust prec;
-    if (x->is_negative() || x->is_magnitude_less_than(300, 1))
+    if (x->is_negative() || x->is_magnitude_less_than(200, 1))
     {
-        // Use asymptotic expansion
         decimal_g one = make(1);
         decimal_g rest = erf(x);
         return prec(one - rest);
     }
 
-    // 1 - 1 / (2x^2) + (1*3) / (2x^2)^2 - (1*3*5) / (2x^2)^3 + ...
+    // In both cases below, we compute erfc(x) * sqrt(pi) * exp(x^2)
     decimal_g one    = make(1);
     decimal_g sum    = one;
-    decimal_g square = x * x;
-    decimal_g power  = one;
-    decimal_g scale = make(1);
     decimal_g tmp;
-    square = square + square;           // 2x^2
+    uint      digits = Settings.Precision();
+    double    xd     = x->to_double();
+    double    xsq    = xd * xd;
 
-    for (uint i = 1; i < prec; i++)
+    // The terms of the asymptotic expansion decrease until the term of rank
+    // x^2, which is about exp(-x^2), then increase. The expansion can only be
+    // used when that smallest term is below the precision we work with.
+    if (xsq < 2.5 * digits + 10.0)
     {
-        // First term is x^3 / (3 * 1!), second is x^5 / (5 * 2!)
-        power = power * square;         // (2x^3)^1
-        tmp = make(2*i-1);              // 1, 3, 5, ...
-        scale = scale * tmp;            // 1 * 1 * 3 * 5 ...
-        tmp = scale / power;            // (1*3*5) / (2x^2)^3
+        // Continued fraction, evaluated from its last term:
+        //   1 / (x + (1/2) / (x + (2/2) / (x + (3/2) / (x + ...))))
+        // The number of terms was checked against a reference computation
+        // from 27 to 123 digits, for x from 2 to 14.
+        double    ratio = digits / xd;
+        uint      terms = uint(0.9 * ratio * ratio) + digits / 2 + 15;
+        decimal_g half  = make(5, -1);
+        sum = make(0);
+        for (uint k = terms; k > 0; k--)
+        {
+            tmp = make(k);
+            tmp = tmp * half;           // k/2
+            sum = x + sum;
+            sum = tmp / sum;            // (k/2) / (x + ...)
+            if (!sum)
+                return nullptr;
+        }
+        sum = x + sum;
+        sum = one / sum;
+    }
+    else
+    {
+        // 1 - 1 / (2x^2) + (1*3) / (2x^2)^2 - (1*3*5) / (2x^2)^3 + ...
+        decimal_g square = x * x;
+        decimal_g power  = one;
+        decimal_g scale  = make(1);
+        uint      last   = xsq < 1e6 ? uint(xsq) : 1000000;
+        square = square + square;       // 2x^2
 
-        if (!sum || !tmp)
-            return nullptr;
+        for (uint i = 1; i <= last; i++)
+        {
+            power = power * square;     // (2x^2)^i
+            tmp = make(2*i-1);          // 1, 3, 5, ...
+            scale = scale * tmp;        // 1 * 3 * 5 ...
+            tmp = scale / power;        // (1*3*5) / (2x^2)^3
 
-        // If what we add no longer has an impact, we can exit
-        if (tmp->exponent() + large(prec) < sum->exponent())
-            break;
+            if (!sum || !tmp)
+                return nullptr;
 
-        if (i & 1)
-            sum = sum - tmp;
-        else
-            sum = sum + tmp;
+            // If what we add no longer has an impact, we can exit
+            if (tmp->exponent() + large(digits) < sum->exponent())
+                break;
+
+            if (i & 1)
+                sum = sum - tmp;
+            else
+                sum = sum + tmp;
+        }
+        sum = sum / x;
     }
 
-    // Divide result by sqrt(pi) * x * exp(x^2)
+    // Divide result by sqrt(pi) * exp(x^2)
     sum = sum * constants().one_over_sqrt_pi();
-    sum = sum / x;
     tmp = exp(-(x * x));
     sum = sum * tmp;
     return prec(sum);
@@ -3586,6 +3628,31 @@ decimal_p decimal::lgamma_internal(decimal_r x)
             ip = ip - fp;
             ip = fact(ip);
             return ln(ip);
+        }
+    }
+
+    // Half-integers have a closed form, Γ(n+½) = √π · ½ · ³/₂ · … · (n-½):
+    // n exact products and one logarithm, instead of the series below.
+    // These are the arguments of the χ², Student and Fisher distributions
+    // with an odd number of degrees of freedom.
+    if (!x->is_negative() && ip->exponent() < 4)
+    {
+        decimal_g half = make(5, -1);
+        decimal_g rest = fp - half;
+        uint      n    = ip->as_unsigned();
+        if (rest && rest->is_zero() && n <= 100)
+        {
+            decimal_g one  = make(1);
+            decimal_g prod = one;
+            decimal_g term = half;
+            for (uint k = 0; k < n; k++)
+            {
+                prod = prod * term;
+                term = term + one;
+            }
+            decimal_g lpi = constants().lnpi();
+            prod = ln(prod);
+            return prod + lpi * half;
         }
     }
 
@@ -3871,7 +3938,7 @@ decimal::ccache &decimal::constants()
         new(cst) ccache;
     }
     size_t precision = Settings.Precision();
-    if (cst->precision != precision)
+    if (cst->precision != precision || !cst->pi || !cst->e)
     {
         record(decimal, "Switched constants precision from %u to %u",
                cst->precision, precision);
