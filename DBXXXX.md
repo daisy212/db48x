@@ -14,17 +14,58 @@ change in the core works everywhere. The 50-key keyboard layout is the one of
 the Casio Graph 75, 85 and 90 (`KBD_CASIO_50`).
 
 
-## Building the simulators
+## Building in WSL Ubuntu
 
-The prerequisites are those of [BUILD.md](BUILD.md): `g++` or `clang`, Qt6
-(base, declarative, multimedia), FreeType and `make`. The ARM toolchain is not
-needed for the simulators.
+The simulators and the fx-CG50 add-in are built in one WSL Ubuntu 24.04
+(Windows 11, WSLg shows the windows and plays the sound), from one clone of
+this branch. The STM32 boards are built on Windows with SEGGER Embedded
+Studio (`db48x_ses` tree, see [dbxxxx/README.md](dbxxxx/README.md)).
+
+### WSL Ubuntu 24.04
+
+In PowerShell:
 
 ```
-git clone -b dbx https://github.com/daisy212/db48x.git
-cd db48x
-git submodule update --init recorder
-make sims50
+wsl --install Ubuntu-24.04                  # first Ubuntu 24.04 instance
+wsl --install Ubuntu-24.04 --name db48x     # or a new, separate instance
+```
+
+Choose a user name and a password when asked, then open it with
+`wsl -d Ubuntu-24.04` (or `wsl -d db48x`) and update it:
+
+```
+sudo apt update && sudo apt upgrade
+```
+
+### Repository
+
+Work in the Linux file system (`~`): builds are much slower in `/mnt/d`.
+
+```
+cd ~
+git clone -b dbx https://github.com/daisy212/db48x.git db48x_ref
+cd db48x_ref
+git submodule update --init --recursive recorder
+```
+
+With a Windows copy of the repository for SEGGER Embedded Studio
+(`D:\db48x_ref`), clone that copy instead (`git clone /mnt/d/db48x_ref`)
+and exchange commits with `git pull` / `git push`.
+
+### Simulators
+
+Tools (Qt 6, FreeType):
+
+```
+sudo apt install make g++ git rsync pkg-config libfreetype-dev \
+                 qt6-base-dev qt6-multimedia-dev
+```
+
+Build, in `~/db48x_ref`:
+
+```
+make sim50casio
+./db50c-casio
 ```
 
 | Target | Executable | Screen |
@@ -35,7 +76,64 @@ make sims50
 | `make sim50vga` | `db50c-vga` | 640 × 480, colour |
 
 `make sims50` builds all four. Each one has its own build directory, so they
-can live side by side.
+can live side by side. The build also generates the help of the 50-key
+keyboard, `help/db50x.md`, and its index `help/db50x.idx`.
+
+### fx-CG50 tools (fxSDK, gint)
+
+The fxSDK, the SuperH compiler and gint are installed with GiteaPC, from
+the [Planète Casio forge](https://git.planet-casio.com/Lephenixnoir/GiteaPC).
+GCC is compiled from its sources: count about 30 minutes.
+
+```
+sudo apt install curl git python3 build-essential cmake pkg-config patch \
+                 wget python3-pil libusb-1.0-0-dev libsdl2-dev \
+                 libudisks2-dev libglib2.0-dev libpng-dev \
+                 libgmp-dev libmpfr-dev libmpc-dev libfreetype-dev
+curl "https://git.planet-casio.com/Lephenixnoir/GiteaPC/raw/branch/master/install.sh" \
+     -o /tmp/giteapc-install.sh
+bash /tmp/giteapc-install.sh
+```
+
+Accept the change of `PATH`, close the terminal and open a new one, then:
+
+```
+giteapc install Lephenixnoir/fxsdk Lephenixnoir/sh-elf-binutils Lephenixnoir/sh-elf-gcc
+giteapc install Lephenixnoir/OpenLibm Vhex-Kernel-Core/fxlibc
+giteapc install Lephenixnoir/sh-elf-gcc
+giteapc install Lephenixnoir/gint
+```
+
+`sh-elf-gcc` is installed twice: the first time without the C++ library,
+which needs the C library (fxlibc) of the second line.
+
+### fx-CG50 add-in
+
+```
+cd ~/db48x_ref/dbxxxx/cg50
+fxsdk build-cg                  # -> DB50X.g3a
+```
+
+The ROM fonts are generated in `build-cg/fonts` (`dbxxxx/fonts.mk`).
+`DB50X.g3a` and the files of the calculator are listed in
+[Installing](#installing). With VS Code on Windows, open
+`dbxxxx/cg50/cg50.code-workspace` and build with Ctrl+Shift+B (see
+[dbxxxx/cg50/README.md](dbxxxx/cg50/README.md)).
+
+### Updating from DB48X
+
+The DB48X changes come from [c3d/db48x](https://github.com/c3d/db48x):
+
+```
+git remote add upstream https://github.com/c3d/db48x.git      # once
+git fetch upstream
+git merge upstream/dev
+```
+
+Then rebuild the simulators and the add-in. Partie 2
+(`dbxxxx/part2/`) is a modified copy of some DB48X files: port their
+changes by hand, as shown by
+`git diff <old> <new> -- src/dmcp/main.cc src/dmcp/sysmenu.cc src/file.cc sim/dmcp.cpp`.
 
 
 ## Keyboard
@@ -223,8 +321,8 @@ them into the `fonts/` folder of the simulator's data directory
 How it works (`src/dmcp/dbx_fonts.cc`):
 
 * The fonts needed by the current settings are loaded into a RAM arena of
-  `DBX_FONT_RAM_KB` KB: 128 on the fx-CG50, 256 on the Lcd_u5g7 board,
-  4096 in the simulators.
+  `DBX_FONT_RAM_KB` KB: 256 on the fx-CG50 (128 without its extra RAM)
+  and on the Lcd_u5g7 board, 4096 in the simulators.
 * Height 20 is always loaded, because it is used by the help and the menus.
   Smaller steps of the stack font are loaded if they fit, since expressions
   shrink their font.
@@ -319,7 +417,7 @@ Sizes range from 11 KB (Fog15) to 82 KB (Fog54).
 
 DB48X runs as an add-in, [`casio/DB50X.g3a`](casio/DB50X.g3a), built with
 fxSDK / gint. It is a DBxxxx board like the others: the board code and the
-board interface are kept with the STM32 boards (`cg50/`), and the core comes
+board interface are kept with the STM32 boards (`dbxxxx/cg50/`), and the core comes
 from this branch.
 
 ### Installing
@@ -363,8 +461,8 @@ Replace `DB50X.g3a`, then delete the files of older versions:
   1 to 5 (`BLlevel` now uses the Casio levels); otherwise loading the state
   stops at that line.
 
-* **CPU:** SH4A at the clock set by the Casio OS (not overclocked).
-  The RPL memory is about 200 KB.
+* **CPU:** SH4A, `FCPU` 1 (the clock of the Casio OS) to 5 (Ptune
+  levels) in the DBxxxx menu. The RPL memory is 400 KB.
 * **Display:** 396 × 224 RGB565, sent by DMA. Only the rows that changed are
   sent, at most 50 times per second.
 * **Battery:** the voltage is read from the OS. The `NiMH` setting (DBxxxx
