@@ -1,0 +1,25 @@
+«
+  @ ------------------------------------------------------------
+  @  CauchQ
+  @  Quantile: the X below which the probability is p.
+  @  The quantile has a closed form, x0+sc*tan(pi*(p-1/2)). Near the
+  @  two ends it is computed as -sc/tan(pi*p) and sc/tan(pi*(1-p)), to
+  @  keep its digits. The angle is given in degrees, so that the result
+  @  does not depend on the angle mode. p <= 0 gives minus the infinity
+  @  constant, and p >= 1 gives the infinity constant.
+  @  Author & design           : Jean Wilson
+  @  Co-authors & programming  : Claude & Claude Code (Anthropic)
+  @  Arguments may be given loose or bundled in a list of 3; that list is
+  @  what LastArguments reports, and its length is checked before use.
+  @ ------------------------------------------------------------
+  IF DUP TypeName "list" == THEN IF DUP Size 3 ≠ THEN "CauchQ: needs 3 arguments" DoError END Explode Drop END
+  → x0v scv pv « x0v 0 + scv 0 + pv 0 + → x0 sc p «
+    CASE
+      p 0 ≤ THEN 'Ⓒ∞' →Num NEG END
+      p 1 ≥ THEN 'Ⓒ∞' →Num END
+      p 0.25 < THEN p 180 * 1_° * TAN INV NEG sc * x0 + →Num END
+      p 0.75 > THEN 1 p - 180 * 1_° * TAN INV sc * x0 + →Num END
+      p 0.5 - 180 * 1_° * TAN sc * x0 + →Num
+    END
+    x0v scv pv 3 →List Drop » »
+»

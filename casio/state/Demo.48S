@@ -1,0 +1,212 @@
+Directory {
+
+@@ ===========================================================================
+@@
+@@	Physics
+@@
+@@ ===========================================================================
+
+Physics directory {
+KineticEnergy ⓁKineticEnergy
+}
+
+
+@@ ===========================================================================
+@@
+@@	Mathematics
+@@
+@@ ===========================================================================
+
+Math directory {
+Collatz ⓁCollatzConjecture
+CollatzBenchmark ⓁCollatzBenchmark
+CountPrimes ⓁCountPrimes
+EquationSolving ⓁEquationSolving
+MultiSolver ⓁMultiSolver
+RombergPlot ⓁRombergPlot
+}
+
+
+
+@@ ===========================================================================
+@@
+@@	Graphics
+@@
+@@ ===========================================================================
+
+Graphics directory {
+Plotting ⓁCurvePlottingExamples
+WalkMan ⓁWalkMan
+Lines ⓁDrawingLines
+Texts ⓁDrawingText
+Shapes ⓁDrawingShapes
+Patterns ⓁDrawingPatterns
+RandomPlot ⓁRandomPlot
+RandomXYPlot ⓁRandomXYPlot
+XYPlots ⓁXYPlots
+}
+
+
+@@ ===========================================================================
+@@
+@@	Sound
+@@
+@@ ===========================================================================
+
+Sound directory {
+Beeps ⓁBeeps
+}
+
+
+
+@@ ===========================================================================
+@@
+@@	RPL Syntax and examples
+@@
+@@ ===========================================================================
+
+RPL directory {
+InteractiveMenu ⓁInteractiveMenu
+PathHeader ⓁPathHeader
+BatteryLevelHeader ⓁBatteryLevelHeader
+RuntimeStatsHeader ⓁRuntimeStatsHeader
+BatteryStatsHeader ⓁBatteryStatsHeader
+
+Anagram directory {
+PRANAG ⓁPRANAG
+PRDEPTH ⓁPRDEPTH
+ANAG ⓁANAG
+}
+
+IfTETest ⓁIfTETest
+IfThenElseEval ⓁIfThenElseEval
+CaseTest ⓁCaseTest
+Recurse ⓁRecursion
+Prompting ⓁPrompting
+Inputting ⓁInputting
+CustomMenu ⓁCustomMenu
+}
+
+
+
+@@ ===========================================================================
+@@
+@@	Performance tests
+@@
+@@ ===========================================================================
+
+Perf directory {
+SumTestWithLoop ⓁSumTestWithLoop
+SumTestWithFunction ⓁSumTestWithFunction
+NQueens ⓁNQueens
+UnitBenchmark ⓁUnitsBenchmark
+MatrixMultiplyBenchmark ⓁMatrixMultiplyBenchmark
+}
+
+
+@@ ===========================================================================
+@@
+@@	Probability demos
+@@
+@@ ===========================================================================
+
+Probability directory {
+DemoHisto ⓁDemoHisto
+DemoWalk ⓁDemoWalk
+DemoMarkov ⓁDemoMarkov
+}
+
+
+@@ ===========================================================================
+@@
+@@	Statistical tests demos
+@@
+@@ ===========================================================================
+
+StatTests directory {
+DemoTTest1 ⓁDemoTTest1
+DemoTPower ⓁDemoTPower
+}
+
+
+@@ ===========================================================================
+@@
+@@	Uncertainty demos
+@@
+@@ ===========================================================================
+
+Uncertainty directory {
+DemoΔConcord ⓁDemoΔConcord
+DemoσConcord ⓁDemoσConcord
+DemoExmnF2D ⓁDemoExmnF2D
+DemoPendulum ⓁDemoPendulum
+}
+
+
+@@ ===========================================================================
+@@
+@@	Astronomy demos
+@@
+@@ ===========================================================================
+
+Astronomy directory {
+LightTime ⓁLightTime
+Elongation ⓁElongation
+ApparentSize ⓁApparentSize
+SkyCoords ⓁSkyCoords
+}
+
+
+}
+'Demos' STO
+
+
+@@ ---------------------------------------------------------------------------
+@@
+@@	 Build a custom menu
+@@
+@@ ---------------------------------------------------------------------------
+
+«
+	{
+		Demos
+		{ "Release" « "Release notes" HELP DROP » }
+		{ "RunStats" RuntimeStatistics }
+		{ "VBat" BatteryVoltage }
+		{ "VPow" PowerVoltage }
+		{ "VStat"
+			«
+				"BAT.CSV" StoΣ
+				DateTime UVal
+				BatteryVoltage UVAL 1000. /
+				→V2 Σ+
+			»
+		}
+
+		{ "Hello" « "Hello" 3 DISP » }
+		{ "Authors" « "Authors" HELP DROP » }
+		RunStatsKeepAfterRead
+		MinimumBatteryVoltage
+		LowBattery
+		RclΣ
+
+		42_in
+		ⓁKineticEnergy
+		DebugOnError
+	}
+	Time + Date +  { Purge } +
+»
+'CustomMenu' STO
+
+
+@@ ===========================================================================
+@@
+@@	 Add a text that shows which key to use
+@@
+@@ ===========================================================================
+
+"Demos state file loaded.
+Use the VAR key to access Demos.
+▼      Demos are in this directory"
+
+VariablesMenu

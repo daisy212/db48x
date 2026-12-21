@@ -1,0 +1,16 @@
+«
+  @ ------------------------------------------------------------
+  @  Chi2Q
+  @  Quantile: the X below which the probability is p.
+  @  The χ² law of df degrees is the gamma law of shape df/2 and scale 2:
+  @  GammaQ does the work.
+  @  Author & design          : Jean Wilson
+  @  Co-authors & programming  : Claude & Claude Code (Anthropic)
+  @  Arguments may be given loose or bundled in a list of 2; that list is
+  @  what LastArguments reports, and its length is checked before use.
+  @ ------------------------------------------------------------
+  IF DUP TypeName "list" == THEN IF DUP Size 2 ≠ THEN "Chi2Q: needs 2 arguments" DoError END Explode Drop END
+  → dfv pv « dfv 0 + pv 0 + → df p «
+    df 2. ÷ 2 p ⓁGammaQ
+    dfv pv 2 →List Drop » »
+»
