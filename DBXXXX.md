@@ -79,6 +79,15 @@ make sim50casio
 can live side by side. The build also generates the help of the 50-key
 keyboard, `help/db50x.md`, and its index `help/db50x.idx`.
 
+The font files `/fonts/FogNN.dbf` are made separately, for the simulators
+and the calculators:
+
+```
+make dbf                        # -> fonts/dbf/Fog15.dbf ... Fog50.dbf, Fog54.dbf
+mkdir -p ~/.local/share/DB48X/DB48X/fonts
+cp fonts/dbf/*.dbf ~/.local/share/DB48X/DB48X/fonts/
+```
+
 ### fx-CG50 tools (fxSDK, gint)
 
 The fxSDK, the SuperH compiler and gint are installed with GiteaPC, from
@@ -115,6 +124,8 @@ fxsdk build-cg                  # -> DB50X.g3a
 ```
 
 The ROM fonts are generated in `build-cg/fonts` (`dbxxxx/fonts.mk`).
+The font files `fonts/dbf/*.dbf` (`make dbf`, see above) go to the `fonts`
+folder of the calculator.
 `DB50X.g3a` and the files of the calculator are listed in
 [Installing](#installing). With VS Code on Windows, open
 `dbxxxx/cg50/cg50.code-workspace` and build with Ctrl+Shift+B (see
