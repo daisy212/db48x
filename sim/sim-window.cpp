@@ -152,7 +152,13 @@ MainWindow::MainWindow(QWidget *parent, bool console)
 #endif // ANDROID
         )
     {
+#if DBX_FILES
+        // DBxxxx simulators: start from the demo state, as the calculators
+        // do with state/state.cfg containing /state/Demo.48S
+        QString defaultPath = QString("state/Demo.48S");
+#else // !DBX_FILES
         QString defaultPath = QString("state/") + PROGRAM_NAME + ".48S";
+#endif // DBX_FILES
         ui_save_setting("state", defaultPath.toUtf8().constData());
     }
 

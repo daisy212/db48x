@@ -77,16 +77,16 @@ make sim50casio
 
 `make sims50` builds all four. Each one has its own build directory, so they
 can live side by side. The build also generates the help of the 50-key
-keyboard, `help/db50x.md`, and its index `help/db50x.idx`.
+keyboard, `help/db50x.md` and its index `help/db50x.idx`, and the font files
+`fonts/dbf/Fog15.dbf` ... `Fog50.dbf`, `Fog54.dbf` (`make dbf` alone makes
+only these).
 
-The font files `/fonts/FogNN.dbf` are made separately, for the simulators
-and the calculators:
-
-```
-make dbf                        # -> fonts/dbf/Fog15.dbf ... Fog50.dbf, Fog54.dbf
-mkdir -p ~/.local/share/DB48X/DB48X/fonts
-cp fonts/dbf/*.dbf ~/.local/share/DB48X/DB48X/fonts/
-```
+At its first start, a simulator copies `config/`, `fonts/`, `help/`,
+`library/` and `state/` into its data folder, `~/.local/share/DB48X/DB48X/`,
+and starts from the demo state, `state/Demo.48S`, as the calculator does
+(see [Files for the calculator](#files-for-the-calculator)). The state is
+saved to that file when the simulator quits. `./db50c-casio -I` copies the
+files again (overwriting them).
 
 ### fx-CG50 tools (fxSDK, gint)
 
@@ -124,12 +124,32 @@ fxsdk build-cg                  # -> DB50X.g3a
 ```
 
 The ROM fonts are generated in `build-cg/fonts` (`dbxxxx/fonts.mk`).
-The font files `fonts/dbf/*.dbf` (`make dbf`, see above) go to the `fonts`
-folder of the calculator.
-`DB50X.g3a` and the files of the calculator are listed in
-[Installing](#installing). With VS Code on Windows, open
+With VS Code on Windows, open
 `dbxxxx/cg50/cg50.code-workspace` and build with Ctrl+Shift+B (see
 [dbxxxx/cg50/README.md](dbxxxx/cg50/README.md)).
+
+### Files for the calculator
+
+All the files of [Installing](#installing), gathered in a Windows folder
+(here `D:\DB50X`), from `~/db48x_ref` after `make sim50casio` (help index,
+font files) and `fxsdk build-cg` (add-in):
+
+```
+U=/mnt/d/DB50X
+mkdir -p $U/fonts $U/help $U/data
+cp dbxxxx/cg50/DB50X.g3a $U/
+cp -r config library state $U/
+cp fonts/dbf/*.dbf $U/fonts/
+cp help/db50x.md help/db50x.idx $U/help/
+cp -r help/img $U/help/
+printf '/state/Demo.48S' > $U/state/state.cfg
+```
+
+Copy the content of `D:\DB50X` to the root of the calculator drive. The add-in
+starts with the state named in `state/state.cfg`, here the demo state
+`/state/Demo.48S` (without this file: `/state/State1.48s`). The state is
+saved to that file at power off: save it under another name to keep the
+demo.
 
 ### Updating from DB48X
 

@@ -108,6 +108,8 @@ contains(DEFINES, DBX_FONTS=1) {
         ../fonts/Fog32Font.cc                   \
         ../fonts/IosevkaFixed20Font.cc          \
         ../fonts/IosevkaFixed23Font.cc
+    # /fonts/FogNN.dbf, copied with the other files at the first start
+    RESOURCES += fonts.qrc
 }
 
 # DBxxxx State and File menus (sim50* targets, DBX_FILES=1)

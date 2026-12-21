@@ -570,6 +570,8 @@ QRC_FILES=		sim/config.qrc		\
 			sim/library.qrc		\
 			sim/help-$(NAME).qrc	\
 			sim/help/img.qrc
+# DBxxxx simulators (DBX_FONTS): also the font files /fonts/FogNN.dbf
+QRC_FILES += $(if $(findstring DBX_FONTS=1,$(QT_DEFINES)),sim/fonts.qrc)
 
 # Build Qt simulator directly with qmake
 qt-$(TARGET): $(QMAKEFILE) $(QRC_FILES)
@@ -632,6 +634,19 @@ sim/config.qrc:   $(wildcard $(QRC_EXT_config:%=config/%))
 sim/state.qrc:    $(wildcard $(QRC_EXT_state:%=state/%))
 sim/library.qrc:  $(wildcard $(QRC_EXT_library:%=library/%))
 sim/help/img.qrc: $(wildcard $(QRC_EXT_help/img:%=help/img/%))
+
+# DBxxxx simulators (DBX_FONTS): the font files /fonts/FogNN.dbf (make dbf)
+sim/fonts.qrc: $(TTF2FONT) tools/dbf/mkdbf.py $(BASE_FONT)
+	$(PRINT_GENERATE) python3 tools/dbf/mkdbf.py $(TTF2FONT) $(BASE_FONT) $(DBF_DIR) > /dev/null && \
+	(echo '<RCC>';							\
+	 echo ' <qresource prefix="/fonts">';				\
+	 for I in $(DBF_DIR)/*.dbf; do					\
+		J=$$(basename $$I);					\
+		echo '  <file alias="'$$J'">../'$$I'</file>';		\
+	 done;								\
+	 echo ' </qresource>';						\
+	 echo '</RCC>')							\
+	> $@
 
 keyboard:				\
 	Keyboard-Layout.png 		\
