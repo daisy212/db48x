@@ -901,3 +901,6 @@ install: dm32-fw-fwinstall dm42-fw-fwinstall
 dist: dm32-fw-fwdist dm42-fw-fwdist
 clean: sim-clean
 endif
+
+# DBxxxx: files of the fx-CG50 calculator (make db50x-casio)
+-include dbxxxx/casio.mk
