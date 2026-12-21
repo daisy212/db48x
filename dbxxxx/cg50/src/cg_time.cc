@@ -95,16 +95,23 @@ void rtc_read(tm_t *tm, dt_t *dt)
 }
 
 
+static int64_t days_from_civil(int64_t y, unsigned m, unsigned d);
+
+
 void rtc_write(tm_t *tm, dt_t *dt)
 // ----------------------------------------------------------------------------
 //   DMCP date and time -> RTC
 // ----------------------------------------------------------------------------
+//   The day of week is computed from the date: the RTC kept the old one,
+//   and the header showed it after SetDate (gint: 0 = Sunday)
 {
     rtc_time_t r;
     rtc_get_time(&r);
+    int64_t days = days_from_civil(dt->year, dt->month, dt->day);
     r.year      = dt->year;
     r.month     = dt->month - 1;
     r.month_day = dt->day;
+    r.week_day  = uint8_t(((days % 7) + 7 + 4) % 7);   // 1970-01-01: Thursday
     r.hours     = tm->hour;
     r.minutes   = tm->min;
     r.seconds   = tm->sec;
