@@ -7000,14 +7000,14 @@ static const byte defaultSecondShiftedCommand[2*user_interface::NUM_KEYS] =
 #endif
  #if KBD_CASIO_50 == (1)
     OP2BYTES(K_B1,      0  ),                                // shift
-    OP2BYTES(K_B2,      0),                    // STO    , mem   , io
+    OP2BYTES(K_B2,      menu::ID_MainMenu),                  // STO    , modes , main
     OP2BYTES(K_B3,      command::ID_Path),                   // var      , up   , path
     OP2BYTES(K_B4,      0),                                  // shift2
     OP2BYTES(K_B5,      0),                                  //left      , last menu
     OP2BYTES(K_B6,      0),                                  // up       , hist    , (system)
 
     OP2BYTES(K_C1,      0),                                  // alpha      , usr
-    OP2BYTES(K_C2,      0),                  // quick menu , main    , math
+    OP2BYTES(K_C2,      menu::ID_FilesMenu),                 // quick menu , mem  , files
     OP2BYTES(K_C3,      0 ),                                // catalog,    lib
     OP2BYTES(K_C4,      menu::ID_SaveState),
     OP2BYTES(K_C5,      0),                                  // down       , edit    , (show)
@@ -7025,7 +7025,7 @@ static const byte defaultSecondShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_E3,      command::ID_MemoryMenu),                       // prg        , debug   , memory
     OP2BYTES(K_E4,      menu::ID_MatrixMenu),                          // stack, list, matrix
     OP2BYTES(K_E5,      function::ID_Undo),
-    OP2BYTES(K_E6,      menu::ID_NumbersMenu),
+    OP2BYTES(K_E6,      0),
 
     OP2BYTES(K_F1,		0),
     OP2BYTES(K_F2,		0),
@@ -7033,11 +7033,11 @@ static const byte defaultSecondShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_F4,		menu::ID_ClearThingsMenu),           // <--    , undo,  delmenu
     OP2BYTES(K_F5,		0),           // Text
 
-    OP2BYTES(K_G1,		menu::ID_TextMenu),
-    OP2BYTES(K_G2,		menu::ID_UnitsConversionsMenu),
-    OP2BYTES(K_G3,		menu::ID_TimeMenu),
-    OP2BYTES(K_G4,		menu::ID_NumbersMenu),
-    OP2BYTES(K_G5,		menu::ID_NumbersMenu),
+    OP2BYTES(K_G1,		0),
+    OP2BYTES(K_G2,		0),
+    OP2BYTES(K_G3,		0),
+    OP2BYTES(K_G4,		0),
+    OP2BYTES(K_G5,		0),
 
     OP2BYTES(K_H1,		0),                                   // DBxxxx : no menu
     OP2BYTES(K_H2,		0),

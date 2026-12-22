@@ -256,6 +256,9 @@ starts with SHIFT, row C with ALPHA, and so on down to row I (0, ., ×10ˣ,
   Fonts are chosen in UI: numbers 0 to 12 are the DB48X fonts, 15 to 50 (and
   54) give the font height in pixels, see [Font numbers](#font-numbers).
 
+* **[B2] Shift2: MainMenu**, **[C2] Shift2: FilesMenu.**
+* **[B4] Shift: Casio**, back to the Casio world (the main menu of the OS);
+  the state is saved first.
 * **[B3] VARS**, with two related functions: `UpDirectory` (Shift) and
   `DirectoryPath` (Shift2).
 * **[B5] LastMenu**, still available with Shift while editing (the key then
