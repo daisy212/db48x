@@ -6256,8 +6256,8 @@ bool user_interface::handle_alpha(int key)
         L'Ω',  '?', L'∫',   '[',  '/',
         L'€',  '#',  L'∞', '|' , '*',
         '_', '&',   '@', '$',  L'…',
-        ';',  L'·', '{',  '!',
-        L'→', L'←', L'↓', L'≤', L'≠', L'≥', '_'
+        ';',  L'·', '{',  '!', '_',
+        L'→', L'←', L'↓', L'≤', L'≠', L'≥'
     };
     // Special case: [CAT] / + in alpha mode shows the catalog
     //  KBD_CASIO_50 has a dedicated catalog key, for DM keybard KEY_CAT is defined with KEY_PLUS in dmcp.h

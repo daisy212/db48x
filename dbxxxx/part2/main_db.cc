@@ -337,17 +337,24 @@ bool load_saved_keymap(cstring name)
 // ----------------------------------------------------------------------------
 //   Load the default system state file
 // ----------------------------------------------------------------------------
+#if KBD_CASIO_50
+#define KEYMAP_CFG      "config/keymap50.cfg"   // 50-key keyboard: own choice file
+#define KEYMAP_DEFAULT  "/config/db50x.50k"
+#else
+#define KEYMAP_CFG      "config/keymap.cfg"
+#define KEYMAP_DEFAULT  "/config/db48x.48k"
+#endif
 {
     bool isdefault = false;
     
     if (name)
     {
-        file kcfg("/config/keymap.cfg", file::WRITING);
+        file kcfg(KEYMAP_CFG, file::WRITING);
         if (kcfg.valid())
             kcfg.write(name, strlen(name));
     }
 
-    file kcfg("config/keymap.cfg", file::READING);
+    file kcfg(KEYMAP_CFG, file::READING);
     if (kcfg.valid())
     {
         kcfg.read(keymap_name, sizeof(keymap_name)-1);
@@ -357,10 +364,10 @@ bool load_saved_keymap(cstring name)
     }
     else
     {
-        strncpy(keymap_name, "/config/db48x.48k", sizeof(keymap_name));
+        strncpy(keymap_name, KEYMAP_DEFAULT, sizeof(keymap_name));
         isdefault = true;
     }
-#if KBD_CASIO_50==0
+//#if KBD_CASIO_50==0
     // Load default keymap
     if (!ui.load_keymap(keymap_name))
     {
@@ -372,7 +379,7 @@ bool load_saved_keymap(cstring name)
         return false;
     }
  
- #endif
+// #endif
     return true;
 }
 
@@ -399,9 +406,9 @@ void program_init()
     // the main loop : a state saved at another CpuFreq must not change the boot clock (user 2026-12-07)
     Settings.CpuFreq(settings().CpuFreq());
     RTT_vprintf_cr_time( "CpuFreq ==> %u MHz (ids.tbl default)", (uint) Settings.CpuFreq());
-//     res = load_saved_keymap();
-//    RTT_vprintf_cr_time( "Load keymap ==> %s", res ? "ok":"err");
 
+    res = load_saved_keymap();
+    RTT_vprintf_cr_time("Load keymap %s ==> %s", keymap_name, res ? "ok" : "err");
 }
 
 extern "C" void DBx_Task_App()
