@@ -62,4 +62,5 @@ battery (`NiMH`), `FCPU` 1..5 (F1 = OS clock, restored exactly around the
 OS), `SwEXE` (EXE and AC/ON swapped, `key_DB_to_DM` table).
 
 Keyboard scanned at gint's 128 Hz.
-State saved before every power off (SHIFT+EXIT, SHIFT+AC/ON, auto off).
+State saved before the OS menu (Shift then Shift2) and every power off
+(Shift EXIT, auto off).

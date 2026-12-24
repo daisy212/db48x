@@ -303,6 +303,36 @@ Shift2 still open the second and third menu directly.
 When the menu shown is one of the cycle, the key opens the next one; from
 another menu, it goes on from where the cycle was left.
 
+### Keymap file
+
+At start, the fx-CG50 and the DBxxxx boards with the 50-key keyboard load
+the keymap `config/db50x.50k`. To use another file, write its name (for
+instance `config/mykeys.50k`) in `config/keymap50.cfg`. Without a keymap
+file, the keymap built into the program is used, with no error message.
+
+The format is the one of `db48x.48k` (DM42 keyboard):
+
+* `@` starts a comment, up to the end of the line (except within quotes);
+* each plane is a list `[ ... ]` of 44 entries, one per key, from B1 to I5
+  (row A, F1 to F6, is not in the file: these keys are the menu keys); in
+  `db50x.50k`, each line of a plane is one row of keys, B to I;
+* 9 planes: no shift, Shift, Shift2, then the same three in alpha upper
+  case and in alpha lower case;
+* an entry is a command (`NumbersMenu`, `Swap`), a text (`"7"`), or
+  `UINoShift` for a key without a function.
+
+In alpha mode, letters and characters come from tables built into the
+program, before the keymap: planes 3 to 8 of `db50x.50k` are given for
+reference only.
+
+To change a key, edit its entry in its plane. For instance, to get the
+`Numbers` menu with Shift2 on [E6], replace the last entry of row E (the
+fourth line) of plane 2 with `NumbersMenu`.
+
+In this repository, `db50x.50k` is in the top-level `config/` folder:
+`make db50x-casio` copies `config/` to `casio/config/` and deletes the
+files that exist only there.
+
 ## Fonts
 
 DB48X draws text with two font families:
@@ -460,7 +490,7 @@ folder):
 | On the calculator | Contents |
 |---|---|
 | `DB50X.g3a` | the add-in |
-| `config/` | constants, units, equations, characters, keymaps |
+| `config/` | constants, units, equations, characters, keymaps (`db50x.50k`: DB50X keyboard) |
 | `fonts/` | `Fog15.dbf` ... `Fog50.dbf`, `Fog54.dbf` |
 | `help/` | on-line help: `db50x.md`, its index `db50x.idx`, `img/` |
 | `library/` | library of programs and examples |
@@ -500,6 +530,8 @@ older versions:
 * in your saved states, change a line such as `250 BLlevel` to a value from
   1 to 5 (`BLlevel` now uses the Casio levels); otherwise loading the state
   stops at that line.
+
+### Hardware and OS
 
 * **CPU:** SH4A, `FCPU` 1 (the clock of the Casio OS) to 5 (Ptune
   levels) in the DBxxxx menu. The RPL memory is 400 KB.
