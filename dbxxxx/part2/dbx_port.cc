@@ -30,6 +30,18 @@ extern settings Settings;
 void refresh_dirty();                   // main_db.cc
 
 
+#if DBcg50
+int cg_kbd_shift_plane(void)
+// ----------------------------------------------------------------------------
+//   Shift plane of the user interface for cg_kbd.cc (SwEXE)
+// ----------------------------------------------------------------------------
+// 0 none, 1 Shift, 2 Shift2
+{
+    return ui.shift_plane();
+}
+#endif // DBcg50
+
+
 uint32_t power_check(uint8_t wait_mode, uint32_t max_wait)
 // ----------------------------------------------------------------------------
 //   Attente d'evenement pour la tache db48x, honore l'auto-off

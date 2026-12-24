@@ -76,6 +76,7 @@ const uint8_t dmcp_position[100] =
 // boards (dmcp_position_casio[]); in RAM: SwEXE swaps F5 (65) and I5 (95)
 enum { MAX_DMCP_POS = 100, POS_F5 = 65, POS_I5 = 95 };
 static uint8_t dmcp_position_casio[MAX_DMCP_POS];
+static bool    swap_exe_on;             // SwEXE state, set by cg_kbd_swap_exe()
 
 
 static void dmcp_position_init(bool swap_exe)
@@ -202,7 +203,8 @@ void cg_kbd_swap_exe(int on)
     if (on == last)
         return;
     last = on;
-    dmcp_position_init(on != 0);
+    swap_exe_on = on != 0;
+    dmcp_position_init(swap_exe_on);
 }
 
 
@@ -281,9 +283,15 @@ void dbx_kbd_clear(void)
 
 
 static int event_code(const st_key_data &ev)
-// DMCP code of an event: 0 for a release
+// DMCP code of an event: 0 for a release. SwEXE swaps only the unshifted
+// keys: with Shift or Shift2, F5 and I5 keep their own (printed) functions
 {
-    return ev.released ? 0 : int(key_DB_to_DM(ev.key));
+    if (ev.released)
+        return 0;
+    uint32_t pos = ev.key;
+    if (swap_exe_on && (pos == POS_F5 || pos == POS_I5) && cg_kbd_shift_plane())
+        pos = pos == POS_F5 ? POS_I5 : POS_F5;
+    return int(key_DB_to_DM(pos));
 }
 
 

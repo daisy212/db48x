@@ -42,6 +42,7 @@ void     cg_lcd_wait(void);             // DMA over, nothing pending
 void     cg_lcd_backlight_poll(void);   // backlight level for the last key time
 void     cg_speed_set(int speed);       // Ptune level (gint clock_set_speed)
 void     cg_kbd_swap_exe(int on);       // SwEXE: EXE and AC/ON swapped
+int      cg_kbd_shift_plane(void);      // dbx_port.cc: 0 none, 1 Shift, 2 Shift2
 void     cg_files_cache_setup(uint8_t *pool, uint32_t size);  // extra RAM pool
 uint32_t cg_xram_kb(void);              // Extra RAM used (KB), About
 
