@@ -5662,6 +5662,7 @@ spellings.
 * `OverflowValue`
 * `PackedBitmaps`
 * `Parametric`
+* `ParEval`
 * `PartFrac`
 * `PartsMenu`
 * `Path`
@@ -6517,6 +6518,9 @@ Library.
   the flight plan, and the check of the airspeed indicator.
 * [Aircraft Performance](#aircraft-performancelibrary): the drag polar
   from measurements, the speeds of best climb, and the takeoff roll.
+* [Aircraft Design](#aircraft-designlibrary): the area, aspect ratio and
+  mean aerodynamic chord of a wing made of several panels, the lift and
+  moments of a NACA airfoil, and the V-n diagram.
 
 ## Flight ManagementLibrary
 
@@ -6543,7 +6547,7 @@ negative. A negative weight removes a load, for instance the fuel burnt
 before landing. Weights and arms may carry units, or be plain numbers in
 consistent units.
 
-The loading of the FAA example: empty aircraft 2 100 lb at 78.3 in, front
+**1)** The loading of the FAA example: empty aircraft 2 100 lb at 78.3 in, front
 seats 340 lb at 85 in, rear seats 350 lb at 121 in, 75 gal of fuel, that is
 450 lb, at 75 in, and 80 lb of baggage at 150 in. The book finds 3 320 lb and
 a CG of 84.8 in (*Pilot's Handbook of Aeronautical Knowledge*, FAA-H-8083-25C,
@@ -6554,7 +6558,7 @@ chapter 10):
 @ Expecting CG:84.76807 22892 in
 ```
 
-With plain numbers, and the negative arm of an oil tank ahead of the datum.
+**2)** With plain numbers, and the negative arm of an oil tank ahead of the datum.
 The book prints a moment of 122 086 and a CG of 74.0, because its moment of
 the empty aircraft, 69 393, differs from 1 011.9 × 68.6 = 69 416.34 (same
 handbook):
@@ -6581,7 +6585,7 @@ The limits are where the envelope crosses the weight `W`, interpolated
 linearly between its points: the envelope must be convex, as center of
 gravity envelopes are. A weight above or below the envelope is an error.
 
-The envelope of the FAA example: from 77.0 to 85.7 in up to 2 475 lb, then a
+**1)** The envelope of the FAA example: from 77.0 to 85.7 in up to 2 475 lb, then a
 forward limit rising to 77.5 in at 2 525 lb and to 82.1 in at 2 950 lb, and
 an aft limit of 85.7 in at 2 525 lb and 84.7 in at 2 950 lb; the lower edge,
 1 500 lb, is chosen for the example. At 2 799 lb, the limits are 80.47 and
@@ -6593,7 +6597,7 @@ Aeronautical Knowledge*, chapter 10):
 @ Expecting Inside:1
 ```
 
-The same loading with its CG at 80 in is too far forward:
+**2)** The same loading with its CG at 80 in is too far forward:
 
 ```rpl
 { { 77.0 1500 } { 77.0 2475 } { 77.5 2525 } { 82.1 2950 } { 84.7 2950 } { 85.7 2525 } { 85.7 1500 } } 2799 80 ⓁWBEnv
@@ -6625,7 +6629,7 @@ final courses. From Albuquerque to New York the course goes from 67.9° to
 fuel for taxi and the reserve are in the Fuel Required equation of the
 Equation Library; `→HMS` shows a time in hours, minutes and seconds.
 
-From Los Angeles to New York through Albuquerque, at 250 kt and 12 gal/h,
+**1)** From Los Angeles to New York through Albuquerque, at 250 kt and 12 gal/h,
 with a wind from 270° at 30 kt on the first leg and from 300° at 50 kt on
 the second:
 
@@ -6635,7 +6639,7 @@ the second:
 @ Expecting Fuel:92.02427 83446 gal
 ```
 
-The same route with one wind, from 270° at 30 kt, for the whole flight:
+**2)** The same route with one wind, from 270° at 30 kt, for the whole flight:
 
 ```rpl
 { { "LAX" 33.9425 -118.4081 } { "ABQ" 35.0402 -106.6090 } { "JFK" 40.6398 -73.7789 } } 'Route' STO
@@ -6663,7 +6667,7 @@ The true airspeed and the wind speed come from the method of Ed Williams
 speed along each heading. Ground speeds too far from each other to come
 from one airspeed and one wind are an error.
 
-At 120 kt, with a wind from 040° at 20 kt, the ground speeds on 000°, 120°
+**1)** At 120 kt, with a wind from 040° at 20 kt, the ground speeds on 000°, 120°
 and 240° are 105.47, 118.18 and 138.96 kt:
 
 ```rpl
@@ -6671,7 +6675,7 @@ and 240° are 105.47, 118.18 and 138.96 kt:
 @ Expecting WS:19.99976 68283 knot
 ```
 
-The same flight on 030°, 150° and 270°:
+**2)** The same flight on 030°, 150° and 270°:
 
 ```rpl
 30_° 100.36395 128.22518 133.73623 ⓁTAS3GS
@@ -6701,7 +6705,7 @@ Flight test measurements give the coefficients through the Lift and Drag
 Polar equations of the Equation Library: the lift is the weight, the drag is
 the thrust in level flight.
 
-Three points taken exactly on the polar `CD = 0.03 + 0.055·CL²` of a
+**1)** Three points taken exactly on the polar `CD = 0.03 + 0.055·CL²` of a
 textbook example give it back (J. G. Leishman, *Introduction to Aerospace
 Flight Vehicles*, Embry-Riddle Aeronautical University, *Takeoff & Landing
 Performance*):
@@ -6711,7 +6715,7 @@ Performance*):
 @ Expecting CLmd:0.73854 89458 76
 ```
 
-Five points of a light airplane, read to three significant digits:
+**2)** Five points of a light airplane, read to three significant digits:
 
 ```rpl
 { { 0.3 0.0248 } { 0.5 0.0332 } { 0.7 0.0459 } { 0.9 0.0628 } { 1.1 0.0839 } } ⓁPolarFit
@@ -6742,7 +6746,7 @@ speed, tagged `VxStall`, as the handbook says that Vx is frequently just
 above the stall speed (*Pilot's Handbook of Aeronautical Knowledge*,
 FAA-H-8083-25C, chapter 11).
 
-An airplane of 2 550 lb, with a wing of 174 ft², a polar of `CD0` 0.0319 and
+**1)** An airplane of 2 550 lb, with a wing of 174 ft², a polar of `CD0` 0.0319 and
 `Kind` 0.0610515, 180 hp at 0.8 of efficiency, at sea level. The source finds
 1 257 ft/min at 58.8 kt (J. G. Leishman, *Climbing, Ceiling & Gliding*); the
 best angle is at the stall speed:
@@ -6752,7 +6756,7 @@ best angle is at the stall speed:
 @ Expecting FPAmax:13.66030 53597 °
 ```
 
-The same airplane with half the power, in air of 0.9 kg/m³: Vx is now
+**2)** The same airplane with half the power, in air of 0.9 kg/m³: Vx is now
 above the stall speed of 60.7 kt:
 
 ```rpl
@@ -6783,7 +6787,7 @@ the integrals of `GS/a` and `1/a` over the ground speed, by Simpson's rule.
 The Takeoff Ground Roll equation estimates the same distance with the forces
 averaged at 70 % of the liftoff speed.
 
-An airplane of 6 600 lb with 1 200 lbf of thrust, a wing of 160 ft², rolling
+**1)** An airplane of 6 600 lb with 1 200 lbf of thrust, a wing of 160 ft², rolling
 at a `CL` of 0.4 and a `CD` of 0.0388 on a dry runway, lifting off at
 176.7 ft/s. The exact solution for a constant thrust is 3 289.2 ft and
 36.1 s:
@@ -6793,7 +6797,7 @@ at a `CL` of 0.4 and a `CD` of 0.0388 on a dry runway, lifting off at
 @ Expecting sLO:3 289.14666 856 ft
 ```
 
-The same takeoff against a headwind of 10 kt. The rule of the square of the
+**2)** The same takeoff against a headwind of 10 kt. The rule of the square of the
 speed ratio gives 2 678 ft:
 
 ```rpl
@@ -6801,7 +6805,7 @@ speed ratio gives 2 678 ft:
 @ Expecting sLO:2 707.12691 754 ft
 ```
 
-With a propeller thrust falling from 1 300 lbf at rest to 1 000 lbf at
+**3)** With a propeller thrust falling from 1 300 lbf at rest to 1 000 lbf at
 liftoff, at sea level:
 
 ```rpl
@@ -6811,6 +6815,345 @@ liftoff, at sea level:
 
 See also: the Takeoff Ground Roll and Wind on Runway Distances equations of
 the Equation Library.
+
+## Aircraft DesignLibrary
+
+The design of the aircraft, where the equation solver is not enough: a wing
+made of a variable number of panels, an airfoil given by its digits, and a
+diagram drawn on the screen.
+
+* [WingPanels](#wingpanels): the area, aspect ratio and mean aerodynamic
+  chord of a wing made of several straight tapered panels;
+* [NACA4](#naca4): the zero lift angle, the lift and the moments of a NACA
+  4-digit airfoil;
+* [VnPlot](#vnplot): the maneuver and gust envelope of an airplane.
+
+## WingPanels
+
+The area, the aspect ratio and the mean aerodynamic chord of a wing made of
+several straight tapered panels, such as a wing with a constant chord inboard
+and a tapered outer part, or a wing with a crank in its leading edge.
+
+![Wing panels](img/WingPanels.bmp)
+
+Stack: a list of stations of the half wing, from the root to the tip, one
+`{ y c xLE }` list each ▶ `Sw` `AR` `MAC` `yMAC` `xMAC`, tagged: the spanwise
+position, the chord and the position of the leading edge, positive aft, 0 when
+omitted. Between two stations, the chord and the leading edge vary linearly.
+Lengths may carry units; the results are then in the unit of the span of the
+last station.
+
+`Sw` is the area of the whole wing, `AR` its aspect ratio, `MAC` the mean
+aerodynamic chord, `yMAC` the spanwise position of its centroid and `xMAC` the
+position of its leading edge, from exact integrals over each panel. With one
+panel, the results are those of the Trapezoidal Wing equation. A first station
+away from the center line leaves out the part of the wing inside the fuselage.
+
+A glider wing of 19 m, with a constant chord of 1.5 m out to 3 m from the
+center line, then tapered to 1.2 m at the tip. The source finds 26.55 m², an
+aspect ratio of 13.6 and a mean aerodynamic chord of 1.405 m (J. G.
+Leishman, *Introduction to Aerospace Flight Vehicles*, Embry-Riddle
+Aeronautical University, *Worked Examples: Airfoils & Wings*):
+
+```rpl
+{ { 0_m 1.5_m } { 3_m 1.5_m } { 9.5_m 1.2_m } } ⓁWingPanels
+DROP DROP
+@ Expecting MAC:1.40451 97740 1 m
+```
+
+The same wing without units: the aspect ratio.
+
+```rpl
+{ { 0 1.5 } { 3 1.5 } { 9.5 1.2 } } ⓁWingPanels
+DROP DROP DROP
+@ Expecting AR:13.59698 68173
+```
+
+One panel, a glider wing of 15 m with chords of 1 m and 0.5 m, its leading
+edge swept by 5°, so 0.656 m aft at the tip: the leading edge of the mean
+aerodynamic chord is 0.292 m aft, as with the Trapezoidal Wing equation.
+
+```rpl
+{ { 0_m 1_m 0_m } { 7.5_m 0.5_m 0.656168_m } } ⓁWingPanels
+@ Expecting xMAC:0.29163 02222 22 m
+```
+
+See also: the Trapezoidal Wing and Elliptical Wing equations of the Equation
+Library.
+
+## NACA4
+
+The zero lift angle, the lift and the moments of a NACA 4-digit airfoil, by
+thin airfoil theory.
+
+![NACA camber line](img/NACACamber.bmp)
+
+Stack: the digits of the airfoil as a number, and the angle of attack ▶ `α0`
+`Cl` `Cm4` `CmLE`, tagged: the zero lift angle, the lift coefficient, and the
+moment coefficients about the quarter chord and the leading edge. A NACA 0012 is
+entered as 12. The angle is a value with an angle unit, or a plain number of
+degrees.
+
+The first digit is the maximum camber, in % of the chord, and the second its
+position, in tenths of the chord. The last two digits, the thickness, play no
+part in this theory: a NACA 2412 gives the same results as a NACA 2415. The
+integrals over the camber line are computed in closed form.
+
+A NACA 2415 at 5°. The source finds a lift coefficient of 0.776, moments of
+−0.0531 and −0.247 (J. G. Leishman, *Introduction to Aerospace Flight Vehicles*,
+Embry-Riddle Aeronautical University, *Classic Airfoil Theory*):
+
+```rpl
+2415 5_° ⓁNACA4
+@ Expecting CmLE:-0.24714 60774 82
+```
+
+Its zero lift angle:
+
+```rpl
+2415 5_° ⓁNACA4
+DROP DROP DROP
+@ Expecting α0:-2.07724 04049 °
+```
+
+The moment about the quarter chord of a NACA 4412, with twice the camber at the
+same position, is twice as large:
+
+```rpl
+4412 5_° ⓁNACA4
+DROP
+@ Expecting Cm4:-0.10623 90269 2
+```
+
+A symmetrical NACA 0012 at 5 degrees: the lift coefficient is 2π times the angle
+in radians.
+
+```rpl
+12 5 ⓁNACA4
+DROP DROP
+@ Expecting Cl:0.54831 13556 16
+```
+
+See also: the Thin Airfoil equation of the Equation Library.
+
+## VnPlot
+
+The maneuver and gust envelope of an airplane, drawn on the screen: the V-n diagram
+of 14 CFR Part 23 before amendment 23-64 of 2017.
+
+![Maneuver envelope](img/ManeuverEnvelope.bmp)
+
+Stack: `Wt` `Sw` `CLmax` `CLmxn` `nlim` `kneg` `kVC` `kVD` `cgeo` `CLα` ▶ `Vst` `VA`
+`VC` `VD` `nGC` `nGD`, tagged: the mass, the wing area, the maximum and most
+negative lift coefficients, the limit load factor, the ratio of the negative one
+to it, the factors of the design speeds, the mean geometric chord and the lift
+slope of the wing, per radian. `Wt` is a mass, or a weight such as `2450_lbf`.
+Values with units are converted; plain numbers are in SI units. The results are the stall speed, the maneuvering speed, the design
+cruising and dive speeds, in knots, equivalent airspeed, and the load factors in an
+upward gust of 50 ft/s at `VC` and of 25 ft/s at `VD`.
+
+The diagram stays on the screen until the next key: thick lines for the maneuvers,
+thin lines for the gusts. An airframe must withstand the larger of the two. The
+factors are those of the Maneuver Envelope equation of the Equation Library, whose
+sheet gives their values for each category.
+
+A light airplane of 2 450 lb in the normal category, with a wing of 174 ft². It
+gives 50.98, 99.39, 123.83 and 173.36 kt, and gust load factors of 3.651 and 2.856,
+computed from the rules, as with the Maneuver Envelope and Gust Load Factor
+equations:
+
+```rpl
+2450_lb 174_ft^2 1.6 -1.2 3.8 0.4 33 1.4 4.83333_ft 4.48 ⓁVnPlot
+```
+
+The same airplane in the aerobatic category:
+
+```rpl
+2450_lb 174_ft^2 1.6 -1.2 6 0.5 36 1.55 4.83333_ft 4.48 ⓁVnPlot
+```
+
+See also: the Maneuver Envelope and Gust Load Factor equations of the Equation
+Library.
+# Climatology functions
+
+## ClimatologyLibrary
+
+The Climatology section of the library holds a record of the climate and the
+tools that read it: the abundance of carbon dioxide measured at the Mauna Loa
+Observatory since 1959, year by year. The equations are in the Climatology
+section of the Equation Library.
+
+* [MaunaLoaCO2](#maunaloaco2): the annual means of the CO₂ of Mauna Loa, from
+  1959 to 2025;
+* [ReadAnnual](#readannual): reads a file of annual means of the NOAA;
+* [YearValue](#yearvalue): the value of one year;
+* [YearGrowth](#yeargrowth): the mean growth per year between two years;
+* [YearSpan](#yearspan): the part of a series between two years;
+* [ExcessFit](#excessfit): the exponential growth of the excess over a base
+  value.
+
+**The series.** A series is an array with one row per year: the year, the
+annual mean and its standard uncertainty. The four tools take it either as
+such an array, like the one that MaunaLoaCO2 returns, or as the name of a CSV
+file of the NOAA in the directory named data of the calculator, such as
+"co2_annmean_mlo.csv", prepared as ReadAnnual says. They work as well for the
+annual means of methane, of nitrous oxide or of sulfur hexafluoride, which the
+NOAA publishes in the same form.
+
+**Uncertainties.** The values come out with their standard uncertainty, and
+the results combine them: a growth between two years has the uncertainty of a
+difference.
+
+## MaunaLoaCO2
+
+The annual mean abundance of carbon dioxide at the Mauna Loa Observatory, in
+Hawaii, from 1959 to 2025. Charles David Keeling began these measurements in
+March 1958; they are the longest direct record of the CO₂ of the atmosphere.
+
+Stack: ▶ the array of the rows [ year ppm σ ]: the year, the mean mole
+fraction of CO₂ in dry air, in ppm, and its standard uncertainty, 0.12 ppm.
+
+The values are those of the file of annual means of the NOAA Global Monitoring
+Laboratory created on 2026-11-19. The NOAA revises the last year, and
+sometimes earlier ones, by small amounts: ReadAnnual reads a newer file.
+
+The size of the record, 67 years and three columns:
+
+```rpl
+ⓁMaunaLoaCO2 Size
+@ Expecting { 67 3 }
+```
+
+Source: Dr. Xin Lan, NOAA/GML (gml.noaa.gov/ccgg/trends/) and Dr. Ralph
+Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu/). The
+values before May 1974 are those of C. D. Keeling, of the Scripps Institution
+of Oceanography.
+
+## YearValue
+
+The value of one year of a series, with its standard uncertainty.
+
+Stack: the series and the year ▶ the value of that year, as value±σu.
+
+The abundance of CO₂ in 1988, the year when the Intergovernmental Panel on
+Climate Change was founded:
+
+```rpl
+ⓁMaunaLoaCO2 1988 ⓁYearValue
+@ Expecting 351.69±σ0.12
+```
+
+The first and the last year of the record, gathered in a list:
+
+```rpl
+ⓁMaunaLoaCO2 1959 ⓁYearValue
+ⓁMaunaLoaCO2 2025 ⓁYearValue
+2 →List
+@ Expecting { 315.98±σ0.12 427.35±σ0.12 }
+```
+
+## YearGrowth
+
+The mean growth per year of a series between two years, with its standard
+uncertainty: the difference of the two values, divided by the number of years.
+
+Stack: the series, the first year and the last year ▶ the growth per year, as
+growth±σu.
+
+The growth of the CO₂ in the first ten years of the record, in ppm per year:
+
+```rpl
+ⓁMaunaLoaCO2 1959 1969 ⓁYearGrowth
+@ Expecting 0.864±σ1.69705 62748 5⁳⁻²
+```
+
+In the last ten years, three times faster:
+
+```rpl
+ⓁMaunaLoaCO2 2015 2025 ⓁYearGrowth
+@ Expecting 2.634±σ1.69705 62748 5⁳⁻²
+```
+
+## YearSpan
+
+The part of a series between two years, to study one period.
+
+Stack: the series, the first year and the last year ▶ the array of the rows
+of these years, both included.
+
+The record of this century has 25 rows:
+
+```rpl
+ⓁMaunaLoaCO2 2001 2025 ⓁYearSpan Size
+@ Expecting { 25 3 }
+```
+
+## ExcessFit
+
+The exponential growth of the excess of a series over a base value. For
+carbon dioxide, the excess over the 278.3 ppm of 1750 is what human activities
+have added to the atmosphere, and it has grown nearly as an exponential.
+
+Stack: the series and the base value ▶ the growth rate of the excess, in
+percent per year, and its doubling time, in years, both with their standard
+uncertainty, tagged Rate and Doubling.
+
+A straight line is fitted by least squares to the logarithm of the excess
+against the year. The slope is the growth rate. Its standard uncertainty comes
+from the scatter of the points about the line; it measures how well an
+exponential describes the record, not what the future will be.
+
+The whole record, the two results gathered in a list to show both: the excess
+of CO₂ grows by 2.1 % per year, and doubles every 33 years.
+
+```rpl
+ⓁMaunaLoaCO2 278.3 ⓁExcessFit 2 →List
+@ Expecting { Rate:2.11102 74598 1±σ1.25869 68826⁳⁻² Doubling:32.83458 85477±σ0.19577 57302 23 yr }
+```
+
+Since 2000, the growth is a little slower:
+
+```rpl
+ⓁMaunaLoaCO2 2000 2025 ⓁYearSpan 278.3 ⓁExcessFit 2 →List
+@ Expecting { Rate:1.94224 99608 4±σ9.67810 59168 6⁳⁻³ Doubling:35.68784 62884±σ0.17783 02295 21 yr }
+```
+
+With a base of 0, the abundance itself is fitted: it grows by less than half
+a percent per year, and an exponential fits it less well.
+
+```rpl
+ⓁMaunaLoaCO2 0 ⓁExcessFit 2 →List
+@ Expecting { Rate:0.45992 13731 2±σ5.81383 56552 3⁳⁻³ Doubling:150.70993 0234±σ1.90511 42590 9 yr }
+```
+
+## ReadAnnual
+
+Reads a file of annual means of the NOAA Global Monitoring Laboratory, to
+work on values newer than those of MaunaLoaCO2, or on another gas.
+
+Stack: the name of the CSV file ▶ the array of the rows [ year mean σ ].
+
+The files are on the page gml.noaa.gov/ccgg/trends/data.html:
+co2_annmean_mlo.csv for Mauna Loa, co2_annmean_gl.csv for the mean of the
+globe, and likewise ch4_annmean_gl.csv for methane. Each begins with lines of
+comments, with a # in front, that the calculator cannot read: delete them
+first with a text editor, down to the line of titles year,mean,unc, which may
+stay. Then put the file in the directory named data of the calculator. On a
+phone, this directory is under Android/data, in the files of the application,
+and is reached from a computer through the USB cable.
+
+With the file of Mauna Loa in the data directory, the last year that it
+holds is read by:
+
+```
+"co2_annmean_mlo.csv" ⓁReadAnnual Dup Size 1 Get Get
+```
+
+The other tools take the name of the file directly:
+
+```
+"co2_annmean_mlo.csv" 2015 2025 ⓁYearGrowth
+```
 mple # Constants library
 
 The DB50X calculator features a library of constants covering mathematics,
@@ -6848,6 +7191,12 @@ The constant value can be a single value, as above, or an array containing:
 * standard uncertainty;
 * relative uncertainty;
 * optionally a label (defaults to the value).
+
+The standard uncertainty follows the GUM (JCGM 100:2008). Where the source gives
+a standard deviation or a standard error, it is used as given. Where it gives an
+accuracy as ± bounds, the bounds are taken as those of a rectangular
+distribution, whose standard uncertainty is the half-width divided by √3
+(GUM 4.3.7). The description of each constant says which applies.
 
 ```
 "Sample"
@@ -7851,7 +8200,9 @@ measured value of the Rydberg constant `R∞`. [CODATA](#codata)
 
 Mercury gravitational parameter
 
-It is measured by radio tracking of spacecraft (Mariner 10, MESSENGER). [Reference 4](#reference-4)
+It is measured by radio tracking of spacecraft (Mariner 10, MESSENGER). DE440 publishes no uncertainty: the standard uncertainty, 0.0012 km³/s², is the
+one of the MESS160A gravity field in the Planetary Data System.
+[Reference 4](#reference-4) [Reference 39](#reference-39)
 
 ### M☿ constant
 
@@ -7871,15 +8222,15 @@ It is measured by radar altimetry and spacecraft imaging. [Reference 22](#refere
 
 Mercury polar radius
 
-Mercury's polar radius is also measured, since Mercury being essentially
-spherical; equatorial and polar radii are equal within measurement precision. [Reference 22](#reference-22)
+Mercury's polar radius is measured by MESSENGER laser altimetry and radio occultations
+(best-fit ellipsoid of Perry et al. 2015). It is about 2.3 km smaller than the equatorial radius. [Reference 22](#reference-22)
 
 ### f☿ constant
 
 Mercury oblateness
 
 Mercury's oblateness is calculated from its equatorial and polar radii measurement.
-Due to Mercury's near-spherical shape, this value is effectively zero. [Reference 22](#reference-22)
+Mercury is nearly spherical: its oblateness is about 0.001. [Reference 22](#reference-22)
 
 ### ρv☿ constant
 
@@ -7932,7 +8283,11 @@ Mercury semi-major axis
 
 Mercury's orbital semi-major axis is a measured quantity. It is half the length
 of the longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
+distance from one of the radii to the orbit.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### e☿ constant
 
@@ -7940,14 +8295,22 @@ Mercury orbital eccentricity
 
 Mercury's orbital eccentricity is a measured quantity, it is the largest of
 all major planets. When different from 0, it is a measure of how much a
-planet's elliptical path deviates from a perfect circle. [Reference 23](#reference-23)
+planet's elliptical path deviates from a perfect circle.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### i☿ constant
 
 Mercury orbital inclination
 
 Mercury's orbital inclination with respect to the ecliptic plane is a measured
-angle. [Reference 23](#reference-23)
+angle.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Ω☿ constant
 
@@ -7955,7 +8318,11 @@ Mercury longitude of ascending node
 
 Mercury's longitude of the ascending node is a measured angle quantifying the
 horizontal orientation of the orbit. It represents where Mercury crosses
-northward through Earth's orbital plane. [Reference 23](#reference-23)
+northward through Earth's orbital plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### ω☿ constant
 
@@ -7963,7 +8330,11 @@ Mercury argument of perihelion
 
 It is the measured angle between the ascending node (where the orbit crosses
 the reference plane northward) and the perihelion (the closest point to the
-Sun), measured in the direction of motion. [Reference 23](#reference-23)
+Sun), measured in the direction of motion.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Porb☿ constant
 
@@ -7995,7 +8366,9 @@ perihelion roughly four times per year. [Reference 27](#reference-27)
 Venus gravitational parameter
 
 Venus's gravitational parameter, measured by radio tracking of spacecraft
-(Magellan, Venus Express). [Reference 4](#reference-4)
+(Magellan, Venus Express). DE440 publishes no uncertainty: the standard uncertainty, 0.0064 km³/s², is the
+one of the MGN180U gravity field in the Planetary Data System.
+[Reference 4](#reference-4) [Reference 39](#reference-39)
 
 ### M♀ constant
 
@@ -8078,20 +8451,31 @@ Venus semi-major axis
 
 Measured. Venus's orbital semi-major axis is half the length of the longest
 diameter of the elliptical orbit, which is also the average distance from one
-of the radii to the orbit. [Reference 23](#reference-23)
+of the radii to the orbit.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### e♀ constant
 
 Venus orbital eccentricity
 
-Measured. Venus's orbital eccentricity, nearly circular (therefore, near 0). [Reference 23](#reference-23)
+Measured. Venus's orbital eccentricity, nearly circular (therefore, near 0).
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### i♀ constant
 
 Venus orbital inclination
 
 Venus's orbital inclination with respect to the ecliptic plane is a measured angle.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
 [Reference 23](#reference-23)
+
 
 ### Ω♀ constant
 
@@ -8099,7 +8483,11 @@ Venus longitude of ascending node
 
 Venus's longitude of the ascending node is a measured angle quantifying the
 horizontal orientation of the orbit. It represents where Venus crosses northward
-through Earth's orbital plane. [Reference 23](#reference-23)
+through Earth's orbital plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### ω♀ constant
 
@@ -8107,7 +8495,11 @@ Venus argument of perihelion
 
 It is the measured angle between the ascending node (where the orbit crosses
 the reference plane northward) and the perihelion (the closest point to the Sun),
-measured in the direction of motion. [Reference 23](#reference-23)
+measured in the direction of motion.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Porb♀ constant
 
@@ -8138,7 +8530,19 @@ computation is carried out in Julian Day Number and converted to a date with
 Earth gravitational parameter
 
 Exact nominal value (IAU 2015). Earth's gravitational parameter. An exact nominal
-value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
+value defined by the IAU (2015). [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
+
+### GMs♁ constant
+
+Earth-Moon system gravitational parameter
+
+Measured. Gravitational parameter of the Earth and the Moon together, the sum of
+the values of the JPL planetary ephemeris DE440 (398600.435507 and
+4902.800118 km³/s²). Use it far from the Earth, beyond the orbit of the Moon:
+sphere of influence, Lagrange points of the Sun-Earth system, heliocentric
+orbits. Near the Earth, use `GM♁`. The standard uncertainty is the one of the
+Earth's GM in the IERS Conventions, 0.0008 km³/s².
+[Reference 4](#reference-4) [Reference 44](#reference-44)
 
 ### M♁ constant
 
@@ -8146,21 +8550,21 @@ Earth mass
 
 Earth's mass, derived from the gravitational parameter `GM♁` and the measured
 gravitational constant `G` as `GM♁/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Particle Data Group 2023](#particle-data-group-2023) [Reference 5](#reference-5)
+`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [IAU 2015 Resolution B3](#iau-2015-resolution-b3) [Reference 5](#reference-5)
 
 ### Req♁ constant
 
 Earth equatorial radius
 
 Exact nominal value (IAU 2015). Earth's equatorial radius. An exact nominal value
-defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
+defined by the IAU (2015). [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### Rp♁ constant
 
 Earth polar radius
 
 Exact nominal value (IAU 2015). Earth's polar radius. An exact nominal value
-defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
+defined by the IAU (2015). [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### f♁ constant
 
@@ -8169,50 +8573,54 @@ Earth oblateness
 Calculated from nominal value. Earth's oblateness, reflecting its equatorial
 bulge due to rotation. Calculated from `Req♁` and `Rp♁`. When greater than 0, it
 describes how much a celestial body deviates from a perfect sphere, forming an
-"oblate spheroid". [Particle Data Group 2023](#particle-data-group-2023)
+"oblate spheroid". [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### ρv♁ constant
 
 Earth mean density
 
 Calculated from nominal value. Earth's mean density, calculated from its gravitational
-parameter and volume. [Particle Data Group 2023](#particle-data-group-2023)
+parameter and volume. [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### g♁ constant
 
 Earth surface gravity
 
 Calculated from nominal value. Earth's surface gravity at the equator, calculated
-from `GM♁` and `Req♁`. [Particle Data Group 2023](#particle-data-group-2023)
+from `GM♁` and `Req♁`. [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### Ve♁ constant
 
 Earth escape velocity
 
 Calculated from nominal value, it is valid at the equatorial surface. It is the
-minimum speed needed to break free from Earth's gravitational pull and never return. [Particle Data Group 2023](#particle-data-group-2023)
+minimum speed needed to break free from Earth's gravitational pull and never return. [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### Prot♁ constant
 
 Earth sidereal rotation period
 
-Measured. Earth's sidereal rotation period (one sidereal day), the time for one
-rotation relative to the fixed stars. [Reference 24](#reference-24)
+Earth's sidereal rotation period, the time for one rotation relative to the
+fixed stars (the stellar day). It is 86400 s divided by the rate of the Earth
+rotation angle, 1.00273781191135448 turns per UT1 day. The sidereal day of
+astronomers, 86164.0905 s, is measured from the equinox, which precesses: it is
+8.4 ms shorter. The uncertainty reflects the variations of the length of the
+day, of the order of a millisecond. [Reference 44](#reference-44)
 
 ### ωrot♁ constant
 
 Earth rotation angular velocity
 
 Earth's sidereal rotation angular velocity, computed as `2π/Prot♁` from the
-sidereal rotation period. The unit is radians per second (`r/s`). [Reference 24](#reference-24)
+sidereal rotation period. The unit is radians per second (`r/s`). [Reference 44](#reference-44)
 
 ### ϵ♁ constant
 
 Earth axial tilt
 
-Measured. Earth's axial tilt (obliquity of the ecliptic), the primary driver of the
-seasons. It is the angle of the planet's rotational axis relative to its orbital plane.
-[Reference 24](#reference-24)
+Earth's axial tilt (obliquity of the ecliptic at J2000, 84381.406″), the primary
+driver of the seasons. It is the angle of the planet's rotational axis relative
+to its orbital plane. [Reference 43](#reference-43)
 
 ### a♁ constant
 
@@ -8221,13 +8629,17 @@ Earth semi-major axis
 Exact nominal value (1 AU by definition). Earth's orbital semi-major axis, defined
 as exactly 1 astronomical unit (AU). It is half the length of the longest diameter
 of the elliptical orbit, which is also the average distance from one of the radii
-to the orbit. [Particle Data Group 2023](#particle-data-group-2023)
+to the orbit. [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### e♁ constant
 
 Earth orbital eccentricity
 
-Measured. Earth's orbital eccentricity (low since the orbit is nearly circular) . [Reference 23](#reference-23)
+Measured. Earth's orbital eccentricity (low since the orbit is nearly circular) .
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### i♁ constant
 
@@ -8238,7 +8650,11 @@ Measured (reference plane constant
 near zero relative to the J2000.0 ecliptic plane).
 The Earth's orbital inclination is often defined by convention with respect to
 the reference plane (effectively zero) as being the ecliptic plane (in such case
-this angle is zero). [Reference 23](#reference-23)
+this angle is zero).
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Ω♁ constant
 
@@ -8246,7 +8662,11 @@ Earth longitude of ascending node
 
 Earth’s longitude of the ascending node is a measured angle quantifying the
 horizontal orientation of the orbit. It represents where the Earth crosses
-northward through Earth's orbital plane. [Reference 23](#reference-23)
+northward through Earth's orbital plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### ω♁ constant
 
@@ -8254,7 +8674,11 @@ Earth argument of perihelion
 
 It is the measured angle between the ascending node (where the orbit crosses
 the reference plane northward) and the perihelion (the closest point to the
-Sun), measured in the direction of motion. [Reference 23](#reference-23)
+Sun), measured in the direction of motion.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Porb♁ constant
 
@@ -8366,13 +8790,16 @@ gravitational constant `G` as `GM☽/G`. The relative uncertainty is carried as
 
 Moon equatorial radius
 
-Measured. Moon's equatorial radius, measured by laser altimetry (LRO mission). [Reference 22](#reference-22)
+Measured. Moon's equatorial radius, measured by laser altimetry (LRO mission).
+The source gives no uncertainty: the one shown is one unit of the last digit.
+[Reference 28](#reference-28)
 
 ### Rp☽ constant
 
 Moon polar radius
 
-Measured. Moon's polar radius. [Reference 22](#reference-22)
+Measured. Moon's polar radius. The source gives no uncertainty: the one shown
+is one unit of the last digit. [Reference 28](#reference-28)
 
 ### f☽ constant
 
@@ -8381,7 +8808,7 @@ Moon oblateness
 Calculated from measurement. Moon's oblateness, reflecting its slight equatorial
 bulge. Calculated from `Req☽` and `Rp☽`. When greater than 0, it describes how
 much a celestial body deviates from a perfect sphere, forming an "oblate spheroid".
-[Reference 22](#reference-22)
+[Reference 28](#reference-28)
 
 ### ρv☽ constant
 
@@ -8425,8 +8852,10 @@ orbital mean motion. The unit is radians per second (`r/s`). [Reference 22](#ref
 
 Moon axial tilt
 
-Measured. Moon's axial tilt is the angle of the planet's rotational axis
-relative to its orbital plane. [Reference 22](#reference-22)
+Measured. Moon's axial tilt is the angle of its rotational axis relative to
+the ecliptic. By Cassini's laws, the axis, the normal to the orbit and the
+normal to the ecliptic stay in one plane: relative to its own orbit, the tilt
+is about 6.7°. [Reference 22](#reference-22)
 
 ### a☽ constant
 
@@ -8434,7 +8863,11 @@ Moon semi-major axis
 
 Measured. Moon's orbital semi-major axis (mean Earth-Moon distance). It is half
 the length of the longest diameter of the elliptical orbit, which is also the
-average distance from one of the radii to the orbit. [Reference 25](#reference-25)
+average distance from one of the radii to the orbit.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 45](#reference-45)
+
 
 ### e☽ constant
 
@@ -8443,29 +8876,46 @@ Moon orbital eccentricity
 Measured. Moon's orbital eccentricity. The Moon's elliptical orbit causes
 noticeable variation in its apparent size (supermoon and micromoon effects).
 When different from 0, it is a measure of how much the moon's elliptical path
-deviates from a perfect circle. [Reference 25](#reference-25)
+deviates from a perfect circle.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 45](#reference-45)
+
 
 ### i☽ constant
 
 Moon orbital inclination
 
 Moon's orbital inclination is a measured angle with respect to the ecliptic
-plane. [Reference 25](#reference-25)
+plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 28](#reference-28)
+
 
 ### Ω☽ constant
 
 Moon longitude of ascending node
 
-Moon's longitude of the ascending node is a measured angle quantifying the
-horizontal orientation of the orbit. It represents where the Moon crosses
-northward through Earth's orbital plane.. [Reference 25](#reference-25)
+Mean longitude of the ascending node of the lunar orbit at J2000,
+Ω = 125.0445479° − 1934.1362891°·T (T in Julian centuries from J2000). The
+node regresses by 19.34° per year, one turn in 18.61 years, so the value is
+only valid near J2000. The uncertainty is the rounding to the last digit, a
+bound of a uniform distribution divided by √3.
+[Reference 27](#reference-27)
+
 
 ### ω☽ constant
 
 Moon argument of perigee
 
-Measured. Moon's argument of perigee. It is the most recent point in its
-orbit when it was closest to the Earth. [Reference 25](#reference-25)
+Mean argument of perigee of the lunar orbit at J2000, the mean longitude of
+perigee ϖ = 83.3532465° + 4069.0137287°·T minus the longitude of the node Ω.
+The perigee advances by 40.69° per year, one turn in 8.85 years, so the value
+is only valid near J2000. The uncertainty is the rounding to the last digit, a
+bound of a uniform distribution divided by √3.
+[Reference 27](#reference-27)
+
 
 ### Porb☽ constant
 
@@ -8504,8 +8954,22 @@ perigee, and must not be used to check this value. [Reference 27](#reference-27)
 
 Mars gravitational parameter
 
-Measured. Mars system gravitational parameter, including the contribution of
-its moons Phobos and Deimos, measured by spacecraft radio tracking. [Reference 4](#reference-4)
+Measured. Gravitational parameter of Mars alone, without Phobos and Deimos, from
+the JPL MAR097 satellite ephemeris. It is the one to use near the planet
+(orbits, captures, flybys) and the one from which the mass, density, surface
+gravity and escape velocity are derived. For heliocentric trajectories, use the
+system value `GMs♂`. [Reference 37](#reference-37)
+
+### GMs♂ constant
+
+Mars system gravitational parameter
+
+Measured. Gravitational parameter of Mars together with Phobos and Deimos, as
+used by the JPL planetary ephemeris DE440 for the motion around the Sun. Use it
+far from the planet, for heliocentric trajectories; near the planet, use `GM♂`.
+DE440 publishes no uncertainty: the standard uncertainty is the one of the
+planet alone in the MAR097 satellite ephemeris. [Reference 4](#reference-4)
+[Reference 37](#reference-37)
 
 ### M♂ constant
 
@@ -8513,7 +8977,7 @@ Mars mass
 
 Mars's mass, derived from the gravitational parameter `GM♂` and the measured
 gravitational constant `G` as `GM♂/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 37](#reference-37) [Reference 5](#reference-5)
 
 ### Req♂ constant
 
@@ -8539,14 +9003,14 @@ celestial body deviates from a perfect sphere, forming an "oblate spheroid". [Re
 Mars mean density
 
 Calculated from measurement. Mars's mean density, intermediate between rocky
-and metallic compositions. [Reference 4](#reference-4) [Reference 22](#reference-22)
+and metallic compositions. [Reference 37](#reference-37) [Reference 22](#reference-22)
 
 ### g♂ constant
 
 Mars surface gravity
 
 Calculated from measurement. Mars's surface gravity, approximately 38% of
-Earth's. [Reference 4](#reference-4) [Reference 22](#reference-22)
+Earth's. [Reference 37](#reference-37) [Reference 22](#reference-22)
 
 ### Ve♂ constant
 
@@ -8554,7 +9018,7 @@ Mars escape velocity
 
 Calculated from measurement, it is valid at the equatorial surface. It is the
 minimum speed needed to break free from Mars's gravitational pull and never
-return. [Reference 4](#reference-4) [Reference 22](#reference-22)
+return. [Reference 37](#reference-37) [Reference 22](#reference-22)
 
 ### Prot♂ constant
 
@@ -8584,7 +9048,11 @@ Mars semi-major axis
 
 Measured. Mars's orbital semi-major axis is half the length of the longest
 diameter of the elliptical orbit, which is also the average distance from
-one of the radii to the orbit. [Reference 23](#reference-23)
+one of the radii to the orbit.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### e♂ constant
 
@@ -8592,21 +9060,33 @@ Mars orbital eccentricity
 
 Measured. Mars's orbital eccentricity, significantly larger than Earth's.
 When different from 0, it is a measure of how much a planet's elliptical
-path deviates from a perfect circle. [Reference 23](#reference-23)
+path deviates from a perfect circle.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### i♂ constant
 
 Mars orbital inclination
 
 Mars's orbital inclination is a measured angle with respect to the ecliptic
-plane. [Reference 23](#reference-23)
+plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Ω♂ constant
 
 Mars longitude of ascending node
 Mars's longitude of the ascending node is a measured angle quantifying the
 horizontal orientation of the orbit. It represents where Mars crosses
-northward through Earth's orbital plane. [Reference 23](#reference-23)
+northward through Earth's orbital plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### ω♂ constant
 
@@ -8614,7 +9094,11 @@ Mars argument of perihelion
 
 It is the measured angle between the ascending node (where the orbit crosses
 the reference plane northward) and the perihelion (the closest point to the
-Sun), measured in the direction of motion. [Reference 23](#reference-23)
+Sun), measured in the direction of motion.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Porb♂ constant
 
@@ -8645,7 +9129,18 @@ computation is carried out in Julian Day Number and converted to a date with
 Jupiter gravitational parameter
 
 Exact nominal value (IAU 2015). Jupiter system gravitational parameter.
-An exact nominal value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
+An exact nominal value defined by the IAU (2015). [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
+
+### GMs♃ constant
+
+Jupiter system gravitational parameter
+
+Measured. Gravitational parameter of Jupiter together with the Galilean moons,
+as used by the JPL planetary ephemeris DE440 for the motion around the Sun. Use
+it far from the planet, for heliocentric trajectories; near the planet, use
+`GM♃`. DE440 publishes no uncertainty: the standard uncertainty is the one of
+the planet alone in the JUP365 satellite ephemeris. [Reference 4](#reference-4)
+[Reference 37](#reference-37)
 
 ### M♃ constant
 
@@ -8653,21 +9148,21 @@ Jupiter mass
 
 Jupiter's mass, derived from the gravitational parameter `GM♃` and the measured
 gravitational constant `G` as `GM♃/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Particle Data Group 2023](#particle-data-group-2023) [Reference 5](#reference-5)
+`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [IAU 2015 Resolution B3](#iau-2015-resolution-b3) [Reference 5](#reference-5)
 
 ### Req♃ constant
 
 Jupiter equatorial radius
 
 Exact nominal value (IAU 2015). Jupiter's equatorial radius. An exact
-nominal value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
+nominal value defined by the IAU (2015). [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### Rp♃ constant
 
 Jupiter polar radius
 
 Exact nominal value (IAU 2015). Jupiter's polar radius. An exact nominal
-value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
+value defined by the IAU (2015). [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### f♃ constant
 
@@ -8676,21 +9171,21 @@ Jupiter oblateness
 Calculated from nominal value. It is the largest of any planet due to its
 rapid rotation and gaseous composition. When greater than 0, it describes
 how much a celestial body deviates from a perfect sphere, forming an
-"oblate spheroid". [Particle Data Group 2023](#particle-data-group-2023)
+"oblate spheroid". [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### ρv♃ constant
 
 Jupiter mean density
 
 Calculated from nominal value. Jupiter's mean density, lower than water
-due to its gaseous composition. [Particle Data Group 2023](#particle-data-group-2023)
+due to its gaseous composition. [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### g♃ constant
 
 Jupiter surface gravity
 
 Calculated from nominal value. Jupiter's surface gravity at the 1-bar
-pressure level. [Particle Data Group 2023](#particle-data-group-2023)
+pressure level. [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### Ve♃ constant
 
@@ -8698,7 +9193,7 @@ Jupiter escape velocity
 
 Calculated from nominal value, it is valid at the equatorial surface.
 It is the minimum speed needed to break free from Jupiter's gravitational
-pull and never return. [Particle Data Group 2023](#particle-data-group-2023)
+pull and never return. [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### Prot♃ constant
 
@@ -8729,7 +9224,11 @@ Jupiter semi-major axis
 
 Measured. Jupiter's orbital semi-major axis is half the length of the
 longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
+distance from one of the radii to the orbit.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### e♃ constant
 
@@ -8737,14 +9236,22 @@ Jupiter orbital eccentricity
 
 Measured. Jupiter's orbital eccentricity. When different from 0, it
 is a measure of how much a planet's elliptical path deviates from a
-perfect circle. [Reference 23](#reference-23)
+perfect circle.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### i♃ constant
 
 Jupiter orbital inclination
 
 Jupiter's orbital inclination is a measured angle with respect to the
-ecliptic plane. [Reference 23](#reference-23)
+ecliptic plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Ω♃ constant
 
@@ -8752,7 +9259,11 @@ Jupiter longitude of ascending node
 
 Jupiter's longitude of the ascending node is a measured angle
 quantifying the horizontal orientation of the orbit. It represents
-where Jupiter crosses northward through Earth's orbital plane. [Reference 23](#reference-23)
+where Jupiter crosses northward through Earth's orbital plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### ω♃ constant
 
@@ -8760,7 +9271,11 @@ Jupiter argument of perihelion
 
 It is the measured angle between the ascending node (where the orbit
 crosses the reference plane northward) and the perihelion (the closest
-point to the Sun), measured in the direction of motion. [Reference 23](#reference-23)
+point to the Sun), measured in the direction of motion.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Porb♃ constant
 
@@ -8789,8 +9304,22 @@ computation is carried out in Julian Day Number and converted to a date with
 
 Saturn gravitational parameter
 
-Measured. Saturn system gravitational parameter, measured by radio
-tracking of the Cassini spacecraft. [Reference 4](#reference-4)
+Measured. Gravitational parameter of Saturn alone, without Titan and the other
+moons, from the JPL SAT441 satellite ephemeris. It is the one to use near the
+planet (orbits, captures, flybys) and the one from which the mass, density,
+surface gravity and escape velocity are derived. For heliocentric trajectories,
+use the system value `GMs♄`. [Reference 37](#reference-37)
+
+### GMs♄ constant
+
+Saturn system gravitational parameter
+
+Measured. Gravitational parameter of Saturn together with Titan and the other
+moons, as used by the JPL planetary ephemeris DE440 for the motion around the
+Sun. Use it far from the planet, for heliocentric trajectories; near the planet,
+use `GM♄`. DE440 publishes no uncertainty: the standard uncertainty is the one
+of the planet alone in the SAT441 satellite ephemeris. 
+[Reference 4](#reference-4) [Reference 37](#reference-37)
 
 ### M♄ constant
 
@@ -8798,7 +9327,7 @@ Saturn mass
 
 Saturn's mass, derived from the gravitational parameter `GM♄` and the measured
 gravitational constant `G` as `GM♄/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 37](#reference-37) [Reference 5](#reference-5)
 
 ### Req♄ constant
 
@@ -8827,14 +9356,14 @@ Saturn mean density
 Calculated from measurement. Saturn's mean density, the lowest of any
 planet constant
 
-less than that of water. [Reference 4](#reference-4) [Reference 22](#reference-22)
+less than that of water. [Reference 37](#reference-37) [Reference 22](#reference-22)
 
 ### g♄ constant
 
 Saturn surface gravity
 
 Calculated from measurement. Saturn's surface gravity at the 1-bar
-pressure level. [Reference 4](#reference-4) [Reference 22](#reference-22)
+pressure level. [Reference 37](#reference-37) [Reference 22](#reference-22)
 
 ### Ve♄ constant
 
@@ -8842,15 +9371,19 @@ Saturn escape velocity
 
 Calculated from measurement, it is valid at the equatorial surface.
 It is the minimum speed needed to break free from Saturn's gravitational
-pull and never return. [Reference 4](#reference-4) [Reference 22](#reference-22)
+pull and never return. [Reference 37](#reference-37) [Reference 22](#reference-22)
 
 ### Prot♄ constant
 
 Saturn sidereal rotation period
 
 Measured. Saturn's sidereal rotation period is the true time it takes
-to spin 360° on its axis (System III, based on Cassini radio
-measurements). [Reference 22](#reference-22)
+to spin 360° on its axis. The period of Saturn's radio emissions changed by
+several minutes between Voyager and Cassini and does not follow the interior.
+This value, 10 h 33 min 38 s, comes from the waves that Saturn's interior
+excites in the C ring. The source gives +1 min 52 s / −1 min 19 s as a 90 %
+interval; the standard uncertainty is its mean half-width divided by 1.645.
+[Reference 40](#reference-40)
 
 ### ωrot♄ constant
 
@@ -8873,7 +9406,11 @@ Saturn semi-major axis
 
 Measured. Saturn's orbital semi-major axis is half the length of the
 longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
+distance from one of the radii to the orbit.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### e♄ constant
 
@@ -8881,14 +9418,22 @@ Saturn orbital eccentricity
 
 Measured. Saturn's orbital eccentricity. When different from 0, it is
 a measure of how much a planet's elliptical path deviates from a perfect
-circle. [Reference 23](#reference-23)
+circle.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### i♄ constant
 
 Saturn orbital inclination
 
 Saturn's orbital inclination is a measured angle with respect to the
-ecliptic plane. [Reference 23](#reference-23)
+ecliptic plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Ω♄ constant
 
@@ -8896,7 +9441,11 @@ Saturn longitude of ascending node
 
 Saturn's longitude of the ascending node is a measured angle quantifying
 the horizontal orientation of the orbit. It represents where Saturn
-crosses northward through Earth's orbital plane. [Reference 23](#reference-23)
+crosses northward through Earth's orbital plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### ω♄ constant
 
@@ -8904,7 +9453,11 @@ Saturn argument of perihelion
 
 It is the measured angle between the ascending node (where the orbit
 crosses the reference plane northward) and the perihelion (the closest
-point to the Sun), measured in the direction of motion. [Reference 23](#reference-23)
+point to the Sun), measured in the direction of motion.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Porb♄ constant
 
@@ -8933,8 +9486,22 @@ computation is carried out in Julian Day Number and converted to a date with
 
 Uranus gravitational parameter
 
-Measured. Uranus system gravitational parameter, measured by Voyager
-2 radio tracking. [Reference 4](#reference-4)
+Measured. Gravitational parameter of Uranus alone, without its moons, from the
+JPL URA111 satellite ephemeris. It is the one to use near the planet (orbits,
+captures, flybys) and the one from which the mass, density, surface gravity and
+escape velocity are derived. For heliocentric trajectories, use the system value
+`GMs⛢`. [Reference 37](#reference-37)
+
+### GMs⛢ constant
+
+Uranus system gravitational parameter
+
+Measured. Gravitational parameter of Uranus together with its moons, as used by
+the JPL planetary ephemeris DE440 for the motion around the Sun. Use it far from
+the planet, for heliocentric trajectories; near the planet, use `GM⛢`. DE440
+publishes no uncertainty: the standard uncertainty is the one of the planet
+alone in the URA111 satellite ephemeris. [Reference 4](#reference-4) 
+[Reference 37](#reference-37)
 
 ### M⛢ constant
 
@@ -8942,7 +9509,7 @@ Uranus mass
 
 Uranus's mass, derived from the gravitational parameter `GM⛢` and the measured
 gravitational constant `G` as `GM⛢/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 37](#reference-37) [Reference 5](#reference-5)
 
 ### Req⛢ constant
 
@@ -8970,14 +9537,14 @@ spheroid". [Reference 22](#reference-22)
 Uranus mean density
 
 Calculated from measurement. Uranus's mean density, characteristic of
-an ice giant. [Reference 4](#reference-4) [Reference 22](#reference-22)
+an ice giant. [Reference 37](#reference-37) [Reference 22](#reference-22)
 
 ### g⛢ constant
 
 Uranus surface gravity
 
 Calculated from measurement. Uranus's surface gravity at the 1-bar
-pressure level. [Reference 4](#reference-4) [Reference 22](#reference-22)
+pressure level. [Reference 37](#reference-37) [Reference 22](#reference-22)
 
 ### Ve⛢ constant
 
@@ -8985,15 +9552,17 @@ Uranus escape velocity
 
 Calculated from measurement, it is valid at the equatorial surface.
 It is the minimum speed needed to break free from Uranus's gravitational
-pull and never return. [Reference 4](#reference-4) [Reference 22](#reference-22)
+pull and never return. [Reference 37](#reference-37) [Reference 22](#reference-22)
 
 ### Prot⛢ constant
 
 Uranus sidereal rotation period
 
 Measured. Uranus's sidereal rotation period is the true time it takes
-to spin 360° on its axis. Uranus rotates retrograde relative to its
-orbital motion. [Reference 22](#reference-22)
+to spin 360° on its axis, 17.247864 ± 0.000010 h, from ten years of Hubble
+observations of its aurorae, which follow the magnetic poles. It is 28 s longer
+than the Voyager 2 value of 1986, 17.24 ± 0.01 h. Uranus rotates retrograde
+relative to its orbital motion. [Reference 41](#reference-41)
 
 ### ωrot⛢ constant
 
@@ -9018,7 +9587,11 @@ Uranus semi-major axis
 
 Measured. Uranus's orbital semi-major axis is half the length of the
 longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
+distance from one of the radii to the orbit.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### e⛢ constant
 
@@ -9026,14 +9599,22 @@ Uranus orbital eccentricity
 
 Measured. Uranus's orbital eccentricity. When different from 0, it
 is a measure of how much a planet's elliptical path deviates from a
-perfect circle. [Reference 23](#reference-23)
+perfect circle.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### i⛢ constant
 
 Uranus orbital inclination
 
 Uranus's orbital inclination is a measured angle with respect to the
-ecliptic plane. [Reference 23](#reference-23)
+ecliptic plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Ω⛢ constant
 
@@ -9041,7 +9622,11 @@ Uranus longitude of ascending node
 
 Uranus's longitude of the ascending node is a measured angle quantifying
 the horizontal orientation of the orbit. It represents where Uranus
-crosses northward through Earth's orbital plane. [Reference 23](#reference-23)
+crosses northward through Earth's orbital plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### ω⛢ constant
 
@@ -9049,7 +9634,11 @@ Uranus argument of perihelion
 
 It is the measured angle between the ascending node (where the orbit
 crosses the reference plane northward) and the perihelion (the closest
-point to the Sun), measured in the direction of motion. [Reference 23](#reference-23)
+point to the Sun), measured in the direction of motion.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Porb⛢ constant
 
@@ -9080,8 +9669,22 @@ the past. [Reference 27](#reference-27)
 
 Neptune gravitational parameter
 
-Measured. Neptune system gravitational parameter, measured by Voyager
-2 radio tracking and Hubble Space Telescope astrometry of Triton. [Reference 4](#reference-4)
+Measured. Gravitational parameter of Neptune alone, without Triton, from the JPL
+NEP097 satellite ephemeris. It is the one to use near the planet (orbits,
+captures, flybys) and the one from which the mass, density, surface gravity and
+escape velocity are derived. For heliocentric trajectories, use the system value
+`GMs♆`. [Reference 37](#reference-37)
+
+### GMs♆ constant
+
+Neptune system gravitational parameter
+
+Measured. Gravitational parameter of Neptune together with Triton, as used by
+the JPL planetary ephemeris DE440 for the motion around the Sun. Use it far from
+the planet, for heliocentric trajectories; near the planet, use `GM♆`. DE440
+publishes no uncertainty: the standard uncertainty is the one of the planet
+alone in the NEP097 satellite ephemeris. [Reference 4](#reference-4) 
+[Reference 37](#reference-37)
 
 ### M♆ constant
 
@@ -9089,7 +9692,7 @@ Neptune mass
 
 Neptune's mass, derived from the gravitational parameter `GM♆` and the measured
 gravitational constant `G` as `GM♆/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 37](#reference-37) [Reference 5](#reference-5)
 
 ### Req♆ constant
 
@@ -9117,14 +9720,14 @@ much a celestial body deviates from a perfect sphere, forming an
 Neptune mean density
 
 Calculated from measurement. Neptune's mean density, characteristic of
-an ice giant. [Reference 4](#reference-4) [Reference 22](#reference-22)
+an ice giant. [Reference 37](#reference-37) [Reference 22](#reference-22)
 
 ### g♆ constant
 
 Neptune surface gravity
 
 Calculated from measurement. Neptune's surface gravity at the 1-bar
-pressure level. [Reference 4](#reference-4) [Reference 22](#reference-22)
+pressure level. [Reference 37](#reference-37) [Reference 22](#reference-22)
 
 ### Ve♆ constant
 
@@ -9132,15 +9735,19 @@ Neptune escape velocity
 
 Calculated from measurement, it is valid at the equatorial surface. It
 is the minimum speed needed to break free from Neptune's gravitational
-pull and never return. [Reference 4](#reference-4) [Reference 22](#reference-22)
+pull and never return. [Reference 37](#reference-37) [Reference 22](#reference-22)
 
 ### Prot♆ constant
 
 Neptune sidereal rotation period
 
 Measured. Neptune's sidereal rotation period is the true time it takes
-to spin 360° on its axis (System III, from Voyager 2 radio measurements).
-[Reference 22](#reference-22)
+to spin 360° on its axis, 16.11 ± 0.05 h from the periodicity of the radio
+emissions observed by Voyager 2 in 1989 (System III). It is the only
+measurement of the rotation of the interior. Two long-lived cloud features give
+15.96630 ± 0.00003 h (Karkoschka 2011), the period adopted by the IAU for
+cartography; it is not known which of the two follows the interior.
+[Reference 42](#reference-42) [Reference 22](#reference-22)
 
 ### ωrot♆ constant
 
@@ -9162,7 +9769,11 @@ Neptune semi-major axis
 
 Measured. Neptune's orbital semi-major axis is half the length of the
 longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
+distance from one of the radii to the orbit.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### e♆ constant
 
@@ -9170,14 +9781,22 @@ Neptune orbital eccentricity
 
 Measured. Neptune's orbital eccentricity. When different from 0, it
 is a measure of how much a planet's elliptical path deviates from a
-perfect circle. [Reference 23](#reference-23)
+perfect circle.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### i♆ constant
 
 Neptune orbital inclination
 
 Neptune's orbital inclination is a measured angle with respect to
-the ecliptic plane. [Reference 23](#reference-23)
+the ecliptic plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Ω♆ constant
 
@@ -9185,7 +9804,11 @@ Neptune longitude of ascending node
 
 Neptune's longitude of the ascending node is a measured angle quantifying
 the horizontal orientation of the orbit. It represents where Neptune
-crosses northward through Earth's orbital plane. [Reference 23](#reference-23)
+crosses northward through Earth's orbital plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### ω♆ constant
 
@@ -9193,7 +9816,11 @@ Neptune argument of perihelion
 
 It is the measured angle between the ascending node (where the orbit
 crosses the reference plane northward) and the perihelion (the closest
-point to the Sun), measured in the direction of motion. [Reference 23](#reference-23)
+point to the Sun), measured in the direction of motion.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Porb♆ constant
 
@@ -9225,8 +9852,22 @@ returns it unchanged, giving the useful upcoming date. [Reference 4](#reference-
 
 Pluto gravitational parameter
 
-Measured. Pluto system gravitational parameter, measured by New Horizons
-radio tracking. [Reference 4](#reference-4)
+Measured. Gravitational parameter of Pluto alone, without Charon, from the JPL
+PLU060 satellite ephemeris. It is the one to use near the planet (orbits,
+captures, flybys) and the one from which the mass, density, surface gravity and
+escape velocity are derived. For heliocentric trajectories, use the system value
+`GMs♇`. [Reference 37](#reference-37)
+
+### GMs♇ constant
+
+Pluto system gravitational parameter
+
+Measured. Gravitational parameter of Pluto together with Charon, as used by the
+JPL planetary ephemeris DE440 for the motion around the Sun. Use it far from the
+planet, for heliocentric trajectories; near the planet, use `GM♇`. DE440
+publishes no uncertainty: the standard uncertainty combines those of Pluto (0.4
+km³/s²) and Charon (0.3 km³/s²) in the PLU060 satellite ephemeris. 
+[Reference 4](#reference-4) [Reference 37](#reference-37)
 
 ### M♇ constant
 
@@ -9234,20 +9875,22 @@ Pluto mass
 
 Pluto's mass, derived from the gravitational parameter `GM♇` and the measured
 gravitational constant `G` as `GM♇/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 37](#reference-37) [Reference 5](#reference-5)
 
 ### Req♇ constant
 
 Pluto equatorial radius
 
 Measured. Pluto's equatorial radius, measured by New Horizons occultation
-and imaging. [Reference 26](#reference-26)
+and imaging. The source gives 1188.3 ± 1.6 km at two standard deviations;
+the standard uncertainty is half of it. [Reference 26](#reference-26)
 
 ### Rp♇ constant
 
 Pluto polar radius
 
-Measured. Pluto's polar radius. Pluto is essentially spherical. [Reference 26](#reference-26)
+Measured. Pluto's polar radius. Pluto is essentially spherical: the source
+finds no measurable oblateness (less than 0.6 %). [Reference 26](#reference-26)
 
 ### f♇ constant
 
@@ -9261,13 +9904,13 @@ effectively zero. [Reference 26](#reference-26)
 Pluto mean density
 
 Calculated from measurement. Pluto's mean density, consistent with
-a mixture of rock and ice. [Reference 4](#reference-4) [Reference 26](#reference-26)
+a mixture of rock and ice. [Reference 37](#reference-37) [Reference 26](#reference-26)
 
 ### g♇ constant
 
 Pluto surface gravity
 
-Calculated from measurement. Pluto's surface gravity. [Reference 4](#reference-4) [Reference 26](#reference-26)
+Calculated from measurement. Pluto's surface gravity. [Reference 37](#reference-37) [Reference 26](#reference-26)
 
 ### Ve♇ constant
 
@@ -9275,15 +9918,15 @@ Pluto escape velocity
 
 Calculated from measurement, it is valid at the equatorial surface.
 It is the minimum speed needed to break free from Pluto's gravitational
-pull and never return. [Reference 4](#reference-4) [Reference 26](#reference-26)
+pull and never return. [Reference 37](#reference-37) [Reference 26](#reference-26)
 
 ### Prot♇ constant
 
 Pluto sidereal rotation period
 
 Measured. Pluto's sidereal rotation period is the true time it takes to
-spin 360° on its axis. Pluto rotates retrograde and is tidally locked to
-its moon Charon. [Reference 26](#reference-26)
+spin 360° on its axis, 360°/|Ẇ| from the recommended rotation rate. Pluto
+rotates retrograde and is tidally locked to its moon Charon. [Reference 22](#reference-22)
 
 ### ωrot♇ constant
 
@@ -9298,8 +9941,10 @@ the uncertainty uses the positive magnitude. The unit is radians per second
 
 Pluto axial tilt
 
-Measured. Pluto's axial tilt is the angle of the planet's rotational
-axis relative to its orbital plane. [Reference 26](#reference-26)
+Pluto's axial tilt is the angle of the planet's rotational axis relative to
+its orbital plane. It is computed from the recommended direction of the north
+pole of rotation (α₀ = 132.993°, δ₀ = −6.163°) and the orbit of Pluto.
+[Reference 22](#reference-22)
 
 ### a♇ constant
 
@@ -9307,7 +9952,11 @@ Pluto semi-major axis
 
 Measured. Pluto's orbital semi-major axis is half the length of the
 longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
+distance from one of the radii to the orbit.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### e♇ constant
 
@@ -9315,14 +9964,22 @@ Pluto orbital eccentricity
 
 Measured. Pluto's orbital eccentricity, large enough to bring it inside
 Neptune's orbit near perihelion. When different from 0, it is a measure
-of how much a planet's elliptical path deviates from a perfect circle. [Reference 23](#reference-23)
+of how much a planet's elliptical path deviates from a perfect circle.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### i♇ constant
 
 Pluto orbital inclination
 
 Pluto's orbital inclination is a measured angle with respect to the ecliptic
-plane, ir is the highest of any solar system body traditionally listed. [Reference 23](#reference-23)
+plane, ir is the highest of any solar system body traditionally listed.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Ω♇ constant
 
@@ -9330,7 +9987,11 @@ Pluto longitude of ascending node
 
 Pluto's longitude of the ascending node is a measured angle quantifying
 the horizontal orientation of the orbit. It represents where Pluto crosses
-northward through Earth's orbital plane. [Reference 23](#reference-23)
+northward through Earth's orbital plane.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### ω♇ constant
 
@@ -9338,7 +9999,11 @@ Pluto argument of perihelion
 
 It is the measured angle between the ascending node (where the orbit crosses
 the reference plane northward) and the perihelion (the closest point to the
-Sun), measured in the direction of motion. [Reference 23](#reference-23)
+Sun), measured in the direction of motion.
+The source gives no uncertainty: the value is taken as exact to ± one unit of its last digit, a bound
+of a uniform distribution, whose standard uncertainty is that bound divided by √3.
+[Reference 23](#reference-23)
+
 
 ### Porb♇ constant
 
@@ -9369,33 +10034,37 @@ decades in the past. [Reference 4](#reference-4)
 Solar mass
 
 It is derived from the exact nominal solar gravitational parameter
-`GM☉` and the measured gravitational constant `G`. [Particle Data Group 2024](#particle-data-group-2024) [Particle Data Group 2023](#particle-data-group-2023) [Reference 5](#reference-5)
+`GM☉` and the measured gravitational constant `G`. [Particle Data Group 2024](#particle-data-group-2024) [IAU 2015 Resolution B3](#iau-2015-resolution-b3) [Reference 5](#reference-5)
 
 ### GM☉ constant
 
 Solar gravitational parameter
 
 It is an exact nominal value defined by the International Astronomical
-Union (IAU 2015 Resolution B3). [Particle Data Group 2023](#particle-data-group-2023)
+Union (IAU 2015 Resolution B3). [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### L☉ constant
 
 Solar luminosity
 
-It is an exact nominal value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
+It is an exact nominal value defined by the IAU (2015). [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### Req☉ constant
 
 Solar equatorial radius
 
-It is an exact nominal value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
+It is an exact nominal value defined by the IAU (2015). [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### Rp☉ constant
 
 Solar polar radius
 
-It is measured by helioseismology and limb-darkening observations.
-[Reference 18](#reference-18) [Reference 19](#reference-19)
+The Sun is very slightly flattened by its rotation: its equatorial radius
+exceeds its polar radius by 7.2 ± 0.5 milliarcseconds seen from Earth, that is
+5.22 ± 0.36 km, as measured by the HMI instrument of the Solar Dynamics
+Observatory. The polar radius is the nominal radius `Req☉` minus that
+difference.
+[IAU 2015 Resolution B3](#iau-2015-resolution-b3) [Reference 38](#reference-38)
 
 ### f☉ constant
 
@@ -9403,23 +10072,24 @@ Solar oblateness
 
 The Solar oblateness (or flattening) is calculated from the nominal
 equatorial radius and the polar radius measurement as
-`f☉=1−Rp☉/Req☉`. Its uncertainty is inherited from Jupiter `♃Rp☉`.
-When greater than 0, it describes how much a celestial body deviates
-from a perfect sphere, forming an "oblate spheroid". [Reference 18](#reference-18) [Reference 19](#reference-19)
+`f☉=1−Rp☉/Req☉`. Its uncertainty comes from the measured difference
+between the two radii, about 7 %. When greater than 0, it describes how much
+a celestial body deviates from a perfect sphere, forming an "oblate spheroid".
+[IAU 2015 Resolution B3](#iau-2015-resolution-b3) [Reference 38](#reference-38)
 
 ### ρv☉ constant
 
 Solar mean density
 
 It is calculated from the nominal gravitational parameter `GM☉`, the
-gravitational constant `G`, and the solar radii measurement. [Particle Data Group 2023](#particle-data-group-2023)
+gravitational constant `G`, and the solar radii measurement. [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### g☉ constant
 
 Solar surface gravity
 
 The Solar surface gravity at the equator is calculated from `GM☉`
-and the measurement of the equatorial radius `Req☉`. [Particle Data Group 2023](#particle-data-group-2023)
+and the measurement of the equatorial radius `Req☉`. [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### Ve☉ constant
 
@@ -9427,7 +10097,7 @@ Solar escape velocity
 
 The Solar escape velocity at the equatorial surface is calculated from
 `GM☉` and the measurement of solar radii. It is the minimum speed needed
-to break free from Sun's gravitational pull and never return. [Particle Data Group 2023](#particle-data-group-2023)
+to break free from Sun's gravitational pull and never return. [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 ### Prot☉ constant
 
@@ -9462,7 +10132,9 @@ Hubble constant
 
 It is the measured current rate of expansion of the universe, expressed
 in `km/(s·Mpc)`. Its value is measured from observations of the cosmic
-microwave background and Type Ia supernovae. [Planck 2020](#planck-2020)
+microwave background and Type Ia supernovae.
+Planck 2018, base-ΛCDM, TT,TE,EE+lowE+lensing; the uncertainty is the 68 %
+interval, one standard deviation. [Planck 2020](#planck-2020)
 
 ### ωb constant
 
@@ -9470,14 +10142,18 @@ Baryon density parameter
 
 It is the measured physical density of baryonic matter (ordinary matter)
 in the universe, measured from the cosmic microwave background power
-spectrum. [Planck 2020](#planck-2020)
+spectrum.
+Planck 2018, base-ΛCDM, TT,TE,EE+lowE+lensing; the uncertainty is the 68 %
+interval, one standard deviation. [Planck 2020](#planck-2020)
 
 ### ωc constant
 
 Dark matter density parameter
 
 It is the measured physical density of cold dark matter in the universe,
-measured from the cosmic microwave background power spectrum. [Planck 2020](#planck-2020)
+measured from the cosmic microwave background power spectrum.
+Planck 2018, base-ΛCDM, TT,TE,EE+lowE+lensing; the uncertainty is the 68 %
+interval, one standard deviation. [Planck 2020](#planck-2020)
 
 ### 100θ* constant
 
@@ -9485,7 +10161,9 @@ CMB acoustic scale
 
 The CMB Acoustic scale corresponds to the measure of one hundred times
 the angular size of the sound horizon at recombination, measured from
-the position of the first acoustic peak in the CMB power spectrum. [Planck 2020](#planck-2020)
+the position of the first acoustic peak in the CMB power spectrum.
+Planck 2018, base-ΛCDM, TT,TE,EE+lowE+lensing; the uncertainty is the 68 %
+interval, one standard deviation. [Planck 2020](#planck-2020)
 
 ### τr constant
 
@@ -9493,7 +10171,9 @@ Reionization optical depth
 
 It is the measured integrated optical depth to Thomson scattering from
 the epoch of reionization, measured from the CMB polarization spectrum.
-[Planck 2020](#planck-2020)
+
+Planck 2018, base-ΛCDM, TT,TE,EE+lowE+lensing; the uncertainty is the 68 %
+interval, one standard deviation. [Planck 2020](#planck-2020)
 
 ### ns constant
 
@@ -9501,7 +10181,9 @@ Scalar spectral index
 
 It is the measured tilt of the primordial power spectrum of density
 fluctuations, where ns=1 corresponds to a scale-invariant Harrison-
-Zel'dovich spectrum. [Planck 2020](#planck-2020)
+Zel'dovich spectrum.
+Planck 2018, base-ΛCDM, TT,TE,EE+lowE+lensing; the uncertainty is the 68 %
+interval, one standard deviation. [Planck 2020](#planck-2020)
 
 ### (ln(10¹⁰As)) constant
 
@@ -9509,7 +10191,9 @@ Power spectrum amplitude
 
 Measured amplitude of the primordial power spectrum. The logarithm
 of the scalar power spectrum amplitude, normalized at a pivot scale
-of `0.05 Mpc⁻¹`. [Planck 2020](#planck-2020)
+of `0.05 Mpc⁻¹`.
+Planck 2018, base-ΛCDM, TT,TE,EE+lowE+lensing; the uncertainty is the 68 %
+interval, one standard deviation. [Planck 2020](#planck-2020)
 
 ### MG constant
 
@@ -9517,7 +10201,10 @@ Milky Way total mass
 
 Measured total mass of the Milky Way galaxy, including baryonic
 and dark matter components, estimated from stellar kinematics and
-satellite galaxy dynamics. [Reference 8](#reference-8) [Reference 9](#reference-9) [Reference 10](#reference-10)
+satellite galaxy dynamics.
+The value is an estimate across several studies, which do not all agree;
+its uncertainty is the spread of these estimates, not a measured standard
+deviation. [Reference 8](#reference-8) [Reference 9](#reference-9) [Reference 10](#reference-10)
 
 ### fDMG constant
 
@@ -9525,38 +10212,48 @@ Milky Way dark matter fraction
 
 Measured fraction of dark matter in the Milky Way galaxy. Estimated
 from rotation curves, satellite dynamics, and gravitational lensing.
-[Reference 9](#reference-9) [Reference 32](#reference-32)
+The value is an estimate across several studies, which do not all agree;
+its uncertainty is the spread of these estimates, not a measured standard
+deviation. [Reference 9](#reference-9) [Reference 32](#reference-32)
 
 ### RG constant
 
 Milky Way disk radius
 
 Measure of the equatorial radius of the Milky Way galaxy's disk,
-estimated from star count surveys and kinematic models. [Reference 8](#reference-8) [Reference 9](#reference-9)
+estimated from star count surveys and kinematic models.
+The value is an estimate across several studies, which do not all agree;
+its uncertainty is the spread of these estimates, not a measured standard
+deviation. [Reference 8](#reference-8) [Reference 9](#reference-9)
 
 ### D●SgrA* constant
 
 Distance to Sgr A*
 
-Measured distance from the Sun to the black hole Sagittarius A* at
-the Galactic centre, measured by stellar orbit monitoring with the
-GRAVITY instrument. [Reference 6](#reference-6) [Reference 7](#reference-7)
+Distance from the Sun to the black hole Sagittarius A* at the Galactic
+centre, 8277 pc, from the orbits of the stars around it measured with the
+GRAVITY instrument. The uncertainty combines the statistical (9 pc) and
+systematic (30 pc) ones. [Reference 6](#reference-6)
+
 
 ### R●SgrA* constant
 
 Sgr A* Schwarzschild radius
 
-Measured Schwarzschild radius of the black hole Sagittarius A*, derived
-from its mass measurement by the Event Horizon Telescope collaboration.
-[Reference 7](#reference-7)
+Schwarzschild radius of the black hole Sagittarius A*, 2GM/c², computed from
+its mass `M●SgrA*`. It agrees with the size of the shadow imaged by the Event
+Horizon Telescope. [Reference 6](#reference-6) [Reference 7](#reference-7)
+
 
 ### M●SgrA* constant
 
 Sgr A* black hole mass
 
-Measured mass of the supermassive black hole Sagittarius A* at the
-Galactic centre, measured from the orbits of stars in its immediate vicinity.
-[Reference 7](#reference-7)
+Mass of the supermassive black hole Sagittarius A* at the Galactic centre,
+from the orbits of the stars in its immediate vicinity, in the same analysis as
+its distance `D●SgrA*`. The uncertainty combines the statistical
+(0.012×10⁶ M☉) and systematic (0.040×10⁶ M☉) ones. [Reference 6](#reference-6)
+
 
 ### MNGC224 constant
 
@@ -9564,21 +10261,30 @@ Andromeda galaxy total mass
 
 Measure of the total mass of the Andromeda galaxy (M31, NGC 224), including
 dark matter, estimated from satellite galaxy kinematics and gravitational
-timing arguments. [Reference 35](#reference-35) [Reference 36](#reference-36)
+timing arguments.
+The value is an estimate across several studies, which do not all agree;
+its uncertainty is the spread of these estimates, not a measured standard
+deviation. [Reference 35](#reference-35) [Reference 36](#reference-36)
 
 ### fDMNGC224 constant
 
 Andromeda dark matter fraction
 
 Measured fraction of dark matter in the Andromeda galaxy (M31), estimated
-from dynamical modelling of its halo. [Reference 31](#reference-31) [Reference 35](#reference-35)
+from dynamical modelling of its halo.
+The value is an estimate across several studies, which do not all agree;
+its uncertainty is the spread of these estimates, not a measured standard
+deviation. [Reference 31](#reference-31) [Reference 35](#reference-35)
 
 ### RNGC224 constant
 
 Andromeda galaxy disk radius
 
 Measurement of the mean equatorial radius of the Andromeda galaxy (M31),
-estimated from stellar population surveys. [Reference 34](#reference-34)
+estimated from stellar population surveys.
+The value is an estimate across several studies, which do not all agree;
+its uncertainty is the spread of these estimates, not a measured standard
+deviation. [Reference 34](#reference-34)
 
 ### DNGC224 constant
 
@@ -9592,17 +10298,21 @@ giant branch. [Reference 29](#reference-29)
 
 Vega gravitational parameter
 
-Measurement of the gravitational parameter of the star Vega (mass times
-gravitational constant `G`). Measured by interferometry and spectral
-analysis. [Reference 13](#reference-13) [Reference 14](#reference-14)
+Gravitational parameter of the star Vega, its mass times the gravitational
+constant `G`. The mass, 2.135 ± 0.074 solar masses, comes from a model of the
+rapidly rotating star fitted to its spectrum and to interferometry; it is
+multiplied by the nominal solar value `GM☉`.
+[Reference 13](#reference-13) [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
+
 
 ### L★Vega constant
 
 Vega luminosity
 
-Measured luminosity of the star Vega, used as a photometric reference
-standard in stellar astronomy. [Reference 13](#reference-13) [Reference 14](#reference-14)
-
+Luminosity of the star Vega, used as a photometric reference standard in
+stellar astronomy: log L = 1.6034 ± 0.0049 in solar units, that is 40.12 ± 0.45
+times the nominal solar luminosity `L☉`.
+[Reference 13](#reference-13) [IAU 2015 Resolution B3](#iau-2015-resolution-b3)
 
 
 ## Materials constants
@@ -9624,6 +10334,9 @@ Dry air density
 
 Measured. Volumetric density of dry air at standard temperature (0°C)
 and pressure (101.325 kPa).
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
 [Materials 1](#materials-1)
 [Materials 2](#materials-2)
 
@@ -9633,6 +10346,9 @@ Refractive index of dry air
 
 Measured. Refractive index of dry air at 589 nm (sodium D line), 0°C,
 1 atm. Varies slightly with humidity and CO2 content.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
 [Materials 2](#materials-2)
 
 ### cpAir constant
@@ -9640,6 +10356,9 @@ Measured. Refractive index of dry air at 589 nm (sodium D line), 0°C,
 Specific heat cp of dry air
 
 Measured. Specific heat of dry air at constant pressure at 300 K.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
 [Materials 1](#materials-1)
 [Materials 2](#materials-2)
 
@@ -9649,6 +10368,9 @@ Specific heat cv of dry air
 
 Specific heat of dry air at constant volume, calculated as
 `cpAir − RAir`.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
 [Materials 1](#materials-1)
 [Materials 2](#materials-2)
 
@@ -9672,12 +10394,13 @@ Exact calculation: `R/M_Air`. Specific gas constant of dry air,
 
 Electric permittivity of dry air
 
-Measured. Electric permittivity of dry airat STP. The relative
-permittivity `εr≈1.000536` is very close to vacuum permittivity `ε₀`.
-It is a measure of how dense an electric field is "permitted" to
-form in response to electric charges.
-[Materials 1](#materials-1)
-[Materials 2](#materials-2)
+Measured. Electric permittivity of dry air (free of CO2) at 20 °C and 1 atm, ε₀·(1 + (ε−1)),
+with ε − 1 = 536.4×10⁻⁶. This is the mean of the best measurements
+(radio frequency, microwave and optical); their average deviation,
+0.3×10⁻⁶, is taken as the standard uncertainty. At other temperatures
+and pressures, ε − 1 is proportional to the density of the gas, p/T.
+[Materials 29](#materials-29)
+
 
 ### μAir constant
 
@@ -9687,6 +10410,9 @@ Measured. Magnetic permeability of dry air at STP. The relative
 permeability `μr≈1.0000004`, essentially identical to `μ₀`. It
 quantifies the strength of the magnetic field induced by an electric
 current.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
 [Materials 1](#materials-1)
 [Materials 2](#materials-2)
 
@@ -9698,6 +10424,10 @@ Measured. Electrical resistivity of dry air at STP. Dry air is an
 excellent insulator; resistivity ranges from 10¹³ to 10¹⁶ Ω·m
 depending on ionisation level. It quantifies how strongly a material
 opposes the flow of electric current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
 [Materials 1](#materials-1)
 [Materials 2](#materials-2)
 
@@ -9708,6 +10438,10 @@ Dielectric rigidity of dry air
 Measured. Dielectric breakdown field strength of dry air at STP.
 Above this threshold, dry air undergoes avalanche ionisation
 (lightning, spark discharge).
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
 [Materials 1](#materials-1)
 [Materials 2](#materials-2)
 
@@ -9721,6 +10455,9 @@ Dinitrogen N2 density
 
 Measured. Volumetric density of dinitrogen (N2) at `0°C`,
 `101.325 kPa`.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
 [Materials 2](#materials-2)
 [Materials 3](#materials-3)
 
@@ -9730,6 +10467,9 @@ Measured. Volumetric density of dinitrogen (N2) at `0°C`,
 Dinitrogen N2 specific heat cp
 
 Measured. Specific heat of N2 at constant pressure.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
 [Materials 2](#materials-2)
 [Materials 3](#materials-3)
 
@@ -9739,6 +10479,9 @@ Measured. Specific heat of N2 at constant pressure.
 Dinitrogen N2 specific heat cv
 
 Measured. Specific heat of N2 at constant volume.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
 [Materials 2](#materials-2)
 [Materials 3](#materials-3)
 
@@ -9763,10 +10506,13 @@ where `M_N2=28.014 g/mol`. [Materials 2](#materials-2)
 
 Electric permittivity of N2
 
-Measured. Electric permittivity of N2 at STP. Relative permittivity
-`εr≈1.000580`; N2 is widely used as an insulating gas in high-voltage
-equipment. It is a measure of how dense an electric field is "permitted"
-to form in response to electric charges. [Materials 2](#materials-2)
+Measured. Electric permittivity of nitrogen at 20 °C and 1 atm, ε₀·(1 + (ε−1)),
+with ε − 1 = 548×10⁻⁶. This is the mean of the best measurements
+(radio frequency, microwave and optical); their average deviation,
+0.5×10⁻⁶, is taken as the standard uncertainty. At other temperatures
+and pressures, ε − 1 is proportional to the density of the gas, p/T.
+[Materials 29](#materials-29)
+
 
 ### μN2 constant
 
@@ -9774,7 +10520,11 @@ Magnetic permeability of N2
 
 Measured. Magnetic permeability of N2 at STP. Diamagnetic with `μr≈1.0000000`,
 essentially equal to `μ₀`. It quantifies the strength of the magnetic field
-induced by an electric current. [Materials 2](#materials-2)
+induced by an electric current.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
+[Materials 2](#materials-2)
 
 ### ρN2 constant
 
@@ -9782,7 +10532,12 @@ Resistivity of N2
 
 Measured. Electrical resistivity of dry N2 at STP. Excellent insulator
 used in purged electrical enclosures. It quantifies how strongly a
-material opposes the flow of electric current. [Materials 2](#materials-2)
+material opposes the flow of electric current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 2](#materials-2)
 
 ### EdN2 constant
 
@@ -9790,7 +10545,12 @@ Dielectric rigidity of N2
 
 Measured. Dielectric breakdown field of N2 at STP. Slightly higher
 than dry air; preferred for high-voltage insulation. It is the electric
-field threshold above which an avalanche ionisation occurs. [Materials 2](#materials-2)
+field threshold above which an avalanche ionisation occurs.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 2](#materials-2)
 
 ## O2 constants
 
@@ -9802,6 +10562,9 @@ Dioxygen O2 density
 
 Measured. Volumetric density of dioxygen (O2) at `0°C`,
 `101.325 kPa`.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
 [Materials 2](#materials-2)
 [Materials 3](#materials-3)
 
@@ -9811,6 +10574,9 @@ Measured. Volumetric density of dioxygen (O2) at `0°C`,
 Dioxygen O2 specific heat cp
 
 Measured. Specific heat of O2 at constant pressure.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
 [Materials 2](#materials-2)
 [Materials 3](#materials-3)
 
@@ -9820,6 +10586,9 @@ Measured. Specific heat of O2 at constant pressure.
 Dioxygen O2 specific heat cv
 
 Measured. Specific heat of O2 at constant volume.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
 [Materials 2](#materials-2)
 [Materials 3](#materials-3)
 
@@ -9844,9 +10613,13 @@ where `M_O2=31.999 g/mol`. [Materials 2](#materials-2)
 
 Electric permittivity of O2
 
-Measured. Electric permittivity of O2 at STP. Relative permittivity
-`εr≈1.000530`, comparable to N2. It is a measure of how dense an electric
-field is "permitted" to form in response to electric charges. [Materials 2](#materials-2)
+Measured. Electric permittivity of oxygen at 20 °C and 1 atm, ε₀·(1 + (ε−1)),
+with ε − 1 = 494.7×10⁻⁶. This is the mean of the best measurements
+(radio frequency, microwave and optical); their average deviation,
+0.2×10⁻⁶, is taken as the standard uncertainty. At other temperatures
+and pressures, ε − 1 is proportional to the density of the gas, p/T.
+[Materials 29](#materials-29)
+
 
 ### μO2 constant
 
@@ -9854,7 +10627,11 @@ Magnetic permeability of O2
 
 Measured. Magnetic permeability of O2 at STP. Paramagnetic with
 `μr≈1.0000019` due to its unpaired electrons. It quantifies the strength
-of the magnetic field induced by an electric current. [Materials 2](#materials-2)
+of the magnetic field induced by an electric current.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
+[Materials 2](#materials-2)
 
 ### ρO2 constant
 
@@ -9862,14 +10639,24 @@ Resistivity of O2
 
 Measured. Electrical resistivity of dry O2 at STP. Good insulator
 under standard conditions. It quantifies how strongly a material
-opposes the flow of electric current. [Materials 2](#materials-2)
+opposes the flow of electric current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 2](#materials-2)
 
 ### EdO2 constant
 
 Dielectric rigidity of O2
 
 Measured. Dielectric breakdown electric field of O2 at STP.
-Slightly lower than N2. [Materials 2](#materials-2)
+Slightly lower than N2.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 2](#materials-2)
 
 ## Argon constants
 
@@ -9880,21 +10667,33 @@ Gas
 Argon density
 
 Measured. Volumetric density of argon (Ar) at `0°C`,
-`101.325 kPa`. [Materials 2](#materials-2)
+`101.325 kPa`.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
+[Materials 2](#materials-2)
 
 ### cpAr constant
 
 Argon specific heat cp
 
 Exact calculation: `(5/2)·R/M_Ar` (monatomic ideal gas). Specific
-heat of argon at constant pressure. [Materials 2](#materials-2)
+heat of argon at constant pressure.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
+[Materials 2](#materials-2)
 
 ### cvAr constant
 
 Argon specific heat cv
 
 Specific heat of argon at constant volume. Exactly `(3/2)·R/M_Ar` for
-a monatomic ideal gas. [Materials 2](#materials-2)
+a monatomic ideal gas.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
+[Materials 2](#materials-2)
 
 ### γAr constant
 
@@ -9913,10 +10712,13 @@ Exact calculation. Specific gas constant of argon, `RAr=R/M_Ar`, where
 
 Electric permittivity of Ar
 
-Measured. Electric permittivity of Ar at STP. Relative permittivity
-`εr≈1.000516`; used as an inert dielectric medium. It is a measure of how
-dense an electric field is "permitted" to form in response to electric charges.
-[Materials 2](#materials-2)
+Measured. Electric permittivity of argon at 20 °C and 1 atm, ε₀·(1 + (ε−1)),
+with ε − 1 = 517.2×10⁻⁶. This is the mean of the best measurements
+(radio frequency, microwave and optical); their average deviation,
+0.4×10⁻⁶, is taken as the standard uncertainty. At other temperatures
+and pressures, ε − 1 is proportional to the density of the gas, p/T.
+[Materials 29](#materials-29)
+
 
 ### μAr constant
 
@@ -9924,7 +10726,11 @@ Magnetic permeability of Ar
 
 Measured. Magnetic permeability of Ar at STP. Diamagnetic with `μr≈1.0000000`,
 essentially equal to `μ₀`. It quantifies the strength of the magnetic field
-induced by an electric current. [Materials 2](#materials-2)
+induced by an electric current.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
+[Materials 2](#materials-2)
 
 ### ρAr constant
 
@@ -9932,14 +10738,24 @@ Resistivity of Ar
 
 Measured. Electrical resistivity of argon at STP. Excellent insulator; used
 in plasma physics and dielectric studies. It quantifies how strongly a
-material opposes the flow of electric current. [Materials 2](#materials-2)
+material opposes the flow of electric current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 2](#materials-2)
 
 ### EdAr constant
 
 Dielectric rigidity of Ar
 
 Measured. Dielectric breakdown electric field of argon at STP. Lower than
-air due to absence of polar molecules. [Materials 2](#materials-2)
+air due to absence of polar molecules.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 2](#materials-2)
 
 ## CO2 constants
 
@@ -9951,6 +10767,9 @@ Carbon dioxide CO2 density
 
 Measured. Volumetric density of carbon dioxide (CO2) at `0°C`,
 `101.325 kPa`.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
 [Materials 2](#materials-2)
 [Materials 3](#materials-3)
 
@@ -9961,6 +10780,9 @@ Carbon dioxide CO2 specific heat cp
 
 Measured. Specific heat of CO2 at constant pressure at `300 K`.
 Strongly temperature-dependent.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
 [Materials 2](#materials-2)
 [Materials 3](#materials-3)
 
@@ -9970,6 +10792,9 @@ Strongly temperature-dependent.
 Carbon dioxide CO2 specific heat cv
 
 Measured. Specific heat of CO2 at constant volume at `300 K`.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
 [Materials 2](#materials-2)
 [Materials 3](#materials-3)
 
@@ -9995,12 +10820,13 @@ where `M_CO2=44.010 g/mol`. [Materials 2](#materials-2)
 
 Electric permittivity of CO2
 
-Measured. Electric permittivity of CO2 at STP. Relative permittivity `εr≈1.000921`,
-slightly higher than N2 and Ar due to CO2's quadrupole moment. It is a measure
-of how dense an electric field is "permitted" to form in response to electric
-charges.
-[Materials 2](#materials-2)
-[Materials 3](#materials-3)
+Measured. Electric permittivity of carbon dioxide at 20 °C and 1 atm, ε₀·(1 + (ε−1)),
+with ε − 1 = 922×10⁻⁶. This is the mean of the best measurements
+(radio frequency, microwave and optical); their average deviation,
+1×10⁻⁶, is taken as the standard uncertainty. At other temperatures
+and pressures, ε − 1 is proportional to the density of the gas, p/T.
+[Materials 29](#materials-29)
+
 
 ### μCO2 constant
 
@@ -10008,7 +10834,11 @@ Magnetic permeability of CO2
 
 Measured. Magnetic permeability of CO2 at STP. Diamagnetic with `μr≈1.0000000`,
 essentially equal to `μ₀`. It quantifies the strength of the magnetic field
-induced by an electric current. [Materials 2](#materials-2)
+induced by an electric current.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
+[Materials 2](#materials-2)
 
 ### ρCO2 constant
 
@@ -10016,14 +10846,24 @@ Resistivity of CO2
 
 Measured. Electrical resistivity of CO2 at STP. Lower than N2 and Ar; sometimes
 used as arc-quenching medium in circuit breakers. It quantifies how strongly
-a material opposes the flow of electric current. [Materials 2](#materials-2)
+a material opposes the flow of electric current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 2](#materials-2)
 
 ### EdCO2 constant
 
 Dielectric rigidity of CO2
 
 Measured. Dielectric breakdown electric field of CO2 at STP. Comparable to dry
-air. [Materials 2](#materials-2)
+air.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 2](#materials-2)
 
 
 ## B. LIQUIDS (at `T = 293.15 K = 0°C`, `StdP = 101.325 kPa`)
@@ -10040,7 +10880,11 @@ Liquid
 Liquid water density
 
 Measured (IAPWS-IF97). Volumetric density of liquid water at `20°C`,
-`101.325 kPa`. [Materials 4](#materials-4)
+`101.325 kPa`.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
+[Materials 4](#materials-4)
 [Materials 2](#materials-2)
 
 ### nH2O constant
@@ -10048,6 +10892,9 @@ Measured (IAPWS-IF97). Volumetric density of liquid water at `20°C`,
 Refractive index of liquid water
 
 Measured. Refractive index of liquid water at `589 nm` (sodium D line), `20°C`.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
 [Materials 4](#materials-4)
 
 ### cpH2O constant
@@ -10055,7 +10902,11 @@ Measured. Refractive index of liquid water at `589 nm` (sodium D line), `20°C`.
 Specific heat cp of liquid water
 
 Measured (IAPWS-IF97). Specific heat of liquid water at constant pressure
-at `20°C`. Near its minimum value in the `0–100°C` range. [Materials 4](#materials-4)
+at `20°C`. Near its minimum value in the `0–100°C` range.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
+[Materials 4](#materials-4)
 [Materials 2](#materials-2)
 
 ### ρH2O constant
@@ -10065,13 +10916,76 @@ Resistivity of liquid water
 Measured. Electrical resistivity of ultra-pure water at `25°C` . The value
 `1.8×10⁵ Ω·m (18 MΩ·cm)` is the theoretical maximum for pure water. It
 quantifies how strongly a material opposes the flow of electric current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
 [Materials 4](#materials-4) [Materials 2](#materials-2)
 
+
+
+### pKwH2O constant
+
+Ionization constant of water
+
+Calculation. `pKw = −log₁₀ Kw` of liquid water at `25 °C` and `0.1 MPa`,
+`13.994`, from equations (2) to (4) of the source with the density
+`0.997047 g/cm³` (IAPWS-95); the calculation reproduces the test values of its
+table 2 to `1E-7`. Its table 3 gives `13.99`, and the former formulation of
+2007 gave `13.995`. The source states that measured values do not generally
+deviate from the formulation by more than `0.05` in the liquid at moderate
+temperature: that bound is taken as a rectangular distribution, whose standard
+uncertainty is `0.05/√3`. In pure water at `25 °C`, `pH = pKw/2 ≈ 7.00`.
+[Materials 27](#materials-27), section 5 and table 3
+
+### KbH2O constant
+
+Ebullioscopic constant of water
+
+Calculation. The elevation of the boiling point of water per unit of molality
+of a dilute solute, `Kb = R·Tb²/Δh_vap`, with the normal boiling point
+`Tb = 373.1243 K` and the specific enthalpy of vaporization there,
+`Δh_vap = 2256.47 kJ/kg`, of IAPWS-95: `0.51299 K·kg/mol`. The textbooks give
+`0.512` or `0.513`. IAPWS-95 states no uncertainty for an enthalpy of
+vaporization, only that the relative uncertainty of an enthalpy difference is
+below that of `cp`, `0.1 %` here: that bound is taken as a rectangular
+distribution, whose standard uncertainty is `0.1 %/√3` of `Kb`.
+[Materials 32](#materials-32)
+
+### KfH2O constant
+
+Cryoscopic constant of water
+
+Calculation. The depression of the freezing point of water per unit of
+molality of a dilute solute, `Kf = R·Tf²/Δh_melt`, with the melting
+temperature of ice at normal pressure `Tf = 273.152519 K` and the specific
+melting enthalpy there, `Δh_melt = 333.4265 kJ/kg`: the enthalpy of liquid
+water, of IAPWS-95, less that of ice, of table 6 of the release on ice Ih.
+This gives `1.8606 K·kg/mol`; the textbooks give `1.86`. The release gives a
+combined standard uncertainty of `200 J/kg` for the melting enthalpy, `0.06 %`
+of `Kf`.
+[Materials 31](#materials-31), tables 5 and 6
+[Materials 32](#materials-32)
 
 ## C. SOLIDS (at `T = 293.15 K = 20°C`, `StdP = 101.325 kPa`)
   Parameters: `ρv`, `n`, `cp`, `ε`, `ρ*`, `Ed*`  * when relevant
 
 ## C1. Materials for optical fibers and waveguides
+
+## Acetic Acid constants
+
+Acetic acid, CH₃COOH, the weak acid of vinegar.
+
+### pKaAcetic constant
+
+Acidity constant of acetic acid
+
+Measured. `pKa` of acetic acid at `25 °C` and zero ionic strength, `4.756`,
+the value selected by the source with its best evaluation code, A, an
+estimated uncertainty of `±0.003`: that bound is taken as a rectangular
+distribution, whose standard uncertainty is `0.003/√3`. In a solution of
+concentration `C`, it gives `[H⁺]` with `Ka = 10^-pKa`; see `WeakAcid` in the
+Uncertainty library. [Materials 28](#materials-28), table 7.2, p. 238
 
 ## Silicon constants
 
@@ -10083,20 +10997,33 @@ Crystalline silicon density
 
 Measured. Volumetric density of crystalline silicon, the foundation
 of modern microelectronics and an important infrared photonic
-material. [Materials 10](#materials-10) [Materials 11](#materials-11)
+material.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
+[Materials 10](#materials-10) [Materials 11](#materials-11)
 
 ### nSi constant
 
 Refractive index of crystalline silicon
 
 Measured (Silicon is transparent only for `λ > 1.1 µm`). Refractive
-index of crystalline silicon at `1150 nm`, `20°C`. [Materials 11](#materials-11)
+index of crystalline silicon at `1550 nm`, the wavelength of optical
+telecommunications and silicon photonics, `20°C`.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 30](#materials-30)
 
 ### cpSi constant
 
 Specific heat of silicon
 
-Measured. Specific heat of crystalline silicon at `300 K`. [Materials 10](#materials-10)
+Measured. Specific heat of crystalline silicon at `300 K`.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 10](#materials-10)
 
 ### εsi constant
 
@@ -10113,6 +11040,10 @@ Resistivity of crystalline silicon
 Measured. Electrical resistivity of intrinsic crystalline silicon at `300 K`.
 Semiconductor; resistivity varies over many orders of magnitude with doping.
 It quantifies how strongly a material opposes the flow of electric current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
 [Materials 10](#materials-10) [Materials 11](#materials-11)
 
 ## SiO2 constants
@@ -10124,7 +11055,11 @@ Dielectric
 Fused silica density
 
 Measured. Volumetric density of amorphous fused silica (vitreous SiO2),
-the primary material for standard optical fibers. [Materials 7](#materials-7)
+the primary material for standard optical fibers.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 7](#materials-7)
 
 ### nSiO2 constant
 
@@ -10132,13 +11067,22 @@ Refractive index of fused silica
 
 Measured (Malitson 1965 Sellmeier fit). Refractive index of fused silica
 at `589.3 nm` (sodium D line), `20°C`. The Sellmeier-calibrated value
-from Malitson (1965) is the standard reference for fiber optic design. [Materials 5](#materials-5)
+from Malitson (1965) is the standard reference for fiber optic design.
+The value is computed with the Sellmeier dispersion formula of Malitson 1965.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 5](#materials-5)
 
 ### cpSiO2 constant
 
 Specific heat of fused silica
 
-Measured. Specific heat of fused silica at `20°C`. [Materials 7](#materials-7)
+Measured. Specific heat of fused silica at `20°C`.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 7](#materials-7)
 
 ### εox constant
 
@@ -10155,14 +11099,24 @@ Resistivity of fused silica
 
 Measured. Electrical resistivity of fused silica at `20°C`. Among the best
 solid insulators; used in high-voltage isolation and MEMS. It quantifies
-how strongly a material opposes the flow of electric current. [Materials 7](#materials-7)
+how strongly a material opposes the flow of electric current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 7](#materials-7)
 
 ### EdSiO2 constant
 
 Dielectric rigidity of fused silica
 
 Measured. Dielectric breakdown electric field of fused silica. Very high;
-SiO2 is the standard gate dielectric in MOSFET technology. [Materials 7](#materials-7)
+SiO2 is the standard gate dielectric in MOSFET technology.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 7](#materials-7)
 
 ## GeO2 constants
 
@@ -10174,7 +11128,11 @@ Germanate glass density
 
 Measured. Volumetric density of germanate glass (GeO2), used as a dopant
 in the core of standard single-mode optical fibers to raise the refractive
-index. [Materials 8](#materials-8) [Materials 9](#materials-9)
+index.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 8](#materials-8) [Materials 9](#materials-9)
 
 ### nGeO2 constant
 
@@ -10182,13 +11140,21 @@ Refractive index of germanate glass
 
 Measured. Refractive index of pure GeO2 glass at `589 nm`, `20°C`. The
 actual core index of a doped fiber is interpolated between nSiO2
-and nGeO2. [Materials 8](#materials-8)
+and nGeO2.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 8](#materials-8)
 
 ### cpGeO2 constant
 
 Specific heat of germanate glass
 
-Measured. Specific heat of germanate glass. [Materials 9](#materials-9)
+Measured. Specific heat of germanate glass.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 9](#materials-9)
 
 ### ρGeO2 constant
 
@@ -10196,14 +11162,24 @@ Resistivity of germanate glass
 
 Measured. Electrical resistivity of pure GeO2 glass at `20°C`. Lower
 than fused silica but still an excellent insulator. It quantifies how
-strongly a material opposes the flow of electric current. [Materials 9](#materials-9)
+strongly a material opposes the flow of electric current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 9](#materials-9)
 
 ### EdGeO2 constant
 
 Dielectric rigidity of germanate glass
 
 Measured. Dielectric breakdown electric field of GeO2 glass. Similar
-order of magnitude to SiO2; varies with purity. [Materials 9](#materials-9)
+order of magnitude to SiO2; varies with purity.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 9](#materials-9)
 
 ## Si3N4 constants
 
@@ -10215,6 +11191,9 @@ Silicon nitride density
 
 Measured. Volumetric density of silicon nitride (Si3N4) deposited by
 LPCVD, the standard platform for integrated photonic waveguides.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
 [Materials 18](#materials-18) [Materials 19](#materials-19)
 
 ### nSi3N4 constant
@@ -10223,13 +11202,21 @@ Refractive index of LPCVD Si3N4
 
 Measured; depends on deposition conditions. Refractive index of LPCVD Si3N4
 at `633 nm` (He-Ne laser), `20°C`. The value depends on deposition conditions
-and stoichiometry. [Materials 18](#materials-18)
+and stoichiometry.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 18](#materials-18)
 
 ### cpSi3N4 constant
 
 Specific heat of Si3N4
 
-Measured. Specific heat of silicon nitride. [Materials 19](#materials-19)
+Measured. Specific heat of silicon nitride.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 19](#materials-19)
 
 ### ρSi3N4 constant
 
@@ -10237,14 +11224,24 @@ Resistivity of Si3N4
 
 Measured. Electrical resistivity of LPCVD Si3N4 at `20°C`. Excellent insulator
 used for passivation and etch-stop layers in integrated circuits. It quantifies
-how strongly a material opposes the flow of electric current. [Materials 19](#materials-19)
+how strongly a material opposes the flow of electric current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 19](#materials-19)
 
 ### EdSi3N4 constant
 
 Dielectric rigidity of Si3N4
 
 Measured. Dielectric breakdown electric field of Si3N4 thin films. Higher than
-SiO2; used as storage dielectric in SONOS flash memory. [Materials 19](#materials-19)
+SiO2; used as storage dielectric in SONOS flash memory.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 19](#materials-19)
 
 
 ## C2. Reference optical glasses
@@ -10258,21 +11255,33 @@ Dielectric
 Schott BK7 glass density
 
 Measured. Volumetric density of Schott BK7 borosilicate glass, the
-most widely used optical glass for visible-range optics. [Materials 15](#materials-15)
+most widely used optical glass for visible-range optics.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 15](#materials-15)
 
 ### nBK7 constant
 
 Refractive index of Schott BK7 glass
 
 Measured (Schott catalogue nominal nd). Refractive index of Schott BK7 at
-`589.3 nm` (sodium d line), `20°C`. This is the nominal nd value used in
-optical design. [Materials 15](#materials-15)
+`587.6 nm` (helium d line), `20°C`. This is the nominal nd value used in
+optical design.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 15](#materials-15)
 
 ### cpBK7 constant
 
 Specific heat of BK7 glass
 
-Measured. Specific heat of BK7 glass. [Materials 15](#materials-15)
+Measured. Specific heat of BK7 glass.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 15](#materials-15)
 
 ### ρBK7 constant
 
@@ -10280,14 +11289,24 @@ Resistivity of BK7 glass
 
 Measured. Electrical resistivity of BK7 borosilicate glass at `20°C`. Used
 in high-voltage optical isolators. It quantifies how strongly a material
-opposes the flow of electric current. [Materials 15](#materials-15)
+opposes the flow of electric current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 15](#materials-15)
 
 ### EdBK7 constant
 
 Dielectric rigidity of BK7 glass
 
 Measured. Dielectric breakdown electric field of BK7 glass. Lower than
-crystalline dielectrics due to its amorphous microstructure. [Materials 15](#materials-15)
+crystalline dielectrics due to its amorphous microstructure.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 15](#materials-15)
 
 
 ## C3. Optical crystals (UV & IR)
@@ -10301,7 +11320,11 @@ Dielectric
 Sapphire density
 
 Measured. Volumetric density of single-crystal sapphire (alpha-Al2O3),
-used for UV-to-IR windows, substrates, and high-power laser rods. [Materials 16](#materials-16)
+used for UV-to-IR windows, substrates, and high-power laser rods.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 16](#materials-16)
 
 ### nAl2O3 constant
 
@@ -10309,13 +11332,22 @@ Ordinary refractive index of sapphire
 
 Measured (ordinary axis; birefringent material). Ordinary refractive index
 of sapphire at `589 nm`, `20°C`. Sapphire is birefringent; the extraordinary
-index is slightly higher. [Materials 16](#materials-16)
+index is slightly higher.
+The value is computed with the Sellmeier dispersion formula of Malitson & Dodge 1972.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 16](#materials-16)
 
 ### cpAl2O3 constant
 
 Specific heat of sapphire
 
-Measured. Specific heat of sapphire at `300 K`. [Materials 16](#materials-16) [Materials 2](#materials-2)
+Measured. Specific heat of sapphire at `300 K`.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 16](#materials-16) [Materials 2](#materials-2)
 
 ### ρAl2O3 constant
 
@@ -10324,14 +11356,24 @@ Resistivity of sapphire
 Measured. Electrical resistivity of single-crystal sapphire at `20°C`. One
 of the best insulating substrates; used in power electronics and RF
 substrates. It quantifies how strongly a material opposes the flow of electric
-current. [Materials 16](#materials-16)
+current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 16](#materials-16)
 
 ### EdAl2O3 constant
 
 Dielectric rigidity of sapphire
 
 Measured. Dielectric breakdown electric field of sapphire. High strength;
-enables use in high-field capacitors and microwave devices. [Materials 16](#materials-16)
+enables use in high-field capacitors and microwave devices.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 16](#materials-16)
 
 ## CaF2 constants
 
@@ -10343,7 +11385,11 @@ Calcium fluoride density
 
 Measured. Volumetric density of calcium fluoride (CaF2), a key material
 for deep ultraviolet optics (`193` nm excimer lithography) and infrared
-windows. [Materials 17](#materials-17) [Materials 15](#materials-15)
+windows.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 17](#materials-17) [Materials 15](#materials-15)
 
 ### nCaF2 constant
 
@@ -10351,13 +11397,20 @@ Refractive index of CaF2
 
 Measured. Refractive index of CaF2 at `589 nm`, `20°C`. CaF2 is transparent
 from `130 nm` to `10 µm`, making it useful across a very wide spectral range.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
 [Materials 17](#materials-17)
 
 ### cpCaF2 constant
 
 Specific heat of CaF2
 
-Measured. Specific heat of calcium fluoride. [Materials 15](#materials-15)
+Measured. Specific heat of calcium fluoride.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 15](#materials-15)
 
 ### ρCaF2 constant
 
@@ -10365,14 +11418,24 @@ Resistivity of CaF2
 
 Measured. Electrical resistivity of single-crystal CaF2 at `20°C` . Excellent
 insulator; ionic crystal structure provides high purity. It quantifies
-how strongly a material opposes the flow of electric current. [Materials 17](#materials-17)
+how strongly a material opposes the flow of electric current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 17](#materials-17)
 
 ### EdCaF2 constant
 
 Dielectric rigidity of CaF2
 
 Measured. Dielectric breakdown electric field of CaF2 crystal. Very high;
-consistent with use in high-power UV laser optics. [Materials 17](#materials-17)
+consistent with use in high-power UV laser optics.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 17](#materials-17)
 
 ## C Diamond constants
 
@@ -10384,20 +11447,33 @@ Diamond density
 
 Measured. Volumetric density of cubic (type IIa) diamond. Diamond has
 the highest known thermal conductivity of any material at room
-temperature. [Materials 13](#materials-13) [Materials 14](#materials-14)
+temperature.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
+[Materials 13](#materials-13) [Materials 14](#materials-14)
 
 ### nC constant
 
 Refractive index of diamond
 
 Measured (type IIa diamond). Refractive index of diamond at `589 nm`,
-`20°C`. [Materials 14](#materials-14)
+`20°C`.
+The value is computed with the Sellmeier dispersion formula of Peter 1923.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 14](#materials-14)
 
 ### cpC constant
 
 Specific heat of diamond
 
-Measured. Specific heat of diamond at `300 K`. [Materials 13](#materials-13)
+Measured. Specific heat of diamond at `300 K`.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 13](#materials-13)
 
 ### ρC constant
 
@@ -10405,7 +11481,12 @@ Resistivity of diamond
 
 Measured (type IIa natural diamond). Electrical resistivity of type IIa diamond
 at `20°C`. Resistivity varies strongly with crystal purity. It quantifies how
-strongly a material opposes the flow of electric current. [Materials 13](#materials-13) [Materials 14](#materials-14)
+strongly a material opposes the flow of electric current.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 13](#materials-13) [Materials 14](#materials-14)
 
 ### EdC constant
 
@@ -10413,7 +11494,12 @@ Dielectric rigidity of diamond
 
 Measured (type IIa diamond). Dielectric breakdown electric field of diamond.
 Highest of any known solid; enables use in next-generation high-power
-electronics. [Materials 13](#materials-13) [Materials 14](#materials-14)
+electronics.
+This is an order of magnitude: the value depends on the purity of the material
+(and, for a gas, on its ionization, the gap and the pressure). Its uncertainty is
+the range of usual values, taken as the bound of a uniform distribution and
+divided by √3.
+[Materials 13](#materials-13) [Materials 14](#materials-14)
 
 
 ## C4. Reference metals (thermal and mechanical engineering)
@@ -10430,13 +11516,68 @@ Metal
 Aluminium density
 
 Measured. Volumetric density of pure aluminium, a standard reference
-material in mechanical and thermal engineering. [Materials 12](#materials-12) [Materials 2](#materials-2)
+material in mechanical and thermal engineering.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
+[Materials 12](#materials-12) [Materials 2](#materials-2)
 
 ### cpAl constant
 
 Specific heat of aluminium
 
-Measured. Specific heat of pure aluminium at `20°C`. [Materials 12](#materials-12) [Materials 2](#materials-2)
+Measured. Specific heat of pure aluminium at `20°C`.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 12](#materials-12) [Materials 2](#materials-2)
+
+### kAl constant
+
+Thermal conductivity of aluminium
+
+Measured. Recommended value for well-annealed, high-purity aluminium at
+`300 K`, `237 W/(m·K)`, given by the source to within ±3 % near room
+temperature: that bound is taken as a rectangular distribution, whose standard
+uncertainty is ±3 %/√3. Alloys conduct markedly less.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 12](#materials-12), p. 302
+
+
+### ρAl constant
+
+Electrical resistivity of aluminium
+
+Measured. Recommended value for well-annealed aluminium of purity 99.99 % or
+higher at `300 K`, `2.733E-8 Ω·m` (`2.650E-8 Ω·m` at `293 K`), corrected for
+thermal expansion. The source gives it to within ±1 % below `400 K`: that bound
+is taken as a rectangular distribution, whose standard uncertainty is
+±1 %/√3. [Materials 22](#materials-22), table 1, p. 1133
+
+
+### αρAl constant
+
+Temperature coefficient of the electrical resistivity of aluminium
+
+Calculation. `α = (1/ρ)·dρ/dT` at `300 K`, `0.004213 K⁻¹`, from the slope at
+`300 K` of the parabola through the recommended resistivities at `250`, `300` and `400 K` of
+the source. Its standard uncertainty, `0.000074 K⁻¹` (1.8 %), propagates those of
+the three values, taken as independent: a prudent figure, since the errors of a
+compilation are rather correlated, which lowers the error of a slope. With it,
+the resistivity at a temperature `T` near `300 K` is `ρ·(1+α·(T-300 K))`.
+[Materials 22](#materials-22), table 1, p. 1133
+
+### αLAl constant
+
+Linear thermal expansion of aluminium
+
+Measured. Mean coefficient of linear expansion of the pure metal from `20` to `100 °C`,
+`23.8E-6 K⁻¹`, the usual form for engineering. The source gives no uncertainty:
+±1 %, the spread between the studies of aluminium compared by
+[Materials 26](#materials-26), is our estimate, taken as the bounds of a
+rectangular distribution (divided by √3). [Materials 26](#materials-26), table 3, p. 25
 
 ## Cu Metal constants
 
@@ -10447,13 +11588,86 @@ Metal
 Copper density
 
 Measured. Volumetric density of copper, the reference material for
-thermal and electrical conductivity in engineering. [Materials 12](#materials-12) [Materials 2](#materials-2)
+thermal and electrical conductivity in engineering.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 12](#materials-12) [Materials 2](#materials-2)
 
 ### cpCu constant
 
 Specific heat of copper
 
-Measured. Specific heat of copper at `20°C`. [Materials 12](#materials-12) [Materials 2](#materials-2)
+Measured. Specific heat of copper at `20°C`.
+The source gives no uncertainty: the value is taken as exact to ± one unit of
+its last digit, a bound of a uniform distribution, whose standard uncertainty is
+that bound divided by √3.
+[Materials 12](#materials-12) [Materials 2](#materials-2)
+
+
+### ECu constant
+
+Young modulus of copper
+
+Measured. Average of the room-temperature measurements on annealed
+polycrystalline copper, `123.5 GPa`; its uncertainty is the standard error of
+that average, as given by the source: the spread from one specimen to another
+is larger. [Materials 20](#materials-20), table 10, p. 923
+
+### νCu constant
+
+Poisson ratio of copper
+
+Measured. Average for annealed polycrystalline copper at room temperature,
+`0.350`, with the standard error of that average. [Materials 20](#materials-20), table 10, p. 923
+
+### kCu constant
+
+Thermal conductivity of copper
+
+Measured. Recommended value for well-annealed, high-purity copper at
+`300 K`, `401 W/(m·K)`, given by the source to within ±2 % near room
+temperature: that bound is taken as a rectangular distribution, whose standard
+uncertainty is ±2 %/√3. Alloys conduct markedly less.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 12](#materials-12), p. 332
+
+
+### ρCu constant
+
+Electrical resistivity of copper
+
+Measured. Recommended total resistivity of annealed copper of purity 99.999 %
+or higher at `300 K`, `1.725E-8 Ω·m` (`1.678E-8 Ω·m` at `293 K`), corrected
+for thermal expansion. The source gives it to within ±0.5 % from `250 K` to
+`350 K`: that bound is taken as a rectangular distribution, whose standard
+uncertainty is ±0.5 %/√3. Commercial annealed copper (the IACS standard) is
+slightly more resistive, `1.7241E-8 Ω·m` at `20 °C`. [Materials 23](#materials-23), table 2, p. 1161
+
+
+### αρCu constant
+
+Temperature coefficient of the electrical resistivity of copper
+
+Calculation. `α = (1/ρ)·dρ/dT` at `300 K`, `0.003919 K⁻¹`, from the slope at
+`300 K` of the parabola through the recommended resistivities at `250`, `300` and `350 K` of
+the source. Its standard uncertainty, `0.000043 K⁻¹` (1.1 %), propagates those of
+the three values, taken as independent: a prudent figure, since the errors of a
+compilation are rather correlated, which lowers the error of a slope. With it,
+the resistivity at a temperature `T` near `300 K` is `ρ·(1+α·(T-300 K))`.
+[Materials 23](#materials-23), table 2, p. 1161
+
+### αLCu constant
+
+Linear thermal expansion of copper
+
+Measured. Mean coefficient of linear expansion of the pure metal from `25` to `100 °C`,
+`16.8E-6 K⁻¹`, the usual form for engineering. The source gives no uncertainty:
+±1 %, the spread between the studies of aluminium compared by
+[Materials 26](#materials-26), is our estimate, taken as the bounds of a
+rectangular distribution (divided by √3). [Materials 26](#materials-26), table 3, p. 25
 
 ## Fe Metal constants
 
@@ -10464,15 +11678,202 @@ Metal
 Iron density (alpha phase)
 
 Measured (alpha phase, BCC). Volumetric density of iron in its alpha
-phase (body-centred cubic), stable below `912°C`. [Materials 12](#materials-12) [Materials 2](#materials-2)
+phase (body-centred cubic), stable below `912°C`.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 12](#materials-12) [Materials 2](#materials-2)
 
 ### cpFe constant
 
 Specific heat of iron (alpha phase, BCC)
 
 Measured (alpha phase). Specific heat of iron (alpha phase) at `20°C`.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
 [Materials 12](#materials-12) [Materials 2](#materials-2)
 
+
+
+### EFe constant
+
+Young modulus of iron
+
+Measured. Best value for polycrystalline iron, `205 GPa`; its uncertainty is
+the standard deviation given by the source, which includes the variations
+between specimens and methods: cold work lowers E, and annealed iron is nearer
+`212 GPa`. [Materials 21](#materials-21), table 8, p. 569
+
+### νFe constant
+
+Poisson ratio of iron
+
+Measured. Best value for polycrystalline iron, `0.282`, with the standard
+deviation given by the source, which includes irons and steels of various
+compositions. [Materials 21](#materials-21), table 17, p. 582
+
+### kFe constant
+
+Thermal conductivity of iron
+
+Measured. Recommended value for well-annealed, high-purity iron at
+`300 K`, `80.2 W/(m·K)`, given by the source to within ±3 % near room
+temperature: that bound is taken as a rectangular distribution, whose standard
+uncertainty is ±3 %/√3. Alloys conduct markedly less.
+The source gives no standard uncertainty: the uncertainty shown is our estimate
+of the spread between sources and samples, taken as the bound of a uniform
+distribution and divided by √3.
+[Materials 12](#materials-12), p. 354
+
+
+### ρFe constant
+
+Electrical resistivity of iron
+
+Measured. Recommended value for the NBS electrolytic iron reference material
+at `300 K`, `10.50E-8 Ω·m` for a residual resistivity ratio of 22.5 (`10.46E-8`
+to `10.56E-8 Ω·m` from the purest to the least pure specimens), corrected for
+thermal expansion. The source states its high-temperature data accurate to
+about 1 to 2 %: ±2 % is taken as the bounds of a rectangular distribution,
+whose standard uncertainty is ±2 %/√3. [Materials 24](#materials-24), table 4.1, p. 55
+
+
+
+### αρFe constant
+
+Temperature coefficient of the electrical resistivity of iron
+
+Calculation. `α = (1/ρ)·dρ/dT` at `300 K`, `0.005241 K⁻¹`, from the slope at
+`300 K` of the parabola through the recommended resistivities at `250`, `300` and `400 K` of
+the source. Its standard uncertainty, `0.000142 K⁻¹` (2.7 %), propagates those of
+the three values, taken as independent: a prudent figure, since the errors of a
+compilation are rather correlated, which lowers the error of a slope. With it,
+the resistivity at a temperature `T` near `300 K` is `ρ·(1+α·(T-300 K))`.
+[Materials 24](#materials-24), table 4.1, p. 55
+
+### αLFe constant
+
+Linear thermal expansion of iron
+
+Measured. Mean coefficient of linear expansion of the pure metal from `20` to `100 °C`,
+`12.2E-6 K⁻¹`, the usual form for engineering. The source gives no uncertainty:
+±1 %, the spread between the studies of aluminium compared by
+[Materials 26](#materials-26), is our estimate, taken as the bounds of a
+rectangular distribution (divided by √3). [Materials 26](#materials-26), table 3, p. 25
+
+## Al Alloy constants
+
+Aluminium alloy 6061, the most common general-purpose aluminium alloy for bars,
+tubes and profiles; 6061 is its standard designation (Aluminum Association).
+
+### EAlAlloy constant
+
+Young modulus of aluminium alloy 6061
+
+Typical value for rolled, drawn or extruded 6061, `68.3 GPa` (`9.9×10³ ksi`).
+The source gives a typical value for design, without uncertainty. Its
+uncertainty is our estimate of the spread between handbooks and between
+batches, ±2 % for the modulus and ±0.01 for the Poisson ratio, taken as
+the bounds of a rectangular distribution (divided by √3). [Materials 25](#materials-25), table 3.6.2.0, p. 3-269
+
+### νAlAlloy constant
+
+Poisson ratio of aluminium alloy 6061
+
+Typical value for 6061, `0.33`. The source gives a typical value for design, without uncertainty. Its
+uncertainty is our estimate of the spread between handbooks and between
+batches, ±2 % for the modulus and ±0.01 for the Poisson ratio, taken as
+the bounds of a rectangular distribution (divided by √3). [Materials 25](#materials-25), table 3.6.2.0, p. 3-269
+
+
+### ρvAlAlloy constant
+
+Density of aluminium alloy 6061
+
+Typical value, `2713 kg/m³` (`0.098 lb/in³`). The source gives a typical value without uncertainty: ±0.5 % is our
+estimate, taken as the bounds of a rectangular distribution (divided by √3). [Materials 25](#materials-25), table 3.6.2.0, p. 3-269
+
+### cpAlAlloy constant
+
+Specific heat of aluminium alloy 6061
+
+`900 J/(kg·K)` (`0.215 Btu/(lb·°F)`) at `21 °C`. Read on a figure of the source, which gives no uncertainty: ±3 %, for the
+reading and the spread between batches, is our estimate, taken as the bounds
+of a rectangular distribution (divided by √3). [Materials 25](#materials-25), figure 3.6.2.0, p. 3-273
+
+### kAlAlloy constant
+
+Thermal conductivity of aluminium alloy 6061
+
+`156 W/(m·K)` (`90 Btu/(h·ft·°F)`) for the T6 temper at `21 °C`, well below the
+`237 W/(m·K)` of pure aluminium. Read on a figure of the source, which gives no uncertainty: ±3 %, for the
+reading and the spread between batches, is our estimate, taken as the bounds
+of a rectangular distribution (divided by √3). [Materials 25](#materials-25), figure 3.6.2.0, p. 3-273
+
+### αLAlAlloy constant
+
+Linear thermal expansion of aluminium alloy 6061
+
+`22.7E-6 K⁻¹` (`12.6E-6 /°F`) near `21 °C`. Read on a figure of the source, which gives no uncertainty: ±3 %, for the
+reading and the spread between batches, is our estimate, taken as the bounds
+of a rectangular distribution (divided by √3). [Materials 25](#materials-25), figure 3.6.2.0, p. 3-273
+
+## Carbon Steel constants
+
+Carbon steel AISI 1025, a mild steel for sheet, tubing and bar; AISI 1025 is its
+standard designation (AISI-SAE), about 0.25 % carbon.
+
+### ESteel constant
+
+Young modulus of carbon steel
+
+Typical value for annealed or normalized AISI 1025 carbon steel, `200 GPa`
+(`29.0×10³ ksi`). The source gives a typical value for design, without uncertainty. Its
+uncertainty is our estimate of the spread between handbooks and between
+batches, ±2 % for the modulus and ±0.01 for the Poisson ratio, taken as
+the bounds of a rectangular distribution (divided by √3). [Materials 25](#materials-25), table 2.2.1.0(b), p. 2-8
+
+### νSteel constant
+
+Poisson ratio of carbon steel
+
+Typical value for AISI 1025 carbon steel, `0.32`. The source gives a typical value for design, without uncertainty. Its
+uncertainty is our estimate of the spread between handbooks and between
+batches, ±2 % for the modulus and ±0.01 for the Poisson ratio, taken as
+the bounds of a rectangular distribution (divided by √3). [Materials 25](#materials-25), table 2.2.1.0(b), p. 2-8
+
+
+### ρvSteel constant
+
+Density of carbon steel
+
+Typical value for AISI 1025, `7861 kg/m³` (`0.284 lb/in³`). The source gives a typical value without uncertainty: ±0.5 % is our
+estimate, taken as the bounds of a rectangular distribution (divided by √3). [Materials 25](#materials-25), table 2.2.1.0(b), p. 2-8
+
+### cpSteel constant
+
+Specific heat of carbon steel
+
+Mean value for AISI 1025 from `50` to `100 °C`, `486 J/(kg·K)`
+(`0.116 Btu/(lb·°F)`). The source gives a typical value without uncertainty: ±2 % is our estimate,
+taken as the bounds of a rectangular distribution (divided by √3). [Materials 25](#materials-25), table 2.2.1.0(b), p. 2-8
+
+### kSteel constant
+
+Thermal conductivity of carbon steel
+
+Value for AISI 1025 at `0 °C`, `51.9 W/(m·K)` (`30.0 Btu/(h·ft·°F)`). The source gives a typical value without uncertainty: ±2 % is our estimate,
+taken as the bounds of a rectangular distribution (divided by √3). [Materials 25](#materials-25), table 2.2.1.0(b), p. 2-8
+
+### αLSteel constant
+
+Linear thermal expansion of carbon steel
+
+Mean value for AISI 1025 from `21` to `66 °C`, `10.8E-6 K⁻¹` (`6.0E-6 /°F`).
+Read on a figure of the source, which gives no uncertainty: ±3 %, for the
+reading and the spread between batches, is our estimate, taken as the bounds
+of a rectangular distribution (divided by √3). [Materials 25](#materials-25), figure 2.2.1.0, p. 2-9
 
 ## Dates constants
 
@@ -10568,9 +11969,9 @@ Planck Collaboration (2020). "Planck 2018 results. VI. Cosmological parameters".
 
 Particle Data Group (2024). "Review of Particle Physics — Astrophysical Constants". Physical Review D, 110, 030001. DOI: 10.1103/PhysRevD.110.030001
 
-### Particle Data Group 2023
+### IAU 2015 Resolution B3
 
-Particle Data Group 2023 Prša, A., et al. (2016). "Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3". The Astronomical Journal, 152(2), 41. arXiv:1605.09788 — DOI: 10.3847/0004-6256/152/2/41
+Prša, A., et al. (2016). "Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3". The Astronomical Journal, 152(2), 41. arXiv:1605.09788 — DOI: 10.3847/0004-6256/152/2/41
 
 ### WGS-84
 
@@ -10588,7 +11989,7 @@ Tiesinga, E., et al. (2021). "CODATA recommended values of the fundamental physi
 
 ### Reference 6
 
-GRAVITY Collaboration (2021). "Mass distribution in the Galactic Center based on interferometric astrometry of multiple stellar orbits". Astronomy & Astrophysics, 647, A59. arXiv:2012.02169 — DOI: 10.1051/0004-6361/202040208
+GRAVITY Collaboration (2022). "The mass distribution in the Galactic Centre from interferometric astrometry of multiple stellar orbits". Astronomy & Astrophysics. arXiv:2112.07478 — DOI: 10.1051/0004-6361/202142465 — Mass and distance of Sgr A*, source for `M●SgrA*`, `D●SgrA*` and `R●SgrA*`.
 
 ### Reference 7
 
@@ -10608,7 +12009,7 @@ Posti, L., & Helmi, A. (2019). "Mass and shape of the Milky Way's dark matter ha
 
 ### Reference 13
 
-Yoon, J., et al. (2010). "A New View of Vega's Composition, Mass, and Age". The Astrophysical Journal, 708(1), 71–79. arXiv:0910.3124 — DOI: 10.1088/0004-637X/708/1/71
+Yoon, J., et al. (2010). "A New View of Vega's Composition, Mass, and Age". The Astrophysical Journal, 708(1), 71–79. DOI: 10.1088/0004-637X/708/1/71
 
 ### Reference 14
 
@@ -10637,6 +12038,42 @@ Watkins, L.L., Evans, N.W., & An, J.H. (2010). Monthly Notices of the Royal Astr
 ### Reference 36
 
 Zhang, X., Chen, B., Chen, P., Sun, J., & Tian, Z. (2024). Monthly Notices of the Royal Astronomical Society, 528, 2653. DOI: 10.1093/mnras/stae025 — Updated dynamical mass of the Andromeda galaxy, corroborating `MNGC224`.
+
+### Reference 37
+
+Jacobson, R.A., et al. JPL Solar System Dynamics — Planetary Satellite Physical Parameters, GM of the planets alone from the satellite ephemerides MAR097, JUP365, SAT441, URA111, NEP097 and PLU060. [Source](https://ssd.jpl.nasa.gov/sats/phys_par/) Accessed: October 2026.
+
+### Reference 38
+
+Kuhn, J.R., Bush, R., Emilio, M., & Scholl, I.F. (2012). "The Precise Solar Shape and Its Variability". Science, 337(6102), 1638–1640. DOI: 10.1126/science.1223231 — Equator-to-pole difference of the solar radius, 7.2 ± 0.5 mas, source for `Rp☉` and `f☉`.
+
+### Reference 39
+
+NASA Planetary Data System, Geosciences Node. Header records of the gravity fields JGMESS_160A (Konopliv et al. 2020, MESSENGER: GM☿ = 22031.86869 ± 0.00120 km³/s²) and SHGJ180U (Konopliv et al. 1999, Magellan: GM♀ = 324858.59208 ± 0.00638 km³/s²). [Source](https://pds-geosciences.wustl.edu/) Accessed: October 2026.
+
+### Reference 40
+
+Mankovich, C., Marley, M.S., Fortney, J.J., & Movshovitz, N. (2019). "Cassini Ring Seismology as a Probe of Saturn's Interior. I. Rigid Rotation". The Astrophysical Journal, 871(1), 1. arXiv:1805.10286 — DOI: 10.3847/1538-4357/aaf798 — Rotation period of Saturn's interior, source for `Prot♄`.
+
+### Reference 41
+
+Lamy, L., Prangé, R., Berthier, J., et al. (2025). "A new rotation period and longitude system for Uranus". Nature Astronomy, 9(5). DOI: 10.1038/s41550-025-02492-z — Source for `Prot⛢`.
+
+### Reference 42
+
+Warwick, J.W., et al. (1989). "Voyager Planetary Radio Astronomy at Neptune". Science, 246(4936), 1498–1501. DOI: 10.1126/science.246.4936.1498 — Radio rotation period of Neptune, 16.11 ± 0.05 h, source for `Prot♆`.
+
+### Reference 43
+
+Capitaine, N., Wallace, P.T., & Chapront, J. (2003). "Expressions for IAU 2000 precession quantities". Astronomy & Astrophysics, 412, 567–586. DOI: 10.1051/0004-6361:20031539 — Obliquity of the ecliptic at J2000, ε₀ = 84381.406″, adopted by IAU 2006 Resolution B1; source for `ϵ♁`.
+
+### Reference 44
+
+Petit, G., & Luzum, B. (eds.) (2010). IERS Conventions (2010). IERS Technical Note No. 36. Verlag des Bundesamts für Kartographie und Geodäsie, Frankfurt am Main. — Earth rotation angle, 1.00273781191135448 turns per UT1 day; source for `Prot♁` and `ωrot♁`.
+
+### Reference 45
+
+Wieczorek, M.A., Jolliff, B.L., Khan, A., et al. (2006). "The constitution and structure of the lunar interior". Reviews in Mineralogy and Geochemistry, 60(1), 221–364. DOI: 10.2138/rmg.2006.60.3 — Mean semi-major axis and eccentricity of the lunar orbit, source for `a☽` and `e☽`.
 
 ### Particle physics data
 
@@ -10681,7 +12118,7 @@ NASA JPL Solar System Dynamics — Horizons On-Line Ephemeris System. URL: https
 
 ### Reference 24
 
-Seidelmann, P.K., & Fukushima, T. (1992). "Why new time scales?" Astronomy & Astrophysics, 265(2), 833–838.
+McCarthy, D.D., & Seidelmann, P.K. (2009). Time: From Earth Rotation to Atomic Physics. Wiley-VCH, Weinheim. ISBN: 978-3-527-40780-4 — Julian, Gregorian and tropical years; the mean tropical year at J2000, 365.2421896698 days, follows the planetary theory of Laskar (1986), Astronomy & Astrophysics, 157, 59–70.
 
 ### Reference 25
 
@@ -10772,6 +12209,58 @@ Luke, K., Okawachi, Y., Lamont, M.R.E., Gaeta, A.L., & Lipson, M. (2015). "Broad
 ### Materials 19
 
 NIST Materials Measurement Laboratory (2024). Materials Properties Database. [Source](https://trc.nist.gov) — Accessed: March 2026
+
+### Materials 20
+
+Ledbetter, H.M., & Naimon, E.R. (1974). "Elastic Properties of Metals and Alloys. II. Copper". J. Phys. Chem. Ref. Data, 3(4), 897–935. DOI: 10.1063/1.3253150
+
+### Materials 21
+
+Ledbetter, H.M., & Reed, R.P. (1973). "Elastic Properties of Metals and Alloys, I. Iron, Nickel, and Iron-Nickel Alloys". J. Phys. Chem. Ref. Data, 2(3), 531–618. DOI: 10.1063/1.3253127
+
+### Materials 22
+
+Desai, P.D., James, H.M., & Ho, C.Y. (1984). "Electrical Resistivity of Aluminum and Manganese". J. Phys. Chem. Ref. Data, 13(4), 1131–1172. DOI: 10.1063/1.555725
+
+### Materials 23
+
+Matula, R.A. (1979). "Electrical resistivity of copper, gold, palladium, and silver". J. Phys. Chem. Ref. Data, 8(4), 1147–1298. DOI: 10.1063/1.555614
+
+### Materials 24
+
+Hust, J.G., & Lankford, A.B. (1984). "Update of Thermal Conductivity and Electrical Resistivity of Electrolytic Iron, Tungsten, and Stainless Steel". NBS Special Publication 260-90, National Bureau of Standards, Boulder. [Source](https://www.nist.gov/system/files/documents/2016/10/06/SP260-90.PDF)
+
+### Materials 25
+
+Department of Defense (2003). MIL-HDBK-5J, "Metallic Materials and Elements for Aerospace Vehicle Structures", 31 January 2003 (equivalent to MMPDS-01). [Source](https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/)
+
+### Materials 26
+
+Hidnert, P., & Souder, W. (1950). "Thermal Expansion of Solids". Circular of the National Bureau of Standards 486, Washington. [Source](https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular486.pdf)
+
+### Materials 27
+
+IAPWS (2024). R11-24, "Revised Release on the Ionization Constant of H₂O". International Association for the Properties of Water and Steam, 29 June 2024. [Source](https://iapws.org/relguide/Ionization.html)
+
+### Materials 28
+
+Goldberg, R.N., Kishore, N., & Lennen, R.M. (2002). "Thermodynamic Quantities for the Ionization Reactions of Buffers". J. Phys. Chem. Ref. Data, 31(2), 231–370. DOI: 10.1063/1.1416902
+
+### Materials 29
+
+Maryott, A.A., & Buckley, F. (1953). Table of Dielectric Constants and Electric Dipole Moments of Substances in the Gaseous State. National Bureau of Standards Circular 537, Washington, D.C. [Source](https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular537.pdf) — Table 2.2, recommended values of ε − 1 for the reference gases at 20 °C and 1 atm.
+
+### Materials 30
+
+Li, H.H. (1980). "Refractive index of silicon and germanium and its wavelength and temperature derivatives". Journal of Physical and Chemical Reference Data, 9(3), 561–658. DOI: 10.1063/1.555624 — Refractive index of silicon at 293 K, 3.4757 at 1.55 µm, source for `nSi`.
+
+### Materials 31
+
+IAPWS (2009). R10-06(2009), "Revised Release on the Equation of State 2006 for H₂O Ice Ih". International Association for the Properties of Water and Steam, Doorwerth, September 2009. [Source](https://iapws.org/documents/release/Ice-2009.download) — table 5, uncertainty of the melting enthalpy; table 6, enthalpy of ice at the normal pressure melting point, source for `KfH2O`.
+
+### Materials 32
+
+Lemmon, E.W., Bell, I.H., Huber, M.L., & McLinden, M.O. "Thermophysical Properties of Fluid Systems". NIST Chemistry WebBook, NIST Standard Reference Database 69, computed from the IAPWS-95 formulation of Wagner & Pruss (2002). [Source](https://webbook.nist.gov/chemistry/fluid/) — saturation properties of water around 373.12 K, and liquid water at 273.16 K and 101.325 kPa, sources for `KbH2O` and `KfH2O`.
 # Equations library
 
 The DB50X calculator features a library of equations covering mathematics,
@@ -11078,7 +12567,7 @@ if 'r < L/10' then
 end
 @ Keep
 ```
-Verify relative difference under condition `5_cm << 3_m` with the example of [E Field Infinite Line](#E Field Infinite Line)
+**Example 3**. Verify relative difference under condition `5_cm << 3_m` with the example of [E Field Infinite Line](#E Field Infinite Line)
 ```rpl
 Er0 Er %Ch
 @ Expecting -0.05550 93020 85
@@ -11443,10 +12932,12 @@ These equations adapt Bernoulli’s equation for flow in a round, full pipe, inc
 * To calculate `[ΔP_Psi;Δy_ft;A_in^2;n_ft^2/s;Q_ft^3/min;M_lb/min;Reynolds;f;W_hp]` (Pressure & Height changes; Cross-sectional area; Kinematic viscosity; Volume & Mass flow rates; Reynolds number; Fanning factor; Power input) from 11 known variables:
 ```rpl
 ρ=62.4_lb/ft^3  D=12_in  vavg=8_ft/s  P2=15_psi  P1=20_psi  y2=40_ft  y1=0_ft  μ=0.00002_lbf*s/ft^2  ΣK=2.25  ϵ=0.02_in  L=250_ft
-@ Expect [ ΔP=-5. psi Δy=40. ft A=113.09733 5529 in↑2 n=1.03121 95050 1⁳⁻⁵ ft↑2/s Q=376.99111 8431 ft↑3/min M=23 524.24579 01 lb/min Reynolds=775 780.51628 2 f=4.32637 07915 4⁳⁻³ W=24.95162 12864 hp ]
+@ Expecting [ ΔP=-5 psi Δy=40 ft A=113.09733 5529 in↑2 n=1.03121 95050 1⁳⁻⁵ ft↑2/s Q=376.99111 8431 ft↑3/min M=23 524.24579 01 lb/min Reynolds=775 780.51628 2 f=5.64955 03789 4⁳⁻³ W=25.88975 51791 hp ]
 'ROOT(ⒺFlow In Full Pipes;[ΔP;Δy;A;n;Q;M;Reynolds;f;W];[1_psi;1_ft;1_in^2;1_ft^2/s;1_ft^3/min;1_lb/min;1;1;1_hp])'
 ```
-'Reynolds='(D_m)*(vavg_(m/s))*(ρ_(kg/m^3))/(μ_(kg/(m*s)))'  Reynolds=775 780.51628 23186 30725 06
+
+This is the example of the HP 50g manual, which gives W = 25.8897 hp.
+
 ## Forces and Energy
 
 The 37 variables in the Force and Energy section are:
@@ -11955,7 +13446,7 @@ if 'r < L/10' then
 end
 @ Save variables for later use
 ```
-Verify relative difference under condition 10_cm << 3_m with the example of [B Field In Infinite Solenoid](#B Field In Infinite Solenoid)
+**Example 3**. Verify relative difference under condition 10_cm << 3_m with the example of [B Field In Infinite Solenoid](#B Field In Infinite Solenoid)
 ```rpl
 B0 B %Ch
 @ Expecting -0.01388 59960 4
@@ -12384,12 +13875,14 @@ k=20_N/m  m=5_kg
 
 ![Simple Pendulum](img/SimplePendulum.bmp)
 
-* To calculate `[ω_(r/s);Treal_s;T_s;f_Hz]` (Angular frequency; Real period for large amplitude; Period for small amplitude; Frequency) from 2 known variables:
+* **Example 1**. To calculate `[ω_(r/s);Treal_s;T_s;f_Hz]` (Angular frequency; Real period for large amplitude; Period for small amplitude; Frequency) from 2 known variables:
 ```rpl
 L=15_cm  θmax=80_°
 @ Expecting [ ω=8.08564 57173 6 r/s  Treal=0.88361 42622 96 s   T=0.77707 89775 87 s  f=1.28687 04840 1 Hz ]
 'ROOT(ⒺSimple Pendulum;[ω;Treal;T;f];[1_(r/s);1_s;1_s;1_Hz])'
 ```
+
+* **Example 2**.
 ```rpl
 @ Without Treal, MSOLVER works fine for the remaining 3 unknowns:
 L=15_cm  θmax=80_°
@@ -12453,7 +13946,7 @@ We are considering here a damped mass-spring oscillator where the external drivi
 
 ![Driven Damped Oscillations](img/DrivenDampedOscillations2BW.bmp)
 
-* To calculate `[m_kg;γ_(r/s);ωu_(r/s);φ_°;xp_m;x_cm;v_cm/s;a_m/s^2;E_J;Q]` (Mass; Reduced damping coefficient; Underdamped angular frequency; Phase angle; Resulting amplitude; Displacement; Velocity & Acceleration at `t`; Total energy at `t`; Quality factor) from 9 known variables which correspond to the values of the previous section:
+* **Example 1**. To calculate `[m_kg;γ_(r/s);ωu_(r/s);φ_°;xp_m;x_cm;v_cm/s;a_m/s^2;E_J;Q]` (Mass; Reduced damping coefficient; Underdamped angular frequency; Phase angle; Resulting amplitude; Displacement; Velocity & Acceleration at `t`; Total energy at `t`; Quality factor) from 9 known variables which correspond to the values of the previous section:
 ```rpl
 ω=14.99_r/s  ω₀=15_r/s  θ=25_°  t=500_s  k=10_N/m  b=0.2_(kg/s)  xh=10_cm  Fd=0.9_N
 @ Expecting [ m=4.44444 44444 4⁳⁻² kg γ=4.5 r/s ωu=14.83028 995 r/s φ=-89.74526 88301 ° xp=0.30019 71665 48 m x=-22.26611 11734 cm v=301.81823 6224 cm/s a=50.03197 40728 m/s↑2 E=0.45032 15149 87 J Q=3.33333 33333 3 ]
@@ -12461,7 +13954,7 @@ We are considering here a damped mass-spring oscillator where the external drivi
 @ Save E for comparison
 ```
 
-Verify relative difference with the total energy of the case [Underdamped Oscillations](#Underdamped Oscillations)
+**Example 2**. Verify relative difference with the total energy of the case [Underdamped Oscillations](#Underdamped Oscillations)
 ```rpl
 E₀ E %Ch
 @ Expecting 698.44219 2445
@@ -13301,7 +14794,7 @@ Tday=86400_s  R=6371e3_m  h1=5200_m  h2=8860_m  M=5.972168e24_kg  φ=15_°
 @ Save result for later use
 ```
 * **Consequence** To check the validity of a well-known APPROXIMATION which is valid when `Δh/R < 0.1%` => special relativity corrections are negligible which means `ABS(γv1/γv2-1) < 0.1%` => `γ21=γG1/γG2` Then the APPROXIMATE RESULT is `γG1/γG2 ≈ 1 + gloc*Δh/Ⓒc^2` with `gloc=ⒸG*M/R^2`. Let's verify precisely these relations in 3 steps with the final CONSEQUENCE:
-* **2b)** The prerequisite conditions & their direct consequence are given by:
+* **Example 2b)** The prerequisite conditions & their direct consequence are given by:
 ```rpl
 Δh='ABS((h2_m)-(h1_m))'  gloc='ⒸG*(M_kg)/((R_m)+(h1_m))^2'  approx1='ABS(γG1/γG2-1)'  approx2='gloc*Δh/Ⓒc^2'
 "2a) Prerequisite CONDITIONS:"
@@ -13643,6 +15136,1555 @@ A=235  Z=92  AX=235  ZX=92  AY2=94  ZY2=38  mX=235.043924_u  mY1=139.9216458_u  
 A=239  Z=94  AX=239  ZX=94  AY2=103  ZY2=40  mX=239.052157_u  mY1=133.90539466_u  mY2=102.926597_u  nn=3
 @ Expecting [ N=145 Δm=0.20283 55078 88 u Q=188.93999 7545 MeV ΔKtot=188.93999 7545 MeV AY1=134 ZY1=54 ]
 'ROOT(ⒺFission Reaction;[N;Δm;Q;ΔKtot;AY1;ZY1];[1;1_u;1_MeV;1_MeV;1;1])'
+```
+
+
+## Chemistry
+
+Solutions and their colligative properties, chemical equilibrium, kinetics
+and thermochemistry, acids and bases and their titration, solubility,
+electrochemistry, mixtures of gases, and the absorption of light by a
+solution, at the level of a first course of general chemistry and of its
+laboratory, in twelve submenus:
+[Solutions](#solutions),
+[Colligative Properties](#colligative properties),
+[Equilibria](#equilibria),
+[Kinetics](#kinetics),
+[Thermochemistry](#thermochemistry),
+[Acids & Bases](#acids & bases),
+[Polyprotic Acids](#polyprotic acids),
+[Titrations](#titrations),
+[Solubility](#solubility),
+[Electrochemistry](#electrochemistry),
+[Gas Mixtures](#gas mixtures) and
+[Spectrophotometry](#spectrophotometry).
+
+**Units.** The concentrations are amount concentrations, in mol/l: DB48x has
+no unit M, and 0.5 M is entered as `0.5_mol/l`. DB48x writes the liter l,
+as the HP calculators, and the milliliter ml. The molalities are in mol/kg.
+Masses and volumes can be entered in any unit, and DB48x converts.
+
+**Temperatures.** A temperature, like the boiling point `Tb0`, can be entered
+in °C or in K, and a difference of temperature, like `ΔTb`, in K: DB48x
+converts each one.
+
+**Logarithms.** A pH or a pK is the decimal logarithm of a number, with a
+minus sign: the equations divide the concentrations by 1 mol/l, and the
+ionization constants `Ka` and `Kb` are numbers, without unit. They are written
+`[H₃O⁺] = 10^−pH` rather than `pH = −log [H₃O⁺]`: the solver then finds either
+one from the other, without leaving the domain of the logarithm.
+
+**Water.** The ion product of water is the constant ⒸpKwH2O, 13.994 at 25 °C
+with a standard uncertainty of 0.03 [2]. The textbooks round it to 14, which
+is within this uncertainty; but a pH computed from a pOH is then 0.006 higher
+than here, and the examples give the difference.
+
+**Sources.** The numbers of most examples come from the examples of the
+textbook *Chemistry 2e* [1]. They are computed again here, and the rounded
+result of the book is given with each of them.
+
+The 178 variables in the Chemistry section are:
+
+* `msl`: Mass of the solute (dim.: mass, in SI: g)
+* `MMsl`: Molar mass of the solute (dim.: mass/amount, in SI: g/mol)
+* `nsl`: Amount of solute (dim.: amount, in SI: mol)
+* `Vsn`: Volume of the solution (dim.: volume, in SI: l)
+* `Csl`: Amount concentration of the solute, its molarity (dim.: amount/volume,
+  in SI: mol/l)
+* `ρsn`: Density of the solution (dim.: mass/volume, in SI: g/ml)
+* `msn`: Mass of the solution (dim.: mass, in SI: g)
+* `wsl`: Mass fraction of the solute: 0.372 for 37.2 % by mass
+* `Csk`, `Vsk`: Concentration and volume of the stock solution
+* `Cdl`, `Vdl`: Concentration and volume of the diluted solution
+* `Cm1`, `Vm1`, `Cm2`, `Vm2`: Concentrations and volumes of the two solutions
+  that are mixed
+* `Cmix`, `Vmix`: Concentration and volume of the mixture
+* `msv`: Mass of the solvent (dim.: mass, in SI: g)
+* `MMsv`: Molar mass of the solvent (dim.: mass/amount, in SI: g/mol)
+* `nsv`: Amount of solvent (dim.: amount, in SI: mol)
+* `bm`: Molality of the solute, its amount per mass of solvent (dim.:
+  amount/mass, in SI: mol/kg)
+* `xsl`: Mole fraction of the solute
+* `xsv`: Mole fraction of the solvent
+* `Psv0`: Vapor pressure of the pure solvent (dim.: pressure)
+* `Psn`: Vapor pressure of the solvent over the solution (dim.: pressure)
+* `ΔPv`: Lowering of the vapor pressure (dim.: pressure)
+* `ivh`: Van ’t Hoff factor, the number of particles that a formula unit gives
+  in solution: 1 for a solute that does not dissociate
+* `Keb`: Ebullioscopic constant of the solvent; for water, the constant ⒸKbH2O,
+  0.513 K·kg/mol (dim.: temperature·mass/amount)
+* `Tb0`, `Tbs`: Boiling points of the pure solvent and of the solution (dim.:
+  temperature)
+* `ΔTb`: Elevation of the boiling point (dim.: temperature difference)
+* `Kcr`: Cryoscopic constant of the solvent; for water, the constant ⒸKfH2O,
+  1.861 K·kg/mol (dim.: temperature·mass/amount)
+* `Tf0`, `Tfs`: Freezing points of the pure solvent and of the solution (dim.:
+  temperature)
+* `ΔTf`: Depression of the freezing point (dim.: temperature difference)
+* `Posm`: Osmotic pressure (dim.: pressure)
+* `Tos`: Temperature of the solution (dim.: temperature)
+* `cR1`, `cR2`: Concentrations of the two reactants, at the moment considered or
+  at equilibrium (dim.: amount/volume)
+* `cP1`, `cP2`: Concentrations of the two products (dim.: amount/volume)
+* `νR1`, `νR2`, `νP1`, `νP2`: Stoichiometric coefficients of the reactants and
+  of the products: 0 for a species that is absent, whose concentration is then
+  set to 1 mol/l
+* `Qc`: Reaction quotient in concentrations
+* `Kcq`: Equilibrium constant in concentrations, Kc
+* `lQK`: Decimal logarithm of `Qc` over `Kcq`: negative, the reaction goes
+  forward; positive, it goes back
+* `Kp`: Equilibrium constant in partial pressures, in atm
+* `Δng`: Change of the number of moles of gas, from the reactants to the
+  products
+* `Teq`: Temperature of the reaction (dim.: temperature)
+* `Keq`: Thermodynamic equilibrium constant
+* `Qr`: Thermodynamic reaction quotient
+* `ΔG0`: Standard Gibbs energy of reaction (dim.: energy/amount, in SI: kJ/mol)
+* `ΔGr`: Gibbs energy of reaction under the conditions given (dim.:
+  energy/amount)
+* `Keq1`, `Keq2`: Equilibrium constants at the temperatures `Teq1` and `Teq2`
+* `Teq1`, `Teq2`: Two temperatures (dim.: temperature)
+* `ΔHr`: Standard enthalpy of reaction, taken as constant between `Teq1` and
+  `Teq2` (dim.: energy/amount, in SI: kJ/mol)
+* `pH`: Decimal logarithm, with a minus sign, of the concentration of the
+  hydronium ion over 1 mol/l
+* `pOH`: The same for the hydroxide ion
+* `cH3O`: Concentration of the hydronium ion H₃O⁺ (dim.: amount/volume, in SI:
+  mol/l)
+* `cOH`: Concentration of the hydroxide ion OH⁻ (dim.: amount/volume, in SI:
+  mol/l)
+* `Ca`: Concentration of a weak acid as prepared, before it ionizes
+* `Ka`, `pKa`: Ionization constant of the acid, a number, and its decimal
+  logarithm with a minus sign
+* `Cb`: Concentration of a weak base as prepared
+* `Kb`, `pKb`: Ionization constant of the base, and its decimal logarithm with a
+  minus sign
+* `PIon`: Percent ionization of the acid
+* `Cacid`, `Cbase`: Concentrations of the acid and of its conjugate base in a
+  buffer
+* `nacid`, `nbase`: Amounts of the acid and of its conjugate base in a buffer
+  (dim.: amount, in SI: mol)
+* `cA0`, `cAt`: Concentrations of a reactant at the start and at the time `trx`
+  (dim.: amount/volume)
+* `trx`: Time elapsed since the start of the reaction (dim.: time)
+* `thalf`: Half-life of the reactant (dim.: time)
+* `kr0`, `kr1`, `kr2`: Rate constants of a reaction of order 0, in mol/(l·s), of
+  order 1, in s⁻¹, and of order 2, in l/(mol·s)
+* `kT1`, `kT2`: Rate constants at the temperatures `Teq1` and `Teq2`, as numbers
+  in the same unit
+* `Eact`: Activation energy (dim.: energy/amount, in SI: kJ/mol)
+* `Afr`: Frequency factor of Arrhenius, in the unit of the rate constants
+* `kEy`: Rate constant of an elementary step by the equation of Eyring (dim.:
+  1/time)
+* `ΔGa`: Gibbs energy of activation (dim.: energy/amount, in SI: kJ/mol)
+* `v0`: Initial rate of an enzymatic reaction (dim.: amount/(volume·time))
+* `Vmax`: Maximum rate, at saturating substrate (dim.: amount/(volume·time))
+* `KMm`: Michaelis constant, the concentration of substrate at half the maximum
+  rate (dim.: amount/volume)
+* `cS`: Concentration of the substrate (dim.: amount/volume)
+* `ΔH1`, `ΔH2`, `ΔH3`: Enthalpies of the reactions that are combined (dim.:
+  energy/amount)
+* `nh1`, `nh2`, `nh3`: Number of times each of them is taken: negative in
+  reverse, 0 if unused
+* `HfP1`, `HfP2`, `HfR1`, `HfR2`: Standard enthalpies of formation of the
+  products and of the reactants, used with the coefficients `νP1`, `νP2`, `νR1`,
+  `νR2` (dim.: energy/amount)
+* `ΔHk1`, `ΔHk2`: Enthalpies of reaction at the temperatures `Teq1` and `Teq2`
+  (dim.: energy/amount)
+* `ΔCpr`: Molar heat capacity of the products less that of the reactants (dim.:
+  energy/(amount·temperature), in SI: J/(mol·K))
+* `ΔSr`: Entropy of reaction (dim.: energy/(amount·temperature), in SI:
+  J/(mol·K))
+* `Tsp`: Temperature at which the Gibbs energy of reaction is zero (dim.:
+  temperature)
+* `βbuf`: Buffer capacity (dim.: amount/volume, in SI: mol/l)
+* `Cbuf`: Total concentration of the acid and of its conjugate base in a buffer
+  (dim.: amount/volume)
+* `Ecat0`, `Eano0`: Standard reduction potentials of the cathode and of the
+  anode (dim.: voltage, in SI: V)
+* `Ecl0`, `Ecl`: Potential of the cell, standard and under the conditions given
+  (dim.: voltage, in SI: V)
+* `nel`: Number of electrons exchanged in the reaction as written
+* `Iel`: Current of the electrolysis (dim.: current, in SI: A)
+* `tel`: Duration of the electrolysis (dim.: time)
+* `Qel`: Charge passed (dim.: charge, in SI: C)
+* `nelm`: Amount of electrons passed (dim.: amount, in SI: mol)
+* `zel`: Number of electrons per ion deposited or released
+* `mdep`: Mass deposited or released at the electrode (dim.: mass)
+* `κel`: Conductivity of the solution (dim.: conductance/length, in SI: S/cm)
+* `Λmc`, `Λm0`: Molar conductivity, at the concentration given and at infinite
+  dilution (in SI: S·cm²/mol)
+* `Kkr`: Coefficient of Kohlrausch’s law, for the concentration in mol/l (in SI:
+  S·cm²/mol)
+* `ng1`, `ng2`, `ng3`: Amounts of the gases of a mixture (dim.: amount, in SI:
+  mol)
+* `ngt`: Total amount of gas (dim.: amount, in SI: mol)
+* `Ptot`: Total pressure of the mixture (dim.: pressure)
+* `Vg`, `Tg`: Volume and temperature of the mixture
+* `xg1`, `xg2`: Mole fractions of the first two gases
+* `Pg1`, `Pg2`: Partial pressures of the first two gases (dim.: pressure)
+* `rg1`, `rg2`: Rates of effusion of two gases, as numbers in the same unit
+* `MMg1`, `MMg2`: Molar masses of the two gases (dim.: mass/amount, in SI:
+  g/mol)
+* `Cg`: Concentration of a dissolved gas (dim.: amount/volume)
+* `Pg`: Partial pressure of the gas above the solution (dim.: pressure)
+* `kHen`: Henry constant of the gas in the solvent, at one temperature (in SI:
+  mol/(l·kPa))
+* `Cpa`: Concentration of a polyprotic acid as prepared (dim.: amount/volume)
+* `Ka1`, `Ka2`, `Ka3`: Successive ionization constants of the polyprotic acid
+* `pKa1`, `pKa2`, `pKa3`: Their decimal logarithms, with a minus sign
+* `fp0`, `fp1`, `fp2`, `fp3`: Fractions of the acid that have lost 0, 1, 2 or 3
+  protons
+* `Cta`, `Vta`: Concentration and volume of the acid that is titrated
+* `Ctb`: Concentration of the strong base used as titrant
+* `Vtb`: Volume of base added (dim.: volume)
+* `Veq`: Volume of base at the equivalence point (dim.: volume)
+* `Ksp`: Solubility product
+* `νM`, `νX`: Numbers of cations and of anions of one formula unit of the salt
+* `ssol`: Molar solubility of the salt (dim.: amount/volume)
+* `Sg`: Solubility of the salt in grams per liter (dim.: mass/volume)
+* `cM0`, `cX0`: Concentrations of the cation and of the anion already present,
+  from another salt (dim.: amount/volume)
+* `cMs`, `VMs`, `cXs`, `VXs`: Concentrations and volumes of the two solutions
+  that are mixed, one bringing the cation, the other the anion
+* `cMi`, `cXi`: Concentrations of the cation and of the anion in the mixture,
+  before any precipitation (dim.: amount/volume)
+* `Qsp`: Ionic product of the solution
+* `SIp`: Saturation index, the decimal logarithm of `Qsp` over `Ksp`: positive,
+  the salt precipitates
+* `Absb`: Absorbance, the decimal logarithm of the incident intensity over the
+  transmitted intensity
+* `Tsm`: Transmittance, the transmitted intensity over the incident intensity:
+  0.5 for 50 %
+* `εm`: Molar absorption coefficient of the solute at the wavelength used (dim.:
+  volume/(amount·length), in SI: l/(mol·cm))
+* `lp`: Path length of the light in the cell (dim.: length, in SI: cm)
+
+* References:
+  [1] P. Flowers, K. Theopold, R. Langley and W. R. Robinson, *Chemistry 2e*,
+  OpenStax, Rice University, 2019, examples 3.16, 3.19, 3.21, 3.23, 5.11, 5.13
+  to 5.15, 9.14, 9.15, 9.20, 9.22, 11.1, 11.3, 11.6 to 11.13, 12.6 and 12.8
+  to 12.13, 13.2 to 13.5, 14.7, 14.8, 14.12, 14.13, 14.14, 14.19 to 14.22,
+  15.3 to 15.5, 15.7, 15.8, 15.13, 16.7, 16.8, 16.11 to 16.13, 17.4 and 17.6
+  to 17.10, table 11.2, the titration
+  table of section 14.7, the buffer of the blood in section 14.6 and the
+  ionization constants of phosphoric acid in section 14.5: numbers only, under
+  the license CC BY-NC-SA 4.0 ;
+  [2] IAPWS R11-24, *Revised Release on the Ionization Constant of H₂O*,
+  International Association for the Properties of Water and Steam, 2024 ;
+  [3] R. N. Goldberg, N. Kishore and R. M. Lennen, *Thermodynamic Quantities
+  for the Ionization Reactions of Buffers*, J. Phys. Chem. Ref. Data 31 (2002)
+  231-370 ;
+  [4] B. L. Horecker and A. Kornberg, *The extinction coefficients of the
+  reduced band of pyridine nucleotides*, J. Biol. Chem. 175 (1948) 385-390.
+
+### Solutions
+
+The concentration of a solution, its dilution and the mixing of two solutions,
+and the molality and mole fraction used for the colligative properties.
+
+Entries: [Molar Concentration](#molar concentration),
+[Mass Percent](#mass percent),
+[Dilution](#dilution),
+[Mixing](#mixing) and
+[Molality & Mole Fraction](#molality & mole fraction).
+
+#### Molar Concentration
+
+The amount concentration of a solute, its molarity, from its mass and its molar
+mass.
+
+* Main results: the amount of solute `nsl` and its concentration `Csl`, from the
+  mass `msl` of the solute, its molar mass `MMsl` and the volume `Vsn` of the
+  solution.
+* The volume is that of the solution, not that of the solvent.
+
+* To calculate: `[nsl;Csl]` (Amount of solute; Concentration) for 25.2 g of acetic acid, of 60.05 g/mol, in 0.500 l of vinegar. The source gives 0.839 mol/l [1]:
+```rpl
+msl=25.2_g MMsl=60.05_(g/mol) Vsn=0.5_l
+@ Expecting [ nsl=0.41965 02914 24 mol Csl=0.83930 05828 48 mol/l ]
+'ROOT(ⒺMolar Concentration;[nsl;Csl];[1_mol;1_(mol/l)])'
+```
+
+* To calculate: `[nsl;msl]` (Amount and mass of solute) of sodium chloride, of 58.44 g/mol, to prepare 250 ml of a solution at 0.100 mol/l:
+```rpl
+Csl=0.1_(mol/l) MMsl=58.44_(g/mol) Vsn=250_ml
+@ Expecting [ nsl=0.025 mol msl=1.461 g ]
+'ROOT(ⒺMolar Concentration;[nsl;msl];[1_mol;1_g])'
+```
+
+#### Mass Percent
+
+The mass of solute in a volume of solution, from its mass fraction and the
+density of the solution, and the concentration that follows.
+
+* Main results: the mass of the solution `msn`, the mass `msl`, the amount `nsl`
+  and the concentration `Csl` of the solute, from the mass fraction `wsl`, the
+  density `ρsn` and the volume `Vsn` of the solution, and the molar mass `MMsl`
+  of the solute.
+* A mass percent of 37.2 % is a mass fraction `wsl` of 0.372.
+
+* To calculate: `[msn;msl;nsl;Csl]` (Mass of the solution; Mass, amount and concentration of the solute) in 500 ml of concentrated hydrochloric acid, of 37.2 % by mass and 1.19 g/ml; HCl is 36.46 g/mol. The source gives 221 g of HCl [1]:
+```rpl
+wsl=0.372 ρsn=1.19_(g/ml) Vsn=500_ml MMsl=36.46_(g/mol)
+@ Expecting [ msn=595. g msl=221.34 g nsl=6.07076 24794 3 mol Csl=12.14152 49589 mol/l ]
+'ROOT(ⒺMass Percent;[msn;msl;nsl;Csl];[1_g;1_g;1_mol;1_(mol/l)])'
+```
+
+* To calculate: `[msn;Vsn;nsl;Csl]` the other way: the volume of this acid that holds 100 g of HCl. The concentration does not change:
+```rpl
+wsl=0.372 ρsn=1.19_(g/ml) msl=100_g MMsl=36.46_(g/mol)
+@ Expecting [ msn=268.81720 4301 g Vsn=225.89681 0337 ml nsl=2.74273 17608 3 mol Csl=12.14152 49589 mol/l ]
+'ROOT(ⒺMass Percent;[msn;Vsn;nsl;Csl];[1_g;1_ml;1_mol;1_(mol/l)])'
+```
+
+#### Dilution
+
+The dilution of a stock solution: the amount of solute does not change.
+
+* Main results: one of the concentrations `Csk` and `Cdl` or of the volumes
+  `Vsk` and `Vdl` of the stock and of the diluted solutions, from the other
+  three.
+
+* To calculate: `[Cdl]` (Concentration of the diluted solution) when 0.850 l of a solution at 5.00 mol/l is diluted to 1.80 l. The source gives 2.36 mol/l [1]:
+```rpl
+Csk=5_(mol/l) Vsk=0.85_l Vdl=1.8_l
+@ Expecting [ Cdl=2.36111 11111 1 mol/l ]
+'ROOT(ⒺDilution;[Cdl];[1_(mol/l)])'
+```
+
+* To calculate: `[Vsk]` (Volume of the stock solution) to take from a solution at 1.59 mol/l to prepare 5.00 l at 0.100 mol/l. The source gives 0.314 l [1]:
+```rpl
+Csk=1.59_(mol/l) Cdl=0.1_(mol/l) Vdl=5_l
+@ Expecting [ Vsk=0.31446 54088 05 l ]
+'ROOT(ⒺDilution;[Vsk];[1_l])'
+```
+
+#### Mixing
+
+Two solutions of the same solute, mixed: the amounts of solute add up, and so do
+the volumes.
+
+* Main results: the concentration `Cmix` and the volume `Vmix` of the mixture,
+  from the concentrations `Cm1`, `Cm2` and the volumes `Vm1`, `Vm2` of the two
+  solutions; or the volume of one of them that gives a chosen concentration.
+* The volumes of two dilute aqueous solutions add up within a few parts per
+  thousand; those of water and ethanol do not.
+
+* To calculate: `[Cmix;Vmix]` (Concentration and volume of the mixture) for 50 ml at 0.100 mol/l mixed with 150 ml at 0.300 mol/l:
+```rpl
+Cm1=0.1_(mol/l) Vm1=50_ml Cm2=0.3_(mol/l) Vm2=150_ml
+@ Expecting [ Cmix=0.25 mol/l Vmix=200 ml ]
+'ROOT(ⒺMixing;[Cmix;Vmix];[1_(mol/l);1_ml])'
+```
+
+* To calculate: `[Vm2;Vmix]` (Volume to add; Volume of the mixture) of a solution at 1.00 mol/l to add to 100 ml at 0.100 mol/l to reach 0.250 mol/l:
+```rpl
+Cm1=0.1_(mol/l) Vm1=100_ml Cm2=1_(mol/l) Cmix=0.25_(mol/l)
+@ Expecting [ Vm2=20. ml Vmix=120. ml ]
+'ROOT(ⒺMixing;[Vm2;Vmix];[1_ml;1_ml])'
+```
+
+#### Molality & Mole Fraction
+
+The composition of a solution as the amount of solute per mass of solvent, its
+molality, and as the fraction of its molecules that are solute, its mole
+fraction: two measures that do not change with the temperature, used for the
+colligative properties.
+
+* Main results: the amounts of solute `nsl` and of solvent `nsv`, the molality
+  `bm` and the mole fraction `xsl` of the solute, from the masses `msl`, `msv`
+  and the molar masses `MMsl`, `MMsv` of the solute and of the solvent.
+
+* To calculate: `[nsl;nsv;bm;xsl]` (Amounts of solute and solvent; Molality; Mole fraction) for an antifreeze of 2 220 g of ethylene glycol, of 62.07 g/mol, in 2 000 g of water, of 18.015 g/mol. The source gives 17.9 mol/kg and 0.244 [1]:
+```rpl
+msl=2220_g MMsl=62.07_(g/mol) msv=2000_g MMsv=18.015_(g/mol)
+@ Expecting [ nsl=35.76607 05655 mol nsv=111.01859 5615 mol bm=17.88303 52827 mol/kg xsl=0.24366 35344 56 ]
+'ROOT(ⒺMolality & Mole Fraction;[nsl;nsv;bm;xsl];[1_mol;1_mol;1_(mol/kg);0.5])'
+```
+
+* To calculate: `[nsl;msl;nsv;xsl]` (Amount and mass of solute; Amount of solvent; Mole fraction) of sucrose, of 342.30 g/mol, to dissolve in 500 g of water for a molality of 0.100 mol/kg:
+```rpl
+bm=0.1_(mol/kg) MMsl=342.3_(g/mol) msv=500_g MMsv=18.015_(g/mol)
+@ Expecting [ nsl=0.05 mol msl=17.115 g nsv=27.75464 89037 mol xsl=1.79826 04338 3⁳⁻³ ]
+'ROOT(ⒺMolality & Mole Fraction;[nsl;msl;nsv;xsl];[1_mol;1_g;1_mol;0.5])'
+```
+
+### Colligative Properties
+
+The properties of a solution that depend on the number of dissolved particles,
+not on their nature: the lowering of the vapor pressure, the elevation of the
+boiling point, the depression of the freezing point and the osmotic pressure.
+
+Entries: [Raoult’s Law](#raoult’s law),
+[Boiling Point Elevation](#boiling point elevation),
+[Freezing Point Depression](#freezing point depression) and
+[Osmotic Pressure](#osmotic pressure).
+
+#### Raoult’s Law
+
+The vapor pressure of a solvent over a solution of a nonvolatile solute, lowered
+in proportion to the mole fraction of the solvent.
+
+* Main results: the amounts `nsl` and `nsv`, the mole fraction `xsv` of the
+  solvent, the vapor pressure `Psn` of the solution and its lowering `ΔPv`, from
+  the masses `msl`, `msv` and the molar masses `MMsl`, `MMsv` of the solute and
+  of the solvent, and the vapor pressure `Psv0` of the pure solvent.
+* The law holds for an ideal solution, and the solute is taken as nonvolatile.
+
+* To calculate: `[nsl;nsv;xsv;Psn;ΔPv]` (Amounts of solute and solvent; Mole fraction of the solvent; Vapor pressure; Lowering) of a solution of 92.1 g of glycerin, of 92.094 g/mol, in 184.4 g of ethanol, of 46.069 g/mol, whose vapor pressure is 0.178 atm at 40 °C. The source gives 0.142 atm [1]:
+```rpl
+msl=92.1_g MMsl=92.094_(g/mol) msv=184.4_g MMsv=46.069_(g/mol) Psv0=0.178_atm
+@ Expecting [ nsl=1.00006 51508 2 mol nsv=4.00269 16147 5 mol xsv=0.80009 71868 74 Psn=0.14241 72992 64 atm ΔPv=0.03558 27007 36 atm ]
+'ROOT(ⒺRaoult’s Law;[nsl;nsv;xsv;Psn;ΔPv];[1_mol;1_mol;0.5;1_atm;1_atm])'
+```
+
+* To calculate: `[nsl;nsv;xsv;Psn;ΔPv]` for 20.0 g of glucose, of 180.16 g/mol, in 100.0 g of water, whose vapor pressure is 23.76 torr at 25 °C:
+```rpl
+msl=20_g MMsl=180.16_(g/mol) msv=100_g MMsv=18.015_(g/mol) Psv0=23.76_torr
+@ Expecting [ nsl=0.11101 24333 93 mol nsv=5.55092 97807 4 mol xsv=0.98039 32238 81 Psn=23.29414 29994 torr ΔPv=0.46585 70005 93 torr ]
+'ROOT(ⒺRaoult’s Law;[nsl;nsv;xsv;Psn;ΔPv];[1_mol;1_mol;0.5;1_torr;1_torr])'
+```
+
+#### Boiling Point Elevation
+
+The boiling point of a solution of a nonvolatile solute, raised in proportion to
+its molality.
+
+* Main results: the molality `bm`, the elevation `ΔTb` and the boiling point
+  `Tbs` of the solution, from the molality, or from the mass `msl` and the molar
+  mass `MMsl` of the solute and the mass `msv` of the solvent, and from the
+  ebullioscopic constant `Keb` and the boiling point `Tb0` of the solvent and
+  the van ’t Hoff factor `ivh`.
+* For water, the textbooks give 0.512 K·kg/mol for `Keb` [1], and the constant
+  ⒸKbH2O 0.513.
+
+* To calculate: `[ΔTb;Tbs]` (Elevation; Boiling point) of a solution at 0.33 mol/kg in benzene, of 2.53 K·kg/mol, which boils at 80.1 °C. The source gives 80.9 °C [1]:
+```rpl
+bm=0.33_(mol/kg) ivh=1 Keb=2.53_(K*kg/mol) Tb0=80.1_°C
+@ Expecting [ ΔTb=0.8349 K Tbs=80.9349 °C ]
+'ROOT(ⒺBoiling Point Elevation;[ΔTb;Tbs];[1_K;1_°C])'
+```
+
+* To calculate: `[nsl;bm;ΔTb;Tbs]` (Amount; Molality; Elevation; Boiling point) of a solution of 92.1 g of iodine, of 253.81 g/mol, in 800.0 g of chloroform, of 3.63 K·kg/mol, which boils at 61.26 °C. The source gives 62.91 °C [1]:
+```rpl
+msl=92.1_g MMsl=253.81_(g/mol) msv=800_g ivh=1 Keb=3.63_(K*kg/mol) Tb0=61.26_°C
+@ Expecting [ nsl=0.36286 98632 84 mol bm=0.45358 73291 04 mol/kg ΔTb=1.64652 20046 5 K Tbs=62.90652 20046 °C ]
+'ROOT(ⒺBoiling Point Elevation;[nsl;bm;ΔTb;Tbs];[1_mol;1_(mol/kg);1_K;1_°C])'
+```
+
+#### Freezing Point Depression
+
+The freezing point of a solution, lowered in proportion to its molality;
+measured, it gives the molar mass of the solute.
+
+* Main results: the molality `bm`, the depression `ΔTf` and the freezing point
+  `Tfs` of the solution, from the molality, or from the mass `msl` and the molar
+  mass `MMsl` of the solute and the mass `msv` of the solvent, and from the
+  cryoscopic constant `Kcr` and the freezing point `Tf0` of the solvent and the
+  van ’t Hoff factor `ivh`; or the molar mass `MMsl` from a measured freezing
+  point.
+* For water, the textbooks give 1.86 K·kg/mol for `Kcr` [1], and the constant
+  ⒸKfH2O 1.861.
+* `ivh` is 1 for a solute that does not dissociate, and 2 for NaCl if it
+  dissociates completely; the measured factor is lower, as ions pair.
+
+* To calculate: `[ΔTf;Tfs]` (Depression; Freezing point) of a solution at 0.33 mol/kg in benzene, of 5.12 K·kg/mol, which freezes at 5.5 °C. The source gives 3.8 °C [1]:
+```rpl
+bm=0.33_(mol/kg) ivh=1 Kcr=5.12_(K*kg/mol) Tf0=5.5_°C
+@ Expecting [ ΔTf=1.6896 K Tfs=3.8104 °C ]
+'ROOT(ⒺFreezing Point Depression;[ΔTf;Tfs];[1_K;1_°C])'
+```
+
+* To calculate: `[ΔTf;bm;nsl;MMsl]` (Depression; Molality; Amount; Molar mass) of a solute of which 4.00 g in 55.0 g of benzene freeze at 2.32 °C. The source gives 1.1·10² g/mol [1]:
+```rpl
+msl=4_g msv=55_g ivh=1 Kcr=5.12_(K*kg/mol) Tf0=5.5_°C Tfs=2.32_°C
+@ Expecting [ ΔTf=3.18 K bm=0.62109 375 mol/kg nsl=0.03416 01562 5 mol MMsl=117.09548 3133 g/mol ]
+'ROOT(ⒺFreezing Point Depression;[ΔTf;bm;nsl;MMsl];[1_K;1_(mol/kg);1_mol;1_(g/mol)])'
+```
+
+* To calculate: `[nsl;bm;ΔTf;Tfs]` of 4.2 g of NaCl, of 58.44 g/mol, in 125 g of water, taken as fully dissociated. The source gives −2.1 °C [1]:
+```rpl
+msl=4.2_g MMsl=58.44_(g/mol) msv=125_g ivh=2 Kcr=1.86_(K*kg/mol) Tf0=0_°C
+@ Expecting [ nsl=0.07186 85831 62 mol bm=0.57494 86652 98 mol/kg ΔTf=2.13880 90349 1 K Tfs=-2.13880 90349 1 °C ]
+'ROOT(ⒺFreezing Point Depression;[nsl;bm;ΔTf;Tfs];[1_mol;1_(mol/kg);1_K;1_°C])'
+```
+
+#### Osmotic Pressure
+
+The osmotic pressure of a solution, by the equation of van ’t Hoff; measured, it
+gives the molar mass of a large molecule.
+
+* Main results: the osmotic pressure `Posm`, from the concentration `Csl` of the
+  solute, or from its mass `msl`, its molar mass `MMsl` and the volume `Vsn` of
+  the solution, and from the temperature `Tos` and the van ’t Hoff factor `ivh`;
+  or the molar mass from a measured pressure.
+* The gas constant is ⒸR.
+
+* To calculate: `[Posm]` (Osmotic pressure) of a solution of glucose at 0.30 mol/l, at 37 °C. The source gives 7.6 atm [1]:
+```rpl
+Csl=0.3_(mol/l) ivh=1 Tos=37_°C
+@ Expecting [ Posm=7.63502 7627 atm ]
+'ROOT(ⒺOsmotic Pressure;[Posm];[1_atm])'
+```
+
+* To calculate: `[Csl;nsl;MMsl]` (Concentration; Amount; Molar mass) of hemoglobin, of which 10.0 g in 0.500 l give an osmotic pressure of 5.9 torr at 22 °C. The source gives 6.2·10⁴ g/mol [1]:
+```rpl
+msl=10_g Vsn=0.5_l Posm=5.9_torr ivh=1 Tos=22_°C
+@ Expecting [ Csl=3.20536 91972 3⁳⁻⁴ mol/l nsl=1.60268 45986 2⁳⁻⁴ mol MMsl=62 395.30852 57 g/mol ]
+'ROOT(ⒺOsmotic Pressure;[Csl;nsl;MMsl];[1_(mol/l);1_mol;1_(g/mol)])'
+```
+
+### Equilibria
+
+Chemical equilibrium: the reaction quotient and the direction of a reaction, the
+constants in concentrations and in pressures, the Gibbs energy and the
+equilibrium constant, and the effect of temperature.
+
+Entries: [Reaction Quotient](#reaction quotient),
+[Kp & Kc](#kp & kc),
+[Free Energy & K](#free energy & k) and
+[Van ’t Hoff](#van ’t hoff).
+
+#### Reaction Quotient
+
+The reaction quotient of a reaction with up to two reactants and two products,
+νR1 R1 + νR2 R2 ⇌ νP1 P1 + νP2 P2, and the direction in which it goes.
+
+* Main results: the quotient `Qc` from the concentrations `cR1`, `cR2`, `cP1`,
+  `cP2` and the coefficients `νR1`, `νR2`, `νP1`, `νP2`; with the equilibrium
+  constant `Kcq`, the decimal logarithm `lQK` of `Qc` over `Kcq`: negative, the
+  reaction goes forward; positive, it goes back; zero, it is at equilibrium.
+* With the concentrations at equilibrium, `Qc` is the equilibrium constant
+  itself.
+* For a species that is absent, set its coefficient to 0 and its concentration
+  to 1 mol/l.
+
+* To calculate: `[Qc;lQK]` (Quotient; Logarithm of Q over K) of CO + H₂O ⇌ CO₂ + H₂, of Kc 0.64, with 0.020 mol/l of CO and of H₂O and 0.0040 mol/l of CO₂ and of H₂. The source gives 0.040: the reaction goes forward [1]:
+```rpl
+cR1=0.02_(mol/l) cR2=0.02_(mol/l) cP1=0.004_(mol/l) cP2=0.004_(mol/l) νR1=1 νR2=1 νP1=1 νP2=1 Kcq=0.64
+@ Expecting [ Qc=0.04 lQK=-1.20411 99826 6 ]
+'ROOT(ⒺReaction Quotient;[Qc;lQK];[1;0])'
+```
+
+* To calculate: `[Qc;lQK]` with 0.011 mol/l of CO, 0.0011 of H₂O, 0.037 of CO₂ and 0.046 of H₂. The source gives 1.4·10²: the reaction goes back [1]:
+```rpl
+cR1=0.011_(mol/l) cR2=0.0011_(mol/l) cP1=0.037_(mol/l) cP2=0.046_(mol/l) νR1=1 νR2=1 νP1=1 νP2=1 Kcq=0.64
+@ Expecting [ Qc=140.66115 7025 lQK=2.34199 42114 5 ]
+'ROOT(ⒺReaction Quotient;[Qc;lQK];[1;0])'
+```
+
+* To calculate: `[Qc]` (Quotient) of 2 NO₂ ⇌ N₂O₄ at equilibrium, with 0.016 mol/l of NO₂ and 0.042 of N₂O₄: its equilibrium constant. The source gives 1.6·10² [1]:
+```rpl
+cR1=0.016_(mol/l) νR1=2 cR2=1_(mol/l) νR2=0 cP1=0.042_(mol/l) νP1=1 cP2=1_(mol/l) νP2=0
+@ Expecting [ Qc=164.0625 ]
+'ROOT(ⒺReaction Quotient;[Qc];[1])'
+```
+
+#### Kp & Kc
+
+The equilibrium constant of a reaction between gases, in partial pressures and
+in concentrations.
+
+* Main results: `Kp` from `Kcq`, or the reverse, at the temperature `Teq`, with
+  the change `Δng` of the number of moles of gas.
+* The pressures are in atm and the concentrations in mol/l, as in the textbooks.
+
+* To calculate: `[Kp]` (Constant in pressures) of CS₂ + 4 H₂ ⇌ CH₄ + 2 H₂S, of Kc 0.28 at 900 °C, where two moles of gas are lost. The source gives 3.0·10⁻⁵ [1]:
+```rpl
+Kcq=0.28 Teq=900_°C Δng=-2
+@ Expecting [ Kp=3.02145 26741⁳⁻⁵ ]
+'ROOT(ⒺKp & Kc;[Kp];[1E-5])'
+```
+
+* To calculate: `[Kp]` of N₂ + 3 H₂ ⇌ 2 NH₃, of Kc 0.50 at 400 °C [1]:
+```rpl
+Kcq=0.5 Teq=400_°C Δng=-2
+@ Expecting [ Kp=1.63874 41667⁳⁻⁴ ]
+'ROOT(ⒺKp & Kc;[Kp];[1E-4])'
+```
+
+#### Free Energy & K
+
+The equilibrium constant of a reaction from its standard Gibbs energy, and the
+Gibbs energy of the reaction away from equilibrium.
+
+* Main results: the equilibrium constant `Keq` from the standard Gibbs energy
+  `ΔG0` and the temperature `Teq`, or the reverse; and the Gibbs energy `ΔGr`
+  for the reaction quotient `Qr`: negative, the reaction goes forward.
+* The relation is written `K = exp(−ΔG°/RT)` rather than `ΔG° = −RT ln K`, for
+  the same reason as the pH.
+
+* To calculate: `[Keq]` (Equilibrium constant) of AgCl ⇌ Ag⁺ + Cl⁻, whose standard Gibbs energy is 55.7 kJ/mol at 25 °C: the solubility product. The source gives 1.74·10⁻¹⁰ [1]:
+```rpl
+ΔG0=55.7_(kJ/mol) Teq=298.15_K
+@ Expecting [ Keq=1.74494 67881 9⁳⁻¹⁰ ]
+'ROOT(ⒺFree Energy & K;[Keq];[1E-10])'
+```
+
+* To calculate: `[Keq;ΔGr]` (Equilibrium constant; Gibbs energy) of 2 NH₃ ⇌ 3 H₂ + N₂, of 33.0 kJ/mol at 298 K, with 0.250 atm of H₂, 0.870 atm of N₂ and 12.9 atm of NH₃: Q = 0.250³·0.870/12.9². The source gives 9.68 kJ/mol [1]:
+```rpl
+ΔG0=33_(kJ/mol) Teq=298_K Qr=8.16883E-5
+@ Expecting [ Keq=1.64338 77817 6⁳⁻⁶ ΔGr=9.67830 87317 2 kJ/mol ]
+'ROOT(ⒺFree Energy & K;[Keq;ΔGr];[1E-6;1_(kJ/mol)])'
+```
+
+#### Van ’t Hoff
+
+The change of an equilibrium constant with the temperature, by the equation of
+van ’t Hoff.
+
+* Main results: the constant `Keq2` at the temperature `Teq2`, from the constant
+  `Keq1` at `Teq1` and the standard enthalpy of reaction `ΔHr`; or the enthalpy
+  from two constants.
+* The enthalpy of reaction is taken as constant between the two temperatures. An
+  endothermic reaction, of positive `ΔHr`, goes further when it is heated.
+
+* To calculate: `[Keq2]` (Constant at the second temperature) at 350 K of a reaction of 57.2 kJ/mol whose constant is 0.15 at 25 °C:
+```rpl
+Keq1=0.15 Teq1=25_°C Teq2=350_K ΔHr=57.2_(kJ/mol)
+@ Expecting [ Keq2=4.57753 61732 1 ]
+'ROOT(ⒺVan ’t Hoff;[Keq2];[1])'
+```
+
+* To calculate: `[ΔHr]` (Enthalpy of reaction) of a reaction whose constant goes from 0.15 at 25 °C to 4.0 at 350 K:
+```rpl
+Keq1=0.15 Teq1=25_°C Keq2=4 Teq2=350_K
+@ Expecting [ ΔHr=54.94320 30076 kJ/mol ]
+'ROOT(ⒺVan ’t Hoff;[ΔHr];[10_(kJ/mol)])'
+```
+
+### Kinetics
+
+The rate of a reaction: the integrated rate laws of order 0, 1 and 2 and their
+half-lives, the effect of temperature by Arrhenius and Eyring, and the kinetics
+of an enzyme.
+
+![Energy profile and activation energy](img/ActivationEnergy.bmp)
+
+Entries: [First Order Reaction](#first order reaction),
+[Second Order Reaction](#second order reaction),
+[Zero Order Reaction](#zero order reaction),
+[Arrhenius](#arrhenius),
+[Eyring](#eyring) and
+[Michaelis Menten](#michaelis menten).
+
+#### First Order Reaction
+
+A reaction of first order: the concentration of the reactant decays
+exponentially, with a constant half-life.
+
+* Main results: the concentration `cAt` at the time `trx`, from the initial
+  concentration `cA0` and the rate constant `kr1`; the time to reach a
+  concentration; and the half-life `thalf` from the rate constant, or the
+  reverse.
+* Only the ratio of the two concentrations matters: for a reactant 80 %
+  decomposed, take 1 and 0.2 mol/l.
+
+* To calculate: `[trx;thalf]` (Time; Half-life) for cyclobutane, of rate constant 9.2·10⁻³ s⁻¹ at 500 °C, to be 80.0 % decomposed. The source gives 1.7·10² s [1]:
+```rpl
+kr1=9.2E-3_(s^-1) cA0=1_(mol/l) cAt=0.2_(mol/l)
+@ Expecting [ trx=174.93890 3525 s thalf=75.34208 48435 s ]
+'ROOT(ⒺFirst Order Reaction;[trx;thalf];[100_s;100_s])'
+```
+
+* To calculate: `[kr1]` (Rate constant) of the decomposition of hydrogen peroxide at 40 °C, of half-life 2.16·10⁴ s. The source gives 3.21·10⁻⁵ s⁻¹ [1]:
+```rpl
+thalf=2.16E4_s
+@ Expecting [ kr1=3.20901 47248 1⁳⁻⁵ s⁻¹ ]
+'ROOT(ⒺFirst Order Reaction;[kr1];[1E-5_(s^-1)])'
+```
+
+#### Second Order Reaction
+
+A reaction of second order in one reactant: the inverse of its concentration
+grows linearly with time.
+
+* Main results: the concentration `cAt` at the time `trx`, from the initial
+  concentration `cA0` and the rate constant `kr2`; and the half-life `thalf`,
+  which depends on the initial concentration.
+* The equation is 1/[A] = 1/[A]₀ + k·t, written without inverse.
+
+* To calculate: `[cAt;thalf]` (Concentration; Half-life) of butadiene after 10.0 min of dimerization, from 0.200 mol/l, with a rate constant of 5.76·10⁻² l/(mol·min). The source gives 0.179 mol/l and 86.8 min [1]:
+```rpl
+kr2=5.76E-2_(l/(mol*min)) cA0=0.2_(mol/l) trx=10_min
+@ Expecting [ cAt=0.17934 00286 94 mol/l thalf=86.80555 55556 min ]
+'ROOT(ⒺSecond Order Reaction;[cAt;thalf];[0.1_(mol/l);10_min])'
+```
+
+* To calculate: `[kr2]` (Rate constant) of butadiene, whose concentration falls from 1.00·10⁻² to 5.04·10⁻³ mol/l in 1600 s. The source gives 0.0614 l/(mol·s), from five points [1]:
+```rpl
+cA0=1E-2_(mol/l) cAt=5.04E-3_(mol/l) trx=1600_s
+@ Expecting [ kr2=0.06150 79365 08 l/(mol·s) ]
+'ROOT(ⒺSecond Order Reaction;[kr2];[0.01_(l/(mol*s))])'
+```
+
+#### Zero Order Reaction
+
+A reaction of zero order, such as a decomposition on a saturated surface: the
+concentration falls linearly with time.
+
+* Main results: the concentration `cAt` at the time `trx`, from the initial
+  concentration `cA0` and the rate constant `kr0`; the rate constant from two
+  concentrations; and the half-life `thalf`.
+
+* To calculate: `[kr0;thalf]` (Rate constant; Half-life) of the decomposition of ammonia on tungsten, from 0.0028 to 0.0015 mol/l in 1000 s. The source gives 1.3·10⁻⁶ mol/(l·s) [1]:
+```rpl
+cA0=0.0028_(mol/l) cAt=0.0015_(mol/l) trx=1000_s
+@ Expecting [ kr0=0.00000 13 mol/(l·s) thalf=1 076.92307 692 s ]
+'ROOT(ⒺZero Order Reaction;[kr0;thalf];[1E-6_(mol/(l*s));100_s])'
+```
+
+#### Arrhenius
+
+The rate constant of a reaction at two temperatures, its activation energy and
+its frequency factor, by the equation of Arrhenius.
+
+![Energy profile and activation energy](img/ActivationEnergy.bmp)
+
+* Main results: the activation energy `Eact` from the rate constants `kT1` and
+  `kT2` at the temperatures `Teq1` and `Teq2`, or a rate constant at another
+  temperature; and the frequency factor `Afr`.
+* The rate constants and the frequency factor are numbers, all in the same unit,
+  whatever the order of the reaction.
+
+* To calculate: `[Eact;Afr]` (Activation energy; Frequency factor) of the decomposition of HI, whose rate constant is 3.52·10⁻⁷ l/(mol·s) at 555 K and 3.95·10⁻² at 781 K. The source gives 1.8·10⁵ J/mol [1]:
+```rpl
+kT1=3.52E-7 Teq1=555_K kT2=3.95E-2 Teq2=781_K
+@ Expecting [ Eact=185.43064 5792 kJ/mol Afr=9.96046 10165 6⁳¹⁰ ]
+'ROOT(ⒺArrhenius;[Eact;Afr];[100_(kJ/mol);1E10])'
+```
+
+* To calculate: `[Eact]` (Activation energy) of the decomposition of N₂O₅, of rate constants 1.66 at 650 K and 7.39 at 700 K. The source gives 1.1·10⁵ J/mol [1]:
+```rpl
+kT1=1.66 Teq1=650_K kT2=7.39 Teq2=700_K
+@ Expecting [ Eact=112.98624 86 kJ/mol ]
+'ROOT(ⒺArrhenius;[Eact];[100_(kJ/mol)])'
+```
+
+* To calculate: `[kT2]` (Rate constant) at 35 °C of a reaction of 50 kJ/mol whose rate constant is 1 at 25 °C: the rule of the doubling every 10 °C:
+```rpl
+kT1=1 Teq1=25_°C Teq2=35_°C Eact=50_(kJ/mol)
+@ Expecting [ kT2=1.92426 48158 3 ]
+'ROOT(ⒺArrhenius;[kT2];[2])'
+```
+
+#### Eyring
+
+The rate constant of an elementary step from its Gibbs energy of activation, by
+the equation of Eyring of transition state theory.
+
+* Main results: the rate constant `kEy` from the Gibbs energy of activation
+  `ΔGa` and the temperature `Teq`, or the reverse.
+* The transmission coefficient is taken as 1. The constants of Boltzmann and
+  Planck are Ⓒk and Ⓒh.
+
+* To calculate: `[kEy]` (Rate constant) at 25 °C of a step of 80 kJ/mol:
+```rpl
+ΔGa=80_(kJ/mol) Teq=25_°C
+@ Expecting [ kEy=0.05996 09411 24 s⁻¹ ]
+'ROOT(ⒺEyring;[kEy];[1_(s^-1)])'
+```
+
+* To calculate: `[ΔGa]` (Gibbs energy of activation) of a step of 1 s⁻¹ at 37 °C:
+```rpl
+kEy=1_(s^-1) Teq=37_°C
+@ Expecting [ ΔGa=76.06490 32691 kJ/mol ]
+'ROOT(ⒺEyring;[ΔGa];[50_(kJ/mol)])'
+```
+
+#### Michaelis Menten
+
+The initial rate of a reaction catalyzed by an enzyme, as a function of the
+concentration of the substrate.
+
+![Saturation curve of an enzyme](img/MichaelisMenten.bmp)
+
+* Main results: the initial rate `v0` from the maximum rate `Vmax`, the
+  Michaelis constant `KMm` and the concentration `cS` of the substrate; or the
+  concentration that gives a chosen rate.
+* At a concentration equal to `KMm`, the rate is half of `Vmax`.
+
+* To calculate: `[v0]` (Initial rate) for a substrate at 0.50 mmol/l, with a maximum rate of 100 µmol/(l·min) and a Michaelis constant of 2.0 mmol/l:
+```rpl
+Vmax=100_(µmol/(l*min)) KMm=2_(mmol/l) cS=0.5_(mmol/l)
+@ Expecting [ v0=20. µmol/(l·min) ]
+'ROOT(ⒺMichaelis Menten;[v0];[1_(µmol/(l*min))])'
+```
+
+* To calculate: `[cS]` (Concentration of the substrate) that gives three quarters of the maximum rate:
+```rpl
+Vmax=100_(µmol/(l*min)) KMm=2_(mmol/l) v0=75_(µmol/(l*min))
+@ Expecting [ cS=6. mmol/l ]
+'ROOT(ⒺMichaelis Menten;[cS];[1_(mmol/l)])'
+```
+
+### Thermochemistry
+
+The heat of a reaction: Hess’s law, the enthalpies of formation, the change of
+an enthalpy with temperature, and the Gibbs energy that tells whether the
+reaction is spontaneous.
+
+Entries: [Hess’s Law](#hess’s law),
+[Formation Enthalpies](#formation enthalpies),
+[Kirchhoff’s Law](#kirchhoff’s law) and
+[Gibbs Energy](#gibbs energy).
+
+#### Hess’s Law
+
+The enthalpy of a reaction that is the sum of up to three others, each taken a
+number of times.
+
+* Main results: the enthalpy of reaction `ΔHr` from the enthalpies `ΔH1`, `ΔH2`,
+  `ΔH3` of the steps and their multipliers `nh1`, `nh2`, `nh3`: negative for a
+  step taken in reverse, 0 for a step that is not used.
+
+* To calculate: `[ΔHr]` (Enthalpy of reaction) of formation of FeCl₃, from the steps Fe + Cl₂ → FeCl₂, of −341.8 kJ, and FeCl₂ + ½ Cl₂ → FeCl₃, of −57.7 kJ. The source gives −399.5 kJ/mol [1]:
+```rpl
+nh1=1 ΔH1=-341.8_(kJ/mol) nh2=1 ΔH2=-57.7_(kJ/mol) nh3=0 ΔH3=0_(kJ/mol)
+@ Expecting [ ΔHr=-399.5 kJ/mol ]
+'ROOT(ⒺHess’s Law;[ΔHr];[1_(kJ/mol)])'
+```
+
+* To calculate: `[ΔHr]` of ClF + F₂ → ClF₃, from three reactions of −49.4, +214.0 and +236.2 kJ taken −½, +½ and −1 times. The source gives −104.5 kJ [1]:
+```rpl
+nh1=-0.5 ΔH1=-49.4_(kJ/mol) nh2=0.5 ΔH2=214_(kJ/mol) nh3=-1 ΔH3=236.2_(kJ/mol)
+@ Expecting [ ΔHr=-104.5 kJ/mol ]
+'ROOT(ⒺHess’s Law;[ΔHr];[1_(kJ/mol)])'
+```
+
+#### Formation Enthalpies
+
+The enthalpy of a reaction from the standard enthalpies of formation of its
+products and of its reactants.
+
+* Main results: the enthalpy of reaction `ΔHr` from the enthalpies of formation
+  `HfP1`, `HfP2` of the products and `HfR1`, `HfR2` of the reactants, with their
+  coefficients `νP1`, `νP2`, `νR1`, `νR2`; or one enthalpy of formation from a
+  measured enthalpy of reaction.
+* The enthalpy of formation of an element in its standard state is 0.
+
+* To calculate: `[ΔHr]` (Enthalpy of reaction) of the combustion of ethanol, C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O, with −394, −286 and −278 kJ/mol for CO₂, H₂O and ethanol. The source gives −1368 kJ/mol [1]:
+```rpl
+νP1=2 HfP1=-394_(kJ/mol) νP2=3 HfP2=-286_(kJ/mol) νR1=1 HfR1=-278_(kJ/mol) νR2=3 HfR2=0_(kJ/mol)
+@ Expecting [ ΔHr=-1 368 kJ/mol ]
+'ROOT(ⒺFormation Enthalpies;[ΔHr];[1_(kJ/mol)])'
+```
+
+* To calculate: `[HfR1]` (Enthalpy of formation) of ozone, from 3 O₂ → 2 O₃, of +286 kJ: the ozone is the product, so the reaction is entered in reverse, with −286 kJ. The source gives +143 kJ/mol [1]:
+```rpl
+ΔHr=-286_(kJ/mol) νP1=3 HfP1=0_(kJ/mol) νP2=0 HfP2=0_(kJ/mol) νR1=2 νR2=0 HfR2=0_(kJ/mol)
+@ Expecting [ HfR1=143 kJ/mol ]
+'ROOT(ⒺFormation Enthalpies;[HfR1];[1_(kJ/mol)])'
+```
+
+#### Kirchhoff’s Law
+
+The change of an enthalpy of reaction with the temperature, from the difference
+of the heat capacities of the products and of the reactants.
+
+* Main results: the enthalpy `ΔHk2` at the temperature `Teq2`, from the enthalpy
+  `ΔHk1` at `Teq1` and the difference `ΔCpr` of the molar heat capacities, taken
+  as constant between the two.
+
+* To calculate: `[ΔHk2]` (Enthalpy at the second temperature) of vaporization of water at 100 °C, from 44.01 kJ/mol at 25 °C, with heat capacities of 33.6 J/(mol·K) for the vapor and 75.3 for the liquid, a difference of −41.7. The accepted value is 40.65 kJ/mol:
+```rpl
+ΔHk1=44.01_(kJ/mol) Teq1=25_°C Teq2=100_°C ΔCpr=-41.7_(J/(mol*K))
+@ Expecting [ ΔHk2=40.8825 kJ/mol ]
+'ROOT(ⒺKirchhoff’s Law;[ΔHk2];[1_(kJ/mol)])'
+```
+
+#### Gibbs Energy
+
+The Gibbs energy of a reaction from its enthalpy and its entropy, and the
+temperature at which it changes sign.
+
+* Main results: the Gibbs energy `ΔGr` at the temperature `Teq`, from the
+  enthalpy `ΔHr` and the entropy `ΔSr` of reaction: negative, the reaction is
+  spontaneous; and the temperature `Tsp` at which `ΔGr` is zero, where the
+  reaction turns.
+* For a change of state, `Tsp` is the temperature of the transition: the boiling
+  point for a vaporization.
+* The enthalpy and the entropy are taken as constant with the temperature.
+
+* To calculate: `[ΔGr;Tsp]` (Gibbs energy; Temperature of the turn) of the vaporization of water at 298 K, of enthalpy 44.01 kJ/mol and entropy 118.8 J/(mol·K). The source gives +8.6 kJ and a boiling point of 370.5 K [1]:
+```rpl
+ΔHr=44.01_(kJ/mol) ΔSr=118.8_(J/(mol*K)) Teq=298_K
+@ Expecting [ ΔGr=8.6076 kJ/mol Tsp=370.45454 5455 K ]
+'ROOT(ⒺGibbs Energy;[ΔGr;Tsp];[1_(kJ/mol);300_K])'
+```
+
+* To calculate: `[ΔGr;Tsp]` of the decomposition of HgO, of 90.46 kJ/mol and 107.4 J/(mol·K), at 25 °C. The source gives +58.4 kJ/mol [1]:
+```rpl
+ΔHr=90.46_(kJ/mol) ΔSr=107.4_(J/(mol*K)) Teq=298.15_K
+@ Expecting [ ΔGr=58.43869 kJ/mol Tsp=842.27188 0819 K ]
+'ROOT(ⒺGibbs Energy;[ΔGr;Tsp];[1_(kJ/mol);300_K])'
+```
+
+### Acids & Bases
+
+The acidity of aqueous solutions at 25 °C: the pH and the pOH, weak acids and
+weak bases, conjugate pairs and buffers.
+
+Entries: [pH & pOH](#ph & poh),
+[Weak Acid](#weak acid),
+[Weak Base](#weak base),
+[Percent Ionization](#percent ionization),
+[Conjugate Pair](#conjugate pair),
+[Buffer](#buffer) and
+[Buffer Capacity](#buffer capacity).
+
+#### pH & pOH
+
+The pH and the pOH of an aqueous solution, and the concentrations of the
+hydronium and hydroxide ions.
+
+* Main results: three of the values `pH`, `pOH`, `cH3O` and `cOH`, from the
+  fourth.
+* The pH and the pOH add up to ⒸpKwH2O, 13.994 at 25 °C, and not to the rounded
+  14 of the textbooks.
+
+* To calculate: `[pH;pOH;cOH]` (pH; pOH; Concentration of the hydroxide ion) for a concentration of hydronium ions of 4.0·10⁻⁴ mol/l. With 14, the pOH would be 10.60:
+```rpl
+cH3O=4.0E-4_(mol/l)
+@ Expecting [ pH=3.39794 00086 7 pOH=10.59605 99913 cOH=2.53477 84643 4⁳⁻¹¹ mol/l ]
+'ROOT(ⒺpH & pOH;[pH;pOH;cOH];[7;7;1_(mol/l)])'
+```
+
+* To calculate: `[cH3O;pOH;cOH]` (Concentrations of the ions; pOH) for a blood plasma of pH 7.40:
+```rpl
+pH=7.4
+@ Expecting [ cH3O=3.98107 17055 3⁳⁻⁸ mol/l pOH=6.594 cOH=2.54683 02525 9⁳⁻⁷ mol/l ]
+'ROOT(ⒺpH & pOH;[cH3O;pOH;cOH];[1_(mol/l);7;1_(mol/l)])'
+```
+
+#### Weak Acid
+
+A weak acid HA in water, HA + H₂O ⇌ H₃O⁺ + A⁻: its ionization constant and the
+pH of its solution.
+
+* Main results: the concentration `cH3O` of the hydronium ion and the `pH`, from
+  the concentration `Ca` of the acid as prepared and its ionization constant
+  `Ka` or its `pKa`; or `Ka` and `pKa` from a measured pH.
+* The equilibrium is solved without the approximation √(Ka·Ca) of the textbooks,
+  which holds only for an acid ionized less than about 5 %.
+* The ions given by the water itself are neglected, which holds while `cH3O`
+  exceeds 10⁻⁶ mol/l. For a very dilute or very weak acid, the WeakAcid equation
+  of the Labs section of config/equations.csv makes the complete balance.
+
+* To calculate: `[pKa;cH3O;pH]` (pKa; Concentration of the hydronium ion; pH) of a solution of formic acid at 0.534 mol/l, of Ka 1.8·10⁻⁴. The source gives 2.01 [1]:
+```rpl
+Ca=0.534_(mol/l) Ka=1.8E-4
+@ Expecting [ pKa=3.74472 74949 cH3O=9.71449 38676 1⁳⁻³ mol/l pH=2.01257 98215 4 ]
+'ROOT(ⒺWeak Acid;[pKa;cH3O;pH];[4;0.01_(mol/l);2])'
+```
+
+* To calculate: `[pKa;cH3O;pH]` of a solution of hydrogen sulfate HSO₄⁻ at 0.50 mol/l, of Ka 1.2·10⁻². The source gives 1.14; the approximation would give 1.11 [1]:
+```rpl
+Ca=0.5_(mol/l) Ka=1.2E-2
+@ Expecting [ pKa=1.92081 87539 5 cH3O=7.16916 98398 2⁳⁻² mol/l pH=1.14453 11309 2 ]
+'ROOT(ⒺWeak Acid;[pKa;cH3O;pH];[2;0.01_(mol/l);2])'
+```
+
+#### Weak Base
+
+A weak base B in water, B + H₂O ⇌ BH⁺ + OH⁻: its ionization constant, and the
+pOH and the pH of its solution.
+
+* Main results: the concentration `cOH` of the hydroxide ion, the `pOH` and the
+  `pH`, from the concentration `Cb` of the base as prepared and its ionization
+  constant `Kb` or its `pKb`.
+* As for a weak acid, the equilibrium is solved exactly and the ions given by
+  the water are neglected.
+* The pH is ⒸpKwH2O minus the pOH: 0.006 lower than with the 14 of the
+  textbooks.
+
+* To calculate: `[pKb;cOH;pOH;pH]` (pKb; Concentration of the hydroxide ion; pOH; pH) of a solution of trimethylamine at 0.25 mol/l, of Kb 6.3·10⁻⁵. The source gives 2.40 and 11.60, with 14 [1]:
+```rpl
+Cb=0.25_(mol/l) Kb=6.3E-5
+@ Expecting [ pKb=4.20065 94505 5 cOH=3.93725 19763 8⁳⁻³ mol/l pOH=2.40480 67903 3 pH=11.58919 32097 ]
+'ROOT(ⒺWeak Base;[pKb;cOH;pOH;pH];[4;0.01_(mol/l);2;12])'
+```
+
+* To calculate: `[Kb;cOH;pOH;pH]` of ammonia at 0.10 mol/l, of pKb 4.75:
+```rpl
+Cb=0.1_(mol/l) pKb=4.75
+@ Expecting [ Kb=1.77827 94100 4⁳⁻⁵ cOH=1.32465 96769 6⁳⁻³ mol/l pOH=2.87789 56835 4 pH=11.11610 43165 ]
+'ROOT(ⒺWeak Base;[Kb;cOH;pOH;pH];[1E-5;0.01_(mol/l);2;12])'
+```
+
+#### Percent Ionization
+
+The fraction of a weak acid that is ionized, from the pH of its solution.
+
+* Main results: the concentration `cH3O` of the hydronium ion and the percent
+  ionization `PIon`, from the `pH` and the concentration `Ca` of the acid as
+  prepared; or the pH from the percent ionization.
+* A weak acid ionizes more when it is more dilute.
+
+* To calculate: `[cH3O;PIon]` (Concentration of the hydronium ion; Percent ionization) of a solution of nitrous acid at 0.125 mol/l, of pH 2.09. The source gives 6.5 % [1]:
+```rpl
+Ca=0.125_(mol/l) pH=2.09
+@ Expecting [ cH3O=8.12830 51616 4⁳⁻³ mol/l PIon=6.50264 41293 1 ]
+'ROOT(ⒺPercent Ionization;[cH3O;PIon];[0.01_(mol/l);5])'
+```
+
+* To calculate: `[cH3O;pH]` (Concentration of the hydronium ion; pH) of an acid at 0.050 mol/l that is 3.0 % ionized:
+```rpl
+Ca=0.05_(mol/l) PIon=3
+@ Expecting [ cH3O=0.0015 mol/l pH=2.82390 87409 4 ]
+'ROOT(ⒺPercent Ionization;[cH3O;pH];[0.01_(mol/l);2])'
+```
+
+#### Conjugate Pair
+
+An acid and its conjugate base, such as HNO₂ and NO₂⁻: the product of their
+ionization constants is the ion product of water.
+
+* Main results: three of the values `Ka`, `pKa`, `Kb` and `pKb` of the pair,
+  from the fourth.
+* The product of `Ka` and `Kb` is 10^−13.994 = 1.014·10⁻¹⁴, not the 1.0·10⁻¹⁴ of
+  the textbooks: a constant computed from the other is 1.4 % higher.
+
+* To calculate: `[pKb;pKa;Ka]` (pKb; pKa; Ka) of nitrous acid, from the Kb of the nitrite ion, 2.17·10⁻¹¹. The source gives 4.6·10⁻⁴, with 1.0·10⁻¹⁴ [1]:
+```rpl
+Kb=2.17E-11
+@ Expecting [ pKb=10.66354 02662 pKa=3.33045 97338 5 Ka=4.67240 26992 5⁳⁻⁴ ]
+'ROOT(ⒺConjugate Pair;[pKb;pKa;Ka];[10;3;1E-3])'
+```
+
+* To calculate: `[pKb;Kb]` (pKb; Kb) of ammonia, from the pKa 9.25 of the ammonium ion:
+```rpl
+pKa=9.25
+@ Expecting [ pKb=4.744 Kb=1.80301 77408 6⁳⁻⁵ ]
+'ROOT(ⒺConjugate Pair;[pKb;Kb];[5;1E-5])'
+```
+
+#### Buffer
+
+A buffer, a weak acid and its conjugate base in comparable amounts: the equation
+of Henderson and Hasselbalch.
+
+* Main results: the `pH` of the buffer, from the `pKa` or the `Ka` of the acid
+  and the concentrations `Cacid` and `Cbase` of the acid and of its conjugate
+  base, or from their amounts `nacid` and `nbase` in the volume `Vsn` of the
+  buffer.
+* Only the ratio of the two concentrations matters, which is that of the
+  amounts.
+* The equation holds while this ratio stays between 0.1 and 10.
+* For acetic acid, the constant ⒸpKaAcetic gives 4.756 [3]; the textbooks take a
+  Ka of 1.8·10⁻⁵, or a pKa of 4.74.
+
+* To calculate: `[pH]` (pH) of the blood, buffered by hydrogen carbonate at 0.024 mol/l and carbonic acid at 0.0012 mol/l, with the pKa 6.4 of the source, which gives 7.7 [1]:
+```rpl
+pKa=6.4 Cbase=0.024_(mol/l) Cacid=0.0012_(mol/l)
+@ Expecting [ pH=7.70102 99956 6 ]
+'ROOT(ⒺBuffer;[pH];[7])'
+```
+
+* To calculate: `[pKa;pH]` (pKa; pH) of a buffer of acetic acid and sodium acetate, both at 0.10 mol/l, with a Ka of 1.8·10⁻⁵. The source gives 4.74 [1]:
+```rpl
+Ka=1.8E-5 Cbase=0.1_(mol/l) Cacid=0.1_(mol/l)
+@ Expecting [ pKa=4.74472 74949 pH=4.74472 74949 ]
+'ROOT(ⒺBuffer;[pKa;pH];[5;5])'
+```
+
+* To calculate: `[Cacid;Cbase;pKa;pH]` (Concentrations; pKa; pH) of 100 ml of this buffer after the addition of 1.0 ml of sodium hydroxide at 0.10 mol/l: 0.0099 mol of acid and 0.0101 mol of base in 101 ml. The source gives 4.75 [1]:
+```rpl
+Ka=1.8E-5 nacid=0.0099_mol nbase=0.0101_mol Vsn=101_ml
+@ Expecting [ Cacid=0.09801 98019 8 mol/l Cbase=0.1 mol/l pKa=4.74472 74949 pH=4.75341 36740 8 ]
+'ROOT(ⒺBuffer;[Cacid;Cbase;pKa;pH];[0.1_(mol/l);0.1_(mol/l);5;5])'
+```
+
+#### Buffer Capacity
+
+The buffer capacity of a solution of a weak acid and its conjugate base: the
+amount of strong base, per liter, that would raise its pH by one unit, taken at
+the pH considered.
+
+* Main results: the buffer capacity `βbuf` at a `pH`, from the total
+  concentration `Cbuf` of the acid and of its conjugate base and the `Ka` or the
+  `pKa` of the acid.
+* A small addition `Δc` of strong base changes the pH by about `Δc` over `βbuf`.
+  The capacity is largest at a pH equal to the pKa, where it is 0.576 times
+  `Cbuf`.
+
+* To calculate: `[pKa;βbuf]` (pKa; Buffer capacity) of the buffer of acetic acid and acetate, both at 0.10 mol/l, at its pH of 4.7447, with a Ka of 1.8·10⁻⁵. Adding 0.00099 mol/l of base, as in the third example of Buffer, then raises the pH by 0.0086:
+```rpl
+Cbuf=0.2_(mol/l) Ka=1.8E-5 pH=4.7447
+@ Expecting [ pKa=4.74472 74949 βbuf=0.11517 07049 87 mol/l ]
+'ROOT(ⒺBuffer Capacity;[pKa;βbuf];[5;0.1_(mol/l)])'
+```
+
+* To calculate: `[pKa;βbuf]` of the same buffer at pH 5.74, one unit above its pKa:
+```rpl
+Cbuf=0.2_(mol/l) Ka=1.8E-5 pH=5.74
+@ Expecting [ pKa=4.74472 74949 βbuf=3.84035 63971 5⁳⁻² mol/l ]
+'ROOT(ⒺBuffer Capacity;[pKa;βbuf];[5;0.1_(mol/l)])'
+```
+
+### Polyprotic Acids
+
+Acids that give up two or three protons, one after the other: the pH of their
+solutions and the fraction of each of their forms.
+
+![Distribution of the forms of a triprotic acid](img/TriproticDistribution.bmp)
+
+Entries: [Diprotic Acid](#diprotic acid) and
+[Triprotic Acid](#triprotic acid).
+
+#### Diprotic Acid
+
+A diprotic acid H₂A, such as carbonic acid: the pH of its solution, and the
+fractions of H₂A, HA⁻ and A²⁻.
+
+* Main results: the `pH` of a solution of the acid at the concentration `Cpa`,
+  from its constants `Ka1` and `Ka2` or `pKa1` and `pKa2`; and the fractions
+  `fp0`, `fp1` and `fp2` of the acid that have lost 0, 1 and 2 protons, at that
+  pH or at a pH given.
+* The concentration of each form is its fraction times `Cpa`.
+* The equation is the balance of the charges, with the ions of the water, as for
+  the titrations.
+
+* To calculate: `[pKa1;pKa2;pH;fp0;fp1;fp2]` (pKa; pH; Fractions) of carbonic acid at 0.033 mol/l, of Ka1 4.3·10⁻⁷ and Ka2 4.7·10⁻¹¹. The source gives 1.2·10⁻⁴ mol/l of H₃O⁺ and of HCO₃⁻, and 4.7·10⁻¹¹ mol/l of CO₃²⁻ [1]:
+```rpl
+Cpa=0.033_(mol/l) Ka1=4.3E-7 Ka2=4.7E-11
+@ Expecting [ pKa1=6.36653 15444 2 pKa2=10.32790 21421 pH=3.92479 23216 8 fp0=0.99639 67594 58 fp1=3.60323 91177 8⁳⁻³ fp2=1.42424 0277⁳⁻⁹ ]
+'ROOT(ⒺDiprotic Acid;[pKa1;pKa2;pH;fp0;fp1;fp2];[6;10;4;0.5;0.5;0.5])'
+```
+
+* To calculate: `[fp0;fp1;fp2]` (Fractions) of the carbonate forms at pH 8.30:
+```rpl
+pH=8.3 Ka1=4.3E-7 Ka2=4.7E-11
+@ Expecting [ fp0=0.01141 54138 09 fp1=0.97940 00342 86 fp2=9.18455 19045 5⁳⁻³ ]
+'ROOT(ⒺDiprotic Acid;[fp0;fp1;fp2];[0.5;0.5;0.5])'
+```
+
+#### Triprotic Acid
+
+A triprotic acid H₃A, such as phosphoric acid: the pH of its solution, and the
+fractions of its four forms.
+
+![Distribution of the forms of a triprotic acid](img/TriproticDistribution.bmp)
+
+* Main results: the `pH` of a solution of the acid at the concentration `Cpa`,
+  from its constants `Ka1`, `Ka2` and `Ka3` or their pK; and the fractions `fp0`
+  to `fp3` of the acid that have lost 0 to 3 protons, at that pH or at a pH
+  given.
+* Near pH 7, the phosphate forms H₂PO₄⁻ and HPO₄²⁻ make the buffer of the cells
+  and of many biochemical media.
+
+* To calculate: `[pKa1;pKa2;pKa3;pH;fp0;fp1]` (pKa; pH; Fractions) of phosphoric acid at 0.10 mol/l, of Ka 7.5·10⁻³, 6.2·10⁻⁸ and 4.2·10⁻¹³ [1]:
+```rpl
+Cpa=0.1_(mol/l) Ka1=7.5E-3 Ka2=6.2E-8 Ka3=4.2E-13
+@ Expecting [ pKa1=2.12493 87366 1 pKa2=7.20760 83105 pKa3=12.37675 07096 pH=1.62175 21749 2 fp0=0.76108 31951 57 fp1=0.23891 61848 46 ]
+'ROOT(ⒺTriprotic Acid;[pKa1;pKa2;pKa3;pH;fp0;fp1];[2;7;12;2;0.5;0.5])'
+```
+
+* To calculate: `[fp0;fp1;fp2;fp3]` (Fractions) of the phosphate forms at pH 7.40:
+```rpl
+pH=7.4 Ka1=7.5E-3 Ka2=6.2E-8 Ka3=4.2E-13
+@ Expecting [ fp0=2.07558 99005⁳⁻⁶ fp1=0.39102 34581 34 fp2=0.60896 80417 1 fp3=6.42456 59570 2⁳⁻⁶ ]
+'ROOT(ⒺTriprotic Acid;[fp0;fp1;fp2;fp3];[0.5;0.5;0.5;0.5])'
+```
+
+### Titrations
+
+The pH of an acid while it is titrated by a strong base, and the volume of base
+at the equivalence point.
+
+![Titration curve of a weak acid](img/WeakAcidTitration.bmp)
+
+Entries: [Strong Acid Titration](#strong acid titration) and
+[Weak Acid Titration](#weak acid titration).
+
+#### Strong Acid Titration
+
+A strong acid, such as HCl, titrated by a strong base, such as NaOH.
+
+* Main results: the equivalence volume `Veq`, and the `pH` after a volume `Vtb`
+  of base, from the concentration `Cta` and the volume `Vta` of the acid and the
+  concentration `Ctb` of the base; or the volume of base that gives a chosen pH.
+* The equation is the balance of the charges, with the ions of the water: it
+  holds before, at and after the equivalence point, which is at pH 6.997, half
+  of ⒸpKwH2O. The volumes are taken to add up.
+
+* To calculate: `[Veq;pH]` (Equivalence volume; pH) of 25.00 ml of hydrochloric acid at 0.100 mol/l, after 12.50 ml of sodium hydroxide at 0.100 mol/l. The source gives 0.0333 mol/l of hydronium ions, pH 1.477 [1]:
+```rpl
+Cta=0.1_(mol/l) Vta=25_ml Ctb=0.1_(mol/l) Vtb=12.5_ml
+@ Expecting [ Veq=25. ml pH=1.47712 12547 2 ]
+'ROOT(ⒺStrong Acid Titration;[Veq;pH];[1_ml;7])'
+```
+
+* To calculate: `[Veq;pH]` after 37.50 ml of base. The source gives 12.30 [1]:
+```rpl
+Cta=0.1_(mol/l) Vta=25_ml Ctb=0.1_(mol/l) Vtb=37.5_ml
+@ Expecting [ Veq=25. ml pH=12.29502 99957 ]
+'ROOT(ⒺStrong Acid Titration;[Veq;pH];[1_ml;7])'
+```
+
+* To calculate: `[Vtb]` (Volume of base) that brings the pH to 3.00. The table of the source gives pH 3.00 for 24.5 ml [1]:
+```rpl
+Cta=0.1_(mol/l) Vta=25_ml Ctb=0.1_(mol/l) pH=3
+@ Expecting [ Vtb=24.50495 05 ml ]
+'ROOT(ⒺStrong Acid Titration;[Vtb];[20_ml])'
+```
+
+#### Weak Acid Titration
+
+A weak acid, such as acetic acid, titrated by a strong base.
+
+![Titration curve of a weak acid](img/WeakAcidTitration.bmp)
+
+* Main results: the equivalence volume `Veq`, and the `pH` after a volume `Vtb`
+  of base, from the concentration `Cta` and the volume `Vta` of the acid, its
+  ionization constant `Ka` or its `pKa`, and the concentration `Ctb` of the
+  base.
+* One equation, the balance of the charges, holds over the whole titration: at
+  the start, in the buffer region, at the equivalence point and beyond. The
+  textbooks treat each region with its own approximation, and agree with it to
+  their rounding.
+* At half the equivalence volume, the pH is close to the pKa; at the equivalence
+  point it is above 7, the conjugate base being basic.
+
+* To calculate: `[pKa;Veq;pH]` (pKa; Equivalence volume; pH) of 25.00 ml of acetic acid at 0.100 mol/l, of Ka 1.8·10⁻⁵, before any sodium hydroxide at 0.100 mol/l. The source gives 2.87 [1]:
+```rpl
+Cta=0.1_(mol/l) Vta=25_ml Ka=1.8E-5 Ctb=0.1_(mol/l) Vtb=0_ml
+@ Expecting [ pKa=4.74472 74949 Veq=25. ml pH=2.87527 70603 ]
+'ROOT(ⒺWeak Acid Titration;[pKa;Veq;pH];[5;1_ml;7])'
+```
+
+* To calculate: `[pKa;Veq;pH]` after 12.50 ml of base, half the equivalence volume. The source gives 4.74, the pKa [1]:
+```rpl
+Cta=0.1_(mol/l) Vta=25_ml Ka=1.8E-5 Ctb=0.1_(mol/l) Vtb=12.5_ml
+@ Expecting [ pKa=4.74472 74949 Veq=25. ml pH=4.74519 60125 6 ]
+'ROOT(ⒺWeak Acid Titration;[pKa;Veq;pH];[5;1_ml;7])'
+```
+
+* To calculate: `[pKa;Veq;pH]` at the equivalence point, after 25.00 ml of base. The source gives 8.72 [1]:
+```rpl
+Cta=0.1_(mol/l) Vta=25_ml Ka=1.8E-5 Ctb=0.1_(mol/l) Vtb=25_ml
+@ Expecting [ pKa=4.74472 74949 Veq=25. ml pH=8.71890 38730 1 ]
+'ROOT(ⒺWeak Acid Titration;[pKa;Veq;pH];[5;1_ml;7])'
+```
+
+### Solubility
+
+The solubility of a sparingly soluble salt: its solubility product, the effect
+of a common ion, and whether a mixture precipitates.
+
+Entries: [Molar Solubility](#molar solubility),
+[Common Ion Effect](#common ion effect) and
+[Precipitation](#precipitation).
+
+#### Molar Solubility
+
+The molar solubility of a salt MνM XνX in pure water, from its solubility
+product, or the reverse.
+
+* Main results: the molar solubility `ssol` and the solubility `Sg` in grams per
+  liter, from the solubility product `Ksp`, the numbers `νM` and `νX` of cations
+  and anions of one formula unit, and the molar mass `MMsl`; or `Ksp` from a
+  measured solubility.
+* The ions are taken as not reacting with water and as ideal.
+
+* To calculate: `[ssol]` (Molar solubility) of CuBr, of Ksp 6.3·10⁻⁹. The source gives 7.9·10⁻⁵ mol/l [1]:
+```rpl
+Ksp=6.3E-9 νM=1 νX=1
+@ Expecting [ ssol=7.93725 39331 9⁳⁻⁵ mol/l ]
+'ROOT(ⒺMolar Solubility;[ssol];[1E-5_(mol/l)])'
+```
+
+* To calculate: `[ssol;Sg]` (Molar and mass solubility) of Ca(OH)₂, of Ksp 1.3·10⁻⁶ and 74.09 g/mol. The source gives 6.9·10⁻³ mol/l [1]:
+```rpl
+Ksp=1.3E-6 νM=1 νX=2 MMsl=74.09_(g/mol)
+@ Expecting [ ssol=6.87534 43353 7⁳⁻³ mol/l Sg=0.50939 42618 08 g/l ]
+'ROOT(ⒺMolar Solubility;[ssol;Sg];[1E-3_(mol/l);1_(g/l)])'
+```
+
+* To calculate: `[ssol;Ksp]` (Molar solubility; Solubility product) of PbCrO₄, of 323.19 g/mol, from its solubility of 4.6·10⁻⁶ g/l. The source gives 2.0·10⁻¹⁶ [1]:
+```rpl
+Sg=4.6E-6_(g/l) MMsl=323.19_(g/mol) νM=1 νX=1
+@ Expecting [ ssol=1.42331 13648 3⁳⁻⁸ mol/l Ksp=2.02581 52412 6⁳⁻¹⁶ ]
+'ROOT(ⒺMolar Solubility;[ssol;Ksp];[1E-8_(mol/l);1E-16])'
+```
+
+#### Common Ion Effect
+
+The molar solubility of a salt in a solution that already holds one of its ions.
+
+* Main results: the molar solubility `ssol` from the solubility product `Ksp`,
+  the numbers `νM` and `νX` of ions of one formula unit, and the concentrations
+  `cM0` and `cX0` of the cation and of the anion already present; one of them is
+  usually 0.
+
+* To calculate: `[ssol]` (Molar solubility) of CdS, of Ksp 1.0·10⁻²⁸, in a solution of CdBr₂ at 0.010 mol/l. The source gives 1.0·10⁻²⁶ mol/l [1]:
+```rpl
+Ksp=1.0E-28 νM=1 νX=1 cM0=0.01_(mol/l) cX0=0_(mol/l)
+@ Expecting [ ssol=1.⁳⁻²⁶ mol/l ]
+'ROOT(ⒺCommon Ion Effect;[ssol];[1E-20_(mol/l)])'
+```
+
+* To calculate: `[ssol]` of AgCl, of Ksp 1.6·10⁻¹⁰, in a solution of NaCl at 0.10 mol/l; in pure water it would be 1.3·10⁻⁵ mol/l:
+```rpl
+Ksp=1.6E-10 νM=1 νX=1 cM0=0_(mol/l) cX0=0.1_(mol/l)
+@ Expecting [ ssol=1.59999 99744⁳⁻⁹ mol/l ]
+'ROOT(ⒺCommon Ion Effect;[ssol];[1E-8_(mol/l)])'
+```
+
+#### Precipitation
+
+Whether a salt precipitates, from the ionic product of a solution or of a
+mixture of two solutions.
+
+* Main results: the concentrations `cMi` and `cXi` of the ions after mixing,
+  from the concentrations `cMs`, `cXs` and the volumes `VMs`, `VXs` of the two
+  solutions; the ionic product `Qsp`, and the saturation index `SIp`, the
+  decimal logarithm of `Qsp` over `Ksp`: positive, the salt precipitates;
+  negative, it does not.
+* For a single solution, give `cMi` and `cXi` directly.
+
+* To calculate: `[cMi;cXi;Qsp;SIp]` (Concentrations after mixing; Ionic product; Saturation index) of 100 ml of AgNO₃ and 100 ml of NaCl, both at 2.0·10⁻⁴ mol/l, for AgCl of Ksp 1.6·10⁻¹⁰. The source gives 1.0·10⁻⁸: AgCl precipitates [1]:
+```rpl
+cMs=2E-4_(mol/l) VMs=100_ml cXs=2E-4_(mol/l) VXs=100_ml νM=1 νX=1 Ksp=1.6E-10
+@ Expecting [ cMi=0.0001 mol/l cXi=0.0001 mol/l Qsp=0.00000 001 SIp=1.79588 00173 4 ]
+'ROOT(ⒺPrecipitation;[cMi;cXi;Qsp;SIp];[1E-4_(mol/l);1E-4_(mol/l);1E-8;1])'
+```
+
+* To calculate: `[Qsp;SIp]` (Ionic product; Saturation index) of a solution with 0.0537 mol/l of Mg²⁺ and 0.0010 mol/l of OH⁻, for Mg(OH)₂ of Ksp 8.9·10⁻¹². The source gives 5.4·10⁻⁸: Mg(OH)₂ precipitates [1]:
+```rpl
+cMi=0.0537_(mol/l) cXi=0.001_(mol/l) νM=1 νX=2 Ksp=8.9E-12
+@ Expecting [ Qsp=0.00000 00537 SIp=3.78058 42790 5 ]
+'ROOT(ⒺPrecipitation;[Qsp;SIp];[1E-8;1])'
+```
+
+### Electrochemistry
+
+Galvanic cells and electrolysis: the potential of a cell, its Gibbs energy and
+its equilibrium constant, the Nernst equation, Faraday’s laws and the
+conductivity of a solution.
+
+![Galvanic cell](img/GalvanicCell.bmp)
+
+Entries: [Cell Potential](#cell potential),
+[Nernst Equation](#nernst equation),
+[Electrolysis](#electrolysis) and
+[Molar Conductivity](#molar conductivity).
+
+#### Cell Potential
+
+The standard potential of a galvanic cell from the standard reduction potentials
+of its two electrodes, with the Gibbs energy and the equilibrium constant of its
+reaction.
+
+![Galvanic cell](img/GalvanicCell.bmp)
+
+* Main results: the standard cell potential `Ecl0` from the reduction potentials
+  `Ecat0` of the cathode and `Eano0` of the anode; the standard Gibbs energy
+  `ΔG0` and the equilibrium constant `Keq` of the reaction, for `nel` electrons
+  exchanged, at the temperature `Teq`.
+* A positive cell potential means a spontaneous reaction. The Faraday constant
+  is ⒸF.
+
+* To calculate: `[Ecl0;ΔG0;Keq]` (Cell potential; Gibbs energy; Equilibrium constant) of 2 Ag⁺ + Fe ⇌ 2 Ag + Fe²⁺ at 25 °C, with +0.7996 V for silver and −0.447 V for iron. The source gives +1.247 V, −240.6 kJ/mol and 1.3·10⁴² [1]:
+```rpl
+Ecat0=0.7996_V Eano0=-0.447_V nel=2 Teq=25_°C
+@ Expecting [ Ecl0=1.2466 V ΔG0=-240.55723 005 kJ/mol Keq=1.39252 61505 9⁳⁴² ]
+'ROOT(ⒺCell Potential;[Ecl0;ΔG0;Keq];[1_V;1_(kJ/mol);1E40])'
+```
+
+* To calculate: `[Ecl0;ΔG0]` of Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag, with +0.34 V for copper. The source gives +0.46 V [1]:
+```rpl
+Ecat0=0.7996_V Eano0=0.34_V nel=2
+@ Expecting [ Ecl0=0.4596 V ΔG0=-88.68931 72877 kJ/mol ]
+'ROOT(ⒺCell Potential;[Ecl0;ΔG0];[1_V;1_(kJ/mol)])'
+```
+
+#### Nernst Equation
+
+The potential of a cell away from the standard conditions, from the reaction
+quotient.
+
+* Main results: the cell potential `Ecl` from the standard potential `Ecl0`, the
+  reaction quotient `Qr`, the number `nel` of electrons and the temperature
+  `Teq`; or the quotient from a measured potential.
+* The equation is E = E° − (RT/nF)·ln Q, written with the exponential, for the
+  same reason as the pH.
+* In a concentration cell, `Ecl0` is 0.
+
+* To calculate: `[Ecl]` (Cell potential) of Co + Fe²⁺ → Co²⁺ + Fe at 298 K, of standard potential −0.167 V, with 1.94 mol/l of Fe²⁺ and 0.15 mol/l of Co²⁺: Q = 0.15/1.94. The source gives −0.14 V [1]:
+```rpl
+Ecl0=-0.167_V Qr=0.0773196 nel=2 Teq=298_K
+@ Expecting [ Ecl=-0.13413 25118 46 V ]
+'ROOT(ⒺNernst Equation;[Ecl];[0.1_V])'
+```
+
+* To calculate: `[Ecl]` of a zinc concentration cell, 0.10 and 0.50 mol/l, at 298 K. The source gives +0.021 V [1]:
+```rpl
+Ecl0=0_V Qr=0.2 nel=2 Teq=298_K
+@ Expecting [ Ecl=2.06649 03655 7⁳⁻² V ]
+'ROOT(ⒺNernst Equation;[Ecl];[0.1_V])'
+```
+
+#### Electrolysis
+
+The mass of a substance deposited or released at an electrode, by Faraday’s
+laws.
+
+* Main results: the charge `Qel`, the amount of electrons `nelm` and the mass
+  `mdep` deposited, from the current `Iel`, the time `tel`, the molar mass
+  `MMsl` and the number `zel` of electrons per ion; or the time needed for a
+  mass.
+
+* To calculate: `[Qel;nelm;mdep]` (Charge; Amount of electrons; Mass) of silver, of 107.9 g/mol, plated in one hour by a current of 10.23 A. The source gives 0.3817 mol and 41.19 g [1]:
+```rpl
+Iel=10.23_A tel=1_h zel=1 MMsl=107.9_(g/mol)
+@ Expecting [ Qel=36 828. C nelm=0.38169 53229 01 mol mdep=41.18492 5341 g ]
+'ROOT(ⒺElectrolysis;[Qel;nelm;mdep];[1_C;1_mol;1_g])'
+```
+
+* To calculate: `[nelm;Qel;tel]` (Amount of electrons; Charge; Time) to plate 237 g of chromium, of 52.00 g/mol, from Cr³⁺ with 33.46 A. The source gives 1.32·10⁶ C and 11.0 h [1]:
+```rpl
+mdep=237_g zel=3 MMsl=52_(g/mol) Iel=33.46_A
+@ Expecting [ nelm=13.67307 69231 mol Qel=1 319 251.36807 C tel=10.95214 32562 h ]
+'ROOT(ⒺElectrolysis;[nelm;Qel;tel];[1_mol;1_C;1_h])'
+```
+
+#### Molar Conductivity
+
+The molar conductivity of an electrolyte from the conductivity of its solution,
+and Kohlrausch’s law for a strong electrolyte.
+
+* Main results: the molar conductivity `Λmc` from the conductivity `κel` and the
+  concentration `Csl`; and by Kohlrausch’s law, the limiting molar conductivity
+  `Λm0` or the coefficient `Kkr`.
+* Kohlrausch’s law, Λm = Λm° − K·√c, holds for a dilute strong electrolyte.
+
+* To calculate: `[Λmc;Kkr]` (Molar conductivity; Kohlrausch coefficient) of potassium chloride at 0.0100 mol/l, of conductivity 1.413 mS/cm at 25 °C, with a limiting molar conductivity of 149.86 S·cm²/mol:
+```rpl
+κel=1.413_(mS/cm) Csl=0.01_(mol/l) Λm0=149.86_(S*cm^2/mol)
+@ Expecting [ Λmc=141.3 S·cm↑2/mol Kkr=85.6 S·cm↑2/mol ]
+'ROOT(ⒺMolar Conductivity;[Λmc;Kkr];[100_(S*cm^2/mol);100_(S*cm^2/mol)])'
+```
+
+### Gas Mixtures
+
+Mixtures of gases: partial pressures, effusion, and the solubility of a gas in a
+liquid.
+
+Entries: [Dalton’s Law](#dalton’s law),
+[Graham’s Law](#graham’s law) and
+[Henry’s Law](#henry’s law).
+
+#### Dalton’s Law
+
+A mixture of up to three ideal gases: its total pressure, and the mole fractions
+and partial pressures of the first two.
+
+* Main results: the total amount `ngt` and the total pressure `Ptot` in the
+  volume `Vg` at the temperature `Tg`; the mole fractions `xg1`, `xg2` and the
+  partial pressures `Pg1`, `Pg2`, from the amounts `ng1`, `ng2` and `ng3`.
+* For two gases, set `ng3` to 0. The partial pressure of the third gas is the
+  rest of the total pressure.
+
+* To calculate: `[ngt;xg1;xg2;Pg1;Pg2]` (Total amount; Mole fractions; Partial pressures) of 2.83 mol of O₂ and 8.41 mol of N₂O at 192 kPa. The source gives 0.252, 0.748, 48.4 kPa and 144 kPa [1]:
+```rpl
+ng1=2.83_mol ng2=8.41_mol ng3=0_mol Ptot=192_kPa
+@ Expecting [ ngt=11.24 mol xg1=0.25177 93594 31 xg2=0.74822 06405 69 Pg1=48.34163 70107 kPa Pg2=143.65836 2989 kPa ]
+'ROOT(ⒺDalton’s Law;[ngt;xg1;xg2;Pg1;Pg2];[1_mol;0.5;0.5;1_kPa;1_kPa])'
+```
+
+* To calculate: `[ngt;Ptot;xg1;Pg1]` for 2.50·10⁻³ mol of H₂, 1.00·10⁻³ mol of He and 3.00·10⁻⁴ mol of Ne in 10.0 l at 35 °C. The source gives 9.61·10⁻³ atm in all and 6.32·10⁻³ atm of H₂ [1]:
+```rpl
+ng1=2.5E-3_mol ng2=1E-3_mol ng3=3E-4_mol Vg=10_l Tg=35_°C
+@ Expecting [ ngt=0.0038 mol Ptot=9.60867 13959 8⁳⁻³ atm xg1=0.65789 47368 42 Pg1=6.32149 43394 6⁳⁻³ atm ]
+'ROOT(ⒺDalton’s Law;[ngt;Ptot;xg1;Pg1];[1_mol;1_atm;0.5;1_atm])'
+```
+
+#### Graham’s Law
+
+The rates of effusion of two gases through a small hole, in the inverse ratio of
+the square roots of their molar masses.
+
+* Main results: the rate of effusion `rg2` of a gas of molar mass `MMg2` from
+  the rate `rg1` of a gas of molar mass `MMg1`; or a molar mass from two rates.
+* The two rates are numbers in the same unit. The times of effusion of equal
+  amounts are in the inverse ratio of the rates.
+
+* To calculate: `[rg2]` (Rate of effusion) of SO₂, of 64.06 g/mol, when N₂, of 28.01 g/mol, effuses at 79 ml/s. The source gives 52 ml/s [1]:
+```rpl
+rg1=79 MMg1=28.01_(g/mol) MMg2=64.06_(g/mol)
+@ Expecting [ rg2=52.23843 75273 ]
+'ROOT(ⒺGraham’s Law;[rg2];[10])'
+```
+
+* To calculate: `[MMg1]` (Molar mass) of a gas that effuses 1.66 times faster than CO₂, of 44.0 g/mol. The source gives 16.0 g/mol [1]:
+```rpl
+rg1=1.66 rg2=1 MMg2=44_(g/mol)
+@ Expecting [ MMg1=15.96748 43954 g/mol ]
+'ROOT(ⒺGraham’s Law;[MMg1];[10_(g/mol)])'
+```
+
+#### Henry’s Law
+
+The solubility of a gas in a liquid, proportional to its partial pressure above
+the solution.
+
+* Main results: the concentration `Cg` of the dissolved gas from its partial
+  pressure `Pg` and its Henry constant `kHen` in that solvent, at one
+  temperature; or the constant from a measured solubility.
+
+* To calculate: `[kHen]` (Henry constant) of oxygen in water at 20 °C, of solubility 1.38·10⁻³ mol/l under 101.3 kPa. The source gives 1.36·10⁻⁵ mol/(l·kPa) [1]:
+```rpl
+Cg=1.38E-3_(mol/l) Pg=101.3_kPa
+@ Expecting [ kHen=1.36229 02270 5⁳⁻⁵ mol/(l·kPa) ]
+'ROOT(ⒺHenry’s Law;[kHen];[1E-5_(mol/(l*kPa))])'
+```
+
+* To calculate: `[Cg]` (Concentration) of oxygen under its partial pressure in air, 20.7 kPa. The source gives 2.82·10⁻⁴ mol/l [1]:
+```rpl
+kHen=1.36229E-5_(mol/(l*kPa)) Pg=20.7_kPa
+@ Expecting [ Cg=0.00028 19940 3 mol/l ]
+'ROOT(ⒺHenry’s Law;[Cg];[1E-4_(mol/l)])'
+```
+
+### Spectrophotometry
+
+The absorption of light by a solution, the basis of the spectrophotometric
+assays.
+
+![Light through a cell](img/BeerLambert.bmp)
+
+Entry: [Beer Lambert Law](#beer lambert law).
+
+#### Beer Lambert Law
+
+The absorbance of a solution at one wavelength is proportional to the
+concentration of the absorbing solute and to the path length of the light: the
+Beer-Lambert law.
+
+![Light through a cell](img/BeerLambert.bmp)
+
+* Main results: the absorbance `Absb` and the transmittance `Tsm`, from the
+  molar absorption coefficient `εm` of the solute, the path length `lp` and the
+  concentration `Csl`; or the concentration from a measured absorbance.
+* The law holds for dilute solutions, usually for absorbances below about 1.
+* The coefficient `εm` depends on the wavelength. For NADH, it is 6 220
+  l/(mol·cm) at 340 nm [4], the wavelength of the enzymatic assays that follow
+  its appearance or its disappearance.
+
+* To calculate: `[Absb;Tsm]` (Absorbance; Transmittance) of a solution of NADH at 50 µmol/l in a cell of 1 cm, at 340 nm:
+```rpl
+εm=6220_(l/(mol*cm)) lp=1_cm Csl=50_(µmol/l)
+@ Expecting [ Absb=0.311 Tsm=0.48865 23593 43 ]
+'ROOT(ⒺBeer Lambert Law;[Absb;Tsm];[0.5;0.5])'
+```
+
+* To calculate: `[Csl;Tsm]` (Concentration; Transmittance) of NADH in a cell of 1 cm that absorbs 0.622 at 340 nm:
+```rpl
+εm=6220_(l/(mol*cm)) lp=1_cm Absb=0.622
+@ Expecting [ Csl=100. µmol/l Tsm=0.23878 11282 91 ]
+'ROOT(ⒺBeer Lambert Law;[Csl;Tsm];[1_(µmol/l);0.5])'
 ```
 
 
@@ -14322,7 +17364,7 @@ speed (geostationary if inclination = 0).
 * To calculate: `[r_km;H_km;v_m/s]` (Orbital radius; Altitude; Circular velocity) from 1 known variable:
 ```rpl
 P=ⒸProt♁
-@ Expecting [ r=42 164.16815 02 km H=35 786.06815 02 km v=3 074.65999 204 m/s ]
+@ Expecting [ r=42 164.17089 06 km H=35 786.07089 06 km v=3 074.65989 213 m/s ]
 'ROOT(ⒺGeosynchronous Orbit;[r;H;v];[1_km;1_km;1_m/s])'
 ```
 
@@ -14376,12 +17418,13 @@ H=200_km
 
 #### Earth’s Sphere Of Influence
 
-`Rsoi=Dsp·(Mp/Ms)^(2/5)`, using the GM ratio `ⒸGM♁/ⒸGM☉` (G cancels → no G-uncertainty).
+`Rsoi=Dsp·(Mp/Ms)^(2/5)`, using the GM ratio `ⒸGMs♁/ⒸGM☉` (G cancels → no G-uncertainty).
+The sphere extends beyond the Moon, so the mass is the one of the Earth-Moon system.
 Same formula for a moon (moon↔planet, planet↔Sun).
 
 * To calculate: `[Rsoi_km]` (Sphere-of-influence radius) from constants only:
 ```rpl
-@ Expecting [ Rsoi=924 646.75636 9 km ]
+@ Expecting [ Rsoi=929 179.38758 7 km ]
 'ROOT(ⒺEarth’s Sphere Of Influence;[Rsoi];[1_km])'
 ```
 
@@ -14679,7 +17722,7 @@ a=-36000_km  ecc=1.1823  ν0=15_°  ν=120_°
 Speed remaining at infinity on a hyperbolic escape: `vinf²=Vbo²−Vesc²`, with local escape
 speed `Vesc=√(2·ⒸGM♁/r)` and `r=ⒸReq♁+H`.
 
-![Hyperbolic excess velocity v∞](img/HyperbolicVelocityV∞.bmp)
+![Hyperbolic excess velocity v∞](img/HyperbolicVelocityVinf.bmp)
 
 * To calculate: `[r_km;Vesc_m/s;vinf_m/s]` from `H`, `Vbo`:
 ```rpl
@@ -14724,7 +17767,7 @@ m/s — hence disposal above GEO rather than deorbit.
 * To calculate: `[rgeo_km;dHmin_km;rgrave_km;atx_km;vcg_m/s;vp_m/s;vgr_m/s;va_m/s;ΔV1_m/s;ΔV2_m/s;ΔVtot_m/s]` from `CR`, `AtoM`:
 ```rpl
 CR=1.3  AtoM=0.015
-@ Expecting [ rgeo=42 164.16815 02 km dHmin=254.5 km rgrave=42 418.66815 02 km atx=42 291.41815 02 km vcg=3 074.65999 204 m/s vp=3 079.28216 642 m/s vgr=3 065.42257 097 m/s va=3 060.80734 518 m/s ΔV1=4.62217 43810 9 m/s ΔV2=4.61522 57856 1 m/s ΔVtot=9.23740 01667 m/s ]
+@ Expecting [ rgeo=42 164.17089 06 km dHmin=254.5 km rgrave=42 418.67089 06 km atx=42 291.42089 06 km vcg=3 074.65989 213 m/s vp=3 079.28206 606 m/s vgr=3 065.42247 195 m/s va=3 060.80724 661 m/s ΔV1=4.62217 39316 1 m/s ΔV2=4.61522 53372 6 m/s ΔVtot=9.23739 92688 7 m/s ]
 'ROOT(ⒺGEO Graveyard Disposal;[rgeo;dHmin;rgrave;atx;vcg;vp;vgr;va;ΔV1;ΔV2;ΔVtot];[1_km;1_km;1_km;1_km;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s])'
 ```
 
@@ -14777,23 +17820,24 @@ H=700_km  ecc=0
 #### Collinear Lagrange Points
 
 Sun-Earth L1/L2 from the rotating-frame equilibrium (Sun gravity + Earth gravity =
-centrifugal). `rapp=Ⓒa♁·(ⒸGM♁/3ⒸGM☉)^⅓`; `rL1`/`rL2` solved implicitly. JWST sits at L2.
+centrifugal). `rapp=Ⓒa♁·(ⒸGMs♁/3ⒸGM☉)^⅓`; `rL1`/`rL2` solved implicitly. JWST sits at L2.
+At 1.5 million km the Moon is inside, so the second mass is the Earth-Moon system.
 
 * To calculate: `[rapp_km;rL2_km;rL1_km]` (constants only):
 ```rpl
-@ Expecting [ rapp=1 496 558.48134 km rL2=1 501 531.72084 km rL1=1 491 550.96228 km ]
+@ Expecting [ rapp=1 502 669.44742 km rL2=1 507 683.31143 km rL1=1 497 620.87809 km ]
 'ROOT(ⒺCollinear Lagrange Points;[rapp;rL2;rL1];[1_km;1500000_km;1500000_km])'
 ```
 
 #### JWST at Sun Earth L2
 
-L2 geometry: `dSunL2=Ⓒa♁+rL2`, period about the Sun `PL2=2π√(Ⓒa♁³/(ⒸGM☉+ⒸGM♁))` (≈1 yr, so
+L2 geometry: `dSunL2=Ⓒa♁+rL2`, period about the Sun `PL2=2π√(Ⓒa♁³/(ⒸGM☉+ⒸGMs♁))` (≈1 yr, so
 it tracks Earth), heliocentric speed `VL2`. The real halo orbit is a 3-body periodic orbit.
 
 * To calculate: `[dSunL2_km;PL2_s;VL2_m/s]` from `rL2`:
 ```rpl
-rL2=1501531.72084_km
-@ Expecting [ dSunL2=151 099 402.421 km PL2=31 558 148.6281 s VL2=30 083.68952 19 m/s ]
+rL2=1507683.31143_km
+@ Expecting [ dSunL2=151 105 554.011 km PL2=31 558 148.0452 s VL2=30 084.91485 11 m/s ]
 'ROOT(ⒺJWST at Sun Earth L2;[dSunL2;PL2;VL2];[1_km;1_s;1_m/s])'
 ```
 
@@ -15003,7 +18047,7 @@ closest approach `rp=a(1−ecc)`, turn angle `dturn=2·asin(1/ecc)`.
 * To calculate: `[bimp_km;a_km;ecc;rp_km;dturn_°]` from `vinf`, `dmiss`, `gam`:
 ```rpl
 vinf=2438.2_m/s  dmiss=18500_km  gam=150.451_°
-@ Expecting [ bimp=9 123.60278 285 km a=-7 204.31927 146 km ecc=1.61362 55894 7 rp=4 420.75465 968 km dturn=76.59173 79349 ° ]
+@ Expecting [ bimp=9 123.60278 285 km a=-7 204.31890 205 km ecc=1.61362 56404 3 rp=4 420.75480 016 km dturn=76.59173 5077 ° ]
 'ROOT(ⒺArrival Hyperbola;[bimp;a;ecc;rp;dturn];[1_km;1_km;1_1;1_km;1_°])'
 ```
 
@@ -15033,7 +18077,7 @@ Full interplanetary Δv budget: heliocentric Hohmann → `vinfD`/`vinfA` → dep
 * To calculate: `[atx_au;VcsA_m/s;VtxA_m/s;vinfD_m/s;VcsB_m/s;VtxB_m/s;vinfA_m/s;r0_km;Vo_m/s;TMI_m/s;Varr_m/s;MOI_m/s;dVtot_m/s;TOF_s]` from `rA`, `rB`, `Hp`, `rm`:
 ```rpl
 rA='Ⓒa♁'  rB='Ⓒa♂'  Hp=200_km  'ⒸReq♂+500_km' →NUM 'rm' STO
-@ Expecting [ atx=1.26183 97204 9 au VcsA=29 784.69182 97 m/s VtxA=32 729.38296 23 m/s vinfD=2 944.69113 264 m/s VcsB=24 129.38801 33 m/s VtxB=21 480.49129 1 m/s vinfA=2 648.89672 221 m/s r0=6 578.1 km Vo=11 395.67184 31 m/s TMI=3 611.38861 055 m/s Varr=5 385.28963 704 m/s MOI=2 069.81903 47 m/s dVtot=5 681.20764 526 m/s TOF=22 366 007.4343 s ]
+@ Expecting [ atx=1.26183 97204 9 au VcsA=29 784.69182 97 m/s VtxA=32 729.38296 23 m/s vinfD=2 944.69113 264 m/s VcsB=24 129.38801 33 m/s VtxB=21 480.49129 1 m/s vinfA=2 648.89672 221 m/s r0=6 578.1 km Vo=11 395.67184 31 m/s TMI=3 611.38861 055 m/s Varr=5 385.28953 237 m/s MOI=2 069.81901 504 m/s dVtot=5 681.20762 56 m/s TOF=22 366 007.4343 s ]
 'ROOT(ⒺPatched Conic Mission Capstone;[atx;VcsA;VtxA;vinfD;VcsB;VtxB;vinfA;r0;Vo;TMI;Varr;MOI;dVtot;TOF];[1_au;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_km;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_s])'
 ```
 
@@ -15126,7 +18170,7 @@ apoapsis reaches a moon (`rapo`): `MOIsat=Vhyp−Vcap`. Very elliptic capture �
 * To calculate: `[aES_au;vinfSa_m/s;Vhyp_m/s;acap_km;Vcap_m/s;MOIsat_m/s]` from `rEar`, `rSa`, `rp`, `rapo`:
 ```rpl
 rEar='Ⓒa♁'  rSa='Ⓒa♄'  'ⒸReq♄+2000_km' →NUM 'rp' STO  rapo=1221870_km
-@ Expecting [ aES=5.29127 80886 9 au vinfSa=5 438.86510 887 m/s Vhyp=35 329.92349 79 m/s acap=642 069 km Vcap=34 051.88845 62 m/s MOIsat=1 278.03504 169 m/s ]
+@ Expecting [ aES=5.29127 80886 9 au vinfSa=5 438.86510 887 m/s Vhyp=35 325.66008 74 m/s acap=642 069 km Vcap=34 047.67951 76 m/s MOIsat=1 277.98056 975 m/s ]
 'ROOT(ⒺSaturn Injection Orbit;[aES;vinfSa;Vhyp;acap;Vcap;MOIsat];[1_au;1_m/s;1_m/s;1_km;1_m/s;1_m/s])'
 ```
 
@@ -15149,7 +18193,7 @@ In-system Hohmann to a Saturnian moon `rmoon` (Titan by default). Enceladus/Rhea
 * To calculate: `[atxS_km;Vpark_m/s;dv1_m/s;Vmoon_m/s;dv2_m/s;dVtot_m/s;TOF_s]` from `rp`, `rmoon`:
 ```rpl
 'ⒸReq♄+2000_km' →NUM 'rp' STO  rmoon=1221870_km
-@ Expecting [ atxS=642 069 km Vpark=24 684.22817 m/s dv1=9 367.66028 623 m/s Vmoon=5 572.36440 777 m/s dv2=3 837.03823 527 m/s dVtot=13 204.69852 15 m/s TOF=262 403.97839 8 s ]
+@ Expecting [ atxS=642 069 km Vpark=24 681.17710 87 m/s dv1=9 366.50240 899 m/s Vmoon=5 571.67564 305 m/s dv2=3 836.56396 325 m/s dVtot=13 203.06637 22 m/s TOF=262 436.41650 4 s ]
 'ROOT(ⒺPath to Saturn Satellites;[atxS;Vpark;dv1;Vmoon;dv2;dVtot;TOF];[1_km;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_s])'
 ```
 
@@ -15163,7 +18207,7 @@ parking orbit `rp`. Symmetric to the outbound leg.
 * To calculate: `[atx_au;vinfMars_m/s;vinfEar_m/s;Vo_m/s;TEI_m/s;TOF_s]` from `rMars`, `rEar`, `rp`:
 ```rpl
 rMars='Ⓒa♂'  rEar='Ⓒa♁'  'ⒸReq♂+500_km' →NUM 'rp' STO
-@ Expecting [ atx=1.26183 97204 9 au vinfMars=2 648.89672 221 m/s vinfEar=2 944.69113 264 m/s Vo=5 385.28963 704 m/s TEI=2 069.81903 47 m/s TOF=22 366 007.4343 s ]
+@ Expecting [ atx=1.26183 97204 9 au vinfMars=2 648.89672 221 m/s vinfEar=2 944.69113 264 m/s Vo=5 385.28953 237 m/s TEI=2 069.81901 504 m/s TOF=22 366 007.4343 s ]
 'ROOT(ⒺFrom Mars to Earth;[atx;vinfMars;vinfEar;Vo;TEI;TOF];[1_au;1_m/s;1_m/s;1_m/s;1_m/s;1_s])'
 ```
 
@@ -15178,7 +18222,7 @@ arrival — hypersonic entry, peak-g, then terminal descent — as at Jezero cra
 * To calculate: `[gmars_m/s^2;amax_m/s^2;amaxg;vterm_m/s]` from `Ventry`, `fpa`, `Hs`, `ρa`, `Cd`, `Ad`, `msat`, `rmars`:
 ```rpl
 Ventry=6000_m/s  fpa=12_°  Hs=11.1_km  ρa=0.015_kg/m³  Cd=1.5  Ad=10_m↑2  msat=1000_kg  rmars='(ⒸReq♂^2*ⒸRp♂)^(1/3)'
-@ Expecting [ gmars=3.72782 18628 2 m/s↑2 amax=124.03205 9402 m/s↑2 amaxg=12.64775 01901 vterm=182.03349 7841 m/s ]
+@ Expecting [ gmars=3.72782 16716 7 m/s↑2 amax=124.03205 9402 m/s↑2 amaxg=12.64775 01901 vterm=182.03349 3174 m/s ]
 'ROOT(ⒺMars Landing;[gmars;amax;amaxg;vterm];[1_m/s^2;1_m/s^2;1_1;1_m/s])'
 ```
 
@@ -15204,8 +18248,8 @@ Waiting at Sun-Earth L2 (`dSunL2`,`VL2`), then intercepting a newly-found object
 
 * To calculate: `[dSunL2_km;PL2_s;VL2_m/s;vobj_m/s;vt_m/s;vr_m/s;fpa_°;vfly_m/s]` from `rL2`, `aobj`, `eobj`, `rX`:
 ```rpl
-rL2=1501531.72084_km  aobj=2_au  eobj=0.6  rX='Ⓒa♁'
-@ Expecting [ dSunL2=151 099 402.421 km PL2=31 558 148.6281 s VL2=30 083.68952 19 m/s vobj=36 478.64856 44 m/s vt=33 697.53210 93 m/s vr=13 970.25879 59 m/s fpa=22.51782 53582 ° vfly=14 430.10703 61 m/s ]
+rL2=1507683.31143_km  aobj=2_au  eobj=0.6  rX='Ⓒa♁'
+@ Expecting [ dSunL2=151 105 554.011 km PL2=31 558 148.0452 s VL2=30 084.91485 11 m/s vobj=36 478.64856 44 m/s vt=33 697.53210 93 m/s vr=13 970.25879 59 m/s fpa=22.51782 53582 ° vfly=14 429.80021 62 m/s ]
 'ROOT(ⒺComet Interceptor;[dSunL2;PL2;VL2;vobj;vt;vr;fpa;vfly];[1_km;1_s;1_m/s;1_m/s;1_m/s;1_m/s;1_°;1_m/s])'
 ```
 
@@ -15302,14 +18346,14 @@ through the error function: `CDF=0.5·(1+erf((X-μ)/(sx·√2)))`.
 
 ![Normal Distribution](img/Norml_Distribution.bmp)
 
-* To calculate: `[PDF;CDF;CDFc]` from `μ`, `sx`, `X`:
+* **Example 1**. To calculate: `[PDF;CDF;CDFc]` from `μ`, `sx`, `X`:
 ```rpl
 μ=0  sx=1  X=1.645
 @ Expecting [ PDF=0.10311 08110 92 CDF=0.95001 50944 61 CDFc=0.04998 49055 39 ]
 'ROOT(ⒺNorml;[PDF;CDF;CDFc];[1;0.5;0.5])'
 ```
 
-* To obtain the quantile, give `CDF` and ask for `X`:
+* **Example 2**. To obtain the quantile, give `CDF` and ask for `X`:
 ```rpl
 μ=0  sx=1  CDF=0.95
 @ Expecting [ X=1.64485 36269 5 ]
@@ -15476,14 +18520,14 @@ costs.
 
 ![Chi-Square Distribution](img/Chi2_Distribution.bmp)
 
-* To calculate: `[PDF;CDF;CDFc;μ;sx]` from `df`, `X`:
+* **Example 1**. To calculate: `[PDF;CDF;CDFc;μ;sx]` from `df`, `X`:
 ```rpl
 df=4  X=4
 @ Expecting [ PDF=0.13533 52832 37 CDF=0.59399 41502 9 CDFc=0.40600 58497 1 μ=4 sx=2.82842 71247 5 ]
 'ROOT(ⒺChi2;[PDF;CDF;CDFc;μ;sx];[1;0.5;0.5;1;1])'
 ```
 
-* The quantile, by giving `CDF` and asking for `X`. This is the slowest entry of
+* **Example 2**. The quantile, by giving `CDF` and asking for `X`. This is the slowest entry of
   the section, about 700 ms, since each step of the search integrates the
   density afresh:
 ```rpl
@@ -15603,14 +18647,14 @@ equations then return nothing rather than an error.
 
 ![Generalized Extreme Value Distribution](img/GEV_Distribution.bmp)
 
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `x0`, `sc`, `xi`, `X`:
+* **Example 1**. To calculate: `[CDF;PDF;CDFc;μ;sx]` from `x0`, `sc`, `xi`, `X`:
 ```rpl
 x0=0  sc=1  xi=0.2  X=1
 @ Expecting [ CDF=0.66906 26526 68 PDF=0.22406 77286 51 CDFc=0.33093 73473 32 μ=0.82114 85686 27 sx=1.82867 04356 7 ]
 'ROOT(ⒺGEV;[CDF;PDF;CDFc;μ;sx];[0.5;1;0.5;1;1])'
 ```
 
-* The Gumbel case, `xi=0`, where the mean is Euler's constant and the standard
+* **Example 2**. The Gumbel case, `xi=0`, where the mean is Euler's constant and the standard
   deviation is `sc·π/√6`:
 ```rpl
 x0=0  sc=1  xi=0  X=1
@@ -15631,14 +18675,14 @@ for a quantile.
 
 ![Gamma Distribution](img/Gamma_Distribution.bmp)
 
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `a`, `sc`, `X`:
+* **Example 1**. To calculate: `[CDF;PDF;CDFc;μ;sx]` from `a`, `sc`, `X`:
 ```rpl
 a=2  sc=3  X=3
 @ Expecting [ CDF=0.26424 11176 57 PDF=0.12262 64803 9 CDFc=0.73575 88823 43 μ=6 sx=4.24264 06871 2 ]
 'ROOT(ⒺGamma;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;1;1])'
 ```
 
-* The inverse, here the median, obtained by giving CDF and asking for X:
+* **Example 2**. The inverse, here the median, obtained by giving CDF and asking for X:
 ```rpl
 a=2  sc=3  CDF=0.5
 @ Expecting [ X=5.03504 09700 5 PDF=0.10443 92303 83 CDFc=0.5 μ=6 sx=4.24264 06871 2 ]
@@ -15661,14 +18705,14 @@ the standard deviation down to 0.72.
 
 ![Truncated Normal Distribution](img/NormTrunc_Distribution.bmp)
 
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `x0`, `sc`, `Xmin`, `Xmax`, `X`:
+* **Example 1**. To calculate: `[CDF;PDF;CDFc;μ;sx]` from `x0`, `sc`, `Xmin`, `Xmax`, `X`:
 ```rpl
 x0=0  sc=1  Xmin=-1  Xmax=2  X=0
 @ Expecting [ CDF=0.41698 87514 29 PDF=0.48735 02384 7 CDFc=0.58301 12485 71 μ=0.22963 71790 91 sx=0.72094 55868 59 ]
 'ROOT(ⒺNormTrunc;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;0.5;0.5])'
 ```
 
-* The 95th percentile, which falls well short of the 1.645 of the parent law:
+* **Example 2**. The 95th percentile, which falls well short of the 1.645 of the parent law:
 ```rpl
 x0=0  sc=1  Xmin=-1  Xmax=2  CDF=0.95
 @ Expecting [ X=1.52459 66827 8 PDF=0.15244 22014 83 CDFc=0.05 μ=0.22963 71790 91 sx=0.72094 55868 59 ]
@@ -15690,14 +18734,14 @@ deviation only above 2; below those the two entries return Ⓒ?.
 
 ![Student t Distribution](img/Student_Distribution.bmp)
 
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `df`, `X`:
+* **Example 1**. To calculate: `[CDF;PDF;CDFc;μ;sx]` from `df`, `X`:
 ```rpl
 df=4  X=1
 @ Expecting [ CDF=0.81304 95168 5 PDF=0.21466 25258 4 CDFc=0.18695 04831 5 μ=0 sx=1.41421 35623 7 ]
 'ROOT(ⒺStudent;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;0;1])'
 ```
 
-* The 97.5th percentile, the critical value of the two-sided test at 5 per cent:
+* **Example 2**. The 97.5th percentile, the critical value of the two-sided test at 5 per cent:
 ```rpl
 df=4  CDF=0.975
 @ Expecting [ X=2.77644 51052 ]
@@ -15715,14 +18759,14 @@ exists only for `dfd` above 2 and the standard deviation only above 4.
 
 ![Fisher F Distribution](img/Fisher_Distribution.bmp)
 
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `dfn`, `dfd`, `X`:
+* **Example 1**. To calculate: `[CDF;PDF;CDFc;μ;sx]` from `dfn`, `dfd`, `X`:
 ```rpl
 dfn=4  dfd=6  X=1
 @ Expecting [ CDF=0.5248 PDF=0.41472 CDFc=0.4752 μ=1.5 sx=2.12132 03435 6 ]
 'ROOT(ⒺFisher;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;1;1])'
 ```
 
-* The 95th percentile, the critical value of the test:
+* **Example 2**. The 95th percentile, the critical value of the test:
 ```rpl
 dfn=4  dfd=6  CDF=0.95
 @ Expecting [ X=4.53367 69502 8 ]
@@ -15742,14 +18786,14 @@ climbs without ever settling.
 
 ![Levy Distribution](img/Levy_Distribution.bmp)
 
-* To calculate: `[PDF;CDF;CDFc]` from `x0`, `sc`, `X`:
+* **Example 1**. To calculate: `[PDF;CDF;CDFc]` from `x0`, `sc`, `X`:
 ```rpl
 x0=0  sc=1  X=1
 @ Expecting [ PDF=0.24197 07245 19 CDF=0.31731 05078 63 CDFc=0.68268 94921 37 ]
 'ROOT(ⒺLevy;[PDF;CDF;CDFc];[0.5;0.5;0.5])'
 ```
 
-* To obtain the median, give `CDF` and ask for `X`:
+* **Example 2**. To obtain the median, give `CDF` and ask for `X`:
 ```rpl
 x0=0  sc=1  CDF=0.5
 @ Expecting [ X=2.19810 93383 2 ]
@@ -15984,14 +19028,14 @@ The great circle is the shortest route between two points of a sphere.
   accurate for short distances; each course comes from its North component,
   `x1` or `x2`.
 
-* To calculate: `[D;TC1;TC2]` (Distance; Initial and final true courses) from Los Angeles (LAX, 33°57′N, 118°24′W) to New York (JFK, 40°38′N, 73°47′W) [1]:
+* **Example 1**. To calculate: `[D;TC1;TC2]` (Distance; Initial and final true courses) from Los Angeles (LAX, 33°57′N, 118°24′W) to New York (JFK, 40°38′N, 73°47′W) [1]:
 ```rpl
 φ1='33_°+57_arcmin' λ1='-(118_°+24_arcmin)' φ2='40_°+38_arcmin' λ2='-(73_°+47_arcmin)' Rs='(10800_nmi)/Ⓒπ'
 @ Expecting [ Δφ=6.68333 33333 3 ° Δλ=44.61666 66667 ° hav=0.09410 47864 82 θ=35.72876 83542 ° D=2 143.72610 125 nmi x1=0.23851 69937 16 TC1=65.89216 65527 ° x2=3.92920 42824 5⁳⁻² TC2=93.85816 38167 ° ]
 'ROOT(ⒺGreat Circle;[Δφ;Δλ;hav;θ;D;x1;TC1;x2;TC2];[1_°;1_°;0;1_°;1_nmi;0;1_°;0;1_°])'
 ```
 
-* To calculate: `[D;TC1;TC2]` from 22°S, 116°E to 20°S, 31°E [2, §1208, examples 1 and 3]. Note: the final course printed in [2], 287.4°, comes from an arithmetic slip in the book; the formula given there yields 289.35°.
+* **Example 2**. To calculate: `[D;TC1;TC2]` from 22°S, 116°E to 20°S, 31°E [2, §1208, examples 1 and 3]. Note: the final course printed in [2], 287.4°, comes from an arithmetic slip in the book; the formula given there yields 289.35°.
 ```rpl
 φ1=-22_° λ1=116_° φ2=-20_° λ2=31_° Rs='(10800_nmi)/Ⓒπ'
 @ Expecting [ Δφ=2 ° Δλ=-85 ° hav=0.39797 05023 5 θ=78.22558 092 ° D=4 693.53485 52 nmi x1=-0.28643 54215 54 TC1=252.98680 2724 ° x2=-0.32437 66098 13 TC2=289.35065 3611 ° ]
@@ -16073,14 +19117,14 @@ same triangle serves a ship in a current.
 * For a current, give its drift as `WS`, and as `WD` the direction opposite to
   its set: a current setting towards 170° acts as a wind from 350°.
 
-* To calculate: `[WCA;TH;GS]` (Wind correction angle; True heading; Ground speed) for a true course of 090° at 120 kt, with a wind from 045° at 40 kt. The book finds 14° left, 076° and 88 kt with the flight computer [3, figures 16-21 to 16-23]:
+* **Example 1**. To calculate: `[WCA;TH;GS]` (Wind correction angle; True heading; Ground speed) for a true course of 090° at 120 kt, with a wind from 045° at 40 kt. The book finds 14° left, 076° and 88 kt with the flight computer [3, figures 16-21 to 16-23]:
 ```rpl
 TC=90_° V=120_knot WD=45_° WS=40_knot
 @ Expecting [ WCA=-13.63302 22254 ° TH=76.36697 77746 ° GS=88.33476 66494 knot ]
 'ROOT(ⒺWind Correction;[WCA;TH;GS];[1_°;1_°;1_knot])'
 ```
 
-* To calculate: `[WCA;TH;GS]` for the flight from Chickasha to Guthrie, true course 031° at 115 kt, wind from 360° at 10 kt. The book gives 3° left, 028° and 106 kt [3, pages 16-19 and 16-20]:
+* **Example 2**. To calculate: `[WCA;TH;GS]` for the flight from Chickasha to Guthrie, true course 031° at 115 kt, wind from 360° at 10 kt. The book gives 3° left, 028° and 106 kt [3, pages 16-19 and 16-20]:
 ```rpl
 TC=31_° V=115_knot WD=360_° WS=10_knot
 @ Expecting [ WCA=-2.56690 27668 6 ° TH=28.43309 72331 ° GS=106.31293 6833 knot ]
@@ -16148,6 +19192,102 @@ TC=265_° GS=15_knot WD=5_° WS=3_knot
 ```
 
 
+## Celestial Navigation
+
+The `Celestial Navigation` section finds a position from the altitudes of celestial
+bodies. A sextant altitude is first corrected to an observed altitude, then compared
+with the altitude computed from an assumed position. The difference, the intercept,
+places a line of position.
+
+**Conventions.** Latitudes are positive North, longitudes positive East. Azimuths are
+measured clockwise from true North. Angles can be entered in any angular unit.
+
+The Function Library has matching functions, and gives the position of the Sun.
+
+The 23 variables in the Celestial Navigation section are:
+
+* `φA`, `λA`: Latitude and longitude of the assumed position
+* `GHA`: Greenwich hour angle of the body
+* `δb`: Declination of the body
+* `LHA`: Local hour angle of the body
+* `Hc`: Computed altitude
+* `Zn`: True azimuth of the body
+* `xZ`: North component of the azimuth, an intermediate step
+* `Ho`: Observed altitude
+* `aHo`: Intercept, `Ho-Hc`: the distance of the line of position from the assumed position, positive toward the body (dim.: length, in SI: m)
+* `Hs`: Sextant altitude
+* `IC`: Index correction of the sextant
+* `HE`: Height of eye (dim.: length, in SI: m)
+* `Dip`: Dip of the horizon
+* `Ha`: Apparent altitude
+* `Rfr`: Refraction, for standard air
+* `SD`: Semidiameter of the body: positive for the lower limb, negative for the upper limb, zero for a star
+* `HP`: Horizontal parallax of the body
+* `PA`: Parallax in altitude
+* `ZD`: Zenith distance
+* `Sdir`: `1` when the body bears South, `-1` when it bears North
+* `φM`: Latitude from the meridian altitude
+* `Amp`: Amplitude: the angle from East or West of a body on the celestial horizon
+
+**References.**
+  [1] N. Bowditch, *The American Practical Navigator*, NGA Pub. 9 (2024), vol. 2, appendix B, and chapter 4, §403;
+  [2] US Naval Observatory, *Celestial Navigation Data*, https://aa.usno.navy.mil/data/celnav ;
+  [3] G. G. Bennett, *The Calculation of Astronomical Refraction in Marine Navigation*, Journal of Navigation 35 (1982).
+
+#### Sight Reduction
+
+![Position triangle](img/PositionTriangle.bmp)
+
+![Line of position](img/LineOfPosition.bmp)
+
+* Main results: the computed altitude `Hc` and the true azimuth `Zn` of a body from the assumed position `(φA;λA)`, and the intercept `aHo` when an observed altitude `Ho` is known.
+* Step: the local hour angle `LHA`, and `xZ`, the North component of the azimuth.
+
+* To calculate: `[Hc;Zn;aHo]` for the Sun on 2 November 2026 at 12:00 UT from Montréal, with an observed altitude of 3.2°. [2] gives 3.138076° and 114.941856°:
+```rpl
+φA=45.5_° λA=-73.6_° GHA=4.110467_° δb=-14.837829_° Ho=3.2_°
+@ Expecting [ LHA=-69.48953 3 ° Hc=3.13807 56645 4 ° xZ=-0.42106 60014 47 Zn=114.94185 6868 ° aHo=3.71546 01273 6 nmi ]
+'ROOT(ⒺSight Reduction;[LHA;Hc;xZ;Zn;aHo];[1_°;1_°;0;1_°;1_nmi])'
+```
+
+#### Altitude Corrections
+
+![Sextant altitude](img/SextantAltitude.bmp)
+
+* Main result: the observed altitude `Ho` from the sextant altitude `Hs`.
+* Steps: the dip `Dip`, 1.76′√h with h in metres [1]; the apparent altitude `Ha`; the refraction `Rfr` [3], not reliable below about 5°; the parallax in altitude `PA`.
+
+* To calculate: `Ho` for the lower limb of the Sun at 45°30′, with an index correction of +2′, from 10 m. These values are computed, not from a published example:
+```rpl
+HE=10_m Hs=45.5_° IC=2_arcmin HP=0.15_arcmin SD=16_arcmin
+@ Expecting [ Dip=5.56560 86819 arcmin Ha=45.44057 31886 ° Rfr=0.97970 86884 83 arcmin PA=0.10524 72998 86 arcmin Ho=45.69266 54988 ° ]
+'ROOT(ⒺAltitude Corrections;[Dip;Ha;Rfr;PA;Ho];[1_arcmin;1_°;1_arcmin;1_arcmin;1_°])'
+```
+
+#### Meridian Altitude
+
+* Main result: the latitude `φM` when the body is on the meridian.
+* Step: the zenith distance `ZD`.
+
+* To calculate: `φM` for a body bearing South at 64.6°, with a declination of 10°N. These values are computed, not from a published example:
+```rpl
+Ho=64.6_° δb=10_° Sdir=1
+@ Expecting [ ZD=25.4 ° φM=35.4 ° ]
+'ROOT(ⒺMeridian Altitude;[ZD;φM];[1_°;1_°])'
+```
+
+#### Amplitude
+
+* Main result: the amplitude `Amp`, the angle between East or West and a body on the celestial horizon. It compares a compass with the rising or setting Sun. It is the formula of [1, chapter 4] with an altitude of zero.
+
+* To calculate: `Amp` for a declination of 20°, at 45° of latitude. These values are computed, not from a published example:
+```rpl
+δb=20_° φA=45_°
+@ Expecting [ Amp=28.92664 92998 ° ]
+'ROOT(ⒺAmplitude;[Amp];[1_°])'
+```
+
+
 ## Aeronautics
 
 The `Aeronautics` section gathers the calculations of aircraft operation. Its
@@ -16157,7 +19297,9 @@ runway, time, speed and distance, fuel, weight and balance, altitudes,
 airspeeds, climb and descent, and the decision points of a flight. Its second
 part, [Performance](#performance), gives the performance of the aircraft from
 its drag polar: lift and drag, stall, turns, glide, climb, range and
-endurance, takeoff and landing.
+endurance, takeoff and landing. Its third part, [Design](#design), gives
+the geometry of the wing, its lift slope and its induced drag, the stability
+in pitch, the propeller and the first sizing of the airplane.
 
 **Units.** The examples use the units of the FAA handbooks (knot, nmi, gal,
 lb, ft, inHg); every equation also accepts SI units.
@@ -16307,21 +19449,21 @@ takeoff or a landing stays within the crosswind the aircraft can handle.
 * Solved the other way, the entry gives the strongest wind acceptable from a
   given direction for a given crosswind limit.
 
-* To calculate: `[HW;XW]` (Headwind; Crosswind) for a wind from 060° at 20 kt on runway 03 [2]:
+* **Example 1**. To calculate: `[HW;XW]` (Headwind; Crosswind) for a wind from 060° at 20 kt on runway 03 [2]:
 ```rpl
 WS=20_knot WD=60_° RWY=30_°
 @ Expecting [ HW=17.32050 80757 knot XW=10. knot ]
 'ROOT(ⒺHeadwind & Crosswind;[HW;XW];[1_knot;1_knot])'
 ```
 
-* To calculate: `[HW;XW]` for a wind from 140° at 25 kt on runway 17. The book reads 22 kt and 13 kt on its crosswind chart; the crosswind comes from the left [1, chapter 11, sample problem 10]:
+* **Example 2**. To calculate: `[HW;XW]` for a wind from 140° at 25 kt on runway 17. The book reads 22 kt and 13 kt on its crosswind chart; the crosswind comes from the left [1, chapter 11, sample problem 10]:
 ```rpl
 WS=25_knot WD=140_° RWY=170_°
 @ Expecting [ HW=21.65063 50946 knot XW=-12.5 knot ]
 'ROOT(ⒺHeadwind & Crosswind;[HW;XW];[1_knot;1_knot])'
 ```
 
-* To calculate: `[WS;HW]` (Strongest wind; its headwind) for a demonstrated crosswind of 15 kt, with the wind 30° off the runway:
+* **Example 3**. To calculate: `[WS;HW]` (Strongest wind; its headwind) for a demonstrated crosswind of 15 kt, with the wind 30° off the runway:
 ```rpl
 XW=15_knot WD=30_° RWY=0_°
 @ Expecting [ WS=30. knot HW=25.98076 21135 knot ]
@@ -16391,14 +19533,14 @@ a reserve for the time `TRes`, and the fuel for start-up and taxi.
 * Main results: the trip fuel `Trip`, the reserve `Rsv`, the fuel required
   `FReq`, and `Extra`, the fuel on board `FOB` beyond what is required.
 
-* To calculate: `Trip` (Trip fuel) for 400 nmi at 100 kt, that is 4 h, at 5 gal/h [1, chapter 16]:
+* **Example 1**. To calculate: `Trip` (Trip fuel) for 400 nmi at 100 kt, that is 4 h, at 5 gal/h [1, chapter 16]:
 ```rpl
 FFR=5_gal/h ETE=4_h
 @ Expecting Trip=20 gal
 'ROOT(ⒺFuel Required;Trip;1_gal)'
 ```
 
-* To calculate: `[Trip;Rsv;FReq;Extra]` (Trip fuel; Reserve; Fuel required; Extra fuel) for a 30 min flight at 8 gal/h, with the 30 min VFR day reserve, 1 gal for taxi and 38 gal on board [1, chapter 16; 3]:
+* **Example 2**. To calculate: `[Trip;Rsv;FReq;Extra]` (Trip fuel; Reserve; Fuel required; Extra fuel) for a 30 min flight at 8 gal/h, with the 30 min VFR day reserve, 1 gal for taxi and 38 gal on board [1, chapter 16; 3]:
 ```rpl
 FFR=8_gal/h ETE=0.5_h TRes=0.5_h Taxi=1_gal FOB=38_gal
 @ Expecting [ Trip=4. gal Rsv=4. gal FReq=9. gal Extra=29. gal ]
@@ -16476,14 +19618,14 @@ aft.
 * Solved for `Wsh`, the entry gives the weight to move to bring the center of
   gravity back within a limit.
 
-* To calculate: `[ΔCG;CGn]` (Change of CG; New CG) when 100 lb move from station 30 to station 150, in an aircraft of 8 000 lb with its CG at 77 in [1, chapter 10]:
+* **Example 1**. To calculate: `[ΔCG;CGn]` (Change of CG; New CG) when 100 lb move from station 30 to station 150, in an aircraft of 8 000 lb with its CG at 77 in [1, chapter 10]:
 ```rpl
 Wsh=100_lb Dsh=120_in Wt=8000_lb CG=77_in
 @ Expecting [ ΔCG=1.5 in CGn=78.5 in ]
 'ROOT(ⒺWeight Shift;[ΔCG;CGn];[1_in;1_in])'
 ```
 
-* To calculate: `[ΔCG;Wsh]` (Change of CG; Weight to move) to bring the CG of a 7 800 lb aircraft from 81.5 in back to its aft limit of 80.5 in, by moving cargo 120 in forward [1, chapter 10]:
+* **Example 2**. To calculate: `[ΔCG;Wsh]` (Change of CG; Weight to move) to bring the CG of a 7 800 lb aircraft from 81.5 in back to its aft limit of 80.5 in, by moving cargo 120 in forward [1, chapter 10]:
 ```rpl
 Dsh=-120_in Wt=7800_lb CG=81.5_in CGn=80.5_in
 @ Expecting [ ΔCG=-1. in Wsh=65. lb ]
@@ -16499,14 +19641,14 @@ center of gravity.
   a weight `Wch`, negative when removed, is added at the arm `Arm` to an
   aircraft of weight `Wt` whose center of gravity is at `CG`.
 
-* To calculate: `[Wn;CGn]` (New weight; New CG) when 140 lb are added at station 150 to an aircraft of 6 860 lb with its CG at 80 in [1, chapter 10]:
+* **Example 1**. To calculate: `[Wn;CGn]` (New weight; New CG) when 140 lb are added at station 150 to an aircraft of 6 860 lb with its CG at 80 in [1, chapter 10]:
 ```rpl
 Wt=6860_lb CG=80_in Wch=140_lb Arm=150_in
 @ Expecting [ Wn=7 000 lb CGn=81.4 in ]
 'ROOT(ⒺWeight Change;[Wn;CGn];[1_lb;1_in])'
 ```
 
-* To calculate: `[Wn;CGn]` when 100 lb are removed from station 150 in an aircraft of 6 100 lb with its CG at 80 in. The book rounds the change of CG to 1.2 in, and finds 78.8 in [1, chapter 10]:
+* **Example 2**. To calculate: `[Wn;CGn]` when 100 lb are removed from station 150 in an aircraft of 6 100 lb with its CG at 80 in. The book rounds the change of CG to 1.2 in, and finds 78.8 in [1, chapter 10]:
 ```rpl
 Wt=6100_lb CG=80_in Wch=-100_lb Arm=150_in
 @ Expecting [ Wn=6 000 lb CGn=78.83333 33333 in ]
@@ -16522,14 +19664,14 @@ of the mean aerodynamic chord `MAC`, counted from its leading edge `LEMAC`.
 
 * Main result: `PMAC`, the center of gravity `CG` in percent of `MAC`.
 
-* To calculate: `PMAC` (CG in % MAC) for a CG at 161 in, with the leading edge of the MAC at 144 in and a MAC of 62 in. The book gives 27.4 % [4, chapter 3]:
+* **Example 1**. To calculate: `PMAC` (CG in % MAC) for a CG at 161 in, with the leading edge of the MAC at 144 in and a MAC of 62 in. The book gives 27.4 % [4, chapter 3]:
 ```rpl
 CG=161_in LEMAC=144_in MAC=62_in
 @ Expecting PMAC=27.41935 48387
 'ROOT(ⒺCG in % MAC;PMAC;1)'
 ```
 
-* To calculate: `CG` for a CG at 27.4 % of the same MAC. The book writes 160.9 in, cutting off the digits instead of rounding them [4, chapter 3]:
+* **Example 2**. To calculate: `CG` for a CG at 27.4 % of the same MAC. The book writes 160.9 in, cutting off the digits instead of rounding them [4, chapter 3]:
 ```rpl
 PMAC=27.4 LEMAC=144_in MAC=62_in
 @ Expecting CG=160.988 in
@@ -16555,14 +19697,14 @@ the performance charts, and the flight level above the transition altitude.
 * The rule of thumb, 1 000 ft per inHg or about 27 ft per hPa, is close to
   this exact formula near sea level.
 
-* To calculate: `[ΔHp;Hp]` (Correction; Pressure altitude) for a field at 5 883 ft with an altimeter setting of 30.10 inHg. The book finds 5 718 ft [1, chapter 11, sample problem 1]:
+* **Example 1**. To calculate: `[ΔHp;Hp]` (Correction; Pressure altitude) for a field at 5 883 ft with an altimeter setting of 30.10 inHg. The book finds 5 718 ft [1, chapter 11, sample problem 1]:
 ```rpl
 Hind=5883_ft QNH=30.10_inHg
 @ Expecting [ ΔHp=-164.90698 7072 ft Hp=5 718.09301 293 ft ]
 'ROOT(ⒺPressure Altitude;[ΔHp;Hp];[1_ft;1_ft])'
 ```
 
-* To calculate: `[ΔHp;Hp]` at sea level with an altimeter setting of 28.0 inHg. The table of the book gives +1 824 ft [1, chapter 11, figure 11-3]:
+* **Example 2**. To calculate: `[ΔHp;Hp]` at sea level with an altimeter setting of 28.0 inHg. The table of the book gives +1 824 ft [1, chapter 11, figure 11-3]:
 ```rpl
 Hind=0_ft QNH=28.0_inHg
 @ Expecting [ ΔHp=1 824.91706 57 ft Hp=1 824.91706 57 ft ]
@@ -16578,14 +19720,14 @@ often entered with `ΔISA`.
 * `ΔISA` is a temperature difference: enter it in `K`, never in `°C` or
   `°F`.
 
-* To calculate: `[Tstd;OAT]` (Standard temperature; Outside air temperature) at 6 000 ft, 36 °F above standard, that is 20 K. The result, 296.26 K, is 23.11 °C [1, chapter 11, sample problem 7]:
+* **Example 1**. To calculate: `[Tstd;OAT]` (Standard temperature; Outside air temperature) at 6 000 ft, 36 °F above standard, that is 20 K. The result, 296.26 K, is 23.11 °C [1, chapter 11, sample problem 7]:
 ```rpl
 Hp=6000_ft ΔISA=20_K
 @ Expecting [ Tstd=276.2628 K OAT=296.2628 K ]
 'ROOT(ⒺISA Deviation;[Tstd;OAT];[1_K;1_K])'
 ```
 
-* To calculate: `[Tstd;ΔISA]` (Standard temperature; Deviation) at sea level with 22 °C [1, chapter 11, sample problem 5]:
+* **Example 2**. To calculate: `[Tstd;ΔISA]` (Standard temperature; Deviation) at sea level with 22 °C [1, chapter 11, sample problem 5]:
 ```rpl
 Hp=0_ft OAT=22_°C
 @ Expecting [ Tstd=288.15 K ΔISA=7. K ]
@@ -16605,14 +19747,14 @@ much higher.
 * The rule of thumb, `Hd ≈ Hp + 118.6 ft/K·ΔISA` (the FAA rounds it to
   120 ft per °C), is close to it for moderate deviations.
 
-* To calculate: `[Tstd;θr;Hd]` (Standard temperature; Temperature ratio; Density altitude) at a pressure altitude of 8 000 ft and 18 °C. The source gives 10 145 ft, and 10 236 ft by the rule of thumb [2]:
+* **Example 1**. To calculate: `[Tstd;θr;Hd]` (Standard temperature; Temperature ratio; Density altitude) at a pressure altitude of 8 000 ft and 18 °C. The source gives 10 145 ft, and 10 236 ft by the rule of thumb [2]:
 ```rpl
 Hp=8000_ft OAT=18_°C
 @ Expecting [ Tstd=272.3004 K θr=0.93525 81143 74 Hd=10 144.65994 68 ft ]
 'ROOT(ⒺDensity Altitude;[Tstd;θr;Hd];[1_K;1;1_ft])'
 ```
 
-* To calculate: `[Tstd;θr;Hd]` at a pressure altitude of 6 300 m and 32 °C. The result, 26 693.5 ft, is 8 136 m, as in the source [6]:
+* **Example 2**. To calculate: `[Tstd;θr;Hd]` at a pressure altitude of 6 300 m and 32 °C. The result, 26 693.5 ft, is 8 136 m, as in the source [6]:
 ```rpl
 Hp=6300_m OAT=32_°C
 @ Expecting [ Tstd=247.2 K θr=0.81009 33966 9 Hd=26 693.49310 57 ft ]
@@ -16630,14 +19772,14 @@ density altitude computed for dry air.
 * Steps: `Tc`, the temperature in °C as a plain number, and the factors `fe`
   and `fHp` of the formula.
 
-* To calculate: `[Tc;fe;fHp;ΔHd]` (Temperature; Factors; Humidity correction) at sea level, 30 °C and 100 % humidity. The source gives 565 ft [2]:
+* **Example 1**. To calculate: `[Tc;fe;fHp;ΔHd]` (Temperature; Factors; Humidity correction) at sea level, 30 °C and 100 % humidity. The source gives 565 ft [2]:
 ```rpl
 Hp=0_ft OAT=30_°C RH=1
 @ Expecting [ Tc=30. fe=6.98538 58062 5 fHp=1. ΔHd=565.12469 7111 ft ]
 'ROOT(ⒺHumidity Correction;[Tc;fe;fHp;ΔHd];[1;1;1;1_ft])'
 ```
 
-* To calculate: `[Tc;fe;fHp;ΔHd]` at 5 000 ft, 40 °C and 80 % humidity. The source gives 977 ft [2]:
+* **Example 2**. To calculate: `[Tc;fe;fHp;ΔHd]` at 5 000 ft, 40 °C and 80 % humidity. The source gives 977 ft [2]:
 ```rpl
 Hp=5000_ft OAT=40_°C RH=0.8
 @ Expecting [ Tc=40. fe=12.16052 37341 fHp=1.20217 14995 ΔHd=977.38190 267 ft ]
@@ -16747,21 +19889,21 @@ speed that follows it at a given ground speed.
 * The rules of thumb: a 3° glide path is about 318 ft per nautical mile, and
   its vertical speed about 5 times the ground speed.
 
-* To calculate: `[Grd;GPct;Gft;VS]` (Gradient; Percent; ft/nmi; Vertical speed) for a 3° climb at 120 kt. The FAA table gives 318 ft/nmi and 637 ft/min [7]:
+* **Example 1**. To calculate: `[Grd;GPct;Gft;VS]` (Gradient; Percent; ft/nmi; Vertical speed) for a 3° climb at 120 kt. The FAA table gives 318 ft/nmi and 637 ft/min [7]:
 ```rpl
 FPA=3_° GS=120_knot
 @ Expecting [ Grd=0.05240 77792 83 GPct=5.24077 79283 Gft=318.43571 9498 VS=636.87143 8531 ft/min ]
 'ROOT(ⒺClimb & Descent Gradient;[Grd;GPct;Gft;VS];[0.1;1;1;1_ft/min])'
 ```
 
-* To calculate: `[Grd;FPA;GPct;VS]` for a departure procedure requiring 200 ft/nmi, at 120 kt. The FAA table gives 3.29 % and 400 ft/min [7]:
+* **Example 2**. To calculate: `[Grd;FPA;GPct;VS]` for a departure procedure requiring 200 ft/nmi, at 120 kt. The FAA table gives 3.29 % and 400 ft/min [7]:
 ```rpl
 Gft=200 GS=120_knot
 @ Expecting [ Grd=0.03291 57667 15 FPA=1.88525 38508 1 ° GPct=3.29157 66714 6 VS=399.99999 9708 ft/min ]
 'ROOT(ⒺClimb & Descent Gradient;[Grd;FPA;GPct;VS];[0.1;1_°;1;1_ft/min])'
 ```
 
-* To calculate: `[Grd;GPct;Gft;VS]` for a 3° descent at 90 kt. The FAA table gives 478 ft/min [7]:
+* **Example 3**. To calculate: `[Grd;GPct;Gft;VS]` for a 3° descent at 90 kt. The FAA table gives 478 ft/min [7]:
 ```rpl
 FPA=-3_° GS=90_knot
 @ Expecting [ Grd=-0.05240 77792 83 GPct=-5.24077 79283 Gft=-318.43571 9498 VS=-477.65357 8899 ft/min ]
@@ -16781,14 +19923,14 @@ path angle, or at a given vertical speed.
   in descent. Give `VS` instead of `FPA` to descend at a set vertical speed.
 * The rule of thumb, 3 nmi per 1 000 ft, corresponds to a 3° path.
 
-* To calculate: `[Grd;ΔH;DTOD;VS;TTOD]` (Gradient; Height to lose; Distance; Vertical speed; Time) for a descent from 9 500 to 2 000 ft on a 3° path at 120 kt. The rule of thumb gives 22.5 nmi:
+* **Example 1**. To calculate: `[Grd;ΔH;DTOD;VS;TTOD]` (Gradient; Height to lose; Distance; Vertical speed; Time) for a descent from 9 500 to 2 000 ft on a 3° path at 120 kt. The rule of thumb gives 22.5 nmi:
 ```rpl
 Hcr=9500_ft Htgt=2000_ft FPA=-3_° GS=120_knot
 @ Expecting [ Grd=-0.05240 77792 83 ΔH=7 500 ft DTOD=23.55263 41621 nmi VS=-636.87143 8531 ft/min TTOD=11.77631 7081 min ]
 'ROOT(ⒺTop of Descent;[Grd;ΔH;DTOD;VS;TTOD];[0.1;1_ft;1_nmi;1_ft/min;1_min])'
 ```
 
-* To calculate: `[Grd;FPA;ΔH;DTOD;TTOD]` for the same descent at 500 ft/min and 150 kt:
+* **Example 2**. To calculate: `[Grd;FPA;ΔH;DTOD;TTOD]` for the same descent at 500 ft/min and 150 kt:
 ```rpl
 Hcr=9500_ft Htgt=2000_ft VS=-500_ft/min GS=150_knot
 @ Expecting [ Grd=-0.03291 57667 39 FPA=-1.88525 38521 8 ° ΔH=7 500 ft DTOD=37.5 nmi TTOD=15. min ]
@@ -16948,21 +20090,21 @@ times the wing area times the lift coefficient.
   level [1, chapter 5]: it is the pressure that is halved there. The density
   ratio of the standard atmosphere is 0.57.
 
-* To calculate: `[DRat;qd;Lift;CL]` (Density ratio; Dynamic pressure; Lift; Lift coefficient) for a Cessna 172 of 2 100 lb at 120 kt, in air of 0.00216 slug/ft³, with a wing of 174 ft². The source gives 0.272 [2]:
+* **Example 1**. To calculate: `[DRat;qd;Lift;CL]` (Density ratio; Dynamic pressure; Lift; Lift coefficient) for a Cessna 172 of 2 100 lb at 120 kt, in air of 0.00216 slug/ft³, with a wing of 174 ft². The source gives 0.272 [2]:
 ```rpl
 Wt=2100_lb TAS=120_knot ρa=0.00216_slug/ft^3 Sw=174_ft^2 nLF=1
 @ Expecting [ DRat=0.90874 95899 83 qd=2 121.23984 487 Pa Lift=2 100. lbf CL=0.27241 86027 28 ]
 'ROOT(ⒺLift;[DRat;qd;Lift;CL];[1;1_Pa;1_lbf;0.5])'
 ```
 
-* To calculate: `[DRat;qd;Lift;CL]` for an airliner of 16 000 kg at 253 kt, in air of 0.9048 kg/m³, with a wing of 60 m². The source gives 0.341 [2]:
+* **Example 2**. To calculate: `[DRat;qd;Lift;CL]` for an airliner of 16 000 kg at 253 kt, in air of 0.9048 kg/m³, with a wing of 60 m². The source gives 0.341 [2]:
 ```rpl
 Wt=16000_kg TAS=253_knot ρa=0.9048_kg/m^3 Sw=60_m^2 nLF=1
 @ Expecting [ DRat=0.73861 22448 98 qd=7 663.73716 447 Pa Lift=35 273.96194 96 lbf CL=0.34123 12570 94 ]
 'ROOT(ⒺLift;[DRat;qd;Lift;CL];[1;1_Pa;1_lbf;0.5])'
 ```
 
-* To calculate: `[ρa;Lift;qd;TAS]` (Density; Lift; Dynamic pressure; True airspeed) to fly the same Cessna at a lift coefficient of 0.5, at a density ratio of 0.7385:
+* **Example 3**. To calculate: `[ρa;Lift;qd;TAS]` (Density; Lift; Dynamic pressure; True airspeed) to fly the same Cessna at a lift coefficient of 0.5, at a density ratio of 0.7385:
 ```rpl
 Wt=2100_lb DRat=0.7385 Sw=174_ft^2 nLF=1 CL=0.5
 @ Expecting [ ρa=0.90466 25 kg/m↑3 Lift=2 100. lbf qd=1 155.73038 918 Pa TAS=98.25654 49074 knot ]
@@ -16986,14 +20128,14 @@ wing.
 * The Drag Force equation of the Forces and Energy section gives the drag
   of any body from its drag coefficient.
 
-* To calculate: `[AR;Kind;CD;LD;Drag]` (Aspect ratio; Induced drag factor; Drag coefficient; Lift to drag ratio; Drag) for the Cessna 172 of the Lift entry: 36 ft of span, `CD0` 0.02 and an Oswald factor of 0.81. The source gives 7.45, 0.0239 and 11.38, from rounded coefficients [2]:
+* **Example 1**. To calculate: `[AR;Kind;CD;LD;Drag]` (Aspect ratio; Induced drag factor; Drag coefficient; Lift to drag ratio; Drag) for the Cessna 172 of the Lift entry: 36 ft of span, `CD0` 0.02 and an Oswald factor of 0.81. The source gives 7.45, 0.0239 and 11.38, from rounded coefficients [2]:
 ```rpl
 bw=36_ft Sw=174_ft^2 CD0=0.02 eO=0.81 CL=0.272419 Lift=2100_lbf
 @ Expecting [ AR=7.44827 58620 7 Kind=0.05276 05549 8 CD=2.39154 72192 2⁳⁻² LD=11.39091 03617 Drag=184.35752 1332 lbf ]
 'ROOT(ⒺDrag Polar;[AR;Kind;CD;LD;Drag];[1;0.1;0.1;10;1_lbf])'
 ```
 
-* To calculate: `[AR;Kind;LD;CD;CD0]` for an airplane of 2 105 lb that needs 245 lbf of thrust in level flight at a lift coefficient of 0.315, with a wing of 30 ft by 5.25 ft and an Oswald factor of 0.75. The source gives `CD0` 0.0293 [2]:
+* **Example 2**. To calculate: `[AR;Kind;LD;CD;CD0]` for an airplane of 2 105 lb that needs 245 lbf of thrust in level flight at a lift coefficient of 0.315, with a wing of 30 ft by 5.25 ft and an Oswald factor of 0.75. The source gives `CD0` 0.0293 [2]:
 ```rpl
 Lift=2105_lbf Drag=245_lbf CL=0.315 bw=30_ft Sw=157.5_ft^2 eO=0.75
 @ Expecting [ AR=5.71428 57142 9 Kind=0.07427 23067 76 LD=8.59183 67346 9 CD=0.03666 27078 38 CD0=0.02929 30381 99 ]
@@ -17013,14 +20155,14 @@ The speeds that follow from the drag polar.
   propeller airplane and the minimum sink rate; it is about 76 % of `Vmd`.
 * These speeds are true airspeeds; with `DRat=1`, calibrated airspeeds.
 
-* To calculate: `[ρa;LDmax;CLmd;Vmd;Vmp;Vbrj]` (Density; Maximum lift to drag ratio; Its lift coefficient; Speeds of minimum drag, of minimum power, of best jet range) for an airplane of 2 550 lb with a wing of 174 ft², `CD0` 0.0319 and `Kind` 0.0610515, at sea level. The source gives `Vmp` 58.8 kt, with a density of 0.002378 slug/ft³ [2]:
+* **Example 1**. To calculate: `[ρa;LDmax;CLmd;Vmd;Vmp;Vbrj]` (Density; Maximum lift to drag ratio; Its lift coefficient; Speeds of minimum drag, of minimum power, of best jet range) for an airplane of 2 550 lb with a wing of 174 ft², `CD0` 0.0319 and `Kind` 0.0610515, at sea level. The source gives `Vmp` 58.8 kt, with a density of 0.002378 slug/ft³ [2]:
 ```rpl
 Wt=2550_lb Sw=174_ft^2 CD0=0.0319 Kind=0.0610515 DRat=1
 @ Expecting [ ρa=1.225 kg/m↑3 LDmax=11.32991 08712 CLmd=0.72284 83135 81 Vmd=77.38532 25844 knot Vmp=58.80012 96453 knot Vbrj=101.84481 2037 knot ]
 'ROOT(ⒺCharacteristic Speeds;[ρa;LDmax;CLmd;Vmd;Vmp;Vbrj];[1_kg/m^3;10;1;100_knot;100_knot;100_knot])'
 ```
 
-* To calculate: `[DRat;LDmax;CLmd;Vmd;Vmp;Vbrj]` for a jet of 5 000 lb with a wing of 180 ft², `CD0` 0.018 and `Kind` 0.095, in air of 0.001066 slug/ft³. The source gives 270 kt for the best range [2]:
+* **Example 2**. To calculate: `[DRat;LDmax;CLmd;Vmd;Vmp;Vbrj]` for a jet of 5 000 lb with a wing of 180 ft², `CD0` 0.018 and `Kind` 0.095, in air of 0.001066 slug/ft³. The source gives 270 kt for the best range [2]:
 ```rpl
 Wt=5000_lb Sw=180_ft^2 CD0=0.018 Kind=0.095 ρa=0.001066_slug/ft^3
 @ Expecting [ DRat=0.44848 47513 53 LDmax=12.09127 08352 CLmd=0.43528 57500 66 Vmd=205.00969 5811 knot Vmp=155.77368 2781 knot Vbrj=269.80793 306 knot ]
@@ -17044,14 +20186,14 @@ flight.
 * With `DRat=1`, the stall speed is a calibrated airspeed, the one of the
   flight manual; with the density of the day, a true airspeed.
 
-* To calculate: `[ρa;Vst]` (Density; Stall speed) for an airplane of 20 000 lb with a wing of 340 ft² and a `CLmax` of 1.7, at a density ratio of 0.7385. The source gives 117.6 kt [2]:
+* **Example 1**. To calculate: `[ρa;Vst]` (Density; Stall speed) for an airplane of 20 000 lb with a wing of 340 ft² and a `CLmax` of 1.7, at a density ratio of 0.7385. The source gives 117.6 kt [2]:
 ```rpl
 Wt=20000_lb Sw=340_ft^2 CLmax=1.7 DRat=0.7385
 @ Expecting [ ρa=0.90466 25 kg/m↑3 Vst=117.64203 9787 knot ]
 'ROOT(ⒺStall Speed;[ρa;Vst];[1_kg/m^3;100_knot])'
 ```
 
-* To calculate: `[ρa;Vst]` for an airplane of 5 200 lb with a wing of 160 ft² and a `CLmax` of 2.1 in landing configuration, at sea level. The source gives 67.6 kt [2]:
+* **Example 2**. To calculate: `[ρa;Vst]` for an airplane of 5 200 lb with a wing of 160 ft² and a `CLmax` of 2.1 in landing configuration, at sea level. The source gives 67.6 kt [2]:
 ```rpl
 Wt=5200_lb Sw=160_ft^2 CLmax=2.1 DRat=1
 @ Expecting [ ρa=1.225 kg/m↑3 Vst=67.61121 65536 knot ]
@@ -17069,14 +20211,14 @@ root of the load factor.
   flight.
 * 60° of bank gives 2 G; a stall speed of 50 kt becomes 100 kt at 4 G.
 
-* To calculate: `[nLF;Vstn]` (Load factor; Stall speed) at 45° of bank, for a stall speed of 57 kt. The table of the handbook gives 68 kt [1, chapter 11]:
+* **Example 1**. To calculate: `[nLF;Vstn]` (Load factor; Stall speed) at 45° of bank, for a stall speed of 57 kt. The table of the handbook gives 68 kt [1, chapter 11]:
 ```rpl
 φb=45_° Vst=57_knot
 @ Expecting [ nLF=1.41421 35623 7 Vstn=67.78480 55552 knot ]
 'ROOT(ⒺLoad Factor & Accelerated Stall;[nLF;Vstn];[1;100_knot])'
 ```
 
-* To calculate: `[φb;Vstn]` (Bank angle; Stall speed) for a load factor of 3, with a stall speed of 45 kt. The handbook says that a bank of 72° gives 3 G, and that the speed must stay above 75 kt; 72° gives 3.24 G [1, chapter 5]:
+* **Example 2**. To calculate: `[φb;Vstn]` (Bank angle; Stall speed) for a load factor of 3, with a stall speed of 45 kt. The handbook says that a bank of 72° gives 3 G, and that the speed must stay above 75 kt; 72° gives 3.24 G [1, chapter 5]:
 ```rpl
 nLF=3 Vst=45_knot
 @ Expecting [ φb=70.52877 93655 ° Vstn=77.94228 63406 knot ]
@@ -17094,14 +20236,14 @@ best glide, approach) change with the square root of the weight.
   `Vref` given for the weight `Wt0`.
 * A lighter aircraft has a lower maneuvering speed.
 
-* To calculate: `nlim` (Limit load factor) when the maneuvering speed is 1.7 times the stall speed. The handbook says 3 G [1, chapter 5]:
+* **Example 1**. To calculate: `nlim` (Limit load factor) when the maneuvering speed is 1.7 times the stall speed. The handbook says 3 G [1, chapter 5]:
 ```rpl
 Vst=60_knot VA=102_knot
 @ Expecting nlim=2.89
 'ROOT(ⒺManeuvering Speed & Weight;nlim;3)'
 ```
 
-* To calculate: `Vadj` (Adjusted speed) at 2 800 lb, for an approach speed of 70 kt at 2 950 lb. The table of the handbook gives 68 kt [1, chapter 11]:
+* **Example 2**. To calculate: `Vadj` (Adjusted speed) at 2 800 lb, for an approach speed of 70 kt at 2 950 lb. The table of the handbook gives 68 kt [1, chapter 11]:
 ```rpl
 Vref=70_knot Wt=2800_lb Wt0=2950_lb
 @ Expecting Vadj=68.19712 20626 knot
@@ -17163,14 +20305,14 @@ the aircraft.
   feet: the exact constant is 11.294, and the radii of the handbook are 0.3 %
   too large.
 
-* To calculate: `[nLF;TRad;TRate;Ttrn]` (Load factor; Radius; Rate; Time for 360°) at 120 kt and 30° of bank. The handbook gives 2 215 ft, 5.25 °/s and 68.6 s [1, chapter 5]:
+* **Example 1**. To calculate: `[nLF;TRad;TRate;Ttrn]` (Load factor; Radius; Rate; Time for 360°) at 120 kt and 30° of bank. The handbook gives 2 215 ft, 5.25 °/s and 68.6 s [1, chapter 5]:
 ```rpl
 TAS=120_knot φb=30_°
 @ Expecting [ nLF=1.15470 05383 8 TRad=2 208.33240 015 ft TRate=5.25488 18154 °/s Ttrn=68.50772 53203 s ]
 'ROOT(ⒺLevel Turn;[nLF;TRad;TRate;Ttrn];[1;1_ft;1_°/s;1_s])'
 ```
 
-* To calculate: `[φb;nLF;TRad;Ttrn]` (Bank angle; Load factor; Radius; Time) for a standard rate turn at 100 kt. The source gives 15.4° [3]:
+* **Example 2**. To calculate: `[φb;nLF;TRad;Ttrn]` (Bank angle; Load factor; Radius; Time) for a standard rate turn at 100 kt. The source gives 15.4° [3]:
 ```rpl
 TAS=100_knot TRate=3_°/s
 @ Expecting [ φb=15.35884 67547 ° nLF=1.03703 68440 1 TRad=3 223.47938 108 ft Ttrn=120 s ]
@@ -17213,14 +20355,14 @@ its lift to drag ratio: the glide ratio is the lift to drag ratio.
 * The time is the distance over the ground speed; the time along the path,
   `ΔH` over `VS`, is 0.2 % longer at a glide ratio of 15.
 
-* To calculate: `[FPA;Dgl;VS;Tgl]` (Flight path angle; Distance; Vertical speed; Time) for Air Transat flight 236, the Airbus A330 that ran out of fuel over the Atlantic on 24 August 2001 and that captain Robert Piché glided to Lajes, in the Azores. The source models it as a glide from 30 000 ft at 195 kt, at a lift to drag ratio of 15, and finds about 74 nmi and 22.8 min [2]:
+* **Example 1**. To calculate: `[FPA;Dgl;VS;Tgl]` (Flight path angle; Distance; Vertical speed; Time) for Air Transat flight 236, the Airbus A330 that ran out of fuel over the Atlantic on 24 August 2001 and that captain Robert Piché glided to Lajes, in the Azores. The source models it as a glide from 30 000 ft at 195 kt, at a lift to drag ratio of 15, and finds about 74 nmi and 22.8 min [2]:
 ```rpl
 LD=15 ΔH=30000_ft TAS=195_knot GS=195_knot
 @ Expecting [ FPA=-3.81407 48342 9 ° Dgl=74.06047 5162 nmi VS=-1 313.57586 727 ft/min Tgl=22.78783 85114 min ]
 'ROOT(ⒺGlide Distance;[FPA;Dgl;VS;Tgl];[-3_°;1_nmi;1_ft/min;1_min])'
 ```
 
-* To calculate: `[FPA;Dgl;VS;Tgl]` for a glider at a glide ratio of 30, losing 3 400 ft at 50 kt against a headwind of 10 kt:
+* **Example 2**. To calculate: `[FPA;Dgl;VS;Tgl]` for a glider at a glide ratio of 30, losing 3 400 ft at 50 kt against a headwind of 10 kt:
 ```rpl
 LD=30 ΔH=3400_ft TAS=50_knot GS=40_knot
 @ Expecting [ FPA=-1.90915 2433 ° Dgl=13.42963 28294 nmi VS=-168.68729 6563 ft/min Tgl=20.14444 92441 min ]
@@ -17286,14 +20428,14 @@ climb.
 * A climb at 10° needs a thrust equal to the drag plus 17 % of the weight
   [1, chapter 5].
 
-* To calculate: `VS` (Vertical speed) for an airplane of 2 550 lb with 180 hp at 0.8 of propeller efficiency, needing 46.9 hp at its speed of minimum power. The source gives 1 257 ft/min [2]:
+* **Example 1**. To calculate: `VS` (Vertical speed) for an airplane of 2 550 lb with 180 hp at 0.8 of propeller efficiency, needing 46.9 hp at its speed of minimum power. The source gives 1 257 ft/min [2]:
 ```rpl
 Pav=180_hp ηp=0.8 Preq=46.8836_hp Wt=2550_lb
 @ Expecting VS=1 256.80047 059 ft/min
 'ROOT(ⒺRate & Angle of Climb;VS;1000_ft/min)'
 ```
 
-* To calculate: `FPA` (Flight path angle) for an airplane of 2 000 lb with 400 lbf of thrust and 200 lbf of drag:
+* **Example 2**. To calculate: `FPA` (Flight path angle) for an airplane of 2 000 lb with 400 lbf of thrust and 200 lbf of drag:
 ```rpl
 Wt=2000_lb Thr=400_lbf Drag=200_lbf
 @ Expecting FPA=5.73917 04772 7 °
@@ -17310,14 +20452,14 @@ to zero at the absolute ceiling `Habs`, the time to climb has a closed form.
 * Two rates of climb read in the flight manual at two altitudes give `ROC0`
   and `Habs`.
 
-* To calculate: `[Hsc;Tclb]` (Service ceiling; Time to climb) from 1 000 to 9 000 ft, for a rate of climb of 973.5 ft/min at sea level and an absolute ceiling of 20 072 ft. The source gives 11.2 min [2]:
+* **Example 1**. To calculate: `[Hsc;Tclb]` (Service ceiling; Time to climb) from 1 000 to 9 000 ft, for a rate of climb of 973.5 ft/min at sea level and an absolute ceiling of 20 072 ft. The source gives 11.2 min [2]:
 ```rpl
 ROC0=973.5_ft/min Habs=20072.2_ft Hini=1000_ft Hfin=9000_ft
 @ Expecting [ Hsc=18 010.34072 93 ft Tclb=11.21227 34995 min ]
 'ROOT(ⒺTime to Climb & Ceilings;[Hsc;Tclb];[1_ft;1_min])'
 ```
 
-* To calculate: `Hsc` (Service ceiling) for a rate of climb of 1 235 ft/min at sea level and an absolute ceiling of 14 790 ft. The source gives 13 593 ft [2]:
+* **Example 2**. To calculate: `Hsc` (Service ceiling) for a rate of climb of 1 235 ft/min at sea level and an absolute ceiling of 14 790 ft. The source gives 13 593 ft [2]:
 ```rpl
 ROC0=1235_ft/min Habs=14790.4_ft
 @ Expecting Hsc=13 592.79676 11 ft
@@ -17345,14 +20487,14 @@ of the fuel on board.
 * The Endurance & Range entry of Flight Management works with a volume of
   fuel; `ρfuel` converts.
 
-* To calculate: `[FFm;Endur]` (Fuel flow; Endurance) for a Cessna 172 using 79.6 hp at 0.45 lb/(hp·h), with 48 lb of fuel. The source gives 35.8 lb/h and 1.34 h [2]:
+* **Example 1**. To calculate: `[FFm;Endur]` (Fuel flow; Endurance) for a Cessna 172 using 79.6 hp at 0.45 lb/(hp·h), with 48 lb of fuel. The source gives 35.8 lb/h and 1.34 h [2]:
 ```rpl
 BSFC=0.45_lb/(hp*h) Psh=79.573_hp Wfuel=48_lb
 @ Expecting [ FFm=35.80785 lb/h Endur=1.34048 81890 4 h ]
 'ROOT(ⒺFuel Flow;[FFm;Endur];[1_lb/h;1_h])'
 ```
 
-* To calculate: `FFm` for a jet with 1 374 lbf of thrust at 0.5 lb/(lbf·h). The source gives 687 lb/h [2]:
+* **Example 2**. To calculate: `FFm` for a jet with 1 374 lbf of thrust at 0.5 lb/(lbf·h). The source gives 687 lb/h [2]:
 ```rpl
 TSFC=0.5_h^-1 Thr=1373.97_lbf
 @ Expecting FFm=686.985 lb/h
@@ -17405,14 +20547,14 @@ lift coefficient, the jet climbs as it gets lighter.
   specific consumption `TSFC` and the weights `Wini` and `Wfin`; and the range
   `Rng` at the true airspeed `TAS`.
 
-* To calculate: `Endur` (Endurance) for a business jet from 18 815 to 13 215 lb, with a lift to drag ratio of 16.85 and 0.6 lb/(lbf·h). The source gives 9.9 h [2]:
+* **Example 1**. To calculate: `Endur` (Endurance) for a business jet from 18 815 to 13 215 lb, with a lift to drag ratio of 16.85 and 0.6 lb/(lbf·h). The source gives 9.9 h [2]:
 ```rpl
 LD=16.85 Wini=18815_lb Wfin=13215_lb TSFC=0.6_h^-1
 @ Expecting Endur=9.92189 43507 h
 'ROOT(ⒺBreguet Jet;Endur;1_h)'
 ```
 
-* To calculate: `[Endur;Rng]` (Endurance; Range) in a cruise climb for the jet of Jet Range at Constant Altitude, at 269.8 kt, from 5 000 to 4 000 lb. At constant altitude it flies 596.5 nmi:
+* **Example 2**. To calculate: `[Endur;Rng]` (Endurance; Range) in a cruise climb for the jet of Jet Range at Constant Altitude, at 269.8 kt, from 5 000 to 4 000 lb. At constant altitude it flies 596.5 nmi:
 ```rpl
 LD=10.4713 Wini=5000_lb Wfin=4000_lb TSFC=1_h^-1 TAS=269.808_knot
 @ Expecting [ Endur=2.33660 30688 8 h Rng=630.43420 0807 nmi ]
@@ -17539,6 +20681,2967 @@ s0=1600_ft Wt=2400_lb Wt0=2400_lb xW=1 Vact=80_knot Vref=70_knot
 @ Expecting [ fW=1 fV=1.30612 24489 8 sCor=2 089.79591 837 ft ]
 'ROOT(ⒺWeight & Speed Corrections;[fW;fV;sCor];[1;1;1_ft])'
 ```
+
+### Design
+
+The aircraft as it is designed: the geometry of its wing, the lift and the
+induced drag that follow from it, its stability in pitch, its propeller and
+its first sizing, in five submenus:
+[Wing Geometry](#wing geometry),
+[Airfoil & Wing](#airfoil & wing),
+[Stability](#stability),
+[Propeller](#propeller) and
+[Sizing](#sizing).
+
+**Lengths.** The lengths are in ft in the equations, as the wingspan `bw` and
+the wing area `Sw` of [Performance](#performance); the examples of the source
+in metres are entered in m, and DB48x converts.
+
+**Lift slopes and angles.** The lift slopes `Clαs` and `CLα` are per radian:
+2π in theory. The angles are in degrees; an equation that multiplies a slope by
+an angle divides the angle by `(1_r)`.
+
+**Rotation.** The rotation `nrot` is in rpm, a unit of angle per time; the
+propeller equations divide it by `(1_turn)`.
+
+**Upper and lower case.** DB48x does not tell an upper case letter from a lower
+case one in a variable name: `CL` and `Cl` would be the same variable, and so
+would `CLα` and `Clα`. The lift slope of the airfoil is therefore `Clαs`, for
+*section*, and its lift coefficient `Cls`.
+
+The 103 variables in the Design section are:
+
+* `λt`: Taper ratio, tip chord over root chord
+* `Croot`: Root chord; for an elliptical wing, the chord at the center line
+  (dim.: length)
+* `Ctip`: Tip chord (dim.: length)
+* `cgeo`: Mean geometric chord, wing area over wingspan (dim.: length)
+* `MAC`: Mean aerodynamic chord, as in [CG in % MAC](#cg in % mac)
+  (dim.: length)
+* `yMAC`: Spanwise station of the mean aerodynamic chord, from the center
+  line (dim.: length)
+* `xMAC`: Distance of the leading edge of the mean aerodynamic chord behind
+  the leading edge at the root (dim.: length)
+* `ΛLE`: Sweep angle of the leading edge
+* `Λm`, `Λn`: Sweep of the chord lines at the fractions `xcm` and `xcn` of the
+  chord
+* `xcm`, `xcn`: Positions of these two chord lines, in fraction of the chord
+  from the leading edge: 0 for the leading edge, 0.25 for the quarter chord
+* `Mnrm`: Mach number normal to the wing
+* `xfl`: Hinge position of the flap, in fraction of the chord
+* `ηf`: Deflection of the flap
+* `θf`: Hinge angle of thin airfoil theory
+* `ΔCl`, `ΔCm4`: Changes of lift and moment due to the flap
+* `τf`: Flap efficiency, the change of the zero lift angle per degree of flap
+* `Clα0`, `ClαM`: Lift slopes of the airfoil at low speed and at the Mach number
+* `Cp0`, `CpM`: Pressure coefficients at low speed and at the Mach number
+* `βpg`: Compressibility factor, √(1−Mach²)
+* `hwl`: Height of the winglet (dim.: length)
+* `ηwl`: Winglet height over half the span
+* `φwl`: Cant of the winglet from the vertical
+* `Kwl`: Factor of the linear estimate of the winglets
+* `ARef`, `ARlin`: Effective aspect ratio, and its linear estimate
+* `ωph`: Angular frequency of the phugoid (dim.: angular speed)
+* `Tphg`: Period of the phugoid (dim.: time)
+* `ζph`: Damping ratio of the phugoid
+* `Clαs`: Lift slope of the airfoil, per radian: 2π in thin airfoil theory,
+  about 6 for real airfoils
+* `Cls`: Lift coefficient of the airfoil
+* `Cm4`, `CmLE`: Moment coefficients of the airfoil about the quarter chord and
+  the leading edge
+* `xcps`: Center of pressure of the airfoil, in fraction of the chord
+* `CLα`: Lift slope of the wing, per radian
+* `δsp`: Span efficiency penalty of the lift distribution: 0 for an
+  elliptical distribution, 0.05 to 0.15 for most wings
+* `αw`: Angle of attack of the wing
+* `α0`: Angle of attack at zero lift, negative for a cambered airfoil
+* `αi`: Induced angle of attack
+* `CDi`: Induced drag coefficient
+* `Dk2`: Growth of the profile drag of the wing with the square of the lift
+  coefficient
+* `SHT`, `SVT`: Areas of the horizontal and vertical tails (dim.: area)
+* `lH`, `lV`: Lever arms of the horizontal and vertical tails
+  (dim.: length)
+* `VHT`, `VVT`: Horizontal and vertical tail volume coefficients
+* `KT`: Tail factor, the share of the tail in the lift slope of the
+  airplane
+* `dεdα`: Downwash gradient at the tail, about 0.1 to 0.5
+* `CLαw`, `CLαt`: Lift slopes of the wing and of the horizontal tail,
+  per radian
+* `xacw`: Aerodynamic center of the wing, about 0.25 of the MAC
+* `xnp`: Neutral point, in fraction of the MAC
+* `xcg`: Center of gravity, in fraction of the MAC
+* `SMarg`: Static margin, in fraction of the MAC, typically 0.05 to 0.15
+* `Cmα`: Pitch stiffness, slope of the pitching moment coefficient, per
+  radian
+* `Cm0`: Pitching moment coefficient at zero lift
+* `αtr`: Trim angle of attack, from zero lift
+* `Cmac`: Pitching moment coefficient of the wing about its aerodynamic
+  center
+* `CLw`, `CLt`: Lift coefficients of the wing and of the horizontal tail
+* `ηt`: Tail efficiency, the dynamic pressure at the tail over that of the
+  free stream
+* `nrot`: Rotation of the propeller (dim.: angular speed)
+* `Dprop`: Diameter of the propeller (dim.: length)
+* `Jadv`: Advance ratio, the distance flown per turn in diameters
+* `CTp`, `CPp`, `CQp`: Thrust, power and torque coefficients of the propeller
+* `CSp`: Speed-power coefficient of the propeller
+* `Qsh`: Torque on the shaft (dim.: force·length)
+* `Vtip`: Rotational speed of the blade tip (dim.: speed)
+* `Vhel`: Helical speed of the blade tip (dim.: speed)
+* `Mhel`: Helical Mach number of the blade tip
+* `asnd`: Speed of sound (dim.: speed)
+* `Adisk`: Area of the propeller disk (dim.: area)
+* `vind`: Induced velocity at the disk (dim.: speed)
+* `ηi`: Ideal efficiency, the upper limit of `ηp`
+* `Vwake`: Speed of the wake far behind the disk (dim.: speed)
+* `WoS`: Wing loading, weight over wing area (dim.: pressure)
+* `TWr`: Thrust to weight ratio of a flight case
+* `TWsl`: The same ratio brought back to the takeoff weight and thrust
+* `βW`, `βT`: Weight and thrust of the flight case over those at takeoff
+* `PWr`: Shaft power per unit of mass (dim.: power/mass)
+* `dVdt`: Acceleration along the flight path (dim.: acceleration)
+* `RavW`: Average resistance on the runway over the weight
+* `kneg`: Negative load factor over the limit load factor
+* `nneg`: Negative limit load factor
+* `kVC`, `kVD`: Factors of the design cruising and dive speeds
+* `VCmin`, `VDmin`: Lowest design cruising and dive speeds (dim.: speed)
+* `CLmxn`: Most negative lift coefficient
+* `Vsn`: Speed where the negative stall reaches `nneg` (dim.: speed)
+* `μgst`: Airplane mass ratio in a gust
+* `Kgust`: Gust alleviation factor
+* `Ude`: Derived gust velocity (dim.: speed)
+* `EAS`: Equivalent airspeed (dim.: speed)
+* `ngst`: Load factor in an upward gust
+
+The entries also use `Sw`, `bw`, `AR`, `CL`, `eO`, `Kind`, `CD0`, `qd`, `nLF`,
+`Vst`, `CLmax`, `nlim`, `fLO`, `sLO`, `fTD`, `sLD`, `Thr`, `Psh`, `ηp`, `LD` and
+`ρa`, with the same meaning as in Performance, and `Wt`, `VS`, `PMAC`, `TAS` and
+`Mach` as in
+Flight Management.
+
+* References:
+  [1] J. G. Leishman, *Introduction to Aerospace Flight Vehicles*,
+  Embry-Riddle Aeronautical University, chapters *Wing Shapes &
+  Nomenclature*, *Finite Wing Characteristics*, *Lifting Line Theory* and
+  *Airfoil Characteristics*, *Classic Airfoil Theory*,
+  *Worked Examples: Airfoils & Wings*, *Aircraft Stability & Control*,
+  *Propellers*, *Worked Examples: Propulsion*, *Principles of Aerospace Design*,
+  *Maneuvers & Gusts* and *Takeoff & Landing Performance* ;
+  [2] 14 CFR 23.333, 23.335, 23.337 and 23.341, before amendment 23-64 of 2017 ;
+  [3] K. G. Pratt and W. G. Walker, *A revised gust-load formula and a
+  re-evaluation of V-G data taken on civil transport airplanes from 1933 to 1950*,
+  NACA Report 1206, 1954 ;
+  [4] E. C. Polhamus, *A simple method of estimating the subsonic lift and damping
+  in roll of sweptback wings*, NACA Technical Note 1862, 1949.
+
+#### Wing Geometry
+
+The area, aspect ratio and mean chords of a trapezoidal or an elliptical wing.
+
+Entries: [Trapezoidal Wing](#trapezoidal wing), [Elliptical Wing](#elliptical wing) and [Sweep Conversion & Normal Mach](#sweep conversion & normal mach).
+
+#### Trapezoidal Wing
+
+A wing whose chord decreases linearly from the root to the tip.
+
+![Trapezoidal wing](img/TrapezoidalWing.bmp)
+
+* Main results: the taper ratio `λt`, the wing area `Sw`, the aspect ratio
+  `AR`, the mean geometric chord `cgeo`, the mean aerodynamic chord `MAC`, its
+  spanwise station `yMAC` and the position `xMAC` of its leading edge, from the
+  wingspan `bw`, the chords `Croot` and `Ctip`, and the sweep `ΛLE` of the
+  leading edge.
+* `yMAC` is both the centroid of the area of the half wing and the station
+  where the chord equals `MAC`. It is not the station where the chord equals
+  `cgeo`, which lies at mid span for a taper ratio of 0.5.
+* The weight and balance of the aircraft is given in percent of `MAC`, from
+  the leading edge of the mean aerodynamic chord: it lies `xMAC` behind the
+  leading edge at the root.
+
+* To calculate: `[λt;Sw;AR;cgeo;MAC;yMAC;xMAC]` (Taper ratio; Area; Aspect ratio; Geometric and aerodynamic mean chords; Station and position of the MAC) for a glider wing of 15 m, with chords of 1 m and 0.5 m, its leading edge swept by 5°. The source gives 11.25 m², 20 and 0.778 m, without the sweep [1]:
+```rpl
+bw=15_m Croot=1_m Ctip=0.5_m ΛLE=5_°
+@ Expecting [ λt=0.5 Sw=11.25 m↑2 AR=20. cgeo=0.75 m MAC=0.77777 77777 78 m yMAC=3.33333 33333 3 m xMAC=0.29162 88784 2 m ]
+'ROOT(ⒺTrapezoidal Wing;[λt;Sw;AR;cgeo;MAC;yMAC;xMAC];[0.5;1_m^2;10;1_m;1_m;1_m;1_m])'
+```
+
+* To calculate: `[λt;Sw;AR;cgeo;MAC;yMAC;xMAC]` for a flying wing of 235 ft, with chords of 35 ft and 12.25 ft. The source gives 5 552 ft² and 9.95 [1]:
+```rpl
+bw=235_ft Croot=35_ft Ctip=12.25_ft ΛLE=0_°
+@ Expecting [ λt=0.35 Sw=5 551.875 ft↑2 AR=9.94708 99470 9 cgeo=23.625 ft MAC=25.45061 7284 ft yMAC=49.32098 76543 ft xMAC=0. ft ]
+'ROOT(ⒺTrapezoidal Wing;[λt;Sw;AR;cgeo;MAC;yMAC;xMAC];[0.5;1_ft^2;10;1_ft;1_ft;1_ft;1_ft])'
+```
+
+* To calculate: `[λt;bw;Sw;cgeo;MAC;yMAC;xMAC]` (Taper ratio; Wingspan; Area; Mean chords; Station and position of the MAC) the other way: the wing of aspect ratio 12 whose chord decreases from 1 m to 0.84 m. The source gives 11.04 m and 10.16 m² [1]:
+```rpl
+AR=12 Croot=1_m Ctip=0.84_m ΛLE=0_°
+@ Expecting [ λt=0.84 bw=11.04 m Sw=10.1568 m↑2 cgeo=0.92 m MAC=0.92231 88405 8 m yMAC=2.68 m xMAC=0. m ]
+'ROOT(ⒺTrapezoidal Wing;[λt;bw;Sw;cgeo;MAC;yMAC;xMAC];[0.5;10_m;10_m^2;1_m;1_m;1_m;1_m])'
+```
+
+#### Elliptical Wing
+
+A wing whose chord follows an ellipse, the planform of the Spitfire: with an
+untwisted wing, it gives the elliptical lift distribution and the lowest
+induced drag.
+
+![Elliptical wing](img/EllipticalWing.bmp)
+
+* Main results: the wing area `Sw`, the aspect ratio `AR`, the mean
+  aerodynamic chord `MAC` and the centroid `yMAC` of the half wing, from the
+  wingspan `bw` and the chord `Croot` at the center line.
+* Unlike a trapezoidal wing, the centroid `yMAC`, at 0.424 of the half span,
+  is not the station where the chord equals `MAC`, at 0.529 of the half span.
+
+* To calculate: `[Sw;AR;MAC;yMAC]` (Area; Aspect ratio; Mean aerodynamic chord; Centroid) for the Spitfire: a span of 445 in, a chord of 100 in at the center line. The source gives 242.71 ft² and 5.67 [1]:
+```rpl
+Croot=100_in bw=445_in
+@ Expecting [ Sw=242.70984 9105 ft↑2 AR=5.66591 59740 7 MAC=7.07355 30263 1 ft yMAC=7.86932 77417 7 ft ]
+'ROOT(ⒺElliptical Wing;[Sw;AR;MAC;yMAC];[1_ft^2;5;1_ft;1_ft])'
+```
+
+* To calculate: `[Sw;AR;MAC;yMAC]` for an elliptical wing of 30 ft with a chord of 6 ft at the center line. The source gives 141.37 ft², 6.366 and 5.093 ft [1]:
+```rpl
+Croot=6_ft bw=30_ft
+@ Expecting [ Sw=141.37166 9412 ft↑2 AR=6.36619 77236 8 MAC=5.09295 81789 4 ft yMAC=6.36619 77236 8 ft ]
+'ROOT(ⒺElliptical Wing;[Sw;AR;MAC;yMAC];[1_ft^2;5;1_ft;1_ft])'
+```
+
+#### Sweep Conversion & Normal Mach
+
+The sweep angle of a tapered wing differs from one chord line to another, and the
+flow over a swept wing sees only the component of the Mach number normal to the
+wing.
+
+![Sweep conversion](img/SweepConversion.bmp)
+
+* Main results: the sweep `Λn` of the chord line at the fraction `xcn` of the
+  chord, from the sweep `Λm` of the chord line at the fraction `xcm`, the aspect
+  ratio `AR` and the taper ratio `λt`; the normal Mach number `Mnrm`.
+* The fractions go from 0 at the leading edge to 1 at the trailing edge; the quarter
+  chord is 0.25.
+* This is the geometry of a trapezoidal wing, and the examples are computed.
+
+* To calculate: `[Λn;Mnrm]` (Sweep; Normal Mach number) for the leading edge of an airliner wing of aspect ratio 9.5, taper ratio 0.24 and quarter chord sweep 25°, at Mach 0.78:
+```rpl
+AR=9.5 λt=0.24 Λm=25_° xcm=0.25 xcn=0 Mach=0.78
+@ Expecting [ Λn=27.96042 58769 ° Mnrm=0.70692 00738 89 ]
+'ROOT(ⒺSweep Conversion & Normal Mach;[Λn;Mnrm];[20_°;0.7])'
+```
+
+* To calculate: `[Λn;Mnrm]` for the mid chord of the same wing:
+```rpl
+AR=9.5 λt=0.24 Λm=25_° xcm=0.25 xcn=0.5 Mach=0.78
+@ Expecting [ Λn=21.88984 3627 ° Mnrm=0.70692 00738 89 ]
+'ROOT(ⒺSweep Conversion & Normal Mach;[Λn;Mnrm];[20_°;0.7])'
+```
+
+#### Airfoil & Wing
+
+The lift and the moment of an airfoil, the lift slope of a wing of finite span,
+and its induced drag.
+
+Entries: [Thin Airfoil](#thin airfoil), [Plain Flap](#plain flap), [Prandtl Glauert Correction](#prandtl glauert correction), [Finite Wing Lift Slope](#finite wing lift slope), [Swept Wing Lift Slope](#swept wing lift slope), [Induced Drag & Span Efficiency](#induced drag & span efficiency) and [Winglets](#winglets).
+
+#### Thin Airfoil
+
+The results of thin airfoil theory: the lift grows linearly with the angle of
+attack from the zero lift angle, and the moment about the quarter chord does
+not depend on it.
+
+* Main results: the lift coefficient `Cls` of the airfoil, from its lift slope
+  `Clαs`, the angle of attack `αw` and the zero lift angle `α0`; the moment
+  coefficient `Cm4` about the quarter chord, from the moment coefficient `CmLE`
+  about the leading edge; the center of pressure `xcps`, in fraction of the chord.
+* A symmetrical airfoil has `α0` and `Cm4` of zero, and its center of pressure
+  stays at the quarter chord.
+* The theory gives a slope of 2π per radian; real airfoils have about 6. It
+  holds below the stall.
+
+* To calculate: `[Cls]` (Lift coefficient) for a cambered airfoil of 6.1 per radian, at 5° with a zero lift angle of −1.2°. The source gives 0.660 [1]:
+```rpl
+Clαs=6.1 αw=5_° α0=-1.2_°
+@ Expecting [ Cls=0.66008 35231 04 ]
+'ROOT(ⒺThin Airfoil;[Cls];[0.5])'
+```
+
+* To calculate: `[Cls]` for an airfoil of 0.105 per degree, at 10° with a zero lift angle of −2°. The source gives 1.26 [1]:
+```rpl
+Clαs=6.01606 αw=10_° α0=-2_°
+@ Expecting [ Cls=1.26000 06599 7 ]
+'ROOT(ⒺThin Airfoil;[Cls];[1])'
+```
+
+* To calculate: `[α0;CmLE;xcps]` (Zero lift angle; Moment about the leading edge; Center of pressure) for a NACA 2415 at 5°, with a lift coefficient of 0.776 and a quarter chord moment of −0.0531. The source gives −0.247 for the moment [1]:
+```rpl
+Cls=0.776106 Cm4=-0.0531195 Clαs=6.28318530718 αw=5_°
+@ Expecting [ α0=-2.07723 80696 7 ° CmLE=-0.24714 6 xcps=0.31844 36146 61 ]
+'ROOT(ⒺThin Airfoil;[α0;CmLE;xcps];[-2_°;-0.2;0.3])'
+```
+
+#### Plain Flap
+
+A deflected flap acts as added camber: thin airfoil theory gives the changes of
+lift and moment.
+
+![Plain flap](img/PlainFlap.bmp)
+
+* Main results: the hinge angle `θf`, the change of lift `ΔCl`, the change of moment
+  about the quarter chord `ΔCm4` and the flap efficiency `τf`, from the hinge
+  position `xfl`, in fraction of the chord, and the deflection `ηf`.
+* The theory overestimates the effect of a real flap, on which the flow separates.
+* The examples are computed from the formulas of the source.
+
+* To calculate: `[θf;ΔCl;ΔCm4;τf]` (Hinge angle; Lift change; Moment change; Efficiency) for a flap of 25 % of the chord deflected by 10°:
+```rpl
+xfl=0.75 ηf=10_°
+@ Expecting [ θf=120. ° ΔCl=0.66784 07977 83 ΔCm4=-0.11336 24602 65 τf=0.60899 77810 44 ]
+'ROOT(ⒺPlain Flap;[θf;ΔCl;ΔCm4;τf];[100_°;0.5;-0.1;0.5])'
+```
+
+* To calculate: `[θf;ΔCl;ΔCm4;τf]` for a flap of 20 % of the chord deflected by 20°:
+```rpl
+xfl=0.8 ηf=20_°
+@ Expecting [ θf=126.86989 7646 ° ΔCl=1.20587 95483 2 ΔCm4=-0.22340 21442 55 τf=0.54981 51442 48 ]
+'ROOT(ⒺPlain Flap;[θf;ΔCl;ΔCm4;τf];[100_°;0.5;-0.1;0.5])'
+```
+
+#### Prandtl Glauert Correction
+
+Compressibility raises the lift slope of an airfoil and its pressure coefficient
+as the Mach number grows.
+
+* Main results: the lift slope `ClαM` and the pressure coefficient `CpM` at the
+  Mach number `Mach`, from their values `Clα0` and `Cp0` at low speed.
+* It holds up to the critical Mach number only. For a finite wing, the Swept Wing
+  Lift Slope entry applies the full transformation, which also changes the aspect
+  ratio and the sweep.
+* The examples are computed: the correction is an exact rule of linearized theory.
+
+* To calculate: `[ClαM;CpM]` (Lift slope; Pressure coefficient) at Mach 0.6, from 2π and −0.5:
+```rpl
+Clα0=6.28318530718 Cp0=-0.5 Mach=0.6
+@ Expecting [ ClαM=7.85398 16339 8 CpM=-0.625 ]
+'ROOT(ⒺPrandtl Glauert Correction;[ClαM;CpM];[7;-0.6])'
+```
+
+#### Finite Wing Lift Slope
+
+A wing of finite span lifts less than its airfoil: the vortices of its tips
+deflect the air downward, and lower the angle of attack that the wing really
+sees by the induced angle.
+
+![Lift slope](img/LiftSlope.bmp)
+
+* Main results: the lift slope `CLα` of the wing, its lift coefficient `CL`
+  and the induced angle `αi`, from the lift slope `Clαs` of the airfoil, the
+  aspect ratio `AR`, the span efficiency penalty `δsp`, the angle of attack
+  `αw` and the angle of zero lift `α0`.
+* The slopes are per radian. A slope of 0.1 per degree is 5.72958 per radian.
+* The lifting line theory holds for the straight wings of moderate to large
+  aspect ratio.
+
+* To calculate: `[CLα]` (Lift slope of the wing) for an airfoil of 0.10 per degree, on a wing of aspect ratio 7.2 with a penalty of 0.1. The source gives 4.48 per radian [1]:
+```rpl
+Clαs=5.72957795131 AR=7.2 δsp=0.1
+@ Expecting [ CLα=4.48101 74683 2 ]
+'ROOT(ⒺFinite Wing Lift Slope;[CLα];[1])'
+```
+
+* To calculate: `[CLα;CL;αi]` (Lift slope; Lift coefficient; Induced angle) for a wing of 10 m with an area of 8 m², an elliptical lift distribution, at 5° with a zero lift angle of −0.5°. The source gives 5.42 and 0.520 [1]:
+```rpl
+Clαs=6.28318530718 AR=12.5 δsp=0 αw=5_° α0=-0.5_°
+@ Expecting [ CLα=5.41653 90579 1 CL=0.51995 04234 29 αi=0.75862 06896 55 ° ]
+'ROOT(ⒺFinite Wing Lift Slope;[CLα;CL;αi];[1;0.5;1_°])'
+```
+
+#### Swept Wing Lift Slope
+
+The formula of Helmbold and Polhamus for the lift slope of a swept wing of any
+aspect ratio, with compressibility.
+
+* Main results: the compressibility factor `βpg` and the lift slope `CLα` of the
+  wing, from the lift slope `Clαs` of the airfoil, the aspect ratio `AR`, the sweep
+  `Λm` of the quarter chord and the Mach number `Mach`.
+* The sweep and the compressibility work in opposite directions: sweep lowers the
+  slope, and the Mach number raises it.
+* It holds below the critical Mach number, and gives the same value for a forward
+  sweep, a limit that the source points out.
+* NACA Technical Note 1862 announces a ratio of 0.698 between the two slopes of the
+  first two examples, whose formula gives 0.6935: the 0.6 % gap is unexplained.
+
+* To calculate: `[βpg;CLα]` (Compressibility factor; Lift slope) for a straight wing of aspect ratio 3, at low speed:
+```rpl
+Clαs=6.28318530718 AR=3 Λm=0_° Mach=0
+@ Expecting [ βpg=1 CLα=3.36265 87279 7 ]
+'ROOT(ⒺSwept Wing Lift Slope;[βpg;CLα];[1;3])'
+```
+
+* To calculate: `[βpg;CLα]` for the same wing swept by 60° [4]:
+```rpl
+Clαs=6.28318530718 AR=3 Λm=60_° Mach=0
+@ Expecting [ βpg=1 CLα=2.33206 85039 2 ]
+'ROOT(ⒺSwept Wing Lift Slope;[βpg;CLα];[1;3])'
+```
+
+* To calculate: `[βpg;CLα]` for an airliner wing of aspect ratio 9.5, swept by 25°, at Mach 0.7:
+```rpl
+Clαs=6.28318530718 AR=9.5 Λm=25_° Mach=0.7
+@ Expecting [ βpg=0.71414 28428 54 CLα=5.80993 96000 2 ]
+'ROOT(ⒺSwept Wing Lift Slope;[βpg;CLα];[1;5])'
+```
+
+#### Induced Drag & Span Efficiency
+
+The drag induced by the lift, and the Oswald factor that goes into the drag
+polar of the Performance section.
+
+![Induced drag](img/InducedAngle.bmp)
+
+* Main results: the induced drag coefficient `CDi` of the wing, from its
+  lift coefficient `CL`, its aspect ratio `AR` and the penalty `δsp`; the
+  Oswald factor `eO` and the induced drag factor `Kind` of the drag polar.
+* With `Dk2=0`, the Oswald factor is `1/(1+δsp)`: the induced drag of the wing
+  alone. The growth `Dk2` of the profile drag with the square of the lift
+  coefficient lowers it further.
+* The Oswald factor of a whole airplane, 0.7 to 0.85, is lower than that of
+  its wing.
+
+* To calculate: `[CDi]` (Induced drag coefficient) for the wing of the second example of the Finite Wing Lift Slope entry. The source gives 0.00689 [1]:
+```rpl
+CL=0.51995 AR=12.5 δsp=0
+@ Expecting [ CDi=6.88435 53524 6⁳⁻³ ]
+'ROOT(ⒺInduced Drag & Span Efficiency;[CDi];[0.01])'
+```
+
+* To calculate: `[eO;Dk2]` (Oswald factor; Growth of the profile drag) for the flying wing of the Trapezoidal Wing entry, whose drag polar has an induced drag factor of 0.040. The source gives 0.80 [1]:
+```rpl
+Kind=0.040 AR=9.94709 δsp=0
+@ Expecting [ eO=0.80000 75554 35 Dk2=7.99969 77825 9⁳⁻³ ]
+'ROOT(ⒺInduced Drag & Span Efficiency;[eO;Dk2];[0.8;0.01])'
+```
+
+* To calculate: `[eO;Kind]` (Oswald factor; Induced drag factor) for a wing of aspect ratio 7.2, with a penalty of 0.1 and a growth of the profile drag of 0.004:
+```rpl
+AR=7.2 δsp=0.1 Dk2=0.004
+@ Expecting [ eO=0.83999 88160 42 Kind=0.05263 06770 56 ]
+'ROOT(ⒺInduced Drag & Span Efficiency;[eO;Kind];[0.8;0.05])'
+```
+
+#### Winglets
+
+A winglet acts on the induced drag as a larger aspect ratio.
+
+![Winglet](img/Winglet.bmp)
+
+* Main results: the winglet height ratio `ηwl`, the effective aspect ratio `ARef`,
+  and the simple linear estimate `ARlin`, from the winglet height `hwl`, the span
+  `bw`, the aspect ratio `AR`, the cant `φwl` from the vertical, and the factor
+  `Kwl`, which is the sine of the cant in that estimate, or about 1 for the winglets
+  of Whitcomb.
+* In the Drag Polar entry, `ARef` replaces `AR`; the induced drag is multiplied by
+  `AR/ARef`.
+
+* To calculate: `[ηwl;ARef;ARlin]` (Height ratio; Effective aspect ratio; Linear estimate) for a wing of 60 ft and aspect ratio 9.5, with winglets of 2 ft canted by 25°. The source gives ratios of 1.032 and 1.028, and 9.80 [1]:
+```rpl
+bw=60_ft hwl=2_ft φwl=25_° AR=9.5 Kwl=0.422618
+@ Expecting [ ηwl=0.06666 66666 67 ARef=9.80138 89562 1 ARlin=9.76765 80666 7 ]
+'ROOT(ⒺWinglets;[ηwl;ARef;ARlin];[0.1;10;10])'
+```
+
+#### Stability
+
+The static longitudinal stability of the airplane: the size of its tails, its
+neutral point and static margin, and its trim.
+
+Entries: [Tail Volume Coefficients](#tail volume coefficients), [Neutral Point & Static Margin](#neutral point & static margin), [Pitch Stiffness & Trim](#pitch stiffness & trim) and [Phugoid](#phugoid).
+
+#### Tail Volume Coefficients
+
+The tail volume coefficients compare the area of a tail times its lever arm
+with the area of the wing times its mean aerodynamic chord, or its wingspan
+for the vertical tail. They size the tails of a new design from those of
+similar airplanes.
+
+* Main results: the horizontal and vertical tail volume coefficients `VHT`
+  and `VVT`, from the tail areas `SHT` and `SVT`, their lever arms `lH` and
+  `lV`, and the area `Sw`, mean aerodynamic chord `MAC` and wingspan `bw` of
+  the wing; or the tail areas for given coefficients.
+* Typical values: `VHT` 0.4 to 1.1, `VVT` 0.03 to 0.09.
+* For sizing, the lever arms are measured between the aerodynamic centers of
+  the wing and of the tail; in a balance of moments, from the center of
+  gravity.
+
+* To calculate: `[SHT;SVT]` (Horizontal and vertical tail areas) for a turboprop of 46 ft, with a wing of 300 ft², 70 ft of span and a mean aerodynamic chord of 5.2 ft, tail lever arms of 53 % of its length, and coefficients of 0.80 and 0.03. The source gives 51.2 ft² and 25.8 ft² [1]:
+```rpl
+Sw=300_ft^2 MAC=5.2_ft bw=70_ft lH=24.38_ft lV=24.38_ft VHT=0.80 VVT=0.03
+@ Expecting [ SHT=51.18949 95898 ft↑2 SVT=25.84085 31583 ft↑2 ]
+'ROOT(ⒺTail Volume Coefficients;[SHT;SVT];[50_ft^2;25_ft^2])'
+```
+
+#### Neutral Point & Static Margin
+
+The neutral point is the center of gravity at which the airplane would be
+neutrally stable in pitch. The airplane is stable when its center of gravity
+is ahead of it; the distance between them, in fractions of the mean
+aerodynamic chord, is the static margin.
+
+![Static margin](img/StaticMargin.bmp)
+
+* Main results: the tail efficiency factor `KT`, the neutral point `xnp`,
+  the center of gravity `xcg` and the static margin `SMarg`, from the lift
+  slopes `CLαw` and `CLαt` of the wing and of the tail, the downwash gradient
+  `dεdα`, the areas `Sw` and `SHT`, the lever arm `lH`, the mean aerodynamic
+  chord `MAC`, the aerodynamic center `xacw` of the wing and the CG in % MAC
+  `PMAC` of the weight and balance.
+* Positions are fractions of `MAC` from its leading edge: `xcg` is
+  `PMAC/100`.
+* Solved the other way, a minimum static margin gives the aft limit of the
+  center of gravity.
+
+* To calculate: `[KT;xnp;xcg;SMarg]` (Tail factor; Neutral point; Center of gravity; Static margin) for a wing of 0.08 per degree and a tail of 0.06 per degree, a downwash gradient of 0.1, a tail of 20 % of the wing area and a lever arm of 2.5 mean chords, the wing aerodynamic center at 25 % and the CG at 36 % of the MAC. The source gives 0.547 and 0.19 [1]:
+```rpl
+CLαw=4.58366236105 CLαt=3.43774677078 dεdα=0.1 Sw=100_ft^2 SHT=20_ft^2 MAC=4_ft lH=10_ft xacw=0.25 PMAC=36
+@ Expecting [ KT=0.135 xnp=0.54735 68281 93 xcg=0.36 SMarg=0.18735 68281 93 ]
+'ROOT(ⒺNeutral Point & Static Margin;[KT;xnp;xcg;SMarg];[0.1;0.5;0.3;0.2])'
+```
+
+* To calculate: `[KT;xnp;xcg;PMAC]` (Tail factor; Neutral point; Center of gravity; CG in % MAC) for the aft limit of the center of gravity of the same airplane, with a static margin of 5 %:
+```rpl
+CLαw=4.58366236105 CLαt=3.43774677078 dεdα=0.1 Sw=100_ft^2 SHT=20_ft^2 MAC=4_ft lH=10_ft xacw=0.25 SMarg=0.05
+@ Expecting [ KT=0.135 xnp=0.54735 68281 93 xcg=0.49735 68281 93 PMAC=49.73568 28193 ]
+'ROOT(ⒺNeutral Point & Static Margin;[KT;xnp;xcg;PMAC];[0.1;0.5;0.3;30])'
+```
+
+#### Pitch Stiffness & Trim
+
+The pitching moment of a stable airplane decreases as its angle of attack
+increases, and it flies trimmed at the angle where the moment is zero.
+
+* Main results: the pitch stiffness `Cmα` and the trim angle `αtr`,
+  counted from zero lift; the lift coefficient `CLt` the horizontal tail
+  must give to balance the moment of the wing.
+* `Cmα` is per radian, as `CLαw`; it is negative for a stable airplane.
+* In the balance of moments, `VHT` is computed with the lever arm from the
+  center of gravity.
+* The examples are computed, not taken from the source.
+
+* To calculate: `[Cmα;αtr;CLt]` (Pitch stiffness; Trim angle; Tail lift coefficient) for the airplane of the Neutral Point & Static Margin entry, with a moment coefficient of 0.05 at zero lift, a wing moment of −0.05 about its aerodynamic center, a wing lift coefficient of 0.5, a tail volume coefficient of 0.5 and a tail efficiency of 0.9:
+```rpl
+CLαw=4.58366236105 KT=0.135 SMarg=0.187357 Cm0=0.05 Cmac=-0.05 CLw=0.5 xcg=0.36 xacw=0.25 VHT=0.5 ηt=0.9
+@ Expecting [ Cmα=-0.97471 66948 91 αtr=2.93909 91153 3 ° CLt=1.11111 11111 1⁳⁻² ]
+'ROOT(ⒺPitch Stiffness & Trim;[Cmα;αtr;CLt];[-1;3_°;0.01])'
+```
+
+#### Phugoid
+
+The slow oscillation of speed and height of an airplane, at nearly constant angle
+of attack: Lanchester's approximation.
+
+* Main results: the angular frequency `ωph`, the period `Tphg` and the damping ratio
+  `ζph`, from the true airspeed `TAS` and the lift to drag ratio `LD`.
+* The period depends on the speed only: about 0.233 s per knot. The damping is small
+  for an efficient airplane.
+* The example is computed.
+
+* To calculate: `[ωph;Tphg;ζph]` (Angular frequency; Period; Damping ratio) at 120 kt with a lift to drag ratio of 11.39:
+```rpl
+TAS=120_knot LD=11.39
+@ Expecting [ ωph=0.22465 49259 95 r/s Tphg=27.96816 17456 s ζph=6.20813 67970 7⁳⁻² ]
+'ROOT(ⒺPhugoid;[ωph;Tphg;ζph];[0.2_r/s;30_s;0.06])'
+```
+
+#### Propeller
+
+The coefficients of a propeller, the speed of its blade tips, and the momentum
+theory of the actuator disk.
+
+Entries: [Propeller Coefficients](#propeller coefficients), [Helical Tip Mach](#helical tip mach) and [Actuator Disk](#actuator disk).
+
+#### Propeller Coefficients
+
+The dimensionless coefficients that describe a propeller in the charts of its
+maker: the advance ratio is the distance flown per turn, in propeller
+diameters.
+
+* Main results: the advance ratio `Jadv`, the thrust `Thr`, the shaft power
+  `Psh`, the torque `Qsh`, the propeller efficiency `ηp` and the speed-power
+  coefficient `CSp`, from the true airspeed `TAS`, the rotation `nrot`, the
+  diameter `Dprop`, the air density `ρa` and the thrust and power coefficients
+  `CTp` and `CPp`; `CQp` is the torque coefficient, `CPp/(2π)`.
+* `CSp` does not depend on the diameter: it is the coefficient to use to choose
+  a propeller, when the diameter is not known yet.
+* Coefficients read from charts are not exact: `Jadv·CTp/CPp` can differ from
+  the efficiency read on the chart.
+
+* To calculate: `[TAS;Thr;Psh;CQp;Qsh;ηp;CSp]` (True airspeed; Thrust; Shaft power; Torque coefficient; Torque; Efficiency; Speed-power coefficient) for a propeller of 7 ft at 2 000 rpm, at 8 000 ft, with an advance ratio of 1.25 and coefficients read on a chart at a pitch of 30°. The source gives 234.4 lbf and 137.5 hp. It prints 292.7 ft/s, but 1.25·233.33 is 291.67 ft/s, or 172.8 kt, and it reads an efficiency of 0.87 on its chart [1]:
+```rpl
+Dprop=7_ft nrot=2000_rpm ρa=0.001869_slug/ft^3 Jadv=1.25 CTp=0.047 CPp=0.065
+@ Expecting [ TAS=172.80777 5378 knot Thr=234.34560 3333 lbf Psh=137.49484 1414 hp CQp=1.03450 71301⁳⁻² Qsh=361.06923 0401 lbf·ft ηp=0.90384 61538 46 CSp=2.15937 13833 9 ]
+'ROOT(ⒺPropeller Coefficients;[TAS;Thr;Psh;CQp;Qsh;ηp;CSp];[100_knot;100_lbf;100_hp;0.01;100_lbf*ft;0.8;1])'
+```
+
+* To calculate: `[Dprop;CPp;CSp]` (Diameter; Power coefficient; Speed-power coefficient) for a drone at 45 mph, with 800 W at 7 000 rpm and an advance ratio of 0.60. The source gives 0.287 m and 0.821, from a speed rounded to 20.12 m/s [1]:
+```rpl
+TAS=45_mph nrot=7000_rpm ρa=1.225_kg/m^3 Psh=800_W Jadv=0.6
+@ Expecting [ Dprop=0.28738 28571 43 m CPp=0.20980 18137 72 CSp=0.81995 38373 66 ]
+'ROOT(ⒺPropeller Coefficients;[Dprop;CPp;CSp];[0.3_m;0.05;0.8])'
+```
+
+#### Helical Tip Mach
+
+The tip of a blade moves along a helix, at a speed that combines the rotation
+and the flight speed. Noise and losses grow quickly when its Mach number nears
+one, which limits the rotation of a propeller.
+
+![Helical tip speed](img/HelicalTip.bmp)
+
+* Main results: the rotational tip speed `Vtip`, the helical tip speed `Vhel`
+  and the helical tip Mach number `Mhel`, from the rotation `nrot`, the
+  diameter `Dprop`, the true airspeed `TAS` and the speed of sound `asnd`.
+* Solved the other way, a maximum `Mhel` gives the maximum rotation.
+
+* To calculate: `[Vtip;Vhel;Mhel]` (Rotational tip speed; Helical tip speed; Mach number) for the propeller of the Propeller Coefficients entry, at 291.67 ft/s. The source gives 788.9 ft/s and 0.73 [1]:
+```rpl
+nrot=2000_rpm Dprop=7_ft asnd=1085.3_ft/s TAS=291.667_ft/s
+@ Expecting [ Vtip=733.03828 5838 ft/s Vhel=788.93267 6084 ft/s Mhel=0.72692 58970 64 ]
+'ROOT(ⒺHelical Tip Mach;[Vtip;Vhel;Mhel];[700_ft/s;800_ft/s;0.7])'
+```
+
+* To calculate: `[Vhel;Vtip;nrot]` (Helical tip speed; Rotational tip speed; Rotation) for the maximum rotation of a propeller of 6.5 ft at 220 ft/s, with a limit of Mach 0.85. The source gives 918 ft/s, 891.3 ft/s and 2 618 rpm [1]:
+```rpl
+TAS=220_ft/s asnd=1080_ft/s Dprop=6.5_ft Mhel=0.85
+@ Expecting [ Vhel=918. ft/s Vtip=891.24856 2411 ft/s nrot=2 618.70672 427 rpm ]
+'ROOT(ⒺHelical Tip Mach;[Vhel;Vtip;nrot];[900_ft/s;800_ft/s;2000_rpm])'
+```
+
+#### Actuator Disk
+
+The momentum theory replaces the propeller by a disk that accelerates the air
+through it. Half of the gain of speed is reached at the disk, and the other half
+in the wake.
+
+![Actuator disk](img/ActuatorDisk.bmp)
+
+* Main results: the area of the disk `Adisk`, the induced velocity `vind`, the
+  ideal efficiency `ηi` and the speed of the wake `Vwake`, from the thrust
+  `Thr`, the true airspeed `TAS`, the air density `ρa` and the diameter `Dprop`.
+* `ηi` is an upper limit: a real propeller also loses energy to the drag and
+  the rotation of its blades, and its efficiency `ηp` is lower.
+* The larger the disk, the smaller `vind` and the higher `ηi`, for the same
+  thrust.
+* The examples are computed, not taken from the source.
+
+* To calculate: `[Adisk;vind;ηi;Vwake]` (Disk area; Induced velocity; Ideal efficiency; Wake speed) for the propeller of the Propeller Coefficients entry, with a thrust of 234.4 lbf at 291.67 ft/s:
+```rpl
+Thr=234.4_lbf TAS=291.667_ft/s ρa=0.001869_slug/ft^3 Dprop=7_ft
+@ Expecting [ Adisk=38.48451 00065 ft↑2 vind=5.48347 56482 8 ft/s ηi=0.98154 64685 48 Vwake=302.63395 1297 ft/s ]
+'ROOT(ⒺActuator Disk;[Adisk;vind;ηi;Vwake];[30_ft^2;5_ft/s;0.9;300_ft/s])'
+```
+
+* To calculate: `[Adisk;vind;ηi;Vwake]` for the same thrust at rest, where the ideal efficiency is zero:
+```rpl
+Thr=234.4_lbf TAS=0_knot ρa=0.001869_slug/ft^3 Dprop=7_ft
+@ Expecting [ Adisk=38.48451 00065 ft↑2 vind=40.36604 26236 ft/s ηi=0. Vwake=80.73208 52472 ft/s ]
+'ROOT(ⒺActuator Disk;[Adisk;vind;ηi;Vwake];[30_ft^2;30_ft/s;0.5;60_ft/s])'
+```
+
+#### Sizing
+
+The first sizing of an airplane: its wing loading and its thrust or power
+loading, the constraints that each flight case puts on them, and the load
+factors in maneuver and in gusts.
+
+![Constraint diagram](img/ConstraintDiagram.bmp)
+
+Entries: [Wing Loading](#wing loading), [Stall Constraint](#stall constraint), [Thrust & Power Loading](#thrust & power loading), [Takeoff Constraint](#takeoff constraint), [Landing Constraint](#landing constraint), [Maneuver Envelope](#maneuver envelope) and [Gust Load Factor](#gust load factor).
+
+#### Wing Loading
+
+The wing loading is the weight carried by each unit of wing area.
+
+* Main result: the wing loading `WoS`, from the mass `Wt` and the wing area `Sw`.
+* Typical values: light airplanes 10 to 20 lbf/ft², airliners 80 to 150, gliders
+  4 to 8.
+
+* To calculate: `[WoS]` (Wing loading) for a Cessna 172 of 2 076 lb with a wing of 174 ft²:
+```rpl
+Wt=2076_lb Sw=174_ft^2
+@ Expecting [ WoS=11.93103 44828 lbf/ft↑2 ]
+'ROOT(ⒺWing Loading;[WoS];[10_lbf/ft^2])'
+```
+
+#### Stall Constraint
+
+A given stall speed limits the wing loading.
+
+* Main results: the stall speed `Vst` for a wing loading `WoS`, or the highest
+  wing loading for a stall speed, from the air density `ρa` and the maximum lift
+  coefficient `CLmax`.
+
+* To calculate: `[Vst]` (Stall speed) for a wing loading of 76.84 lbf/ft², with a maximum lift coefficient of 3.2, at 5 000 ft. The source gives 90.7 kt [1]:
+```rpl
+WoS=76.84_lbf/ft^2 ρa=0.002048_slug/ft^3 CLmax=3.2
+@ Expecting [ Vst=90.72880 51951 knot ]
+'ROOT(ⒺStall Constraint;[Vst];[90_knot])'
+```
+
+* To calculate: `[WoS]` (Wing loading) the other way, for the rounded speed of 90.7 kt:
+```rpl
+Vst=90.7_knot ρa=0.002048_slug/ft^3 CLmax=3.2
+@ Expecting [ WoS=76.79121 63789 lbf/ft↑2 ]
+'ROOT(ⒺStall Constraint;[WoS];[70_lbf/ft^2])'
+```
+
+#### Thrust & Power Loading
+
+The thrust that a flight case demands for each unit of weight, as a function of
+the wing loading: the master equation of sizing, one curve per flight case.
+
+* Main results: the dynamic pressure `qd`, the thrust to weight ratio `TWr`, the
+  shaft power per unit of mass `PWr` and the thrust to weight ratio at takeoff
+  `TWsl`, from the wing loading `WoS`, the true airspeed `TAS`, the air density
+  `ρa`, the drag polar `CD0` and `Kind`, the load factor `nLF`, the rate of climb
+  `VS`, the acceleration `dVdt` and the propeller efficiency `ηp`.
+* In cruise, `nLF=1`, `VS` and `dVdt` are zero, and `TWr` is one over the lift
+  to drag ratio. For a level turn, `nLF` is one over the cosine of the bank angle.
+* The airplane must satisfy all of its flight cases at the same wing loading.
+* `βW` is the weight of the flight case over the takeoff weight, and `βT` its
+  thrust over the takeoff thrust.
+
+* To calculate: `[qd;TWr;PWr]` (Dynamic pressure; Thrust to weight ratio; Power per mass) for the Cessna 172 of the Wing Loading entry in cruise at 120 kt, in air of 0.00216 slug/ft³. The source gives 183.7 lbf and 79.6 hp, or 0.0885 and 0.0383 hp/lb for its 2 076 lb [1]:
+```rpl
+WoS=11.93103_lbf/ft^2 TAS=120_knot ρa=0.00216_slug/ft^3 CD0=0.02 Kind=0.05276055498 nLF=1 VS=0_ft/min dVdt=0_ft/s^2 ηp=0.85
+@ Expecting [ qd=2 121.23984 487 Pa TWr=8.84738 86979 8⁳⁻² PWr=0.03832 99504 28 hp/lb ]
+'ROOT(ⒺThrust & Power Loading;[qd;TWr;PWr];[1000_Pa;0.1;0.05_hp/lb])'
+```
+
+* To calculate: `[qd;TWr;PWr]` for the same airplane in a level turn at 60° of bank, with a load factor of 2:
+```rpl
+WoS=11.93103_lbf/ft^2 TAS=120_knot ρa=0.00216_slug/ft^3 CD0=0.02 Kind=0.05276055498 nLF=2 VS=0_ft/min dVdt=0_ft/s^2 ηp=0.85
+@ Expecting [ qd=2 121.23984 487 Pa TWr=0.13109 99538 79 PWr=0.05679 70381 41 hp/lb ]
+'ROOT(ⒺThrust & Power Loading;[qd;TWr;PWr];[1000_Pa;0.1;0.05_hp/lb])'
+```
+
+* To calculate: `[qd;TWr;PWr;TWsl]` for the same airplane climbing at 500 ft/min, at 95 % of its takeoff weight and 80 % of its takeoff thrust:
+```rpl
+WoS=11.93103_lbf/ft^2 TAS=120_knot ρa=0.00216_slug/ft^3 CD0=0.02 Kind=0.05276055498 nLF=1 VS=500_ft/min dVdt=0_ft/s^2 ηp=0.85 βW=0.95 βT=0.8
+@ Expecting [ qd=2 121.23984 487 Pa TWr=0.12961 85954 03 PWr=5.61552 62370 5⁳⁻² hp/lb TWsl=0.15392 20820 41 ]
+'ROOT(ⒺThrust & Power Loading;[qd;TWr;PWr;TWsl];[1000_Pa;0.1;0.05_hp/lb;0.2])'
+```
+
+#### Takeoff Constraint
+
+The thrust to weight ratio for a takeoff ground roll: the Takeoff Ground Roll
+equation of the Performance section, the other way.
+
+* Main result: the thrust to weight ratio `TWr`, from the wing loading `WoS`, the
+  air density `ρa`, the maximum lift coefficient `CLmax`, the ground roll `sLO`,
+  the liftoff speed factor `fLO` and the average resistance over the weight
+  `RavW`.
+
+* To calculate: `[TWr]` (Thrust to weight ratio) for an airplane of 6 600 lb with a wing of 160 ft², a roll of 3 273 ft and a resistance of 221.6 lbf. Its thrust is 1 200 lbf, or 0.1818 [1]:
+```rpl
+WoS=41.25_lbf/ft^2 ρa=0.002378_slug/ft^3 CLmax=1.6 fLO=1.2 sLO=3273.38_ft RavW=0.03358273
+@ Expecting [ TWr=0.18181 83159 97 ]
+'ROOT(ⒺTakeoff Constraint;[TWr];[0.2])'
+```
+
+#### Landing Constraint
+
+The highest wing loading for a landing ground roll: the Landing Ground Roll
+equation of the Performance section, the other way.
+
+* Main result: the wing loading `WoS`, from the ground roll `sLD`, the air density
+  `ρa`, the maximum lift coefficient `CLmax`, the touchdown speed factor `fTD` and
+  the average resistance over the weight `RavW`.
+
+* To calculate: `[WoS]` (Wing loading) for an airplane of 5 200 lb with a wing of 160 ft², a roll of 814 ft and a resistance of 2 183 lbf. Its wing loading is 32.5 lbf/ft² [1]:
+```rpl
+sLD=814.474_ft ρa=0.002378_slug/ft^3 CLmax=2.1 fTD=1.3 RavW=0.41971731
+@ Expecting [ WoS=32.50006 72184 lbf/ft↑2 ]
+'ROOT(ⒺLanding Constraint;[WoS];[30_lbf/ft^2])'
+```
+
+#### Maneuver Envelope
+
+The V-n diagram of 14 CFR Part 23 before amendment 23-64 of 2017: the load factors
+that the airframe must withstand, as a function of the speed.
+
+![Maneuver envelope](img/ManeuverEnvelope.bmp)
+
+* Main results: the wing loading `WoS`, the negative limit load factor `nneg`, the
+  lowest design cruising and dive speeds `VCmin` and `VDmin`, and the speed `Vsn`
+  where the negative stall reaches `nneg`, from the mass `Wt`, the wing area `Sw`,
+  the air density `ρa`, the limit load factor `nlim`, the factors `kneg`, `kVC` and
+  `kVD`, and the most negative lift coefficient `CLmxn`.
+* `kneg` is 0.4 in the normal, utility and commuter categories, 0.5 in the
+  aerobatic one.
+* `kVC` is 33, in knots for a wing loading in lbf/ft², and 36 in the aerobatic
+  category. Above 20 lbf/ft², it decreases linearly to 28.6 at 100 lbf/ft².
+* `kVD` is 1.40 in the normal category, 1.50 in the utility one, 1.55 in the
+  aerobatic one.
+* The speeds are equivalent airspeeds: give the sea level density. The Limit Load
+  Factor and the Maneuvering Speed & Weight entries of the Performance section give
+  `nlim` and the maneuvering speed.
+* The example is computed from the rules.
+
+* To calculate: `[WoS;nneg;VCmin;VDmin;Vsn]` (Wing loading; Negative load factor; Cruising and dive speeds; Negative stall speed at that factor) for a light airplane of 2 450 lb in the normal category, with a wing of 174 ft² and a most negative lift coefficient of −1.2:
+```rpl
+Wt=2450_lb Sw=174_ft^2 ρa=1.225_kg/m^3 nlim=3.8 kneg=0.4 kVC=33 kVD=1.4 CLmxn=-1.2
+@ Expecting [ WoS=14.08045 97701 lbf/ft↑2 nneg=-1.52 VCmin=123.82899 7774 knot VDmin=173.36059 6883 knot Vsn=72.58156 13389 knot ]
+'ROOT(ⒺManeuver Envelope;[WoS;nneg;VCmin;VDmin;Vsn];[10_lbf/ft^2;-1;100_knot;150_knot;70_knot])'
+```
+
+#### Gust Load Factor
+
+The load factor in a vertical gust, by the formula of Pratt and Walker: a gust
+changes the angle of attack, and the alleviation factor accounts for the time that
+the airplane takes to enter it.
+
+* Main results: the mass ratio `μgst`, the gust alleviation factor `Kgust` and the
+  load factor `ngst` in an upward gust, from the wing loading `WoS`, the air density
+  `ρa`, the mean geometric chord `cgeo`, the lift slope `CLα` of the wing, per
+  radian, the derived gust velocity `Ude` and the equivalent airspeed `EAS`.
+* In a downward gust, the load factor is `2-ngst`.
+* Up to 20 000 ft, the rules take `Ude` of 50 ft/s at the cruising speed and 25 ft/s
+  at the dive speed, decreasing linearly to 25 and 12.5 ft/s at 50 000 ft.
+* 14 CFR 23.341, before amendment 23-64 of 2017, rounds the constant of the formula
+  to 498 in its units, for 498.54: its result is slightly higher. The examples are
+  computed.
+
+* To calculate: `[μgst;Kgust;ngst]` (Mass ratio; Alleviation factor; Load factor) for the airplane of the Maneuver Envelope entry, with a mean chord of 4.83 ft and a lift slope of 4.48 per radian, in a gust of 50 ft/s at its cruising speed. The rounded constant gives 3.654:
+```rpl
+WoS=14.08046_lbf/ft^2 ρa=1.225_kg/m^3 cgeo=4.83333_ft CLα=4.48 Ude=50_ft/s EAS=123.829_knot
+@ Expecting [ μgst=17.00619 44568 Kgust=0.67091 00985 81 ngst=3.65106 82977 3 ]
+'ROOT(ⒺGust Load Factor;[μgst;Kgust;ngst];[10;0.5;3])'
+```
+
+* To calculate: `[μgst;Kgust;ngst]` in a gust of 25 ft/s at its dive speed. The rounded constant gives 2.858:
+```rpl
+WoS=14.08046_lbf/ft^2 ρa=1.225_kg/m^3 cgeo=4.83333_ft CLα=4.48 Ude=25_ft/s EAS=173.361_knot
+@ Expecting [ μgst=17.00619 44568 Kgust=0.67091 00985 81 ngst=2.85575 20902 3 ]
+'ROOT(ⒺGust Load Factor;[μgst;Kgust;ngst];[10;0.5;3])'
+```
+
+## Meteorology
+
+The `Meteorology` section gathers the calculations of the weather observer:
+the humidity of the air, the indices of comfort in the cold and in the heat,
+the pressure and the stability of the atmosphere, the wind, the sun and the
+rain, in five submenus:
+[Humidity](#humidity),
+[Comfort Indices](#comfort indices),
+[Pressure & Stability](#pressure & stability),
+[Wind](#wind) and
+[Sun & Rain](#sun & rain).
+
+**Units.** The pressures are in hPa, the unit of the weather reports, which
+is also the millibar; every equation also accepts `inHg`, `mmHg` or `kPa`.
+
+**Temperatures.** `°C` and `°F` are units with an offset: `20_°C` is
+293.15 K. The empirical formulas of meteorology are written for a temperature
+in °C: one step of each entry gives it as a plain number, like `Tc`. To get
+a temperature in °C from the solver, give it a guess in °C, like `1_°C`.
+
+**Humidity.** The relative humidity `RH` is a fraction: 0.5 for 50 %, as in
+[Aeronautics](#aeronautics), and the same names are used for the same
+quantities: `RH`, `Tc`, `Tdp`, `Tdc`, `WS`, `QNH`, `Hstn`, `ρa`.
+
+**Angles.** The latitude, the declination and the hour angle are angles:
+`45.5_°`, or `45_°+30_arcmin`.
+
+The 84 variables in the Meteorology section are:
+
+* `Tair`: Air temperature; the outside air temperature `OAT` of Aeronautics
+  (dim.: temperature)
+* `Tc`: Air temperature in °C, as a plain number
+* `TK`: Air temperature in K, as a plain number
+* `es`: Saturation vapor pressure over water (dim.: pressure, in SI: hPa)
+* `esi`: Saturation vapor pressure over ice (dim.: pressure, in SI: hPa)
+* `ev`: Vapor pressure, the partial pressure of the water vapor (dim.: pressure,
+  in SI: hPa)
+* `RH`: Relative humidity, as a fraction: 0.5 for 50 %
+* `Tdp`: Dew point (dim.: temperature)
+* `Tdc`: Dew point in °C, as a plain number
+* `Pair`: Pressure of the air at the place of the measurement, the station
+  pressure (dim.: pressure, in SI: hPa)
+* `wmix`: Mixing ratio, the mass of vapor per mass of dry air (in SI: g/kg)
+* `qsp`: Specific humidity, the mass of vapor per mass of humid air (in SI:
+  g/kg)
+* `ρvap`: Absolute humidity, the mass of vapor per volume of air (dim.:
+  mass/volume, in SI: g/m³)
+* `Tv`: Virtual temperature (dim.: temperature, in SI: K)
+* `ρma`: Density of the humid air (dim.: mass/volume, in SI: kg/m³)
+* `Twb`: Wet-bulb temperature (dim.: temperature)
+* `Twc`: Wet-bulb temperature in °C, as a plain number
+* `WS`: Wind speed, at 10 m above the ground or the sea (dim.: speed)
+* `Vkh`: Wind speed in km/h, as a plain number
+* `Twch`: Wind chill (dim.: temperature, in SI: °C)
+* `Hmdx`: Humidex (dim.: temperature, in SI: °C)
+* `Tvl`: Mean virtual temperature of a layer of air (dim.: temperature)
+* `Hsc`: Scale height (dim.: length, in SI: m)
+* `Plo`, `Pup`: Pressures at the base and at the top of a layer (dim.: pressure,
+  in SI: hPa)
+* `Δz`: Thickness of a layer (dim.: length, in SI: m)
+* `P0`, `T0`: Pressure and temperature at the base level (dim.: pressure;
+  temperature)
+* `Γenv`: Lapse rate of the atmosphere, the decrease of its temperature with the
+  height (dim.: temperature difference/length, in SI: K/km)
+* `zh`: Height above the base level (dim.: length)
+* `kb`: Exponent of the barometric formula
+* `Pz`: Pressure at the height `zh` (dim.: pressure, in SI: hPa)
+* `Hstn`: Elevation of the station (dim.: length)
+* `Tmn`: Mean temperature of the column of air between the station and sea level
+  (dim.: temperature, in SI: K)
+* `Psl`: Sea level pressure (dim.: pressure, in SI: hPa)
+* `QNH`: Altimeter setting (dim.: pressure, in SI: hPa)
+* `θpt`: Potential temperature (dim.: temperature, in SI: K)
+* `rsat`: Saturation mixing ratio, as a fraction: 0.015 for 15 g/kg
+* `Γdry`, `Γsat`: Dry and saturated adiabatic lapse rates (dim.: temperature
+  difference/length, in SI: K/km)
+* `Hcb`: Height of the cloud base above the ground (dim.: length, in SI: m)
+* `lat`: Latitude, positive to the north
+* `fcor`: Coriolis parameter (dim.: 1/time, in SI: 1/s)
+* `ΔP`: Pressure difference between two isobars (dim.: pressure)
+* `Δn`: Distance between the two isobars (dim.: length)
+* `ρa`: Density of the air (dim.: mass/volume, in SI: kg/m³)
+* `Vgeo`: Geostrophic wind (dim.: speed, in SI: m/s)
+* `Ucar`, `Lcar`: Characteristic speed and size of a flow (dim.: speed; length)
+* `Ro`: Rossby number
+* `WS1`, `WS2`: Wind speeds at the heights `z1` and `z2` (dim.: speed)
+* `z1`, `z2`: Heights above the ground (dim.: length)
+* `z0`: Roughness length of the ground (dim.: length)
+* `dzp`: Zero-plane displacement (dim.: length)
+* `ufr`: Friction velocity (dim.: speed, in SI: m/s)
+* `αw`: Exponent of the power law of the wind
+* `Drot`, `Arot`: Diameter of a rotor and area that it sweeps (dim.: length;
+  area)
+* `Pwd`: Power of the wind through the disk of the rotor (dim.: power, in SI:
+  kW)
+* `Pbetz`: Limit of Betz, the most that a turbine can take (dim.: power, in SI:
+  kW)
+* `Cpw`: Power coefficient of a wind turbine
+* `Ptb`: Power of the turbine (dim.: power, in SI: kW)
+* `Bft`: Beaufort number
+* `Nday`: Day of the year: 1 on January 1, 172 on June 21
+* `δsun`: Declination of the Sun, positive to the north
+* `Hang`: Hour angle of the Sun, 15° per hour, positive after solar noon
+* `hnoon`, `hsun`: Elevation of the Sun above the horizon, at solar noon and at
+  the hour angle `Hang`
+* `H0`, `H0r`: Hour angle of the sunset, without and with the refraction
+* `Dlen`, `Dlenr`: Length of the day, without and with the refraction (dim.:
+  time, in SI: h)
+* `S0`: Solar constant: 1361 W/m² (dim.: power/area)
+* `dr2`: Square of the mean distance of the Sun over its distance on the day
+* `Qday`: Mean insolation of a day at the top of the atmosphere (dim.:
+  power/area, in SI: W/m²)
+* `Rain`: Rain rate (dim.: length/time, in SI: mm/h)
+* `Rmm`: Rain rate in mm/h, as a plain number
+* `dBZ`: Radar reflectivity, in decibels relative to 1 mm⁶/m³
+* `Zrad`: Radar reflectivity factor, in mm⁶/m³, as a plain number
+* `Λmp`: Slope of the distribution of the raindrops (dim.: 1/length, in SI:
+  1/mm)
+* `Ddr`: Diameter of a raindrop (dim.: length, in SI: mm)
+* `Ndr`: Number of raindrops per volume of air and per interval of diameter (in
+  SI: 1/(m³·mm))
+
+* References:
+  [1] O. A. Alduchov and R. E. Eskridge, *Improved Magnus' Form Approximation
+  of Saturation Vapor Pressure*, National Climatic Data Center, NOAA, report
+  DOE/ER/61011-T6, and J. Appl. Meteor. 35 (1996) 601-609 ;
+  [2] National Weather Service, formula sheets of the weather calculator,
+  *Mixing Ratio*, *Virtual Temperature*, *Relative Humidity and Dewpoint
+  Temperature from Temperature and Wet Bulb Temperature* and *Station
+  Pressure*, weather.gov/epz/wxcalc ;
+  [3] R. Stull, *Wet-Bulb Temperature from Relative Humidity and Air
+  Temperature*, J. Appl. Meteor. Climatol. 50 (2011),
+  doi:10.1175/JAMC-D-11-0143.1 ;
+  [4] National Weather Service, *Wind Chill Chart*,
+  weather.gov/safety/cold-wind-chill-chart, for the index of 2001 in °F and
+  mph, and Environment Canada for the same index in °C and km/h ;
+  [5] J. M. Masterton and F. A. Richardson, *Humidex: a method of quantifying
+  human discomfort due to excessive heat and humidity*, Environment Canada,
+  1979 ;
+  [6] *U.S. Standard Atmosphere, 1976*, NOAA, NASA and USAF, Washington,
+  1976 ;
+  [7] the formulas, the constants and the numerical examples of the other
+  entries are those of the articles *Scale height*, *Hypsometric equation*,
+  *Potential temperature*, *Lapse rate*, *Lifting condensation level*,
+  *Coriolis frequency*, *Geostrophic wind*, *Rossby number*, *Log wind
+  profile*, *Wind profile power law*, *Betz's law*, *Beaufort scale*,
+  *Position of the Sun*, *Sunrise equation*, *Solar irradiance*, *Raindrop
+  size distribution* and *dBZ (meteorology)* of Wikipedia, read in December
+  2026.
+
+### Humidity
+
+The water vapor in the air: its saturation pressure, the relative humidity and
+the dew point, the mixing ratio and the other measures of the amount of vapor,
+the lightness of humid air, and the psychrometer.
+
+Entries: [Saturation Vapor Pressure](#saturation vapor pressure),
+[Dew Point](#dew point),
+[Mixing Ratio](#mixing ratio),
+[Virtual Temperature](#virtual temperature) and
+[Psychrometer](#psychrometer).
+
+#### Saturation Vapor Pressure
+
+The pressure of the water vapor in equilibrium with a plane surface of water or
+of ice, by the Magnus forms of Alduchov and Eskridge [1].
+
+* Main results: the saturation vapor pressures `es` over water and `esi` over
+  ice, from the air temperature `Tair`.
+* Step: `Tc`, the temperature in °C as a plain number.
+* Over water, the form is within 0.384 % of the reference formulations from −40
+  to 50 °C; below 0 °C, it is the pressure over supercooled water, the one that
+  meteorology uses for the relative humidity. Over ice, it is within 0.213 %
+  from −80 to 0 °C, and has no meaning above.
+* Over ice, the pressure is lower than over supercooled water: in a cloud that
+  holds both, the ice crystals grow and the droplets evaporate.
+
+* To calculate: `[Tc;es]` (Temperature; Saturation pressure over water) at 20 °C:
+```rpl
+Tair=20_°C
+@ Expecting [ Tc=20. es=23.33440 6231 hPa ]
+'ROOT(ⒺSaturation Vapor Pressure;[Tc;es];[1;1_hPa])'
+```
+
+* To calculate: `[Tc;es;esi]` (Temperature; Saturation pressures over supercooled water and over ice) at −20 °C:
+```rpl
+Tair=-20_°C
+@ Expecting [ Tc=-20. es=1.25783 82410 9 hPa esi=1.03126 44365 1 hPa ]
+'ROOT(ⒺSaturation Vapor Pressure;[Tc;es;esi];[1;1_hPa;1_hPa])'
+```
+
+#### Dew Point
+
+The relative humidity is the vapor pressure over its saturation value. The dew
+point is the temperature at which the air, cooled at constant pressure, becomes
+saturated.
+
+* Main results: the vapor pressure `ev` and the dew point `Tdp`, from the air
+  temperature `Tair` and the relative humidity `RH`, given as a fraction (0.5
+  for 50 %); or the relative humidity from the temperature and the dew point.
+* Steps: `Tc` and `Tdc`, the temperature and the dew point in °C as plain
+  numbers, and the saturation pressure `es`.
+
+* To calculate: `[Tc;es;ev;Tdc;Tdp]` (Temperature; Saturation and vapor pressures; Dew point) at 20 °C and 50 % of relative humidity:
+```rpl
+Tair=20_°C RH=0.5
+@ Expecting [ Tc=20. es=23.33440 6231 hPa ev=11.66720 31155 hPa Tdc=9.26110 66305 3 Tdp=9.26110 66305 3 °C ]
+'ROOT(ⒺDew Point;[Tc;es;ev;Tdc;Tdp];[1;1_hPa;1_hPa;1;1_°C])'
+```
+
+* To calculate: `[Tc;es;Tdc;ev;RH]` (Temperature; Saturation pressure; Dew point; Vapor pressure; Relative humidity) at 30 °C with a dew point of 15 °C:
+```rpl
+Tair=30_°C Tdp=15_°C
+@ Expecting [ Tc=30. es=42.36650 2513 hPa Tdc=15. ev=17.01982 81472 hPa RH=0.40172 84207 48 ]
+'ROOT(ⒺDew Point;[Tc;es;Tdc;ev;RH];[1;1_hPa;1;1_hPa;0.5])'
+```
+
+#### Mixing Ratio
+
+Three measures of the amount of water vapor: its mass per mass of dry air, per
+mass of humid air, and per volume.
+
+* Main results: the mixing ratio `wmix`, the specific humidity `qsp` and the
+  absolute humidity `ρvap`, from the air temperature `Tair`, the relative
+  humidity `RH` and the pressure `Pair`.
+* Steps: `Tc`, `es` and the vapor pressure `ev`, which can also be given instead
+  of the relative humidity.
+* The factor 621.97 g/kg is the ratio of the molar masses of water and of dry
+  air [2]. With a relative humidity of 1, `wmix` is the saturation mixing ratio.
+
+* To calculate: `[Tc;es;ev;wmix;qsp;ρvap]` (Temperature; Saturation and vapor pressures; Mixing ratio; Specific and absolute humidity) at 20 °C, 50 % and 1013.25 hPa:
+```rpl
+Tair=20_°C RH=0.5 Pair=1013.25_hPa
+@ Expecting [ Tc=20. es=23.33440 6231 hPa ev=11.66720 31155 hPa wmix=7.24518 26691 9 g/kg qsp=7.19306 75806 2 g/kg ρvap=8.62350 24581 3 g/m↑3 ]
+'ROOT(ⒺMixing Ratio;[Tc;es;ev;wmix;qsp;ρvap];[1;1_hPa;1_hPa;1_(g/kg);1_(g/kg);1_(g/m^3)])'
+```
+
+* To calculate: `[ev;qsp]` (Vapor pressure; Specific humidity) of air at 850 hPa with a mixing ratio of 10 g/kg:
+```rpl
+wmix=10_(g/kg) Pair=850_hPa
+@ Expecting [ ev=13.45000 55382 hPa qsp=9.90099 00990 1 g/kg ]
+'ROOT(ⒺMixing Ratio;[ev;qsp];[1_hPa;1_(g/kg)])'
+```
+
+#### Virtual Temperature
+
+Water vapor is lighter than dry air. The virtual temperature is the temperature
+that dry air would need to have the density of the humid air at the same
+pressure.
+
+* Main results: the virtual temperature `Tv` and the density `ρma` of the humid
+  air, from its temperature `Tair`, its vapor pressure `ev`, given by the Dew
+  Point entry, and its pressure `Pair`.
+* Step: `Tc`, the temperature in °C as a plain number.
+* With a vapor pressure of zero, `ρma` is the density of dry air, of molar mass
+  28.9644 g/mol [6].
+
+* To calculate: `[Tc;Tv;ρma]` (Temperature; Virtual temperature; Density) of air at 30 °C and 1000 hPa with a vapor pressure of 25 hPa:
+```rpl
+Tair=30_°C ev=25_hPa Pair=1000_hPa
+@ Expecting [ Tc=30. Tv=306.04232 9546 K ρma=1.13827 93372 3 kg/m↑3 ]
+'ROOT(ⒺVirtual Temperature;[Tc;Tv;ρma];[1;300_K;1_(kg/m^3)])'
+```
+
+* To calculate: `[Tc;Tv;ρma]` of dry air at the same temperature and pressure, which is 0.9 % denser:
+```rpl
+Tair=30_°C ev=0_hPa Pair=1000_hPa
+@ Expecting [ Tc=30. Tv=303.15 K ρma=1.14913 9568 kg/m↑3 ]
+'ROOT(ⒺVirtual Temperature;[Tc;Tv;ρma];[1;300_K;1_(kg/m^3)])'
+```
+
+#### Psychrometer
+
+A psychrometer is a pair of thermometers, one of which has its bulb kept wet:
+the evaporation cools it, all the more as the air is dry.
+
+* Main results: the vapor pressure `ev` and the relative humidity `RH`, from the
+  air temperature `Tair`, the wet-bulb temperature `Twb` and the pressure `Pair`
+  [2]; or the wet-bulb temperature from the relative humidity.
+* Steps: `Tc` and `Twc`, both temperatures in °C as plain numbers, and the
+  saturation pressure `es`.
+* The dew point then follows from the Dew Point entry.
+
+* To calculate: `[Tc;Twc;ev;es;RH]` (Temperatures; Vapor and saturation pressures; Relative humidity) for a dry bulb at 20 °C and a wet bulb at 13.7 °C, at 1013.25 hPa. The formula of Stull gives this wet-bulb temperature for 50 % [3]:
+```rpl
+Tair=20_°C Twb=13.7_°C Pair=1013.25_hPa
+@ Expecting [ Tc=20. Twc=13.7 ev=11.36821 20264 hPa es=23.33440 6231 hPa RH=0.48718 66853 55 ]
+'ROOT(ⒺPsychrometer;[Tc;Twc;ev;es;RH];[1;1;1_hPa;1_hPa;0.5])'
+```
+
+* To calculate: `[Tc;es;ev;Twc;Twb]` (Temperature; Saturation and vapor pressures; Wet-bulb temperature) at 30 °C and 40 % of relative humidity, at 1013.25 hPa:
+```rpl
+Tair=30_°C RH=0.4 Pair=1013.25_hPa
+@ Expecting [ Tc=30. es=42.36650 2513 hPa ev=16.94660 10052 hPa Twc=20.21292 81217 Twb=20.21292 81217 °C ]
+'ROOT(ⒺPsychrometer;[Tc;es;ev;Twc;Twb];[1;1_hPa;1_hPa;15;1_°C])'
+```
+
+### Comfort Indices
+
+The temperature that the body feels, in the wind of winter and in the humid heat
+of summer. The heat index of the National Weather Service, defined by pieces, is
+a program of the library.
+
+Entries: [Wind Chill](#wind chill) and
+[Humidex](#humidex).
+
+#### Wind Chill
+
+The wind chill index adopted by Canada and the United States in 2001: the
+temperature of calm air that would cool the bare skin of the face as fast as the
+wind does [4].
+
+* Main result: the wind chill `Twch`, from the air temperature `Tair` and the
+  wind speed `WS` at 10 m above the ground.
+* Steps: `Tc`, the temperature in °C, and `Vkh`, the wind speed in km/h, as
+  plain numbers.
+* The index is defined for a temperature of 10 °C (50 °F) or less, and a wind
+  above 4.8 km/h (3 mph).
+
+* To calculate: `[Tc;Vkh;Twch]` (Temperature; Wind speed; Wind chill) at −20 °C in a wind of 30 km/h. The source gives −33 [4]:
+```rpl
+Tair=-20_°C WS=30_km/h
+@ Expecting [ Tc=-20. Vkh=30 Twch=-32.56804 44763 °C ]
+'ROOT(ⒺWind Chill;[Tc;Vkh;Twch];[1;1;1_°C])'
+```
+
+* To calculate: `[Tc;Vkh;Twch]` at 0 °F in a wind of 15 mph. The source gives −19 °F [4]:
+```rpl
+Tair=0_°F WS=15_mph
+@ Expecting [ Tc=-17.77777 77778 Vkh=24.14016 Twch=-19.45106 74216 °F ]
+'ROOT(ⒺWind Chill;[Tc;Vkh;Twch];[1;1;1_°F])'
+```
+
+#### Humidex
+
+The humidex of the Canadian weather service: the temperature of dry air that
+would feel as warm as the humid air does [5].
+
+* Main result: the humidex `Hmdx`, from the air temperature `Tair` and the dew
+  point `Tdp`, given by the Dew Point entry.
+* Steps: `Tc` and `Tdc`, both temperatures in °C as plain numbers.
+* From 30 to 39, some discomfort; from 40 to 45, great discomfort; above 45,
+  danger.
+
+* To calculate: `[Tc;Tdc;Hmdx]` (Temperature; Dew point; Humidex) at 30 °C with a dew point of 15 °C. The source gives 34 [5]:
+```rpl
+Tair=30_°C Tdp=15_°C
+@ Expecting [ Tc=30. Tdc=15. Hmdx=33.96900 40506 °C ]
+'ROOT(ⒺHumidex;[Tc;Tdc;Hmdx];[1;1;1_°C])'
+```
+
+* To calculate: `[Tc;Tdc;Hmdx]` at 30 °C with a dew point of 25 °C. The source gives 42 [5]:
+```rpl
+Tair=30_°C Tdp=25_°C
+@ Expecting [ Tc=30. Tdc=25. Hmdx=42.33840 99159 °C ]
+'ROOT(ⒺHumidex;[Tc;Tdc;Hmdx];[1;1;1_°C])'
+```
+
+### Pressure & Stability
+
+The pressure along the vertical, its reduction to sea level, and the temperature
+of the air that rises: the potential temperature and the adiabatic lapse rates,
+and the height where its clouds form. For pilots, in feet, that height is also
+the [Cloud Base](#cloud base) entry of [Aeronautics](#aeronautics).
+
+Entries: [Hypsometric Equation](#hypsometric equation),
+[Barometric Formula](#barometric formula),
+[Sea Level Pressure](#sea level pressure),
+[Altimeter Setting](#altimeter setting),
+[Potential Temperature](#potential temperature),
+[Lapse Rates](#lapse rates) and
+[Cloud Base Height](#cloud base height).
+
+#### Hypsometric Equation
+
+The thickness of a layer of air between two pressures depends only on its mean
+temperature: warm air takes more room.
+
+* Main results: the scale height `Hsc` and the thickness `Δz` of the layer
+  between the pressures `Plo` at its base and `Pup` at its top, from its mean
+  virtual temperature `Tvl`; or the pressure at a height above a level of known
+  pressure.
+* The scale height is the height over which the pressure is divided by e: 8 000
+  m at 273 K [7].
+
+* To calculate: `[Hsc;Δz]` (Scale height; Thickness) of the layer from 1000 to 500 hPa, with a mean virtual temperature of 0 °C:
+```rpl
+Tvl=0_°C Plo=1000_hPa Pup=500_hPa
+@ Expecting [ Hsc=7 995.58377 185 m Δz=5 542.11634 839 m ]
+'ROOT(ⒺHypsometric Equation;[Hsc;Δz];[1_m;1_m])'
+```
+
+* To calculate: `[Hsc;Pup]` (Scale height; Pressure) 1 500 m above a level at 1013.25 hPa, in air at 10 °C:
+```rpl
+Tvl=10_°C Plo=1013.25_hPa Δz=1500_m
+@ Expecting [ Hsc=8 288.30146 439 m Pup=845.51025 0909 hPa ]
+'ROOT(ⒺHypsometric Equation;[Hsc;Pup];[1_m;1_hPa])'
+```
+
+#### Barometric Formula
+
+The pressure at a height, in air whose temperature decreases steadily with the
+height.
+
+* Main result: the pressure `Pz` at the height `zh` above a level where the
+  pressure is `P0` and the temperature `T0`, with a lapse rate `Γenv`.
+* Step: the exponent `kb`. The number 34.1632 K/km is the standard gravity times
+  the molar mass of the air over the gas constant, with the values of the
+  standard atmosphere [6].
+* The standard atmosphere has 1013.25 hPa and 288.15 K at sea level, and 6.5
+  K/km up to 11 km.
+
+* To calculate: `[kb;Pz]` (Exponent; Pressure) at 11 km in the standard atmosphere. The standard gives 226.321 hPa [6]:
+```rpl
+P0=1013.25_hPa T0=288.15_K Γenv=6.5_K/km zh=11_km
+@ Expecting [ kb=5.25587 69230 8 Pz=226.32058 7465 hPa ]
+'ROOT(ⒺBarometric Formula;[kb;Pz];[1;1_hPa])'
+```
+
+* To calculate: `[kb;zh]` (Exponent; Height) of the level at 700 hPa, above a ground at 1000 hPa and 25 °C, with the standard lapse rate:
+```rpl
+P0=1000_hPa T0=25_°C Γenv=6.5_K/km Pz=700_hPa
+@ Expecting [ kb=5.25587 69230 8 zh=3.00951 23643 9 km ]
+'ROOT(ⒺBarometric Formula;[kb;zh];[1;1_km])'
+```
+
+#### Sea Level Pressure
+
+The pressures of the weather map are reduced to sea level, to compare stations
+at different elevations: the weight of a column of air, from the station down to
+sea level, is added.
+
+* Main result: the sea level pressure `Psl`, from the pressure `Pair` and the
+  temperature `Tair` at the station, of elevation `Hstn`.
+* Steps: `Tc`; the mean temperature `Tmn` of the column, with the standard lapse
+  rate of 6.5 K/km; its scale height `Hsc`.
+* The weather services use the mean of the temperature over the last 12 hours,
+  and a correction for the humidity: their reduction differs slightly.
+
+* To calculate: `[Tc;Tmn;Hsc;Psl]` (Temperature; Mean temperature; Scale height; Sea level pressure) for a station at 1 609 m, where the pressure is 835 hPa and the temperature 10 °C:
+```rpl
+Pair=835_hPa Tair=10_°C Hstn=1609_m
+@ Expecting [ Tc=10. Tmn=288.37925 K Hsc=8 441.37086 377 m Psl=1 010.33837 22 hPa ]
+'ROOT(ⒺSea Level Pressure;[Tc;Tmn;Hsc;Psl];[1;300_K;1_m;1_hPa])'
+```
+
+* To calculate: `[Tc;Tmn;Hsc;Pair]` (Temperature; Mean temperature; Scale height; Station pressure) at 500 m and 20 °C, under a sea level pressure of 1020 hPa:
+```rpl
+Psl=1020_hPa Tair=20_°C Hstn=500_m
+@ Expecting [ Tc=20. Tmn=294.775 K Hsc=8 628.58578 197 m Pair=962.57403 5115 hPa ]
+'ROOT(ⒺSea Level Pressure;[Tc;Tmn;Hsc;Pair];[1;300_K;1_m;1_hPa])'
+```
+
+#### Altimeter Setting
+
+The altimeter setting is the pressure that makes an altimeter on the ground show
+the elevation of the station: a reduction to sea level through the standard
+atmosphere, whatever the temperature.
+
+* Main result: the station pressure `Pair`, from the altimeter setting `QNH` and
+  the elevation `Hstn` of the station [2]; or the altimeter setting from the
+  station pressure.
+
+* To calculate: `Pair` (Station pressure) at 5 000 ft, for an altimeter setting of 30.00 inHg:
+```rpl
+QNH=30_inHg Hstn=5000_ft
+@ Expecting Pair=24.95881 53325 inHg
+'ROOT(ⒺAltimeter Setting;Pair;1_inHg)'
+```
+
+* To calculate: `QNH` (Altimeter setting) for a station at 1 500 m where the pressure is 850 hPa:
+```rpl
+Pair=850_hPa Hstn=1500_m
+@ Expecting QNH=1 018.67598 471 hPa
+'ROOT(ⒺAltimeter Setting;QNH;1_hPa)'
+```
+
+#### Potential Temperature
+
+The temperature that the air would have if it were brought to 1000 hPa without
+exchanging heat. Dry air that rises or sinks keeps its potential temperature.
+
+* Main result: the potential temperature `θpt`, from the temperature `Tair` and
+  the pressure `Pair` of the air; or the temperature that the air takes at
+  another pressure.
+* Step: `Tc`, the temperature in °C as a plain number.
+* A layer is stable when its potential temperature increases with the height.
+
+* To calculate: `[Tc;θpt]` (Temperature; Potential temperature) of air at 0 °C and 700 hPa:
+```rpl
+Tair=0_°C Pair=700_hPa
+@ Expecting [ Tc=0 θpt=302.48452 7925 K ]
+'ROOT(ⒺPotential Temperature;[Tc;θpt];[1;300_K])'
+```
+
+* To calculate: `[Tc;Tair]` (Temperature) of air with a potential temperature of 300 K, brought to 850 hPa:
+```rpl
+θpt=300_K Pair=850_hPa
+@ Expecting [ Tc=13.22497 71032 Tair=13.22497 71032 °C ]
+'ROOT(ⒺPotential Temperature;[Tc;Tair];[1;1_°C])'
+```
+
+#### Lapse Rates
+
+The cooling of the air that rises: 9.8 K/km as long as it is not saturated, and
+less in a cloud, where the condensation releases heat.
+
+* Main results: the dry adiabatic lapse rate `Γdry` and the saturated adiabatic
+  lapse rate `Γsat`, from the temperature `Tair` and the pressure `Pair` of the
+  saturated air.
+* Steps: `Tc` and `TK`, the temperature in °C and in K as plain numbers; the
+  saturation pressure `es`; the saturation mixing ratio `rsat`, as a fraction.
+* The numbers are the gravity, 9.8067 m/s², the heat of vaporization of water, 2
+  501 000 J/kg, the heat capacity of dry air, 1003.5 J/(kg·K), and the gas
+  constants of dry air and of water vapor, 287 and 461.5 J/(kg·K) [7].
+* A layer whose temperature decreases faster than `Γdry` is unstable; slower
+  than `Γsat`, it is stable; between the two, it is unstable only for saturated
+  air.
+
+* To calculate: `[Tc;TK;es;rsat;Γdry;Γsat]` (Temperatures; Saturation pressure and mixing ratio; Dry and saturated lapse rates) at 20 °C and 1000 hPa:
+```rpl
+Tair=20_°C Pair=1000_hPa
+@ Expecting [ Tc=20. TK=293.15 es=23.33440 6231 hPa rsat=0.01486 07678 7 Γdry=9.77249 62630 8 K/km Γsat=4.22398 75048 4 K/km ]
+'ROOT(ⒺLapse Rates;[Tc;TK;es;rsat;Γdry;Γsat];[1;1;1_hPa;1;1_(K/km);1_(K/km)])'
+```
+
+* To calculate: `[Tc;TK;es;rsat;Γdry;Γsat]` at −20 °C and 500 hPa, where the air holds little vapor: the saturated lapse rate comes close to the dry one:
+```rpl
+Tair=-20_°C Pair=500_hPa
+@ Expecting [ Tc=-20. TK=253.15 es=1.25783 82410 9 hPa rsat=1.56869 71063 3⁳⁻³ Γdry=9.77249 62630 8 K/km Γsat=7.74094 39249 7 K/km ]
+'ROOT(ⒺLapse Rates;[Tc;TK;es;rsat;Γdry;Γsat];[1;1;1_hPa;1;1_(K/km);1_(K/km)])'
+```
+
+#### Cloud Base Height
+
+The height where the air that rises from the ground becomes saturated, the
+lifting condensation level: it is the base of the cumulus clouds of a fair
+afternoon. The rule of Espy gives it from the spread between the temperature and
+the dew point, 125 m per degree [7].
+
+* Main result: the height `Hcb` of the cloud base above the ground, from the
+  temperature `Tair` and the dew point `Tdp` measured at the ground.
+* Steps: `Tc` and `Tdc`, the two temperatures in °C as plain numbers.
+* The rule is for the clouds made by the air that the ground heats, not for a
+  layer of stratus that the wind brings. The Cloud Base entry of Aeronautics is
+  the same rule for pilots, in feet.
+
+* To calculate: `[Tc;Tdc;Hcb]` (Temperature; Dew point; Cloud base) for 25 °C and a dew point of 15 °C:
+```rpl
+Tair=25_°C Tdp=15_°C
+@ Expecting [ Tc=25. Tdc=15. Hcb=1 250. m ]
+'ROOT(ⒺCloud Base Height;[Tc;Tdc;Hcb];[1;1;1_m])'
+```
+
+* To calculate: `[Tc;Tdc;Tdp]` (Temperature; Dew point), the dew point that puts the cloud base at 1500 m when it is 20 °C at the ground:
+```rpl
+Tair=20_°C Hcb=1500_m
+@ Expecting [ Tc=20. Tdc=8. Tdp=8. °C ]
+'ROOT(ⒺCloud Base Height;[Tc;Tdc;Tdp];[1;1;1_°C])'
+```
+
+### Wind
+
+The wind of the weather map, from the pressure gradient and the rotation of the
+Earth; the increase of the wind with the height above the ground; its power; and
+the Beaufort scale.
+
+Entries: [Geostrophic Wind](#geostrophic wind),
+[Rossby Number](#rossby number),
+[Log Wind Profile](#log wind profile),
+[Wind Power Law](#wind power law),
+[Wind Power](#wind power) and
+[Beaufort Scale](#beaufort scale).
+
+#### Geostrophic Wind
+
+Away from the ground and from the equator, the wind blows along the isobars, at
+the speed for which the Coriolis force balances the pressure gradient.
+
+* Main results: the Coriolis parameter `fcor` at the latitude `lat`, and the
+  geostrophic wind `Vgeo` for a pressure difference `ΔP` over a distance `Δn`
+  across the isobars, in air of density `ρa`.
+* In the northern hemisphere, the wind leaves the low pressures on its left.
+  Near the ground, the friction slows it down and turns it toward the low
+  pressures.
+
+* To calculate: `[fcor;Vgeo]` (Coriolis parameter; Geostrophic wind) at 45° of latitude, for isobars 4 hPa apart drawn 400 km apart:
+```rpl
+lat=45_° ΔP=4_hPa Δn=400_km ρa=1.2_kg/m^3
+@ Expecting [ fcor=1.03125 86718 2⁳⁻⁴ s⁻¹ Vgeo=8.08074 01295 8 m/s ]
+'ROOT(ⒺGeostrophic Wind;[fcor;Vgeo];[1_(1/s);1_(m/s)])'
+```
+
+* To calculate: `[fcor;Δn]` (Coriolis parameter; Distance between isobars 4 hPa apart) for a geostrophic wind of 50 knots at 60° of latitude:
+```rpl
+lat=60_° ΔP=4_hPa Vgeo=50_knot ρa=1.2_kg/m^3
+@ Expecting [ fcor=1.26302 87693 9⁳⁻⁴ s⁻¹ Δn=102.60228 1096 km ]
+'ROOT(ⒺGeostrophic Wind;[fcor;Δn];[1_(1/s);1_km])'
+```
+
+#### Rossby Number
+
+The Rossby number compares the inertia of a flow with the Coriolis force: small,
+the rotation of the Earth governs the flow; large, it does not matter.
+
+* Main result: the Rossby number `Ro`, from the speed `Ucar` and the size `Lcar`
+  that are characteristic of the flow, and the latitude `lat`.
+* It is about 0.1 to 1 for the low-pressure systems, and about 1 000 for a
+  tornado [7].
+
+* To calculate: `[fcor;Ro]` (Coriolis parameter; Rossby number) of a depression of 1 000 km with winds of 10 m/s, at 45° of latitude:
+```rpl
+lat=45_° Ucar=10_m/s Lcar=1000_km
+@ Expecting [ fcor=1.03125 86718 2⁳⁻⁴ s⁻¹ Ro=0.09696 88815 55 ]
+'ROOT(ⒺRossby Number;[fcor;Ro];[1_(1/s);1])'
+```
+
+* To calculate: `[fcor;Ro]` of a tornado of 100 m with winds of 50 m/s, at 35° of latitude:
+```rpl
+lat=35_° Ucar=50_m/s Lcar=100_m
+@ Expecting [ fcor=8.36515 34630 3⁳⁻⁵ s⁻¹ Ro=5 977.17665 563 ]
+'ROOT(ⒺRossby Number;[fcor;Ro];[1_(1/s);1])'
+```
+
+#### Log Wind Profile
+
+Near the ground, in a neutral atmosphere, the wind speed grows as the logarithm
+of the height, the faster as the ground is rough.
+
+* Main results: the wind speed `WS2` at the height `z2`, from the speed `WS1`
+  measured at the height `z1`, and the friction velocity `ufr`, over a ground of
+  roughness length `z0` and of zero-plane displacement `dzp`.
+* The roughness length is 0.001 to 0.005 m over snow or desert, 0.01 to 0.05 m
+  over grassland, 0.1 to 0.25 m over crops, and 0.5 to 1 m over a forest. The
+  displacement is zero over low vegetation, and two thirds to three quarters of
+  the height of the obstacles over a forest or a town [7].
+* The profile holds in the lowest 100 m.
+
+* To calculate: `[WS2;ufr]` (Wind speed; Friction velocity) at 80 m over grassland, with 5 m/s measured at 10 m:
+```rpl
+WS1=5_m/s z1=10_m z2=80_m z0=0.03_m dzp=0_m
+@ Expecting [ WS2=6.78980 06170 2 m/s ufr=0.35289 19848 28 m/s ]
+'ROOT(ⒺLog Wind Profile;[WS2;ufr];[1_(m/s);1_(m/s)])'
+```
+
+* To calculate: `[WS2;ufr]` at 60 m over a forest of 30 m, with 4 m/s measured at 40 m:
+```rpl
+WS1=4_m/s z1=40_m z2=60_m z0=1_m dzp=20_m
+@ Expecting [ WS2=4.92551 28526 4 m/s ufr=0.54744 54491 4 m/s ]
+'ROOT(ⒺLog Wind Profile;[WS2;ufr];[1_(m/s);1_(m/s)])'
+```
+
+#### Wind Power Law
+
+The engineers of wind power prefer a power law to the logarithm: it needs one
+number only, the exponent.
+
+* Main result: the wind speed `WS2` at the height `z2`, from the speed `WS1` at
+  the height `z1` and the exponent `αw`; or the exponent from two measurements.
+* In a neutral atmosphere, the exponent is about 1/7, or 0.143, over open land,
+  and 0.11 over open water [7].
+
+* To calculate: `WS2` (Wind speed) at 80 m over open land, with 5 m/s measured at 10 m:
+```rpl
+WS1=5_m/s z1=10_m z2=80_m αw=0.143
+@ Expecting WS2=6.73150 03463 8 m/s
+'ROOT(ⒺWind Power Law;WS2;1_(m/s))'
+```
+
+* To calculate: `αw` (Exponent) of a site where the wind is 5 m/s at 10 m and 7 m/s at 80 m:
+```rpl
+WS1=5_m/s z1=10_m WS2=7_m/s z2=80_m
+@ Expecting αw=0.16180 89423 9
+'ROOT(ⒺWind Power Law;αw;0.2)'
+```
+
+#### Wind Power
+
+The power of the wind through the disk of a rotor grows as the cube of its
+speed. A turbine cannot take more than 16/27 of it, the limit of Betz.
+
+* Main results: the area `Arot` swept by a rotor of diameter `Drot`, the power
+  `Pwd` of the wind of speed `WS` through it, in air of density `ρa`, the limit
+  of Betz `Pbetz`, and the power `Ptb` of a turbine of power coefficient `Cpw`.
+* The large modern turbines reach a power coefficient of 0.45 to 0.50 [7].
+
+* To calculate: `[Arot;Pwd;Pbetz;Ptb]` (Swept area; Power of the wind; Limit of Betz; Power of the turbine) for a rotor of 100 m in a wind of 10 m/s, with a power coefficient of 0.45:
+```rpl
+Drot=100_m WS=10_m/s ρa=1.225_kg/m^3 Cpw=0.45
+@ Expecting [ Arot=7 853.98163 397 m↑2 Pwd=4 810.56375 081 kW Pbetz=2 850.70444 492 kW Ptb=2 164.75368 786 kW ]
+'ROOT(ⒺWind Power;[Arot;Pwd;Pbetz;Ptb];[1_m^2;1_kW;1_kW;1_kW])'
+```
+
+* To calculate: `[Arot;Pwd;Pbetz;Cpw]` (Swept area; Power of the wind; Limit of Betz; Power coefficient) of a turbine of 80 m that delivers 2 MW in a wind of 12 m/s:
+```rpl
+Drot=80_m WS=12_m/s ρa=1.225_kg/m^3 Ptb=2000_kW
+@ Expecting [ Arot=5 026.54824 574 m↑2 Pwd=5 320.09866 33 kW Pbetz=3 152.65105 973 kW Cpw=0.37593 28776 74 ]
+'ROOT(ⒺWind Power;[Arot;Pwd;Pbetz;Cpw];[1_m^2;1_kW;1_kW;0.5])'
+```
+
+#### Beaufort Scale
+
+The scale of Admiral Beaufort, from 0 for a calm to 12 for a hurricane, and the
+empirical relation that gives the wind speed at 10 m above the sea.
+
+* Main result: the wind speed `WS` for a Beaufort number `Bft`; or the Beaufort
+  number, to be rounded, for a wind speed.
+* Force 4, moderate breeze, starts at 11 knots; force 6, strong breeze, at 22;
+  force 8, gale, at 34; force 10, storm, at 48; force 12, hurricane, at 64 knots
+  [7].
+
+* To calculate: `WS` (Wind speed) for a Beaufort number of 9.5, the limit between forces 9 and 10. The source gives 24.5 m/s [7]:
+```rpl
+Bft=9.5
+@ Expecting WS=24.47888 80058 m/s
+'ROOT(ⒺBeaufort Scale;WS;1_(m/s))'
+```
+
+* To calculate: `Bft` (Beaufort number) for a wind of 50 knots: force 10:
+```rpl
+WS=50_knot
+@ Expecting Bft=9.81901 98724 1
+'ROOT(ⒺBeaufort Scale;Bft;5)'
+```
+
+### Sun & Rain
+
+The height of the Sun and the length of the day through the year, the energy
+that the Sun brings to the top of the atmosphere, and the rain seen by a weather
+radar.
+
+Entries: [Solar Declination](#solar declination),
+[Sun Elevation](#sun elevation),
+[Day Length](#day length),
+[Insolation](#insolation),
+[Radar Rain Rate](#radar rain rate) and
+[Raindrop Sizes](#raindrop sizes).
+
+#### Solar Declination
+
+The declination of the Sun, its angular distance north of the celestial equator,
+from the day of the year.
+
+* Main result: the declination `δsun` for the day `Nday` of the year, counted
+  from 1 on January 1.
+* The error is less than 0.2° [7]. The numbers are the sine of the obliquity,
+  23.44°, the mean motion of the Earth, 0.98565° per day, and its equation of
+  the center, 1.914°.
+
+* To calculate: `δsun` (Declination) on June 21, day 172:
+```rpl
+Nday=172
+@ Expecting δsun=23.43994 27625 °
+'ROOT(ⒺSolar Declination;δsun;1_°)'
+```
+
+* To calculate: `δsun` on November 1, day 305:
+```rpl
+Nday=305
+@ Expecting δsun=-14.43357 27301 °
+'ROOT(ⒺSolar Declination;δsun;1_°)'
+```
+
+#### Sun Elevation
+
+The height of the Sun above the horizon, at solar noon and at any other time of
+the day.
+
+* Main results: the elevation `hnoon` of the Sun at solar noon and its elevation
+  `hsun` at the hour angle `Hang`, from the latitude `lat` and the declination
+  `δsun`, given by the Solar Declination entry.
+* The hour angle is 15° per hour from solar noon. The refraction of the
+  atmosphere is neglected.
+* The form of `hnoon` holds where the Sun culminates in the south, north of the
+  tropics.
+
+* To calculate: `[hnoon;hsun]` (Elevation at noon; Elevation) of the Sun at the latitude of Montréal, at the summer solstice, 3 hours after solar noon:
+```rpl
+lat=45.5_° δsun=23.44_° Hang=45_°
+@ Expecting [ hnoon=67.94 ° hsun=47.59875 90577 ° ]
+'ROOT(ⒺSun Elevation;[hnoon;hsun];[1_°;1_°])'
+```
+
+* To calculate: `[hnoon;hsun]` at the winter solstice, 2 hours before solar noon:
+```rpl
+lat=45.5_° δsun=-23.44_° Hang=-30_°
+@ Expecting [ hnoon=21.06 ° hsun=15.85421 41119 ° ]
+'ROOT(ⒺSun Elevation;[hnoon;hsun];[1_°;1_°])'
+```
+
+#### Day Length
+
+The time between sunrise and sunset, from the latitude and the declination of
+the Sun.
+
+* Main results: the hour angle `H0` of the sunset and the length `Dlen` of the
+  day, for the center of the Sun on a horizon without atmosphere; the same,
+  `H0r` and `Dlenr`, for the upper limb of the Sun seen through the refraction,
+  0.833° below the horizon [7].
+* Beyond the polar circles, the Sun does not rise or does not set for a part of
+  the year: the equations then have no solution.
+
+* To calculate: `[H0;Dlen;H0r;Dlenr]` (Hour angle of the sunset; Length of the day; The same with the refraction) at the latitude of Montréal, at the summer solstice:
+```rpl
+lat=45.5_° δsun=23.44_°
+@ Expecting [ H0=116.18058 3095 ° Dlen=15.49074 44127 h H0r=117.63317 7871 ° Dlenr=15.68442 37161 h ]
+'ROOT(ⒺDay Length;[H0;Dlen;H0r;Dlenr];[1_°;1_h;1_°;1_h])'
+```
+
+* To calculate: `[H0;Dlen;H0r;Dlenr]` at the winter solstice:
+```rpl
+lat=45.5_° δsun=-23.44_°
+@ Expecting [ H0=63.81941 6905 ° Dlen=8.50925 55873 4 h H0r=65.25412 29173 ° Dlenr=8.70054 97223 1 h ]
+'ROOT(ⒺDay Length;[H0;Dlen;H0r;Dlenr];[1_°;1_h;1_°;1_h])'
+```
+
+#### Insolation
+
+The power that the Sun brings to a horizontal surface at the top of the
+atmosphere, averaged over the 24 hours of a day.
+
+* Main result: the mean insolation `Qday` of the day, from the latitude `lat`,
+  the declination `δsun`, the solar constant `S0`, 1361 W/m², and the factor
+  `dr2`, the square of the mean distance of the Sun over its distance on that
+  day: 1.034 in early January, 0.967 in early July [7].
+* Step: the hour angle `H0` of the sunset.
+* Over the whole Earth and the whole year, the mean is a quarter of the solar
+  constant, 340 W/m².
+
+* To calculate: `[H0;Qday]` (Hour angle of the sunset; Mean insolation) at the latitude of Montréal, at the summer solstice:
+```rpl
+lat=45.5_° δsun=23.44_° S0=1361_W/m^2 dr2=0.967
+@ Expecting [ H0=116.18058 3095 ° Qday=482.77116 5395 W/m↑2 ]
+'ROOT(ⒺInsolation;[H0;Qday];[1_°;1_(W/m^2)])'
+```
+
+* To calculate: `[H0;Qday]` at the equator, at an equinox, at the mean distance of the Sun:
+```rpl
+lat=0_° δsun=0_° S0=1361_W/m^2 dr2=1
+@ Expecting [ H0=90. ° Qday=433.21975 5096 W/m↑2 ]
+'ROOT(ⒺInsolation;[H0;Qday];[1_°;1_(W/m^2)])'
+```
+
+#### Radar Rain Rate
+
+A weather radar measures the reflectivity of the rain. The relation of Marshall
+and Palmer turns it into a rain rate.
+
+* Main results: the rain rate `Rain` for a reflectivity `dBZ`, in decibels; or
+  the reflectivity for a rain rate.
+* Steps: `Rmm`, the rain rate in mm/h as a plain number, and `Zrad`, the
+  reflectivity factor in mm⁶/m³.
+* The relation is for the widespread rain of the middle latitudes; showers and
+  snow follow other relations.
+
+* To calculate: `[Zrad;Rmm;Rain]` (Reflectivity factor; Rain rate) for 40 dBZ. The source gives 11.53 mm/h [7]:
+```rpl
+dBZ=40
+@ Expecting [ Zrad=10 000 Rmm=11.53071 53908 Rain=11.53071 53908 mm/h ]
+'ROOT(ⒺRadar Rain Rate;[Zrad;Rmm;Rain];[1;1;1_(mm/h)])'
+```
+
+* To calculate: `[Rmm;Zrad;dBZ]` (Rain rate; Reflectivity factor; Reflectivity) of a heavy rain of 25 mm/h:
+```rpl
+Rain=25_mm/h
+@ Expecting [ Rmm=25 Zrad=34 493.24153 65 dBZ=45.37734 00954 ]
+'ROOT(ⒺRadar Rain Rate;[Rmm;Zrad;dBZ];[1;1;30])'
+```
+
+#### Raindrop Sizes
+
+The distribution of Marshall and Palmer: the number of raindrops decreases
+exponentially with their diameter, the slower as the rain is heavy.
+
+* Main results: the slope `Λmp` of the distribution for a rain rate `Rain`, and
+  the number `Ndr` of drops of diameter `Ddr`, per cubic meter of air and per
+  millimeter of diameter [7].
+* Step: `Rmm`, the rain rate in mm/h as a plain number.
+
+* To calculate: `[Rmm;Λmp;Ndr]` (Rain rate; Slope; Number of drops) of 2 mm in a rain of 10 mm/h:
+```rpl
+Rain=10_mm/h Ddr=2_mm
+@ Expecting [ Rmm=10 Λmp=2.52803 95076 3 mm⁻¹ Ndr=50.96391 35793 (m↑3·mm)⁻¹ ]
+'ROOT(ⒺRaindrop Sizes;[Rmm;Λmp;Ndr];[1;1_(1/mm);1_(1/(m^3*mm))])'
+```
+
+* To calculate: `[Rmm;Λmp;Ndr]` of 2 mm in a drizzle of 1 mm/h:
+```rpl
+Rain=1_mm/h Ddr=2_mm
+@ Expecting [ Rmm=1 Λmp=4.1 mm⁻¹ Ndr=2.19722 85597 8 (m↑3·mm)⁻¹ ]
+'ROOT(ⒺRaindrop Sizes;[Rmm;Λmp;Ndr];[1;1_(1/mm);1_(1/(m^3*mm))])'
+```
+
+## Climatology
+
+The `Climatology` section gathers the simple models that explain the
+climate of a planet and its change: the balance of radiation, the forcing
+of the greenhouse gases and the warming that answers it, the budgets of
+carbon and of methane, the metrics that compare the gases, the Kaya
+identity and the rise of the sea level, in six submenus:
+[Radiative Balance](#radiative balance),
+[Forcing & Sensitivity](#forcing & sensitivity),
+[Carbon & Methane](#carbon & methane),
+[Emission Metrics](#emission metrics),
+[Kaya](#kaya) and
+[Sea Level](#sea level).
+
+**Temperatures.** The temperatures of this section are absolute, and the
+warmings are temperature differences: enter both in K. A warming of 3 °C
+is `3_K`, since `3_°C` is the temperature 276.15 K.
+
+**Abundances.** The abundances of the gases are mole fractions in dry
+air, entered as plain numbers: in ppm for CO₂, in ppb for methane and for
+nitrous oxide.
+
+**Masses.** `Gt` is the gigatonne and `Tg` the teragram, a million
+tonnes. A budget of carbon is counted in gigatonnes of carbon, GtC, or of
+carbon dioxide, GtCO₂: both are `Gt`, and each entry says which one it
+takes.
+
+**Numbers of the sources.** The examples take the published values, which
+are revised every year. The equations stay; the numbers are those of the
+sources read in December 2026.
+
+The 87 variables in the Climatology section are:
+
+* `S0`: Solar irradiance at the distance of the planet: 1361 W/m² for the Earth
+  (dim.: power/area)
+* `Abond`: Bond albedo, the fraction of the light that the planet sends back to
+  space
+* `Fabs`: Absorbed flux, averaged on the sphere (dim.: power/area, in SI: W/m²)
+* `Te`: Equilibrium temperature (dim.: temperature, in SI: K)
+* `Ts`: Temperature of the surface (dim.: temperature, in SI: K)
+* `Tatm`: Temperature of the layer of atmosphere (dim.: temperature, in SI: K)
+* `εatm`: Emissivity of the layer of atmosphere in the infrared, between 0 and 1
+* `Nlay`: Number of opaque layers
+* `Cco2`, `Cref`: Abundance of CO₂ and reference abundance, in ppm, as plain
+  numbers
+* `Mch4`: Abundance of methane, in ppb, as a plain number
+* `Nn2o`: Abundance of nitrous oxide, in ppb, as a plain number
+* `αc`: Coefficient of the logarithm in the forcing of CO₂
+* `ΔFc`, `ΔFm`, `ΔFn`: Radiative forcing of CO₂, of methane and of nitrous oxide
+  (dim.: power/area, in SI: W/m²)
+* `ΔF`: Radiative forcing (dim.: power/area, in SI: W/m²)
+* `F2x`: Forcing of a doubling of the CO₂: 3.93 W/m² (dim.: power/area)
+* `ECS`: Equilibrium climate sensitivity (dim.: temperature difference, in SI:
+  K)
+* `λcs`: Climate sensitivity parameter (in SI: K·m²/W)
+* `ΔTeq`: Warming at equilibrium (dim.: temperature difference, in SI: K)
+* `ΔN`: Imbalance of energy at the top of the atmosphere (dim.: power/area, in
+  SI: W/m²)
+* `ΔT`: Warming of the surface (dim.: temperature difference, in SI: K)
+* `αfb`: Net feedback parameter, negative for a stable climate (in SI: W/(m²·K))
+* `TCR`: Transient climate response (dim.: temperature difference, in SI: K)
+* `hmix`: Depth of the layer of the ocean that warms (dim.: length)
+* `Chc`: Heat capacity of that layer per unit area (in SI: J/(m²·K))
+* `τcl`: Time constant of the warming (dim.: time, in SI: yr)
+* `tyr`: Time (dim.: time, in SI: yr)
+* `ΔTs`: Warming of the surface after the time `tyr` (dim.: temperature
+  difference, in SI: K)
+* `ΔCppm`: Change of the abundance of CO₂, in ppm, as a plain number
+* `mC`, `mCO2`: Mass of carbon and mass of carbon dioxide (dim.: mass, in SI:
+  Gt)
+* `Efos`, `Eluc`: Emissions of carbon from fossil fuels and from land-use change
+  (dim.: mass/time, in SI: Gt/yr)
+* `Gatm`: Growth of the carbon of the atmosphere (dim.: mass/time, in SI: Gt/yr)
+* `Soc`, `Sld`: Ocean sink and land sink of carbon (dim.: mass/time, in SI:
+  Gt/yr)
+* `Bim`: Budget imbalance (dim.: mass/time, in SI: Gt/yr)
+* `AF`: Airborne fraction
+* `Brem`: Remaining carbon budget (dim.: mass, in SI: Gt)
+* `Eann`: Emissions of a year (dim.: mass/time, in SI: Gt/yr)
+* `tleft`: Time that the remaining budget lasts (dim.: time, in SI: yr)
+* `TCRE`: Transient climate response to cumulative emissions of CO₂: 0.45 mK/Gt
+  (dim.: temperature difference/mass)
+* `Ecum`: Cumulative emissions of CO₂ (dim.: mass, in SI: Gt)
+* `ΔTce`: Warming caused by the cumulative emissions (dim.: temperature
+  difference, in SI: K)
+* `Ech4`, `Lch4`: Emissions and loss of methane (dim.: mass/time, in SI: Tg/yr)
+* `Bch4`: Mass of methane in the atmosphere (dim.: mass, in SI: Tg)
+* `dBch4`: Growth of the mass of methane (dim.: mass/time, in SI: Tg/yr)
+* `kch4`: Mass of methane per ppb of abundance: about 2.75 Tg (dim.: mass)
+* `τch4`: Lifetime of methane in the atmosphere (dim.: time, in SI: yr)
+* `Mgro`: Growth of the abundance of methane, in ppb per year (dim.: 1/time, in
+  SI: 1/yr)
+* `Mex0`, `Mex`: Excess of methane at the start and after the time `tyr`
+* `τpert`: Perturbation lifetime of methane: 11.8 years (dim.: time)
+* `GWP`: Global warming potential of a gas, relative to CO₂
+* `mgas`: Mass of the gas (dim.: mass)
+* `mCO2e`: Mass of CO₂ equivalent (dim.: mass, in SI: Gt)
+* `Eslg`, `Eold`: Emissions of a gas of short lifetime, now and twenty years
+  earlier (dim.: mass/time, in SI: Tg/yr)
+* `Ewe`: Warming-equivalent emissions of CO₂ (dim.: mass/time, in SI: Gt/yr)
+* `Fco2`: Emissions of CO₂ (dim.: mass/time, in SI: Gt/yr)
+* `Pop`: Population
+* `gpc`: Gross domestic product per person, in dollars per year, as a plain
+  number
+* `eint`: Energy intensity of the economy, in MJ per dollar, as a plain number
+* `cint`: Carbon intensity of the energy, in kg of CO₂ per MJ, as a plain number
+* `gFco2`, `gPop`, `ggpc`, `geint`, `gcint`: Growth rates of the emissions, of
+  the population, of the product per person, of the energy intensity and of the
+  carbon intensity, in percent per year
+* `Xini`, `Xend`: Values of a quantity at the start and at the end of a period
+* `gX`: Mean growth rate of that quantity, in percent per year
+* `nyr`: Number of years of the period
+* `αsw`: Coefficient of volume expansion of the water (dim.: 1/temperature
+  difference, in SI: 1/K)
+* `ΔTw`: Warming of the layer of water (dim.: temperature difference, in SI: K)
+* `hw`: Thickness of the layer of water (dim.: length)
+* `Δhsl`: Rise of the sea level by thermal expansion (dim.: length, in SI: mm)
+* `Rpl`: Radius of the planet: 6371 km for the Earth (dim.: length)
+* `foc`: Fraction of the planet that the ocean covers: 0.71
+* `Aoc`: Area of the ocean (dim.: area, in SI: km²)
+* `mice`: Mass of the melted ice (dim.: mass, in SI: Gt)
+* `Δsl`: Rise of the sea level by the melting of ice (dim.: length, in SI: mm)
+* `ρice`: Density of the ice: 917 kg/m³ (dim.: mass/volume)
+* `Vice`: Volume of the ice (dim.: volume, in SI: km³)
+
+* References:
+  [1] D. R. Williams, *Planetary Fact Sheets* of the Earth, of Venus and
+  of Mars, NASA Goddard Space Flight Center,
+  nssdc.gsfc.nasa.gov/planetary/factsheet ;
+  [2] NOAA Global Monitoring Laboratory, *The NOAA Annual Greenhouse Gas
+  Index (AGGI)*, updated in the fall of 2026, gml.noaa.gov/aggi, for the
+  expressions of the Sixth Assessment Report of the IPCC and for the
+  abundances and the forcings of 2025 ;
+  [3] P. Friedlingstein et al., *Global Carbon Budget 2025*, Earth Syst.
+  Sci. Data 18 (2026) 3211-3288, doi:10.5194/essd-18-3211-2026 ;
+  [4] M. Saunois et al., *Global Methane Budget 2000-2020*, Earth Syst.
+  Sci. Data 17 (2025) 1873-1958, doi:10.5194/essd-17-1873-2025 ;
+  [5] World Bank Open Data, indicators *Population, total* and *GDP per
+  capita (constant 2015 US$)* of the world, data.worldbank.org ;
+  [6] National Snow and Ice Data Center, *Ice Sheet Quick Facts*,
+  nsidc.org ; NASA Sea Level Change, *Ice Melt*, sealevel.nasa.gov ;
+  NOAA, *Ocean and coasts*, noaa.gov/education ;
+  [7] the formulas and the numerical examples of the other entries are
+  those of the articles *Idealized greenhouse model*, *Radiative forcing*,
+  *Climate sensitivity*, *Kaya identity* and *Thermal expansion* of
+  Wikipedia, read in December 2026 ;
+  [8] IPCC, *Climate Change 2021: The Physical Science Basis*,
+  Contribution of Working Group I to the Sixth Assessment Report,
+  Cambridge University Press, 2021: *Summary for Policymakers* (A.4.4,
+  D.1.1, table SPM.2) and chapter 7, *The Earth's Energy Budget, Climate
+  Feedbacks and Climate Sensitivity* (box 7.1, sections 7.5.2 and 7.6.1,
+  table 7.15), ipcc.ch/report/ar6/wg1. Only figures and formulas are
+  taken.
+
+### Radiative Balance
+
+The temperature of a planet that radiates to space what it absorbs from its
+star, and the warming of its surface by an atmosphere that absorbs the infrared
+radiation: the greenhouse effect, with one layer and with several.
+
+Entries: [Equilibrium Temperature](#equilibrium temperature),
+[Greenhouse Layer](#greenhouse layer) and
+[Greenhouse Layers](#greenhouse layers).
+
+#### Equilibrium Temperature
+
+A planet absorbs the light of its star on a disk and radiates from its whole
+sphere, four times larger. Its equilibrium temperature is the one of the black
+body that radiates what it absorbs.
+
+* Main results: the absorbed flux `Fabs`, averaged on the sphere, and the
+  equilibrium temperature `Te`, from the solar irradiance `S0` at the distance
+  of the planet and from its Bond albedo `Abond`.
+* It is the temperature seen from space, not the one of the ground: 255 K for
+  the Earth, whose surface is at 288 K, and 227 K for Venus, whose surface is at
+  737 K [1].
+
+* To calculate: `[Fabs;Te]` (Absorbed flux; Equilibrium temperature) of the Earth, with the irradiance and the Bond albedo of its fact sheet. The sheet prints 254.0 K, the value for an albedo of 0.306 [1]:
+```rpl
+S0=1361.0_W/m^2 Abond=0.294
+@ Expecting [ Fabs=240.2165 W/m↑2 Te=255.12191 9945 K ]
+'ROOT(ⒺEquilibrium Temperature;[Fabs;Te];[1_W/m^2;1_K])'
+```
+
+* To calculate: `[Fabs;Te]` of Venus, twice as close to the Sun but much brighter. The sheet gives 226.6 K [1]:
+```rpl
+S0=2601.3_W/m^2 Abond=0.77
+@ Expecting [ Fabs=149.57475 W/m↑2 Te=226.62699 345 K ]
+'ROOT(ⒺEquilibrium Temperature;[Fabs;Te];[1_W/m^2;1_K])'
+```
+
+* To calculate: `[Fabs;Te]` of Mars. The sheet gives 209.8 K [1]:
+```rpl
+S0=586.2_W/m^2 Abond=0.250
+@ Expecting [ Fabs=109.9125 W/m↑2 Te=209.82577 5729 K ]
+'ROOT(ⒺEquilibrium Temperature;[Fabs;Te];[1_W/m^2;1_K])'
+```
+
+#### Greenhouse Layer
+
+The simplest model of the greenhouse effect: one layer of atmosphere,
+transparent to the light of the Sun, that absorbs a fraction of the infrared
+radiation of the ground and sends half of it back down [7].
+
+* Main results: the temperature `Ts` of the surface and the temperature `Tatm`
+  of the layer, from the equilibrium temperature `Te` and the emissivity `εatm`
+  of the layer, between 0 and 1.
+* The temperatures of this section are absolute: enter them in K.
+* An emissivity of 0.78 gives the mean temperature of the surface of the Earth.
+  A layer that absorbs everything gives the most that one layer can do, a factor
+  1.189.
+
+* To calculate: `[Ts;Tatm]` (Surface; Atmosphere) for an equilibrium temperature of 254.8 K and an emissivity of 0.78. The source gives 288.3 K for the surface [7]:
+```rpl
+Te=254.8_K εatm=0.78
+@ Expecting [ Ts=288.31481 8859 K Tatm=242.44289 7643 K ]
+'ROOT(ⒺGreenhouse Layer;[Ts;Tatm];[1_K;1_K])'
+```
+
+* To calculate: `[εatm;Tatm]` (Emissivity; Atmosphere), the emissivity that warms the surface to 288 K from the 255.1 K of the first example:
+```rpl
+Te=255.1_K Ts=288_K
+@ Expecting [ εatm=0.76887 57693 3 Tatm=242.17816 7593 K ]
+'ROOT(ⒺGreenhouse Layer;[εatm;Tatm];[0.5;1_K])'
+```
+
+#### Greenhouse Layers
+
+Several layers, each of which absorbs all the infrared radiation of the one
+below: every layer adds once the absorbed flux to what the surface receives.
+
+* Main result: the temperature `Ts` of the surface under `Nlay` opaque layers,
+  from the equilibrium temperature `Te`; or the number of layers that a surface
+  temperature takes.
+* The number of layers need not be whole: it measures the infrared thickness of
+  an atmosphere.
+
+* To calculate: `Ts` (Surface) under one opaque layer, for an equilibrium temperature of 254.8 K. The source gives 303.0 K [7]:
+```rpl
+Te=254.8_K Nlay=1
+@ Expecting Ts=303.00997 2903 K
+'ROOT(ⒺGreenhouse Layers;Ts;1_K)'
+```
+
+* To calculate: `Nlay` (Number of layers) that the surface of Venus takes, at 737 K for an equilibrium temperature of 226.6 K [1]:
+```rpl
+Te=226.6_K Ts=737_K
+@ Expecting Nlay=110.90006 2559
+'ROOT(ⒺGreenhouse Layers;Nlay;10)'
+```
+
+### Forcing & Sensitivity
+
+The radiative forcing of the greenhouse gases, in watts per square meter of the
+Earth, from their abundance in the atmosphere, and the warming that answers a
+forcing: at equilibrium, and on the way to it.
+
+Entries: [CO2 Forcing](#co2 forcing),
+[CO2 Effective Forcing](#co2 effective forcing),
+[Methane Forcing](#methane forcing),
+[Nitrous Oxide Forcing](#nitrous oxide forcing),
+[Climate Sensitivity](#climate sensitivity),
+[Energy Budget](#energy budget) and
+[Warming Response](#warming response).
+
+#### CO2 Forcing
+
+The forcing of carbon dioxide grows as the logarithm of its abundance: every
+doubling adds the same 3.7 W/m². This is the simple expression of 1998 [7].
+
+* Main result: the forcing `ΔFc` of an abundance `Cco2` of CO₂ relative to a
+  reference abundance `Cref`, both in ppm; or the abundance that gives a
+  forcing.
+* The abundances are mole fractions in dry air, entered as plain numbers: 425.62
+  for 425.62 ppm.
+
+* To calculate: `ΔFc` (Forcing) of a doubling of the 278 ppm of 1750. The source gives 3.71 W/m² [7]:
+```rpl
+Cref=278 Cco2=556
+@ Expecting ΔFc=3.70833 7416 W/m↑2
+'ROOT(ⒺCO2 Forcing;ΔFc;1_W/m^2)'
+```
+
+* To calculate: `ΔFc` of the 425.62 ppm of 2025, relative to the 278.3 ppm of 1750 [2]:
+```rpl
+Cref=278.3 Cco2=425.62
+@ Expecting ΔFc=2.27293 28456 7 W/m↑2
+'ROOT(ⒺCO2 Forcing;ΔFc;1_W/m^2)'
+```
+
+#### CO2 Effective Forcing
+
+The expression of the Sixth Assessment Report of the IPCC, as the NOAA uses it
+for its greenhouse gas index: the coefficient of the logarithm depends a little
+on the abundance of CO₂ and on the one of N₂O, whose absorption bands overlap
+[2].
+
+* Main result: the effective radiative forcing `ΔFc` of CO₂ since 1750, from its
+  abundance `Cco2`, in ppm, and from the abundance `Nn2o` of nitrous oxide, in
+  ppb.
+* Step: the coefficient `αc` of the logarithm.
+* The reference abundances are those of 1750: 278.3 ppm of CO₂, 729.2 ppb of CH₄
+  and 270.1 ppb of N₂O.
+
+* To calculate: `[αc;ΔFc]` (Coefficient; Forcing) for the abundances of 2025. The source gives 2.372 W/m² [2]:
+```rpl
+Cco2=425.62 Nn2o=338.86
+@ Expecting [ αc=5.31565 59674 7 ΔFc=2.37125 89714 W/m↑2 ]
+'ROOT(ⒺCO2 Effective Forcing;[αc;ΔFc];[1;1_W/m^2])'
+```
+
+* To calculate: `[αc;ΔFc]` for a doubling of the CO₂ of 1750, the N₂O staying at its value of 1750. The report gives 3.93 ± 0.47 W/m² [8]:
+```rpl
+Cco2=556.6 Nn2o=270.1
+@ Expecting [ αc=5.40548 72326 8 ΔFc=3.93413 81466 3 W/m↑2 ]
+'ROOT(ⒺCO2 Effective Forcing;[αc;ΔFc];[1;1_W/m^2])'
+```
+
+#### Methane Forcing
+
+The forcing of methane grows as the square root of its abundance, with a
+correction for its own abundance and for the one of N₂O [2].
+
+* Main result: the effective radiative forcing `ΔFm` of methane since 1750, from
+  its abundance `Mch4` and from the abundance `Nn2o` of nitrous oxide, both in
+  ppb.
+
+* To calculate: `ΔFm` (Forcing) for the abundances of 2025. The source gives 0.569 W/m² [2]:
+```rpl
+Mch4=1936.03 Nn2o=338.86
+@ Expecting ΔFm=0.56934 44139 68 W/m↑2
+'ROOT(ⒺMethane Forcing;ΔFm;1_W/m^2)'
+```
+
+* To calculate: `Mch4` (Abundance) that would halve this forcing, the N₂O staying where it is:
+```rpl
+ΔFm=0.2847_W/m^2 Nn2o=338.86
+@ Expecting Mch4=1 248.68801 805
+'ROOT(ⒺMethane Forcing;Mch4;1200)'
+```
+
+#### Nitrous Oxide Forcing
+
+The forcing of nitrous oxide, with the overlap of its absorption bands with
+those of CO₂ and of methane [2].
+
+* Main result: the effective radiative forcing `ΔFn` of N₂O since 1750, from its
+  abundance `Nn2o`, in ppb, and from the abundances `Cco2`, in ppm, and `Mch4`,
+  in ppb.
+
+* To calculate: `ΔFn` (Forcing) for the abundances of 2025. The source gives 0.229 W/m² [2]:
+```rpl
+Cco2=425.62 Mch4=1936.03 Nn2o=338.86
+@ Expecting ΔFn=0.22936 93796 05 W/m↑2
+'ROOT(ⒺNitrous Oxide Forcing;ΔFn;1_W/m^2)'
+```
+
+* To calculate: `ΔFn` for the same N₂O, with the CO₂ and the methane of 1750: the overlap takes away one tenth of the forcing:
+```rpl
+Cco2=278.3 Mch4=729.2 Nn2o=338.86
+@ Expecting ΔFn=0.24097 76905 66 W/m↑2
+'ROOT(ⒺNitrous Oxide Forcing;ΔFn;1_W/m^2)'
+```
+
+#### Climate Sensitivity
+
+The equilibrium climate sensitivity is the warming of the surface, once the
+climate has settled, for a doubling of the CO₂. A forcing warms in proportion
+[7].
+
+* Main results: the sensitivity parameter `λcs`, in kelvins per W/m², and the
+  warming `ΔTeq` at equilibrium for a forcing `ΔF`, from the equilibrium climate
+  sensitivity `ECS` and the forcing `F2x` of a doubling.
+* The warmings are temperature differences: enter them in K.
+* The Sixth Assessment Report of the IPCC gives a best estimate of 3 K for the
+  sensitivity, a likely range from 2.5 to 4 K and a very likely range from 2 to
+  5 K [8].
+
+* To calculate: `[λcs;ΔTeq]` (Sensitivity parameter; Warming at equilibrium) for the 3.587 W/m² of all the long-lived greenhouse gases in 2025 [2], with a sensitivity of 3 K. The aerosols, which cool, are left out:
+```rpl
+ECS=3_K F2x=3.93_W/m^2 ΔF=3.587_W/m^2
+@ Expecting [ λcs=0.76335 87786 26 K·m↑2/W ΔTeq=2.73816 79389 3 K ]
+'ROOT(ⒺClimate Sensitivity;[λcs;ΔTeq];[1_(K*m^2/W);1_K])'
+```
+
+* To calculate: `[λcs;ΔF]` (Sensitivity parameter; Forcing) that warms by 1.5 K at equilibrium, at the low end of the sensitivity:
+```rpl
+ECS=2.5_K F2x=3.93_W/m^2 ΔTeq=1.5_K
+@ Expecting [ λcs=0.63613 23155 22 K·m↑2/W ΔF=2.358 W/m↑2 ]
+'ROOT(ⒺClimate Sensitivity;[λcs;ΔF];[1_(K*m^2/W);1_W/m^2])'
+```
+
+#### Energy Budget
+
+The energy budget of the Earth as the IPCC writes it: a forcing leaves an
+imbalance at the top of the atmosphere, which the warming of the surface reduces
+through the feedbacks. Measured over the industrial era, the three terms give an
+estimate of the sensitivity [8].
+
+* Main results: the net feedback parameter `αfb`, negative for a stable climate,
+  from the imbalance `ΔN`, the forcing `ΔF` and the warming `ΔT`; the
+  equilibrium climate sensitivity `ECS`, the warming at which the imbalance of a
+  doubling vanishes; and the transient climate response `TCR`, the warming at
+  the time of a doubling that takes 70 years.
+* The report assesses a feedback parameter of −1.16 W/(m²·K) from the
+  understanding of the processes, with a very likely range from −1.81 to −0.51,
+  and a transient response of 1.8 K, likely between 1.4 and 2.2 K.
+
+* To calculate: `[αfb;ECS;TCR]` (Feedback parameter; Sensitivity; Transient response) from the changes between 1850-1900 and 2006-2019: an imbalance of 0.59 W/m², a forcing of 2.20 W/m² and a warming of 1.03 K. With the uncertainties, the report finds 2.5 K, between 1.6 and 4.8, and 1.9 K, between 1.3 and 2.7 [8]:
+```rpl
+ΔN=0.59_W/m^2 ΔF=2.20_W/m^2 ΔT=1.03_K F2x=3.93_W/m^2
+@ Expecting [ αfb=-1.56310 67961 2 W/(m↑2·K) ECS=2.51422 36024 8 K TCR=1.83995 45454 5 K ]
+'ROOT(ⒺEnergy Budget;[αfb;ECS;TCR];[-1_W/(m^2*K);1_K;1_K])'
+```
+
+* To calculate: `[ΔN;ECS]` (Imbalance; Sensitivity) with the feedback parameter of −1.16 W/(m²·K): the imbalance that is left when the surface has warmed by 2 K under a doubling of the CO₂, and the warming at which it vanishes:
+```rpl
+αfb=-1.16_W/(m^2*K) ΔF=3.93_W/m^2 F2x=3.93_W/m^2 ΔT=2_K
+@ Expecting [ ΔN=1.61 W/m↑2 ECS=3.38793 10344 8 K ]
+'ROOT(ⒺEnergy Budget;[ΔN;ECS];[1_W/m^2;1_K])'
+```
+
+#### Warming Response
+
+The ocean delays the warming. In the simplest model, one layer of water of
+uniform temperature takes up the heat, and the surface approaches its
+equilibrium with a time constant.
+
+* Main results: the time constant `τcl` and the warming `ΔTs` after a time `tyr`
+  under a constant forcing `ΔF`, from the depth `hmix` of the layer of water
+  that warms.
+* Steps: the sensitivity parameter `λcs` and the heat capacity `Chc` of the
+  layer per unit area, with 4.184 MJ/(m³·K) for water.
+* This is an illustration, not a projection: the deep ocean goes on taking heat
+  for centuries, which one layer does not show.
+
+* To calculate: `[λcs;Chc;τcl;ΔTs]` (Sensitivity parameter; Heat capacity; Time constant; Warming) ten years after a doubling of the CO₂, for a layer of 100 m and a sensitivity of 3 K:
+```rpl
+ECS=3_K F2x=3.93_W/m^2 ΔF=3.93_W/m^2 hmix=100_m tyr=10_yr
+@ Expecting [ λcs=0.76335 87786 26 K·m↑2/W Chc=418 400 000. J/(m↑2·K) τcl=10.12105 30111 yr ΔTs=1.88308 23376 9 K ]
+'ROOT(ⒺWarming Response;[λcs;Chc;τcl;ΔTs];[1_(K*m^2/W);1_(J/(m^2*K));1_yr;1_K])'
+```
+
+* To calculate: `[λcs;Chc;τcl;tyr]` (Sensitivity parameter; Heat capacity; Time constant; Time) to reach 2 K under the same forcing, with a layer of 300 m:
+```rpl
+ECS=3_K F2x=3.93_W/m^2 ΔF=3.93_W/m^2 hmix=300_m ΔTs=2_K
+@ Expecting [ λcs=0.76335 87786 26 K·m↑2/W Chc=1.2552⁳⁹ J/(m↑2·K) τcl=30.36315 90332 yr tyr=33.35733 96366 yr ]
+'ROOT(ⒺWarming Response;[λcs;Chc;τcl;tyr];[1_(K*m^2/W);1_(J/(m^2*K));1_yr;10_yr])'
+```
+
+### Carbon & Methane
+
+The budgets of the two main greenhouse gases that human activities emit: where
+the carbon dioxide goes, how long the emissions can last, and the balance
+between the sources and the sinks of methane.
+
+Entries: [Carbon Units](#carbon units),
+[Carbon Budget](#carbon budget),
+[Remaining Carbon Budget](#remaining carbon budget),
+[Cumulative Emissions](#cumulative emissions),
+[Methane Budget](#methane budget) and
+[Methane Decay](#methane decay).
+
+#### Carbon Units
+
+The carbon of the atmosphere is counted in three ways: in ppm of CO₂, in
+gigatonnes of carbon, GtC, and in gigatonnes of carbon dioxide, GtCO₂ [3].
+
+* Main results: the mass of carbon `mC` and the mass of carbon dioxide `mCO2`
+  for a change `ΔCppm` of the abundance of CO₂ in the atmosphere, in ppm; or the
+  reverse.
+* One ppm is 2.124 GtC, and one tonne of carbon makes 3.664 tonnes of CO₂.
+
+* To calculate: `[mC;mCO2]` (Carbon; Carbon dioxide) for 1 ppm:
+```rpl
+ΔCppm=1
+@ Expecting [ mC=2.124 Gt mCO2=7.78233 6 Gt ]
+'ROOT(ⒺCarbon Units;[mC;mCO2];[1_Gt;1_Gt])'
+```
+
+* To calculate: `[ΔCppm;mCO2]` for the 7.9 GtC that the atmosphere gained in 2024. The source gives 3.73 ppm [3]:
+```rpl
+mC=7.9_Gt
+@ Expecting [ ΔCppm=3.71939 73634 7 mCO2=28.9456 Gt ]
+'ROOT(ⒺCarbon Units;[ΔCppm;mCO2];[1;1_Gt])'
+```
+
+#### Carbon Budget
+
+The carbon budget of a year: what the fossil fuels and the changes of land use
+emit either stays in the atmosphere or is taken up by the ocean and by the land
+[3].
+
+* Main results: the budget imbalance `Bim`, what the independent estimates of
+  the five terms leave unexplained, and the airborne fraction `AF`, the share of
+  the emissions that stays in the atmosphere.
+* The terms are the fossil emissions `Efos`, the emissions `Eluc` of land-use
+  change, the growth `Gatm` of the atmosphere, the ocean sink `Soc` and the land
+  sink `Sld`, in gigatonnes of carbon per year.
+
+* To calculate: `[Bim;AF]` (Imbalance; Airborne fraction) of the decade 2015-2024 [3]:
+```rpl
+Efos=9.8_Gt/yr Eluc=1.4_Gt/yr Gatm=5.6_Gt/yr Soc=3.2_Gt/yr Sld=2.4_Gt/yr
+@ Expecting [ Bim=0 Gt/yr AF=0.5 ]
+'ROOT(ⒺCarbon Budget;[Bim;AF];[1_Gt/yr;0.5])'
+```
+
+* To calculate: `[Bim;AF]` of 2024, a year when the land took up little. The source gives −1.7 GtC, from terms that are not rounded [3]:
+```rpl
+Efos=10.3_Gt/yr Eluc=1.3_Gt/yr Gatm=7.9_Gt/yr Soc=3.4_Gt/yr Sld=1.9_Gt/yr
+@ Expecting [ Bim=-1.6 Gt/yr AF=0.68103 44827 59 ]
+'ROOT(ⒺCarbon Budget;[Bim;AF];[1_Gt/yr;0.5])'
+```
+
+#### Remaining Carbon Budget
+
+The warming follows the sum of all the CO₂ emitted: a limit of warming leaves a
+budget of emissions, and the emissions of a year tell how long it lasts [3].
+
+* Main result: the time `tleft` that a remaining budget `Brem` lasts at constant
+  emissions `Eann`, here in gigatonnes of CO₂.
+* The Sixth Assessment Report of the IPCC counted, from the beginning of 2020
+  and for one chance in two, 500 GtCO₂ for 1.5 °C, 850 for 1.7 °C and 1350 for 2
+  °C [8].
+
+* To calculate: `tleft` (Time left) for the 170 GtCO₂ left at the beginning of 2026 for one chance in two to stay under 1.5 °C, at the 42.2 GtCO₂ of 2025. The source says around 4 years [3]:
+```rpl
+Brem=170_Gt Eann=42.2_Gt/yr
+@ Expecting tleft=4.02843 60189 6 yr
+'ROOT(ⒺRemaining Carbon Budget;tleft;1_yr)'
+```
+
+* To calculate: `tleft` for the 1055 GtCO₂ left for 2 °C. The source says 25 years [3]:
+```rpl
+Brem=1055_Gt Eann=42.2_Gt/yr
+@ Expecting tleft=25. yr
+'ROOT(ⒺRemaining Carbon Budget;tleft;1_yr)'
+```
+
+#### Cumulative Emissions
+
+The warming is nearly proportional to the sum of all the CO₂ ever emitted. The
+ratio is the transient climate response to cumulative emissions of CO₂, the
+TCRE: 0.45 °C for 1000 GtCO₂, likely between 0.27 and 0.63 °C [8].
+
+* Main result: the warming `ΔTce` that cumulative emissions `Ecum` cause, here
+  in gigatonnes of CO₂, for a response `TCRE`; or the emissions that a warming
+  allows.
+* The response is entered in millikelvins per gigatonne: 0.45 °C for 1000 GtCO₂
+  is `0.45_mK/Gt`.
+* This is why the warming only stops when the net emissions of CO₂ reach zero.
+
+* To calculate: `ΔTce` (Warming) for the 2390 GtCO₂ emitted from 1850 to 2019. The report attributes 1.07 °C to human activities, all gases together [8]:
+```rpl
+TCRE=0.45_mK/Gt Ecum=2390_Gt
+@ Expecting ΔTce=1.0755 K
+'ROOT(ⒺCumulative Emissions;ΔTce;1_K)'
+```
+
+* To calculate: `Ecum` (Cumulative emissions) of CO₂ alone for the 0.43 K that were left to 1.5 °C. The report keeps 500 GtCO₂ of them, once the warming of the other gases is counted [8]:
+```rpl
+TCRE=0.45_mK/Gt ΔTce=0.43_K
+@ Expecting Ecum=955.55555 5556 Gt
+'ROOT(ⒺCumulative Emissions;Ecum;1_Gt)'
+```
+
+#### Methane Budget
+
+Methane is destroyed in the atmosphere within about ten years: its abundance
+follows the balance between the emissions and this loss [4].
+
+* Main results: the growth `dBch4` of the mass of methane in the atmosphere,
+  from the emissions `Ech4` and the loss `Lch4`; the mass `Bch4` for an
+  abundance `Mch4`, in ppb; the lifetime `τch4`; and the growth `Mgro` of the
+  abundance, in ppb per year.
+* The mass per ppb `kch4` is close to 2.75 Tg.
+
+* To calculate: `[dBch4;Bch4;τch4;Mgro]` (Growth of the mass; Mass; Lifetime; Growth of the abundance) for the emissions and the loss of the decade 2010-2019, and the 1912 ppb of 2022. The source gives a growth of 7.6 ppb per year [4]:
+```rpl
+Ech4=575_Tg/yr Lch4=554_Tg/yr kch4=2.75_Tg Mch4=1912
+@ Expecting [ dBch4=21 Tg/yr Bch4=5 258. Tg τch4=9.49097 47292 4 yr Mgro=7.63636 36363 6 yr⁻¹ ]
+'ROOT(ⒺMethane Budget;[dBch4;Bch4;τch4;Mgro];[1_Tg/yr;1_Tg;1_yr;1_(1/yr)])'
+```
+
+* To calculate: `[dBch4;Bch4;Lch4;Ech4]`, the emissions that would hold the abundance at 1912 ppb, with a lifetime of 9.5 years:
+```rpl
+Mgro=0_1/yr τch4=9.5_yr kch4=2.75_Tg Mch4=1912
+@ Expecting [ dBch4=0. Tg/yr Bch4=5 258. Tg Lch4=553.47368 4211 Tg/yr Ech4=553.47368 4211 Tg/yr ]
+'ROOT(ⒺMethane Budget;[dBch4;Bch4;Lch4;Ech4];[1_Tg/yr;1_Tg;1_Tg/yr;1_Tg/yr])'
+```
+
+#### Methane Decay
+
+An excess of methane decays with a perturbation lifetime that is longer than the
+lifetime of a molecule, because methane slows down its own destruction: 11.8 ±
+1.8 years [8].
+
+* Main result: what is left `Mex` of an excess `Mex0` after a time `tyr`, for a
+  perturbation lifetime `τpert`; or the time that a decay takes.
+
+* To calculate: `Mex` (Excess left) of an excess of 100 after 20 years:
+```rpl
+Mex0=100 τpert=11.8_yr tyr=20_yr
+@ Expecting Mex=18.36147 88944
+'ROOT(ⒺMethane Decay;Mex;10)'
+```
+
+* To calculate: `tyr` (Time) for the excess to halve:
+```rpl
+Mex0=100 Mex=50 τpert=11.8_yr
+@ Expecting tyr=8.17913 67306 1 yr
+'ROOT(ⒺMethane Decay;tyr;10_yr)'
+```
+
+### Emission Metrics
+
+How the emissions of the other greenhouse gases are counted as emissions of CO₂:
+with the global warming potential, and with the warming-equivalent emissions
+that suit the gases of short lifetime.
+
+Entries: [CO2 Equivalent](#co2 equivalent) and
+[Warming Equivalent](#warming equivalent).
+
+#### CO2 Equivalent
+
+The global warming potential of a gas compares the energy that one tonne of it
+traps over a time horizon with the one that one tonne of CO₂ traps. It turns a
+mass of gas into a mass of CO₂ equivalent.
+
+* Main result: the mass `mCO2e` of CO₂ equivalent for a mass `mgas` of a gas of
+  global warming potential `GWP`.
+* The Sixth Assessment Report of the IPCC gives, over 20, 100 and 500 years:
+  82.5, 29.8 and 10.0 for the methane of fossil origin; 79.7, 27.0 and 7.2 for
+  the other methane; 273, 273 and 130 for nitrous oxide [8].
+* These potentials are uncertain: 27.0 ± 11 and 79.7 ± 25.8 for methane, 273 ±
+  130 for nitrous oxide over 100 years. The choice of the horizon weighs even
+  more, since methane stays 11.8 years in the atmosphere and nitrous oxide 109
+  years.
+
+* To calculate: `mCO2e` (CO₂ equivalent) of the 575 Tg of methane emitted every year from 2010 to 2019 [4], over 100 years:
+```rpl
+GWP=27.0 mgas=575_Tg
+@ Expecting mCO2e=15.525 Gt
+'ROOT(ⒺCO2 Equivalent;mCO2e;1_Gt)'
+```
+
+* To calculate: `mCO2e` of the same methane over 20 years: more than the 42.4 Gt of CO₂ emitted in 2024 [3]:
+```rpl
+GWP=79.7 mgas=575_Tg
+@ Expecting mCO2e=45.8275 Gt
+'ROOT(ⒺCO2 Equivalent;mCO2e;1_Gt)'
+```
+
+#### Warming Equivalent
+
+A gas of short lifetime warms through the change of its emissions more than
+through their amount: constant emissions keep the abundance constant, where
+constant emissions of CO₂ keep adding. The metric called GWP* counts 28 % of the
+emissions, and 4.24 times their change over the last twenty years [8].
+
+* Main result: the warming-equivalent emissions `Ewe` of CO₂, from the emissions
+  `Eslg` of the gas now, from its emissions `Eold` twenty years earlier and from
+  its global warming potential `GWP` over 100 years.
+* For constant emissions of methane, the potential over 100 years alone counts
+  3.6 times too much; for a new source, it counts 4.5 times too little during
+  twenty years.
+
+* To calculate: `Ewe` (Warming-equivalent emissions) of 575 Tg of methane a year, constant for twenty years: 28 % of the 15.5 Gt of the previous entry:
+```rpl
+GWP=27.0 Eslg=575_Tg/yr Eold=575_Tg/yr
+@ Expecting Ewe=4.347 Gt/yr
+'ROOT(ⒺWarming Equivalent;Ewe;1_Gt/yr)'
+```
+
+* To calculate: `Eold` (Emissions twenty years earlier) for which the same emissions add no warming: a decrease of 6 % in twenty years is enough:
+```rpl
+GWP=27.0 Eslg=575_Tg/yr Ewe=0_Gt/yr
+@ Expecting Eold=612.97169 8113 Tg/yr
+'ROOT(ⒺWarming Equivalent;Eold;500_Tg/yr)'
+```
+
+### Kaya
+
+The identity of Yoichi Kaya splits the emissions of CO₂ into four factors that
+policies address one by one: the population, the wealth of each person, the
+energy that the wealth takes and the carbon that the energy emits.
+
+Entries: [Kaya Identity](#kaya identity) and
+[Kaya Growth](#kaya growth).
+
+#### Kaya Identity
+
+The emissions are the product of the population, of the gross domestic product
+per person, of the energy intensity of the economy and of the carbon intensity
+of the energy [7].
+
+* Main result: the emissions `Fco2` of CO₂, from the population `Pop`, the
+  product per person `gpc`, in dollars per year, the energy intensity `eint`, in
+  megajoules per dollar, and the carbon intensity `cint`, in kilograms of CO₂
+  per megajoule; or any one of the four factors.
+
+* To calculate: `eint` (Energy intensity) of the world in 2018: 33.7 Gt of CO₂ [7], 7.696 billion people and 10 822.57 dollars of 2015 per person [5], 58.0 kg of CO₂ per gigajoule [7]:
+```rpl
+Fco2=33.7_Gt/yr Pop=7696159728 gpc=10822.57 cint=0.0580
+@ Expecting eint=6.97585 47824 1
+'ROOT(ⒺKaya Identity;eint;5)'
+```
+
+* To calculate: `eint` in 1978: 18.0 Gt of CO₂, 4.283 billion people, 5 843.07 dollars per person and 66.3 kg of CO₂ per gigajoule:
+```rpl
+Fco2=18.0_Gt/yr Pop=4283309396 gpc=5843.07 cint=0.0663
+@ Expecting eint=10.84771 93731
+'ROOT(ⒺKaya Identity;eint;5)'
+```
+
+#### Kaya Growth
+
+The growth rate of the emissions is close to the sum of the growth rates of the
+four factors, as long as they are small.
+
+* Main results: the growth rate `gFco2` of the emissions from those of the
+  population `gPop`, of the product per person `ggpc`, of the energy intensity
+  `geint` and of the carbon intensity `gcint`, in percent per year; and the mean
+  growth rate `gX` of a quantity that goes from `Xini` to `Xend` in `nyr` years.
+
+* To calculate: `gX` (Mean growth rate) of the population from 1978 to 2018 [5]:
+```rpl
+Xini=4283309396 Xend=7696159728 nyr=40
+@ Expecting gX=1.47577 23905
+'ROOT(ⒺKaya Growth;gX;1)'
+```
+
+* To calculate: `gFco2` (Growth of the emissions) from 1978 to 2018, from the mean growth rates of the four factors found in the same way. The emissions themselves grew by 1.58 % per year:
+```rpl
+gPop=1.476 ggpc=1.553 geint=-1.098 gcint=-0.334
+@ Expecting gFco2=1.597
+'ROOT(ⒺKaya Growth;gFco2;1)'
+```
+
+### Sea Level
+
+The two causes of the rise of the sea level: the water expands as it warms, and
+the ice of the land melts into the ocean.
+
+Entries: [Ocean Thermal Expansion](#ocean thermal expansion) and
+[Ice Melt](#ice melt).
+
+#### Ocean Thermal Expansion
+
+A layer of water that warms gets thicker, in proportion to its thickness, to its
+warming and to its coefficient of thermal expansion.
+
+* Main result: the rise `Δhsl` of the surface for a warming `ΔTw` of a layer of
+  thickness `hw`, with a coefficient of volume expansion `αsw`.
+* The coefficient of water is 207·10⁻⁶ per kelvin at 20 °C [7]. It is smaller in
+  cold water, and larger under pressure.
+
+* To calculate: `Δhsl` (Rise) for a warming of 0.5 K of the upper 700 m of the ocean:
+```rpl
+αsw=207E-6_1/K ΔTw=0.5_K hw=700_m
+@ Expecting Δhsl=72.45 mm
+'ROOT(ⒺOcean Thermal Expansion;Δhsl;1_mm)'
+```
+
+* To calculate: `ΔTw` (Warming) of the same layer that raises the sea level by 10 cm:
+```rpl
+αsw=207E-6_1/K Δhsl=100_mm hw=700_m
+@ Expecting ΔTw=0.69013 11249 14 K
+'ROOT(ⒺOcean Thermal Expansion;ΔTw;1_K)'
+```
+
+#### Ice Melt
+
+The ice of the land that melts spreads over the ocean, which covers 71 % of the
+Earth: about 360 gigatonnes of ice raise the sea level by one millimeter [6].
+
+* Main results: the area `Aoc` of the ocean, from the radius `Rpl` of the planet
+  and the fraction `foc` that the ocean covers; the rise `Δsl` of the sea level
+  for a mass `mice` of melted ice; and the volume `Vice` of that ice, of density
+  `ρice`.
+* Ice that already floats, or that rests below the sea level, does not count:
+  the 30 million km³ of ice of Antarctica would raise the sea by 58 m, not by 76
+  m.
+
+* To calculate: `[Aoc;Δsl;Vice]` (Ocean area; Sea level rise; Volume of ice) for the 270 Gt that Greenland and the 150 Gt that Antarctica lose every year. The source says nearly 1.2 mm [6]:
+```rpl
+foc=0.71 Rpl=6371_km mice=420_Gt ρice=917_kg/m^3
+@ Expecting [ Aoc=362 145 775.056 km↑2 Δsl=1.15975 39690 6 mm Vice=458.01526 7176 km↑3 ]
+'ROOT(ⒺIce Melt;[Aoc;Δsl;Vice];[1_km^2;1_mm;1_km^3])'
+```
+
+* To calculate: `[Aoc;mice;Vice]` (Ocean area; Mass; Volume of ice) for the 7.4 m that the whole ice sheet of Greenland would add. The source gives a volume of 2.9 million km³ [6]:
+```rpl
+foc=0.71 Rpl=6371_km Δsl=7.4_m ρice=917_kg/m^3
+@ Expecting [ Aoc=362 145 775.056 km↑2 mice=2 679 878.73541 Gt Vice=2 922 441.36904 km↑3 ]
+'ROOT(ⒺIce Melt;[Aoc;mice;Vice];[1_km^2;1_Gt;1_km^3])'
+```
+# Graphing functions
+
+## GraphingLibrary
+
+The Graphing section of the library holds tools to look at a function on the
+screen of the calculator, and to show what was seen to someone else:
+
+* [Visuf](#visuf): travel in the graph of a function of one variable, with a
+  crosshair, a zoom, and keys that give the slope, a root, the extrema;
+* [VisuFxjxi](#visufxjxi): the same for a function of several variables,
+  along one of them, the others being held;
+* [VisuF2D](#visuf2d): travel on the map of a function of several
+  variables, as contour lines over two of them, with the gradient, the
+  extrema, and cuts along each variable;
+* [Anim](#anim): play an animation, either a travel recorded by Visuf or by
+  VisuF2D, or screens saved in files.
+
+**Prototypes.** These tools are being tried by the testers: their keys and
+what they return may still change.
+
+**Key positions.** A list of keys is a list of key positions, as for PerTbl
+and for key assignments: the row, then the column. On the DM32 and the DM32,
+the top row of menu keys is 11 to 16, ENTER is 41, the keys 7, 8 and 9 are
+52, 53 and 54, the keys 4, 5 and 6 are 62, 63 and 64, the keys 1, 2 and 3
+are 72, 73 and 74, the key 0 is 82, ▲ and ▼ are 51 and 61, − and + are 75
+and 85.
+
+## Visuf
+
+Travel in the graph of a function f(x): the curve is drawn over an interval,
+a crosshair follows it, and the keys move the crosshair, shift the window,
+zoom in and out, and ask for the slope, a root or the extrema.
+
+Stack: the function, as an expression of a lowercase x, then the interval ▶
+the point under the crosshair when leaving, as a list { x y }.
+
+**The interval.** Either two numbers, xmin then xmax, or one interval in any
+of its four forms: a…b, a centre and a half-width c±d, a centre and a
+percentage c±p%, or m±σs, taken as m−s to m+s.
+
+**The screen.** The top line shows the crosshair, as x and y, or the answer
+to the last menu key. The curve is drawn through 81 points. The vertical
+scale follows the curve; near a pole, the few values far beyond the others
+are cut off. The bottom line is the menu. When Visuf starts, and whenever a
+key that has no role is pressed, the top line recalls the keys.
+
+**Moving.**
+
+* 4 and 6 move the crosshair to the left and to the right, by 1/40 of the
+  width; the window follows when the crosshair reaches an edge.
+* 7 and 9 shift the window by half its width, to the left and to the right,
+  and the crosshair with it.
+* ▲ and ▼, or + and −, zoom in and out by a factor of 2 around the
+  crosshair.
+* 5 centres the window on the crosshair.
+* 0 comes back to the interval given at the start.
+* ENTER leaves Visuf.
+
+**The menu.** The six keys under the screen:
+
+* Dom shows the interval now on the screen.
+* Ctr shows the point at the centre of the window.
+* Slope shows the slope at the crosshair, and draws a right triangle whose
+  hypotenuse is the tangent.
+* Root looks for the root nearest to the crosshair, and moves the crosshair
+  there.
+* MnMx shows the smallest and largest values drawn, and where they are. It
+  marks them ▼ and ▲, filled; the other points lower or higher than their
+  two neighbours get hollow marks, as in Exmnf.
+* Shot saves the screen in the file Visuf1.bmp, then Visuf2.bmp and so on,
+  in the directory named data. The numbers start again from 1 each time
+  Visuf is started.
+
+The triangle and the marks are gone at the next key.
+
+**Recording a travel.** The key 1 opens a list of keys and the key 3 closes
+it; a dot at the top right shows that the keys are being recorded. When
+Visuf is left, the travel is put on the stack above the point, as a list
+{ 'f(x)' xmin xmax x { keys } }: the function, the window and the crosshair
+at the moment the list was opened, and the keys pressed since. Opening a
+list again starts a new one.
+
+**Playing a travel.** A travel given alone to Visuf is played again, one key
+every half second, then the keyboard takes over. A sixth element added to
+the list is the number of seconds between two keys. Anim plays a travel and
+comes back to the stack.
+
+**A list of keys.** As for PerTbl, a plain list of key positions given after
+the interval is played at once, then the keyboard takes over. This is how a
+program can use Visuf: with ENTER, 41, at the end of the list, Visuf comes
+back without waiting for a key.
+
+**What to know.**
+
+* EXIT cannot be caught by a program: it suspends Visuf, as during any Wait,
+  and the stack shows the key position 81. Continue then leaves Visuf.
+* Where f has no value, as 1/x at 0, the curve has a gap, and the crosshair
+  shows y=?.
+* The extrema are those of the 81 points drawn, refined by a parabola
+  through three points: good for looking, not a search at full precision.
+* The angle mode is not part of a travel: a travel recorded in radians is
+  to be played in radians.
+* Root leaves the variable x as it was.
+
+**Leaving.** When Visuf is left, its last screen stays until a key is
+pressed, without the crosshair. In the place of the menu, whose keys no
+longer answer, a line says what stopped Visuf: ENTER from the keyboard, or
+ENTER, 41, at the end of the sequence of keys that was played. The key
+pressed then only brings the stack back.
+
+**The examples.** The examples 1 to 7 end with ENTER, 41, so that they come
+back by themselves. In the examples 1, 2 and 6, the list of keys is played
+at once: take it away to stay in Visuf with the keyboard. The examples 3,
+4, 5 and 7 are travels, played slowly enough to be watched: take the 41
+away from their keys, and the keyboard takes over at the end of the
+travel. The example 8 has no ENTER: it leaves you in Visuf.
+
+**1)** A cubic. Four moves to the right, the slope, and leave:
+
+```rpl
+'x^3-3*x' -3 3 { 64 64 64 64 13 41 } ⓁVisuf
+```
+
+**2)** A root. The interval is given as a centre and a half-width,
+and the Root key finds √2:
+
+```rpl
+'x^2-2' 1±1 { 14 41 } ⓁVisuf
+```
+
+**3)** A bell curve. The extrema, then five moves to the right, to
+the point of inflection, and the slope there:
+
+```RPL
+{ 'exp(-x^2/2)' -4 4 0 { 15 64 64 64 64 64 13 41 } 0.4 } ⓁVisuf
+```
+
+**4)** A pole. At the start the crosshair is on 0, where 1/x has no
+value; the vertical scale leaves the largest values out. Two moves to the
+right, the slope, and a zoom:
+
+```RPL
+{ '1/x' -2 2 0 { 64 64 13 85 41 } 0.4 } ⓁVisuf
+```
+
+**5)** A function that has values on a part of the interval only, a
+half circle of radius 2. Five moves to the left, and the tangent:
+
+```RPL
+{ '√(4-x^2)' -3 3 0 { 15 62 62 62 62 62 13 41 } 0.4 } ⓁVisuf
+```
+
+**6)** Record a travel: the key 1 opens the list, the key 3 closes
+it. The travel comes above the point:
+
+```rpl
+'x*exp(-x)' 0 8 { 72 62 62 62 62 13 85 15 74 41 } ⓁVisuf
+```
+
+**7)** Play a travel on a curve with a corner: the slope before the
+corner, a zoom, the slope after it:
+
+```RPL
+{ 'abs(x^2-1)' -2 2 0.8 { 13 64 64 64 64 64 64 13 85 15 41 } 0.4 } ⓁVisuf
+```
+
+**8)** Stay in Visuf, on a curve whose local extrema are not the global
+ones. There is no ENTER at the end of the keys: MnMx is asked for, then the
+keyboard is yours. The curve has two dips of different depths and a bump
+between them. The filled marks are the lowest and the highest points drawn:
+the left dip, and the right edge of the window. The hollow marks are the
+bump and the other dip. Move, zoom, ask again; ENTER leaves Visuf.
+
+```RPL
+'x^4-3*x^2+x' -2 2 { 15 } ⓁVisuf
+```
+
+See also: [VisuFxjxi](#visufxjxi), [Anim](#anim), [Exmnf](#exmnf)
+
+## VisuFxjxi
+
+Travel in the graph of a function of several variables along one of them,
+the other variables being held at given values: Visuf for F(x1, …, xn).
+
+Stack: the function, then one value for each variable ▶ the point under the
+crosshair when leaving, as a list { x y }, x being the free variable.
+
+**The function and its values.** As for ΔRFxjxi and ExmnFxjxi, F is written
+with the names x1, x2, … xn, and the values follow in the order Xn … X2 X1,
+the value of x1 last. Exactly one value is an interval, in any of its four
+forms: it names the free variable and gives the window. The other values are
+numbers, at which their variables are held.
+
+**What happens.** VisuFxjxi puts the numbers in F, writes the free variable
+as x, and hands the function of x to Visuf. The keys, the menu, the list of
+keys in level 1 and the recording of a travel are those of Visuf. A travel
+recorded there holds the function of x: Visuf and Anim play it as it is.
+
+**What to know.**
+
+* With two intervals, use VisuF2D, which draws a map of F over two
+  variables; with more, ExmnF2D or ExmnFxjxi; with none, there is nothing to
+  draw.
+* To look along another variable, give the interval to that one and a number
+  to the others.
+* The top line shows the free variable as x, whatever its name in F.
+
+**1)** The height of a stone thrown upwards, x2·x1 − 4.9·x1², where
+x1 is the time and x2 the speed at the start. Along the time, at 20 m/s: the
+extrema give the top of the flight, 20.4 m after 2.04 s:
+
+```rpl
+'x2*x1-4.9*x1^2' 20 0…4.1 { 15 41 } ⓁVisuFxjxi
+```
+
+**2)** The same function along the speed, 2 s after the start: a
+straight line, whose slope is the time:
+
+```rpl
+'x2*x1-4.9*x1^2' 10…30 2 { 13 41 } ⓁVisuFxjxi
+```
+
+**3)** Three variables, the first one free, the others held at 2
+and 5. The travel is recorded: it holds the function of x that Visuf drew:
+
+```rpl
+'x1*x2+x3^2' 5 2 1…3 { 72 64 64 13 74 41 } ⓁVisuFxjxi
+```
+
+See also: [Visuf](#visuf), [VisuF2D](#visuf2d), [ExmnFxjxi](#exmnfxjxi),
+[ExmnF2D](#exmnf2d)
+
+## VisuF2D
+
+Travel on the map of a function of several variables: contour lines over two
+of its variables, the others being held, with a crosshair, a zoom, the
+gradient, the extrema, and cuts along each variable handed over to Visuf.
+
+Stack: the function, then one value for each variable ▶ the point under the
+crosshair when leaving and the value of F there, as a list { x y F }.
+
+**The function and its values.** As for ΔRFxjxi and ExmnF2D, F is written
+with the names x1, x2, … xn, and the values follow in the order Xn … X2 X1,
+the value of x1 last. Exactly two values are intervals, in any of their four
+forms: they name the two free variables and give the window. The one with
+the smaller index runs across the screen, the other one upwards. The other
+values are numbers, at which their variables are held.
+
+**The screen.** The map is a slice of F parallel to two of its axes. F is
+computed at 25 × 13 points of the window, and seven contour lines are drawn
+at 1/8, 2/8 … 7/8 of the way from the smallest to the largest of these
+values, as on a map: close together where F changes fast. Near a pole, the
+few values far beyond the others are left out of the levels. While the map
+is computed, a line grows under the top line. The top line then shows the
+crosshair, with the names of the two variables, and F there, or the answer
+to the last menu key. The bottom line is the menu. When VisuF2D starts, and
+whenever a key that has no role is pressed, the top line recalls the keys.
+
+**Moving.**
+
+* 4 and 6 move the crosshair to the left and to the right, 8 and 2 up and
+  down; the window follows when the crosshair reaches an edge.
+* 7 and 9 shift the window by half its width, to the left and to the right,
+  and the crosshair with it.
+* ▲ and ▼, or + and −, zoom in and out by a factor of 2 around the
+  crosshair.
+* 5 centres the window on the crosshair.
+* 0 comes back to the intervals given at the start.
+* ENTER leaves VisuF2D.
+
+Moving the crosshair inside the window is immediate; each change of window
+computes the map again.
+
+**The menu.** The six keys under the screen:
+
+* Dom shows the two intervals now on the screen.
+* Grad shows the gradient at the crosshair, its two partial derivatives, and
+  draws an arrow up the steepest slope, across the contour lines.
+* MnMx shows the smallest and largest values of the map, and where they are.
+  It marks them ▼ and ▲, filled; a point of the map lower or higher than its
+  eight neighbours gets a hollow mark, as in ExmnF2D. These extrema are
+  those of the 325 points of the map, good for looking: to search for the
+  extrema of F, use ΔRFxjxi or ExmnF2D.
+* CutX hands over to Visuf the curve along the first variable, through the
+  crosshair, the second one being held there. Leaving Visuf with ENTER comes
+  back to the map, with the crosshair where Visuf left it.
+* CutY does the same along the second variable.
+* Shot saves the screen in the file VisuF2D1.bmp, then VisuF2D2.bmp and so
+  on, in the directory named data.
+
+The arrow and the marks are gone at the next key.
+
+**Lists of keys and travels.** As for Visuf. A plain list of key positions
+given after the values is played at once, then the keyboard takes over. The
+key 1 opens a list of keys and the key 3 closes it; the travel then comes on
+the stack above the point, as a list
+{ 'G(x,y)' xmin xmax ymin ymax x y { keys } }, where G is F with its two
+free variables written x and y. A travel given alone to VisuF2D is played
+again, one key every half second, then the keyboard takes over; a ninth
+element added to the list is the number of seconds between two keys. Anim
+plays a travel and comes back to the stack. In a list of keys, a cut is
+shown for the time of one key, then the map comes back; the keys pressed
+inside a cut are not part of the travel.
+
+**What to know.**
+
+* The values are plain numbers, without units, and the angles are in the
+  current angle mode.
+* **Looking is not searching.** The extrema shown by MnMx are those of the
+  325 points of the map, no finer than its grid: a narrow peak between two
+  points is not seen. ΔRFxjxi and ExmnF2D search for the extrema of F over
+  the whole box; VisuF2D is there to look at what they find.
+* ExmnF2D chooses its slice, through the minimum and the maximum of F;
+  VisuF2D shows the slice that is asked for. Each one helps to read the
+  other.
+* Where F has no value, the map has a hole, and the crosshair shows F=?.
+* When VisuF2D is left, its last screen stays until a key is pressed, and a
+  line says what stopped it, as for Visuf.
+* EXIT suspends VisuF2D, as it does for Visuf; Continue then leaves it.
+
+**The examples.** The examples 1 to 4 end with ENTER, 41, so that they come
+back by themselves: take the 41 away, or the whole list, to stay on the map
+with the keyboard. The example 4 is a travel, played slowly enough to be
+watched. The example 5 has no ENTER: it leaves you on the map.
+
+**1)** A saddle. Four moves to the right, two moves up, and the gradient:
+the arrow goes down to the right, across the contour lines:
+
+```rpl
+'x1^2-x2^2' -1…1 -1.5…1.5 { 64 64 64 64 53 53 12 41 } ⓁVisuF2D
+```
+
+**2)** A bowl, the intervals given as a centre and a half-width. The
+extrema: the bottom of the bowl at x1 = 1 and x2 = 2, and the highest point
+at a corner of the map:
+
+```rpl
+'(x1-1)^2+(x2-2)^2' 2±1 1±1 { 13 41 } ⓁVisuF2D
+```
+
+**3)** Three variables, the third one held at 2. A travel is recorded: it
+comes above the point, and holds the function of x and y that was drawn:
+
+```rpl
+'x3*(x1-1)^2+x2' 2 0…1 0.5…1.5 { 72 62 62 73 12 74 41 } ⓁVisuF2D
+```
+
+**4)** Play a travel on a bump, a key every 0.8 second: the gradient, the
+cut along x, the cut along y, each one drawn by Visuf, then the extrema:
+
+```RPL
+{ 'exp(-(x^2+y^2))' -1 2 -1.5 1.5 0.8 0 { 12 14 15 13 41 } 0.8 } ⓁVisuF2D
+```
+
+**5)** Stay on the map, over two bumps of different heights. There is no
+ENTER at the end of the keys: MnMx is asked for, then the keyboard is yours.
+The filled mark is on the higher bump, the hollow one on the lower bump,
+which is only a local maximum. Move to a bump, cut it along x or along y,
+come back with ENTER; ENTER on the map leaves VisuF2D.
+
+```RPL
+'exp(-((x1-1)^2+x2^2))+0.6*exp(-((x1+1)^2+x2^2))' -1.5…1.5 -2.5…2.5
+{ 13 } ⓁVisuF2D
+```
+
+See also: [Visuf](#visuf), [VisuFxjxi](#visufxjxi), [Anim](#anim),
+[ExmnF2D](#exmnf2d)
+
+## Anim
+
+Play an animation on the screen: a travel recorded by Visuf or by VisuF2D,
+or screens saved in files, shown one after another.
+
+Stack: what to play ▶ the same, left on the stack, so that Anim pressed
+again plays the animation again. What to play is one of:
+
+* a number n: the screens Visuf1.bmp to Visufn.bmp, as the Shot key of Visuf
+  saves them, half a second each;
+* a name and a number, "name" n: the files name1.bmp to namen.bmp of the
+  directory named data, half a second each;
+* a list { "name" n t }: the same, t seconds each. With t equal to 0, each
+  screen stays until a key is pressed;
+* a travel { 'f(x)' xmin xmax x { keys } }, as Visuf leaves it when keys
+  were recorded. Visuf plays it, one key every half second, and comes back
+  to the stack. A sixth element added to the travel is the number of seconds
+  between two keys;
+* a travel { 'G(x,y)' xmin xmax ymin ymax x y { keys } }, as VisuF2D leaves
+  it. VisuF2D plays it in the same way; a ninth element is the number of
+  seconds between two keys.
+
+**What to know.**
+
+* The screens must exist: with a number larger than the number of files,
+  Anim stops on the first missing file.
+* A screen smaller than the display is shown at its centre.
+* A travel is played in the current angle mode.
+
+**1)** Play a travel, a key every 0.3 second: three moves to the
+right, the slope, the extrema, a zoom:
+
+```RPL
+{ 'x^3-3*x' -3 3 0 { 64 64 64 13 15 85 15 } 0.3 } ⓁAnim
+```
+
+**2)** Save three screens of a bell curve with the Shot key, 16,
+zooming in between, then show them one after another:
+
+```RPL
+'exp(-x^2/2)' -4 4 { 16 85 16 85 16 41 } ⓁVisuf Drop
+3 ⓁAnim
+```
+
+**3)** The same three screens, a tenth of a second each:
+
+```rpl
+'exp(-x^2/2)' -4 4 { 16 85 16 85 16 41 } ⓁVisuf Drop
+{ "Visuf" 3 0.1 } ⓁAnim
+```
+
+**4)** Play a travel on a map, a key every 0.6 second: the extrema of a
+saddle, three moves to the right, the gradient, and a zoom:
+
+```RPL
+{ 'x^2-y^2' -1 1 -1.5 1.5 0 0 { 13 64 64 64 12 85 12 } 0.6 } ⓁAnim
+```
+
+See also: [Visuf](#visuf), [VisuFxjxi](#visufxjxi), [VisuF2D](#visuf2d)
 # Menus
 
 Menus display at the bottom of the screen, and can be activated using the keys
@@ -17610,6 +23713,133 @@ stack.
 ## LastMenu
 
 The `LastMenu` function (🟨 _A_), returns back in the history of past visited menus. The history contains up to 8 entries.
+# Meteorology functions
+
+## MeteorologyLibrary
+
+The Meteorology section of the library holds two calculations of the weather
+observer that do not fit the equation solver: an index that is defined by
+pieces, and an empirical fit that needs angles in radians. The equations are in
+the Meteorology section of the Equation Library.
+
+* [HeatIndex](#heatindex): the heat index of the U.S. National Weather Service,
+  from the temperature and the relative humidity;
+* [WetBulb](#wetbulb): the wet-bulb temperature, from the temperature and the
+  relative humidity.
+
+**Conventions.** The relative humidity is a fraction, as in the Equation
+Library: 0.65 for 65 %. A temperature with a unit gives a result in the same
+unit.
+
+## HeatIndex
+
+The heat index of the U.S. National Weather Service: the temperature that the
+body feels in the shade, when the humidity of the air adds to its heat.
+
+Stack: the air temperature and the relative humidity, as a fraction ▶ the heat
+index, in the unit of the temperature. A temperature without unit is a number
+of °F, as in the formula, and so is the result.
+
+The program follows the algorithm of the Weather Prediction Center. A simple
+formula, averaged with the temperature, is tried first. If it gives 80 °F or
+more, the regression of Rothfusz replaces it, with one adjustment for a dry
+air, below 13 %, and one for a very humid air, above 85 %. The regression is
+within 1.3 °F of the table of Steadman, which it summarizes; it is not valid
+for conditions beyond that table. In full sun, the heat index is up to 15 °F
+higher.
+
+At 100 °F and 55 % of relative humidity. The source gives 124 °F (National
+Weather Service, *Heat Index*, weather.gov/ama/heatindex):
+
+```rpl
+100_°F 0.55 ⓁHeatIndex
+@ Expecting 123.63829 86 °F
+```
+
+At 96 °F and 65 %, without unit. The table of the source gives 121 °F:
+
+```rpl
+96 0.65 ⓁHeatIndex
+@ Expecting 121.03162 93
+```
+
+In a dry air, at 100 °F and 15 %, the heat index is lower than the
+temperature. The source gives 96 °F:
+
+```rpl
+100_°F 0.15 ⓁHeatIndex
+@ Expecting 95.84916 38 °F
+```
+
+At 32 °C and 70 %:
+
+```rpl
+32_°C 0.7 ⓁHeatIndex
+@ Expecting 40.40927 36796 °C
+```
+
+On a mild day, at 75 °F and 50 %, the simple formula applies:
+
+```rpl
+75_°F 0.5 ⓁHeatIndex
+@ Expecting 74.775 °F
+```
+
+References: L. P. Rothfusz, *The Heat Index "Equation"*, National Weather
+Service, Technical Attachment SR 90-23, 1990; Weather Prediction Center, *The
+Heat Index Equation*, wpc.ncep.noaa.gov/html/heatindex_equation.shtml;
+R. G. Steadman, *The assessment of sultriness, Part I*, J. Appl. Meteor. 18
+(1979) 861-873.
+
+## WetBulb
+
+The wet-bulb temperature: the temperature of a thermometer whose bulb is kept
+wet, which the evaporation cools. It is the lowest temperature that the
+evaporation of water can give to the air, and the limit of the cooling of the
+body by sweat.
+
+Stack: the air temperature and the relative humidity, as a fraction ▶ the
+wet-bulb temperature, in the unit of the temperature. A temperature without
+unit is a number of °C, as in the formula, and so is the result.
+
+The program uses the empirical formula of Stull, fitted at the pressure of
+1013.25 hPa. It is valid from 5 to 99 % of relative humidity and from −20 to
+50 °C, where its error lies between −1 and +0.65 °C. At another pressure, the
+Psychrometer entry of the Equation Library solves the equation of the
+psychrometer. The angle mode and the angle units setting are left as they were
+found.
+
+At 20 °C and 50 % of relative humidity. The source gives 13.7 °C:
+
+```rpl
+20_°C 0.5 ⓁWetBulb
+@ Expecting 13.69934 1969 °C
+```
+
+The same without unit:
+
+```rpl
+20 0.5 ⓁWetBulb
+@ Expecting 13.69934 1969
+```
+
+On a hot and humid day, at 95 °F and 60 %:
+
+```rpl
+95_°F 0.6 ⓁWetBulb
+@ Expecting 83.27892 0243 °F
+```
+
+In a cold and dry air, at −10 °C and 30 %:
+
+```rpl
+-10_°C 0.3 ⓁWetBulb
+@ Expecting -11.85906 18225 °C
+```
+
+Reference: R. Stull, *Wet-Bulb Temperature from Relative Humidity and Air
+Temperature*, J. Appl. Meteor. Climatol. 50 (2011),
+doi:10.1175/JAMC-D-11-0143.1.
 # Navigation functions
 
 ## NavigationLibrary
@@ -17624,6 +23854,16 @@ The [Geodesy](#geodesylibrary) subsection computes on the Earth itself:
   points, [VincentyDir](#vincentydir) the point reached from a given point,
   azimuth and distance, and [LLH→XYZ](#llh→xyz) and [XYZ→LLH](#xyz→llh)
   convert GPS coordinates to and from Earth-centred Cartesian coordinates.
+* On **map grids**: [LL→UTM](#ll→utm) and [UTM→LL](#utm→ll) convert to and from
+  UTM coordinates, [LL→MGRS](#ll→mgrs) and [MGRS→LL](#mgrs→ll) to and from
+  military grid references.
+* On **tracks and areas**: [TrackLen](#tracklen) sums a track, and
+  [PolyArea](#polyarea) gives the area of a polygon.
+* In a **local frame**: [LLH→ENU](#llh→enu) and [ENU→LLH](#enu→llh).
+* On the **magnetic field**: [WMM](#wmm) gives the magnetic declination at a point
+  and date.
+* On **time**: [UTC→GPS](#utc→gps) and [GPS→UTC](#gps→utc).
+* As **text**: [LL→DMS](#ll→dms) and [LL→DDM](#ll→ddm) format a position.
 * On a **sphere**, where the formulas are shorter and angles are enough:
   [RadialFix](#radialfix) finds a position from two bearings, and
   [GCPoint](#gcpoint) a point along a great-circle route.
@@ -17635,7 +23875,8 @@ it while travelling.
 GPS coordinates: West longitudes are negative. Azimuths and bearings are
 measured clockwise from true North. Plain numbers are read as degrees and
 metres; angles and lengths with a unit are accepted as well, for instance
-`'33_°+57_arcmin'`. Results carry their units.
+`33.95_°`, or `'33_°+57_arcmin'` once turned into a number by `→Num`.
+Results carry their units.
 
 The functions work in radians internally; the angle mode and the angle units
 setting are left as they were found.
@@ -17651,6 +23892,13 @@ The Geodesy subsection computes distances, directions and positions:
 
 * on the WGS-84 ellipsoid: [VincentyInv](#vincentyinv),
   [VincentyDir](#vincentydir), [LLH→XYZ](#llh→xyz) and [XYZ→LLH](#xyz→llh);
+* on map grids of the same ellipsoid: [LL→UTM](#ll→utm), [UTM→LL](#utm→ll),
+  [LL→MGRS](#ll→mgrs) and [MGRS→LL](#mgrs→ll);
+* for tracks and areas: [TrackLen](#tracklen) and [PolyArea](#polyarea);
+* in a local frame: [LLH→ENU](#llh→enu) and [ENU→LLH](#enu→llh);
+* for the magnetic field: [WMM](#wmm);
+* for GPS time: [UTC→GPS](#utc→gps) and [GPS→UTC](#gps→utc);
+* as text: [LL→DMS](#ll→dms) and [LL→DDM](#ll→ddm);
 * on a sphere: [RadialFix](#radialfix) and [GCPoint](#gcpoint).
 
 
@@ -17670,7 +23918,7 @@ converges to about 0.006 mm. It does not converge for nearly antipodal points,
 about 20 000 km apart: the function then stops with an error rather than return
 a wrong value.
 
-From Flinders Peak to Buninyong, in Australia, the classic test of
+**1)** From Flinders Peak to Buninyong, in Australia, the classic test of
 Geoscience Australia: 54 972.271 m, azimuth 306°52′05.37″:
 
 ```rpl
@@ -17679,7 +23927,7 @@ Geoscience Australia: 54 972.271 m, azimuth 306°52′05.37″:
 @ Expecting { 54 972.27113 87 m 306.86815 9203 ° 307.17363 0629 ° }
 ```
 
-From New York (JFK, 40°38′23″N, 73°46′44″W) to Singapore (Changi, 1°21′33″N,
+**2)** From New York (JFK, 40°38′23″N, 73°46′44″W) to Singapore (Changi, 1°21′33″N,
 103°59′22″E); GeographicLib gives 15 347 628 m and 3°18′29.9″:
 
 ```rpl
@@ -17793,6 +24041,365 @@ Four tenths of the way from Los Angeles (LAX, 33°57′N, 118°24′W) to New Yo
 ```rpl
 33.95 -118.4 40.63333333333333 -73.78333333333333 0.4 ⓁGCPoint 2 →LIST
 @ Expecting { 38.66944 7748 ° -101.62616 0313 ° }
+```
+
+
+## LL→UTM
+
+Converts a latitude and longitude on the WGS-84 ellipsoid to Universal Transverse
+Mercator coordinates, the metric grid of many topographic maps and GPS receivers.
+The Earth is cut into 60 zones, each 6° wide, and each zone is projected on its
+own plane, with an easting of 500 000 m on its central meridian.
+
+Stack: `φ` `λ` ▶ `zone` `hem` `east` `north`, where `hem` is the text `"N"` or
+`"S"`. In the southern hemisphere, the northing counts from 10 000 000 m at the
+equator, so that it is never negative.
+
+The latitude must lie from 80°S to 84°N, the range of UTM; beyond it, the function
+stops with an error. The zones follow NGA.SIG.0012, with the wider zones of western
+Norway and of Svalbard. The method is the Krüger series in the form of C. F. F.
+Karney (Journal of Geodesy 85, 2011), to order 4, accurate to far less than a
+millimetre over a zone.
+
+In Montréal; GeographicLib gives zone 18 North, 609 377.347 m and 5 039 449.713 m:
+
+```rpl
+45.5 -73.6 ⓁLL→UTM 4 →LIST
+@ Expecting { 18 "N" 609 377.34742 5 m 5 039 449.713 m }
+```
+
+In Sydney, in the southern hemisphere; GeographicLib gives zone 56 South,
+334 416.394 m and 6 251 925.360 m:
+
+```rpl
+-33.86 151.21 ⓁLL→UTM 4 →LIST
+@ Expecting { 56 "S" 334 416.39399 m 6 251 925.36035 m }
+```
+
+In Svalbard, zones 32, 34 and 36 do not exist: 15.6°E falls in zone 33, which
+spans 9°E to 21°E; GeographicLib gives 513 696.945 m and 8 680 760.053 m:
+
+```rpl
+78.2 15.6 ⓁLL→UTM 4 →LIST
+@ Expecting { 33 "N" 513 696.94541 7 m 8 680 760.0532 m }
+```
+
+
+## UTM→LL
+
+Converts Universal Transverse Mercator coordinates to a latitude and longitude on
+the WGS-84 ellipsoid.
+
+Stack: `zone` `hem` `east` `north` ▶ `φ` `λ`, where `hem` is the text `"N"` or `"S"`.
+Plain numbers are metres.
+
+The coordinates of Sydney in the previous page, rounded to the millimetre, give back
+33.86°S, 151.21°E:
+
+```rpl
+56 "S" 334416.394 6251925.360 ⓁUTM→LL 2 →LIST
+@ Expecting { -33.86000 00032 ° 151.21 ° }
+```
+
+
+## LL→MGRS
+
+Converts a latitude and longitude on the WGS-84 ellipsoid to a Military Grid
+Reference System text. It names the UTM zone, a latitude band, a square of 100 km by
+two letters, then the position inside that square. The system is also used by search
+and rescue services and by the United States National Grid.
+
+Stack: `φ` `λ` `n` ▶ `text`, where `n`, from 0 to 5, is the number of digits of each
+coordinate: 5 names a square of 1 m, 4 of 10 m, 0 of 100 km.
+
+As NGA.SIG.0012 requires, the digits are truncated, not rounded: the text names the
+square that holds the point.
+
+In Montréal, to the metre, then to 100 km; GeographicLib gives 18TXR 09377 39449:
+
+```rpl
+45.5 -73.6 5 ⓁLL→MGRS
+@ Expecting "18T XR 09377 39449"
+```
+
+```rpl
+45.5 -73.6 0 ⓁLL→MGRS
+@ Expecting "18T XR"
+```
+
+In western Norway, where zone 32 is widened; GeographicLib gives 32VKN 96191 01684:
+
+```rpl
+60.4 5.3 5 ⓁLL→MGRS
+@ Expecting "32V KN 96191 01684"
+```
+
+
+## MGRS→LL
+
+Converts a Military Grid Reference System text to a latitude and longitude on the
+WGS-84 ellipsoid: the centre of the square that the text names. Spaces and case do
+not matter.
+
+Stack: `text` ▶ `φ` `λ`.
+
+The square of 1 m that holds 45.5°N, 73.6°W, whose centre is about 0.2 m from it:
+
+```rpl
+"18T XR 09377 39449" ⓁMGRS→LL 2 →LIST
+@ Expecting { 45.49999 80594 ° -73.59999 80952 ° }
+```
+
+The same text in any form, in Sydney:
+
+```rpl
+"56h lh 3441651925" ⓁMGRS→LL 2 →LIST
+@ Expecting { -33.85999 87578 ° 151.21000 1172 ° }
+```
+
+
+## WMM
+
+The magnetic declination at your position: the angle between true North, the
+North of the maps, and magnetic North, where a compass points. It comes from
+the World Magnetic Model 2025 of NOAA and the British Geological Survey, which
+also gives the direction and the strength of the Earth's magnetic field.
+
+**What to type.** Four numbers, then the key WMM:
+
+1. the latitude in degrees, positive North, negative South;
+2. the longitude in degrees, positive East, negative West;
+3. the height above sea level in metres. Zero will do: a kilometre of height
+   changes the declination by a few thousandths of a degree;
+4. the date as a decimal year: 2026.9 for the end of November 2026, 2027.5
+   for the middle of 2027.
+
+A maps application gives the first two: press on a place, and it shows its
+latitude then its longitude, such as 45.5000, -73.5700 for Montréal.
+
+**What comes back.** Four results. The declination is the first of them, the
+highest on the stack, on level 4:
+
+* the declination D, positive when magnetic North lies East of true North,
+  negative when it lies West;
+* the inclination I, the angle of the field below the horizontal;
+* the horizontal intensity H, the part of the field that turns a compass;
+* the total intensity F.
+
+**1)** In Montréal, 45.5° North and 73.57° West, at the end of November 2026,
+the four results gathered in a list. The declination is -13.6°: a compass
+points 13.6° West of true North.
+
+```rpl
+45.5 -73.57 0 2026.9 ⓁWMM 4 →LIST
+@ Expecting { -13.57508 83313 ° 69.13068 01376 ° 18 873.18776 63 nT 52 979.19681 7 nT }
+```
+
+**2)** The declination alone, the three other results being dropped. In
+Amsterdam, 52.37° North and 4.90° East, it is 2.8° East:
+
+```rpl
+52.37 4.90 0 2026.9 ⓁWMM 3 DropN
+@ Expecting 2.77492 19354 3 °
+```
+
+**3)** From a true course to a magnetic course: subtract the declination. To
+follow a true course of 090° from Montréal, steer 103.6° by the compass:
+
+```rpl
+90_° 45.5 -73.57 0 2026.9 ⓁWMM 3 DropN -
+@ Expecting 103.57508 8331 °
+```
+
+**4)** Coordinates in degrees and minutes are written as expressions with
+units, turned into numbers before the call. Montréal again, 45°30′ North and
+73°34.2′ West:
+
+```rpl
+'45_°+30_arcmin' '-(73_°+34.2_arcmin)' 2 →LIST →Num LIST→ DROP
+0 2026.9 ⓁWMM 3 DropN
+@ Expecting -13.57508 83313 °
+```
+
+To check the result, compare it with the declination printed on a
+topographic map, corrected for the yearly change the map states, or with the
+difference between a compass and a known direction. The declination changes
+slowly: in Montréal, by 0.08° a year.
+
+The model is valid from 2025 to 2030; outside these years, the function stops
+with an error. It describes the field of the Earth's core and upper crust
+only, so local anomalies and magnetic disturbances can move a compass
+further. According to NOAA, compasses become unreliable where the horizontal
+intensity falls below 2 000 nT, close to the magnetic poles, and call for
+caution below 6 000 nT. The height is measured from the WGS-84 ellipsoid,
+which at this precision is the same as sea level. The function sums 90 terms
+of a spherical harmonic series, up to degree 12.
+
+**5)** A test value of NOAA. At 80°N, 0°E, at sea level in 2025: D = 1.28°,
+I = 83.21°, H = 6 523.2 nT, F = 55 178.5 nT:
+
+```rpl
+80 0 0 2025 ⓁWMM 4 →LIST
+@ Expecting { 1.28148 21161 3 ° 83.21057 95425 ° 6 523.23096 913 nT 55 178.45461 93 nT }
+```
+
+**6)** Another test value of NOAA. At 80°S, 120°W, 100 km high in 2027.5:
+D = 67.93°, I = -72.10°, H = 15 927.0 nT, F = 51 825.7 nT:
+
+```rpl
+-80 240 100_km 2027.5 ⓁWMM 4 →LIST
+@ Expecting { 67.93164 32316 ° -72.10227 82777 ° 15 927.00798 6 nT 51 825.69071 72 nT }
+```
+
+
+## TrackLen
+
+The length of a track on the WGS-84 ellipsoid: the sum of the geodesic distances
+between successive points, computed with the method of T. Vincenty.
+
+Stack: `points` ▶ `s`. Each point of the list is `{ φ λ }` or, as in a route,
+`{ "name" φ λ }`. At least two points are needed.
+
+From Montréal to Québec, Saguenay and Sept-Îles; GeographicLib gives 806 199.048 m:
+
+```rpl
+{ { 45.5 -73.6 } { 46.8 -71.2 } { 48.4 -71.05 } { 50.2 -66.4 } } ⓁTrackLen
+@ Expecting 806 199.04823 4 m
+```
+
+A route of the Route subsection can be used directly, for instance `Route ⓁTrackLen`.
+
+
+## PolyArea
+
+The area of a polygon on the WGS-84 ellipsoid. The polygon closes by itself, and its
+corners may be listed in either direction.
+
+Stack: `corners` ▶ `A`. Each corner of the list is `{ φ λ }` or `{ "name" φ λ }`. At
+least three corners are needed, and the edges must not cross each other.
+
+The method is the spherical excess on the sphere of the same area, using authalic
+latitudes (J. P. Snyder, *Map Projections: A Working Manual*, 1987). Its edges are great
+circles of that sphere, not geodesics of the ellipsoid. Against GeographicLib, the
+difference is too small to see for a field of 1 km, about 0.002 % for a square of 10°
+or a province, 0.04 % for a square of 60°, and 0.16 % for a triangle spanning an ocean.
+
+A field of about 1 km on a side; GeographicLib gives 1 016 253.002 m²:
+
+```rpl
+{ { 45.5 -73.6 } { 45.5 -73.587 } { 45.509 -73.587 } { 45.509 -73.6 } } ⓁPolyArea
+@ Expecting 1 016 253.00234 m↑2
+```
+
+A square of 10° north of the equator; GeographicLib gives 1.227 877 × 10¹² m²:
+
+```rpl
+{ { 0 0 } { 0 10 } { 10 10 } { 10 0 } } ⓁPolyArea
+@ Expecting 1.22785 73630 7⁳¹² m↑2
+```
+
+
+## LLH→ENU
+
+The position of a point in the local East, North, Up frame of an origin, both given
+by latitude, longitude and height on the WGS-84 ellipsoid. It suits short distances:
+`U` is measured along the vertical of the origin, not of the point.
+
+Stack: `φ0` `λ0` `h0` `φ` `λ` `h` ▶ `E` `N` `U`.
+
+The method is the rotation of the difference of Earth-centred coordinates, as in
+IOGP Guidance Note 7-2.
+
+A point about 1.4 km from Montréal, checked with a separate computation:
+
+```rpl
+45.5 -73.6 30 45.51 -73.59 130 ⓁLLH→ENU 3 →LIST
+@ Expecting { 781.45816 607 m 1 111.48778 824 m 99.85521 00381 m }
+```
+
+
+## ENU→LLH
+
+The latitude, longitude and height of a point given in the local East, North, Up frame
+of an origin on the WGS-84 ellipsoid.
+
+Stack: `φ0` `λ0` `h0` `E` `N` `U` ▶ `φ` `λ` `h`.
+
+The previous example in reverse:
+
+```rpl
+45.5 -73.6 30 781.4581660693741 1111.4877882355224 99.85521003776165 ⓁENU→LLH 3 →LIST
+@ Expecting { 45.51 ° -73.59 ° 130. m }
+```
+
+
+## UTC→GPS
+
+Converts a UTC date and time to GPS week and time of week. GPS time started on 6 January
+1980 at midnight UTC, and it has no leap seconds: it has been 18 seconds ahead of UTC
+since 1 January 2017.
+
+Stack: date, time ▶ `week` `tow`, with the date as `YYYYMMDD` and the time as
+`HH.MMSS`. The week number has no rollover, and `tow` is the time since the start of
+the week, on Sunday.
+
+Before 2017 the offset was smaller, so the function stops with an error. A leap second
+added later would require a new offset here.
+
+```rpl
+20261102 12.00 ⓁUTC→GPS 2 →LIST
+@ Expecting { 2 443 129 618 s }
+```
+
+
+## GPS→UTC
+
+Converts a GPS week and time of week to a UTC date and time.
+
+Stack: `week` `tow` ▶ date, time. The range is that of UTC→GPS. The offset of 18 s
+may fall on the previous day:
+
+```rpl
+2443 129618 ⓁGPS→UTC 2 →LIST
+@ Expecting { Mon 2/Nov/2026 12:00:00 }
+```
+
+```rpl
+2443 5_s ⓁGPS→UTC 2 →LIST
+@ Expecting { Sat 31/Oct/2026 23:59:47 }
+```
+
+
+## LL→DMS
+
+A latitude and longitude as a text in degrees, minutes and seconds, to 0.01″, with the
+letters of the hemispheres.
+
+Stack: `φ` `λ` ▶ `text`.
+
+```rpl
+-33.86 151.21 ⓁLL→DMS
+@ Expecting "33°51′36.00″S 151°12′36.00″E"
+```
+
+Rounding carries over to the minutes and the degrees:
+
+```rpl
+59.999999 0.0001 ⓁLL→DMS
+@ Expecting "60°00′00.00″N 0°00′00.36″E"
+```
+
+
+## LL→DDM
+
+A latitude and longitude as a text in degrees and decimal minutes, to 0.001′, the form
+that many GPS receivers show.
+
+Stack: `φ` `λ` ▶ `text`.
+
+```rpl
+45.5 -73.6 ⓁLL→DDM
+@ Expecting "45°30.000′N 73°36.000′W"
 ```
 
 
@@ -17931,7 +24538,7 @@ position and the ground speed (knots if a plain number; 0 to skip `ETE` and
 When the present position is abeam or past the end of the active leg, the
 next leg becomes active, and the results refer to it.
 
-Over the Mojave desert, at 450 kt, on the way from Los Angeles to Albuquerque.
+**1)** Over the Mojave desert, at 450 kt, on the way from Los Angeles to Albuquerque.
 The examples drop the `ETA`, which depends on the time they are run:
 
 ```rpl
@@ -17943,7 +24550,7 @@ The examples drop the `ETA`, which depends on the time they are run:
 @ Expecting { To:"ABQ" Brg:80.99381 77706 ° Dist:368.36060 6014 nmi XTD:11.28267 43886 nmi ETE:0:49:07 }
 ```
 
-East of Albuquerque, the first leg is behind: the second leg, to New York,
+**2)** East of Albuquerque, the first leg is behind: the second leg, to New York,
 becomes active, and `RouteLeg`, added at the end, is 2:
 
 ```rpl
@@ -17980,6 +24587,378 @@ Route « 1 GET » MAP RouteLeg +
 See the figure in [Route](#routelibrary): waypoints, legs and the active leg.
 
 
+## Celestial NavigationLibrary
+
+The Celestial Navigation section of the Function Library finds a position from the
+altitudes of the Sun and the stars:
+
+* [AriesGHA](#ariesgha) and [SunGP](#sungp) give the Greenwich hour angles and the
+  declination of the Sun;
+* [Sextant](#sextant) corrects a sextant altitude;
+* [SightRed](#sightred) computes the altitude and azimuth expected from an assumed
+  position;
+* [LOPFix](#lopfix) finds the position from several sights, and
+  [MeridLat](#meridlat) the latitude from a meridian altitude.
+
+The Celestial Navigation section of the Equation Library holds the same formulas.
+The Moon, the planets and a star catalogue are not included: their Greenwich hour
+angles and declinations come from an almanac, or from the service of the US Naval
+Observatory, which also gave the reference values of these pages.
+
+
+## AriesGHA
+
+The Greenwich hour angle of the first point of Aries, from which the hour angle of a
+star follows: add its sidereal hour angle.
+
+Stack: date as YYYYMMDD, UT time as HH.MMSS ▶ `GHA`.
+
+The value is the mean one, from the approximate sidereal time formula of the US Naval
+Observatory. It can differ from the almanac by a few tenths of an arc minute. On
+2 November 2026 at 12:00 UT, the USNO gives 221.778235°, a difference of 0.13′:
+
+```rpl
+20261102 12.00 ⓁAriesGHA
+@ Expecting 221.77610 2707 °
+```
+
+
+## SunGP
+
+The geographical position of the Sun: its Greenwich hour angle, its declination, and
+its semidiameter, from the approximate formulas of the US Naval Observatory.
+
+Stack: date as YYYYMMDD, UT time as HH.MMSS ▶ `GHA` `δ` `SD`.
+
+The USNO states about 1′ within two centuries of 2000, that is about a nautical mile of
+position. On the dates below, the USNO gives 4.110467°, -14.837829° and 0.268635° for
+the first, and 97.030789°, 23.437309° and 0.262316° for the second:
+
+```rpl
+20261102 12.00 ⓁSunGP 3 →LIST
+@ Expecting { 4.11254 12203 7 ° -14.83488 22968 ° 16.12055 67085 arcmin }
+```
+
+```rpl
+20260621 18.30 ⓁSunGP 3 →LIST
+@ Expecting { 97.03027 65818 ° 23.43491 40059 ° 15.73993 05698 arcmin }
+```
+
+
+## Sextant
+
+The observed altitude from a sextant altitude. It applies the index correction, the
+dip of the horizon, the refraction, the semidiameter and the parallax.
+
+![Sextant altitude](img/SextantAltitude.bmp)
+
+Stack: `Hs` `IC` `HE` `SD` `HP` ▶ `Ho`, with the sextant altitude, the index
+correction, the height of eye, the semidiameter and the horizontal parallax.
+Plain numbers are degrees for `Hs`, arc minutes for `IC`, `SD` and `HP`, and metres for
+`HE`.
+
+`SD` is positive for the lower limb, negative for the upper limb, and zero for a star.
+`HP` is about 0.15′ for the Sun and 60′ for the Moon. With a bubble sextant, or an
+artificial horizon, `HE` is 0.
+
+The dip is 1.76′√h, h in metres, as in Bowditch. The refraction follows the formula of
+G. G. Bennett (1982) for standard air: it is not reliable below about 5°, and
+atmospheric conditions change it.
+
+The Sun's lower limb at 45°30′, with an index correction of +2′, from 10 m; this
+result is computed, not from a published example:
+
+```rpl
+'45_°+30_arcmin' 2_arcmin 10_m 16_arcmin 0.15_arcmin ⓁSextant
+@ Expecting 45.69266 54988 °
+```
+
+
+## SightRed
+
+Sight reduction: the computed altitude and the true azimuth of a body seen from an
+assumed position, from the formulas of Bowditch, appendix B.
+
+![Position triangle](img/PositionTriangle.bmp)
+
+Stack: `φ` `λ` `GHA` `δ` ▶ `Hc` `Zn`, where `φ` and `λ` are the assumed position,
+East positive, and `GHA` and `δ` the Greenwich hour angle and declination of the body.
+
+The Sun from Montréal; the USNO gives 3.138076° and 114.941856°:
+
+```rpl
+45.5 -73.6 4.110467 -14.837829 ⓁSightRed 2 →LIST
+@ Expecting { 3.13807 56645 4 ° 114.94185 6868 ° }
+```
+
+Canopus from Sydney; the USNO gives 7.827592° and 151.033424°:
+
+```rpl
+-33.86 151.21 81.164278 -52.71505 ⓁSightRed 2 →LIST
+@ Expecting { 7.82759 19399 8 ° 151.03342 4621 ° }
+```
+
+Bowditch, §403, example 1, gives an azimuth of 097.7°:
+
+```rpl
+33.4 0 '316_°+41.2_arcmin' '20_°+13.8_arcmin' ⓁSightRed 2 →LIST
+@ Expecting { 49.49282 8747 ° 97.71043 67843 ° }
+```
+
+
+## MeridLat
+
+The latitude from a meridian altitude, when the body bears due North or South.
+
+Stack: `Ho` `δ`, then the text `"S"` or `"N"` for the direction of the body ▶ `φ`.
+
+The result is computed; a body to the south with a declination of 10°N, at 64.6°:
+
+```rpl
+64.6 10 "S" ⓁMeridLat
+@ Expecting 35.4 °
+```
+
+
+## LOPFix
+
+The position from two or more lines of position, by least squares on their intercepts
+and azimuths from an assumed position.
+
+![Line of position](img/LineOfPosition.bmp)
+
+Stack: `φ` `λ` `lines` ▶ `φ` `λ`. Each element of `lines` is `{ Zn a }`, the true
+azimuth and the intercept, positive toward the body. Plain numbers are degrees and
+nautical miles. Parallel lines stop with an error.
+
+The lines are treated as straight: with intercepts above about 30 NM, reduce the sights
+again from the result, and repeat.
+
+Three stars seen from a true position of 45.5°N, 73.6°W, using the hour angles of the
+USNO, from an assumed position at 45.7°N, 73.2°W. A second pass gives back the true
+position to within a metre; this example shows the first:
+
+```rpl
+45.7 -73.2 { { 93.400 -16.097 } { 26.561 -18.257 } { 296.550 9.657 } } ⓁLOPFix 2 →LIST
+@ Expecting { 45.49979 40144 ° -73.60135 20881 ° }
+```
+
+
+See also: [UTC→GPS](#utc→gps) for times, and [WMM](#wmm) for the magnetic declination.
+
+# Phyphox functions
+
+## PhyphoxLibrary
+
+The Phyphox section of the Function Library works on measurements recorded
+by the sensors of a phone. The free application phyphox, of the RWTH Aachen
+University, records the accelerometer, the gyroscope, the magnetometer, the
+barometer, the microphone and others, and exports each recording as a CSV
+file: one line of titles, then one line per sample, the time in seconds
+followed by one column per axis of the sensor. The calculator reads such a
+file as it is, and treats the recording as a series of repeated measurements:
+the result comes with a standard uncertainty of type A, found from the
+scatter of the data, which then combines with the uncertainties of the other
+quantities of the experiment.
+
+![PendulumG](img/PhonePendulum.bmp)
+
+* PendulumG: the acceleration of gravity, from the swing of a pendulum
+  whose bob is the phone.
+* SensorPeriod: the period of any recorded oscillation, with its standard
+  uncertainty.
+* PendulumData: a real recording, to try the two others.
+
+**The recording.** It is given either as an array of rows, time first, or as
+the name of a CSV file, such as "Pendulum.csv". The file must be in the
+directory named data of the calculator. On a phone, this directory is under
+Android/data, in the files of the application, and is reached from a computer
+through the USB cable. In phyphox, the menu Export Data writes the CSV file;
+choose the comma as separator and the point as decimal mark.
+
+**How long a recording.** A recording of 30 to 60 seconds is a good
+choice: the uncertainty of a period falls quickly with the number of
+oscillations, and the file stays quick to read. The experiment Pendulum of
+phyphox only keeps the last 500 samples, about 10 seconds; the experiment
+Gyroscope, among the raw sensors, keeps them all. The array must fit several
+times in the free memory: with one megabyte free, as on a phone, that is a
+recording of about three minutes at 50 samples per second; a calculator
+holds much less.
+
+
+## PendulumG
+
+![PendulumG](img/PhonePendulum.bmp)
+
+A laboratory exercise of mechanics that needs no other instrument than a phone
+and a tape measure: the acceleration of gravity g, from a pendulum whose bob
+is the phone itself. Hung so that it swings freely, the phone records its own
+swing with its gyroscope, which measures the rotation rate about its three
+axes, in rad/s. The figure shows the pendulum, and the rotation rate recorded
+about the main axis: its zero crossings, marked by circles, give the period.
+
+PendulumG takes the recording, as an array or as the name of a CSV file, then
+the length L of the pendulum, from the pivot to the centre of the phone, with
+its unit and its standard uncertainty. It returns three tagged results:
+
+* Treal, the period of the swing, found by SensorPeriod from the zero
+  crossings of the rotation rate, with its standard uncertainty of type A;
+* θmax, the amplitude of the swing: for an amplitude θmax and a period T, the
+  mean square of the rotation rate is θmax²·(2π/T)²/2, whatever the axes of
+  the phone;
+* g = 4·π²·L/T², where T = Treal/(1 + θmax²/16 + 11·θmax⁴/3072) is the
+  period for small amplitudes, as in the equation Simple Pendulum of the
+  Equation Library. The uncertainties of Treal and of L are combined.
+
+The recording of PendulumData was made on 2026-11-23, with a pendulum of
+length L = 56.0 cm, measured with a tape to about 1.0 cm.
+
+**1)** The whole exercise: g is on the first level.
+
+```rpl
+ⓁPendulumData 56±σ1_cm ⓁPendulumG
+@ Expecting g:9.90452 62239 8±σ0.17714 73988 21 m/s↑2
+```
+
+**2)** The period, with its standard uncertainty of type A, on the third level:
+
+```rpl
+ⓁPendulumData 56±σ1_cm ⓁPendulumG Drop2
+@ Expecting Treal:1.49563 32968 2±σ7.52862 83614 5⁳⁻⁴ s
+```
+
+**3)** The amplitude of the swing, on the second level:
+
+```rpl
+ⓁPendulumData 56±σ1_cm ⓁPendulumG Drop
+@ Expecting θmax:7.52247 59321 4 °
+```
+
+**4)** The result as it should be written, its uncertainty rounded to two
+significant digits, by SciRngText:
+
+```rpl
+ⓁPendulumData 56±σ1_cm ⓁPendulumG DeleteTag ⓁSciRngText
+@ Expecting "9.90±σ0.18 m/s↑2"
+```
+
+**5)** The same recording, had the length been measured to one millimetre:
+the uncertainty of g is nine times smaller.
+
+```rpl
+ⓁPendulumData 56±σ0.1_cm ⓁPendulumG
+@ Expecting g:9.90452 62239 8±σ2.03038 36270 8⁳⁻² m/s↑2
+```
+
+**6)** The other way round: the length that the period gives, for the
+standard acceleration of gravity of the constants library, the amplitude
+being left aside. It is known to half a millimetre, and lies within the
+centimetre of the tape.
+
+```rpl
+ⓁPendulumData ⓁSensorPeriod → per « Ⓒg →Num per 2 ^ * 4 π →Num 2 ^ * / 1_cm Convert »
+@ Expecting 55.56626 28747±σ0.05594 12181 46 cm
+```
+
+With a recording of your own, exported by phyphox and copied into the data
+directory under the name Pendulum.csv:
+
+```
+"Pendulum.csv" 56±σ1_cm ⓁPendulumG
+```
+
+Three lessons. The tape leads the budget of uncertainty: its 1.8 % on L
+give 1.8 % on g, against 0.1 % for the period. Measuring the period better
+would change nothing; measuring the length to a millimetre leaves 0.2 %, and
+then the length itself has to be defined that well: the phone is not a point,
+and the distance that counts runs from the pivot to its centre of mass, plus
+a few millimetres for its size. Then, the amplitude: a swing of 7.5° lengthens
+the period by 0.11 %, twice its uncertainty; ignoring it would lower g by
+0.2 %. At 20° the period would be 0.8 % longer: swing gently, or correct, as
+PendulumG does. Last, the evaluation of type A: the 13 zero crossings of
+these ten seconds give the period to 0.05 %. The uncertainty of the slope of
+a line falls as the power 3/2 of the number of points: a recording four times
+longer would give the period eight times better.
+
+See also: [SensorPeriod](#sensorperiod), [PendulumData](#pendulumdata),
+[Simple Pendulum](#Simple Pendulum), [SciRngText](#scirngtext).
+
+
+## SensorPeriod
+
+The period of an oscillation recorded by a sensor, with its standard
+uncertainty of type A: a pendulum seen by the gyroscope, a mass on a spring
+seen by the accelerometer, a magnet seen by the magnetometer.
+
+SensorPeriod takes the recording, as an array of rows, the time in seconds
+then one column per axis of the sensor, or as the name of a CSV file of that
+form in the data directory. It returns the period as T±σu, in seconds.
+
+The axis with the largest signal is kept. Its zero crossings are located by
+linear interpolation between two samples, and confirmed once the signal has
+left the band of ±0.3 times its rms value, so that noise near zero adds none.
+Two straight lines of the same slope are then fitted to the times of the
+crossings, one for the rising crossings and one for the falling ones. A
+constant offset of the sensor, or a slow drift, moves the two lines apart and
+leaves their slope, the period, unchanged. The standard uncertainty of the
+period comes from the scatter of the crossings about these two lines, with
+N − 3 degrees of freedom for N crossings. Four crossings at least are needed,
+two periods: with fewer, the error is Too few oscillations.
+
+**1)** The period of the recording of PendulumData:
+
+```rpl
+ⓁPendulumData ⓁSensorPeriod
+@ Expecting 1.49563 32968 2±σ7.52862 83614 5⁳⁻⁴ s
+```
+
+**2)** A computed signal of period 1.5 s, sampled at 50 Hz for 6 s, with an
+offset of a sixth of its amplitude: the period is found exactly, the offset
+has no effect.
+
+```rpl
+0 299 For spn spn 0.02 * Dup 240 * 1_° * Sin 0.3 * 0.05 + Next { 300 2 } →Array
+ⓁSensorPeriod
+@ Expecting 1.5±σ2.53546 27641 9⁳⁻¹¹ s
+```
+
+**3)** The same signal with only one axis out of three in motion, as when the
+phone is not aligned with the swing: the right axis is chosen.
+
+```rpl
+0 299 For spn spn 0.02 * Dup 240 * 1_° * Sin 0.3 * 0.05 + 0.01 Swap 0.02 Next { 300 4 } →Array
+ⓁSensorPeriod
+@ Expecting 1.5±σ2.53546 27641 9⁳⁻¹¹ s
+```
+
+See also: [PendulumG](#pendulumg), [PendulumData](#pendulumdata).
+
+
+## PendulumData
+
+A real recording, for PendulumG and SensorPeriod: the swing of a pendulum
+whose bob is a phone, measured by its gyroscope with the experiment Pendulum
+of phyphox, on 2026-11-23. It holds the last 500 samples of the recording,
+9.5 s at 52.7 samples per second. Each row gives the time in seconds, from the
+first sample, then the rotation rates about the x, y and z axes of the phone,
+in rad/s, rounded to four decimals. The length of the pendulum, from the pivot
+to the centre of the phone, was 56.0 cm, measured to about 1.0 cm.
+
+**1)** The size of the recording, 500 rows of four numbers:
+
+```rpl
+ⓁPendulumData Size
+@ Expecting { 500 4 }
+```
+
+**2)** Its last row:
+
+```rpl
+ⓁPendulumData 500 Get
+@ Expecting [ 9.4716 0.0302 -0.1644 0.0372 ]
+```
+
+See also: [PendulumG](#pendulumg), [SensorPeriod](#sensorperiod).
 # Probability functions
 
 The Probability section of the Function Library holds the thirty
@@ -18020,7 +24999,7 @@ line, so there is nothing between the values and the result for Undo to return
 to. Nothing in RPL can force a save either — it is a gesture of the editor, not
 of the language.
 
-**Recalling the arguments themselves.** `LastArguments` reports what a call
+**1)** **Recalling the arguments themselves.** LastArguments reports what a call
 consumed, as a list, and unlike Undo it works inside a single command line -
 including a block transferred from this help:
 
@@ -18031,7 +25010,7 @@ including a block transferred from this help:
 
 The density is left on the stack below.
 
-**Loose or bundled.** Every entry accepts its arguments either way: five bare
+**2)** **Loose or bundled.** Every entry accepts its arguments either way: five bare
 numbers, or one list of five. So the list travels, and can be named:
 
 ```rpl
@@ -18046,7 +25025,7 @@ A list is checked for length before use, which bare values cannot be. A bundle
 of the wrong size says so and stays on the stack for you to redirect, instead
 of being consumed to compute something nobody asked for.
 
-`<Law>Mu`, `<Law>Sx` and `<Law>Rand` take the parameters alone, so they accept
+**3)** `<Law>Mu`, `<Law>Sx` and `<Law>Rand` take the parameters alone, so they accept
 a bundle of their own size or one element longer, dropping the trailing varying
 argument. A point computed with `ⓁNormlPDF` can therefore be drawn from without
 retyping anything:
@@ -18061,7 +25040,7 @@ last, so the surplus element is always the one to drop. Anything shorter, or
 longer by more than one, is refused by name.
 
 This is why the entries end by pushing their own arguments and dropping them
-again. Without that suffix `LastArguments` reports the last value the program
+again. Without that suffix LastArguments reports the last value the program
 computed internally - an expression full of `LocalVariable0` - rather than what
 the caller supplied. That is issue #1738. `PhitMu`, `PhitSx` and `PhitRand` take
 no arguments, so there is nothing for them to report.
@@ -18122,8 +25101,9 @@ entries that answer with names rather than bare numbers.
 Parameters go first and the varying argument last, bare or bundled in a list of
 the right length, whose length is checked before anything is computed.
 
-A first submenu, [LawDemos](#lawdemoslibrary), shows the laws at work on random
-draws.
+Demonstrations of the laws on random draws are in LIB → Demo → Probability:
+[DemoHisto](#demohisto), [DemoWalk](#demowalk) and [DemoMarkov](#demomarkov)
+(see [LawDemos](#lawdemoslibrary)).
 
 Three of these laws are not only models but instruments: [Student](#studentlibrary)
 measures means, [Chi2](#chi2library) measures counts and variances, and
@@ -18132,27 +25112,28 @@ StatTests section — see [StatTests](#stattestslibrary).
 
 ## LawDemosLibrary
 
-Demonstrations of the distributions on random draws, a new case at each press.
+Demonstrations of the distributions on random draws, in LIB → Demo →
+Probability, a new case at each press.
 Seed the generator with RDZ to replay one.
 
-* DemoHisto: a law at random, or the one given, its histogram and its density.
-* DemoWalk: a Brownian walk and a Lévy flight side by side.
-* DemoMarkov: a Markov chain, its path and its stationary distribution.
+* [DemoHisto](#demohisto): a law at random, or the one given, its histogram
+  and its density.
+* [DemoWalk](#demowalk): a Brownian walk and a Lévy flight side by side.
+* [DemoMarkov](#demomarkov): a Markov chain, its path and its stationary
+  distribution.
 
 
 ## DemoHisto
 
-A law drawn at random among nine — Norml, LgNrm, Expon, Weibl, TriSym, UShape,
-Rayleigh, Logis and Chi2 — with random parameters, or the law given on the
-stack:
+A continuous law drawn at random among twenty-two — Norml, LgNrm, Expon, Weibl,
+Rayleigh, Logis, Pareto, Cauch, UnifCont, TriSym, Chi2, Beta, TriRight,
+TriLeft, TriAsym, UShape, GEV, Gamma, NormTrunc, Student, Fisher and Levy —
+with random parameters, or the law given on the stack:
 
-* a law name alone, such as `"UShape"`: that law, with random parameters.
-  `"Gamma"` and `"Beta"` are accepted too, though never drawn at random: their
-  draws, by inversion, are slow (about 20 seconds for Gamma in the simulator,
-  far longer on a calculator);
+* a law name alone, such as `"UShape"`: that law, with random parameters;
 * a list `{ law { parameters } }`, such as `{ "Expon" { 1.2 } }`: that law with
-  these parameters. Any law of the Probability menu with a Rand and a PDF entry
-  will do.
+  these parameters. Any law of the Probability menu will do. A discrete law,
+  such as `{ "Poiss" { 3 } }`, is drawn with one class for each integer.
 
 Three hundred values are drawn from the law by its Rand entry into ΣData,
 their histogram is drawn in gray by HistogramPlot, in 25 classes whatever the
@@ -18162,14 +25143,43 @@ class times the density. The law and its parameters are written above, and
 returned on the stack, tagged `law`. The draws stay in ΣData, for Average or
 StandardDeviation.
 
-Some laws draw slowly on a calculator: Norml, LgNrm, UShape or Chi2 would
+The plot stops at two fences, three interquartile ranges below the first
+quartile of the law and above the third. For a normal law, two draws in a
+million fall beyond the fences: the plot shows them all. When the tail of the
+law is heavy, many do: about 9 % of the draws of a Cauchy law, and 13 % of
+those of a Lévy law, some of them thousands of times farther than the
+quartiles. Without the fences, their histogram would be a single bar. The
+draws beyond the fences are counted above the plot, and they stay in ΣData
+with the others: for such laws, Average and StandardDeviation change wildly
+from one run to the next.
+
+Some laws draw slowly on a calculator: Norml, LgNrm or Chi2 would
 take several minutes for 300 draws on a DM32. The draws therefore stop after
 about 30 seconds, with 30 of them at least, and the classes follow their
 number: 25 classes for 300 draws, 8 for 30. The number of draws is written
-above the plot. To have the 300 draws whatever the time, store a number other
-than 0 in the global variable ExtendedTrials, for instance
-1 'ExtendedTrials' Sto; purge it to come back to the time limit. In the
-simulator or on a phone, all the laws draw their 300 values in a few seconds.
+above the plot. The global variable ExtendedTrials asks for more:
+
+* 1, the 300 draws whatever the time;
+* 2, 3 000 draws whatever the time, in up to 50 classes;
+* 3, 30 000 draws whatever the time, in up to 100 classes.
+
+Purge ExtendedTrials to come back to the time limit. While the values are
+drawn, the screen shows the number of draws done, every tenth of them, and
+below it the law and its parameters. In the simulator or on a phone, all the
+laws draw their 300 values in a few seconds.
+
+The global variable MCInstances, an integer from 2 to 256, shares the draws
+between that many instances run by ParallelEval, as it does for MCPropagate.
+Each instance makes its share of the draws with its own random stream, and
+the main program puts them into ΣData. From 3 000 draws, the instances are
+run for a tenth of the draws at a time, so that the number shown moves. This
+is worth it for 3 000 or 30 000
+draws, or for a law that draws slowly, on a machine where the instances run
+together: the simulator or a phone. The instances take a moment to start, so
+that 300 draws of a fast law gain little; on a calculator, where the
+instances run one after the other, nothing is gained, and the draws of all
+the instances wait in memory. For a given seed, the draws depend on the
+number of instances. Purge MCInstances to draw as before.
 
 Press again for a new law: the tagged result of the previous run is not taken
 as an argument. To replay the same law on fresh draws, remove the tag first.
@@ -18198,12 +25208,43 @@ as an argument. To replay the same law on fresh draws, remove the tag first.
 1 RDZ ⓁDemoHisto DeleteTag ⓁDemoHisto
 ```
 
+**5)** A heavy-tailed law: the draws beyond the fences are counted above the
+plot.
+
+```rpl
+{ "Cauch" { 0 1 } } ⓁDemoHisto
+```
+
+**6)** Ten times more draws:
+
+```rpl
+2 'ExtendedTrials' Sto
+{ "Expon" { 1.2 } } ⓁDemoHisto
+'ExtendedTrials' Purge
+```
+
+**7)** A discrete law, one class for each integer:
+
+```rpl
+{ "Poiss" { 3 } } ⓁDemoHisto
+```
+
+**8)** A law that draws slowly, its draws shared between four instances:
+
+```rpl
+4 'MCInstances' Sto
+{ "Cauch" { 0 1 } } ⓁDemoHisto
+'MCInstances' Purge
+```
+
 The bars wander around the curve: with 300 draws, a class that should hold
-12 values holds about 12 ± 3.5, the square root of 12. With the fewer draws of
-a slow law on a calculator, the bars wander more. More draws make the
-histogram closer to the density, in 1/√N. The arc sine law (UShape), with its
-two peaks at the ends, and the exponential law, with its long tail, are the
-most striking.
+12 values holds about 12 ± 3.5, the square root of 12, that is 29 %. With the
+fewer draws of a slow law on a calculator, the bars wander more. More draws
+make the histogram closer to the density, in 1/√N: with 30 000 draws in 100
+classes, a class that should hold 300 values holds about 300 ± 17, that is
+6 %. The arc sine law (UShape), with its two peaks at the ends, the
+exponential law, with its long tail, and the Cauchy law, with its draws far
+beyond the fences, are the most striking.
 
 
 ## DemoWalk
@@ -18256,7 +25297,7 @@ tunas where prey is sparse, and Brownian ones where it is plentiful.
 
 A Markov chain: the next state depends only on the present one, through a
 matrix of transition probabilities `P`, where `P(i,j)` is the probability of
-going from state `i` to state `j`, each row summing to 1.
+going from state *i* to state `j`, each row summing to 1.
 
 By default, an economy with three states, growth (G), stagnation (S) and
 recession (R), from quarter to quarter:
@@ -18309,6 +25350,8 @@ toward which a sum of many small independent causes tends, whatever their own
 laws. Its two parameters are its two moments, which is true of almost no other
 law here.
 
+![Normal Distribution](img/Norml_Distribution.bmp)
+
 Parameters: `μ`, `sx`, then the point.
 
 Entries: NormlPDF, NormlCDF, NormlCDFc, NormlQ, NormlRand, NormlArgs, NormlAll.
@@ -18322,6 +25365,8 @@ instead of adding. Particle sizes, incomes, times to failure. Beware the
 parameters: μl and σl are the mean and deviation of the logarithm, not of the
 quantity.
 
+![Lognormal Distribution](img/LgNrm_Distribution.bmp)
+
 Parameters: `μl`, `σl`, then the point.
 
 Entries: LgNrmPDF, LgNrmCDF, LgNrmCDFc, LgNrmQ, LgNrmRand, LgNrmMu, LgNrmSx, LgNrmArgs, LgNrmAll.
@@ -18333,6 +25378,8 @@ minute does not depend on how long one has already waited. It is the **only**
 continuous law with that property, and that is what makes it the default model
 of a lifetime with no wear and no infancy.
 
+![Exponential Distribution](img/Expon_Distribution.bmp)
+
 Parameters: `λ`, then the point.
 
 Entries: ExponPDF, ExponCDF, ExponCDFc, ExponQ, ExponRand, ExponMu, ExponSx, ExponArgs, ExponAll.
@@ -18343,6 +25390,8 @@ Waiting time when the hazard is **not** constant — the working tool of
 reliability. The shape sh says which regime: below 1 the hazard falls (infant
 mortality), at 1 it is the exponential exactly, above 1 it rises (wear-out).
 
+![Weibull Distribution](img/Weibl_Distribution.bmp)
+
 Parameters: `sh`, `λ`, then the point.
 
 Entries: WeiblPDF, WeiblCDF, WeiblCDFc, WeiblQ, WeiblRand, WeiblMu, WeiblSx, WeiblArgs, WeiblAll.
@@ -18352,6 +25401,8 @@ Entries: WeiblPDF, WeiblCDF, WeiblCDFc, WeiblQ, WeiblRand, WeiblMu, WeiblSx, Wei
 The length of a two-dimensional vector whose two components are independent
 normals of the same deviation: wind speed from its components, radial error of
 a shot, amplitude of a signal with random phase.
+
+![Rayleigh Distribution](img/Rayleigh_Distribution.bmp)
 
 Parameters: `s`, then the point.
 
@@ -18364,6 +25415,8 @@ distribution function in closed form — which is why growth curves and logistic
 regression use it. Note that s is a scale, not the standard deviation: the
 deviation is sπ/√3.
 
+![Logistic Distribution](img/Logis_Distribution.bmp)
+
 Parameters: `μ`, `s`, then the point.
 
 Entries: LogisPDF, LogisCDF, LogisCDFc, LogisQ, LogisRand, LogisSx, LogisArgs, LogisAll.
@@ -18375,6 +25428,8 @@ exponent ap decides what exists at all — the mean is infinite when ap ≤ 1, a
 the variance when ap ≤ 2. Read those returns as a statement about the model,
 not as a defect of the arithmetic.
 
+![Pareto Distribution](img/Pareto_Distribution.bmp)
+
 Parameters: `xm`, `ap`, then the point.
 
 Entries: ParetoPDF, ParetoCDF, ParetoCDFc, ParetoQ, ParetoRand, ParetoMu, ParetoSx, ParetoArgs, ParetoAll.
@@ -18384,6 +25439,8 @@ Entries: ParetoPDF, ParetoCDF, ParetoCDFc, ParetoQ, ParetoRand, ParetoMu, Pareto
 The ratio of two independent normals. It has **no mean and no variance**: the
 average of a thousand draws is no better than a single draw, and the usual
 tests do not apply to it. It is here as much as a warning as a model.
+
+![Cauchy Distribution](img/Cauch_Distribution.bmp)
 
 Parameters: `x0`, `sc`, then the point.
 
@@ -18395,6 +25452,8 @@ Equal density over an interval — the raw material of simulation, since a
 uniform passed through the quantile of any law returns a draw from that law.
 That is exactly how every Rand entry of this section works.
 
+![Continuous Uniform Distribution](img/UnifCont_Distribution.bmp)
+
 Parameters: `Xmin`, `Xmax`, then the point.
 
 Entries: UnifContPDF, UnifContCDF, UnifContCDFc, UnifContQ, UnifContRand, UnifContMu, UnifContSx, UnifContArgs, UnifContAll.
@@ -18405,6 +25464,8 @@ The symmetric triangular law, which is the sum of two uniforms. Used as a
 rough stand-in for the normal when only a minimum, a maximum and a centre are
 known.
 
+![Symmetric Triangular Distribution](img/TriSym_Distribution.bmp)
+
 Parameters: `Xmin`, `Xmax`, then the point.
 
 Entries: TriSymPDF, TriSymCDF, TriSymCDFc, TriSymQ, TriSymRand, TriSymMu, TriSymSx, TriSymArgs, TriSymAll.
@@ -18414,6 +25475,8 @@ Entries: TriSymPDF, TriSymCDF, TriSymCDFc, TriSymQ, TriSymRand, TriSymMu, TriSym
 The sum of df squared standard normals — and therefore the law of an estimated
 variance. It is what turns a sample deviation into a statement about the
 population.
+
+![Chi-Square Distribution](img/Chi2_Distribution.bmp)
 
 Parameters: `df`, then the point.
 
@@ -18427,6 +25490,8 @@ Defined on the interval from zero to one, which makes it the natural law of a
 proportion. Its two shapes a and b bend it into almost anything: uniform, bell,
 U, or a spike at either end.
 
+![Beta Distribution](img/Beta_Distribution.bmp)
+
 Parameters: `a`, `b`, then the point.
 
 Entries: BetaPDF, BetaCDF, BetaCDFc, BetaQ, BetaRand, BetaMu, BetaSx, BetaArgs, BetaAll.
@@ -18436,6 +25501,8 @@ Entries: BetaPDF, BetaCDF, BetaCDFc, BetaQ, BetaRand, BetaMu, BetaSx, BetaArgs, 
 The standard normal, μ = 0 and sx = 1 — the tabulated one. It takes **no
 parameter**, only the point, which is why its Mu, Sx and Rand entries take
 nothing at all.
+
+![Standard Normal Distribution](img/Phit_Distribution.bmp)
 
 No parameter: only the point.
 
@@ -18447,6 +25514,8 @@ A triangular law whose mode sits at its maximum: rising density, abrupt end.
 Three-point estimates in project planning, where the optimistic case is also
 the likeliest.
 
+![Right Triangular Distribution](img/TriRight_Distribution.bmp)
+
 Parameters: `Xmin`, `Xmax`, then the point.
 
 Entries: TriRightPDF, TriRightCDF, TriRightCDFc, TriRightQ, TriRightRand, TriRightMu, TriRightSx, TriRightArgs, TriRightAll.
@@ -18456,6 +25525,8 @@ Entries: TriRightPDF, TriRightCDF, TriRightCDFc, TriRightQ, TriRightRand, TriRig
 A triangular law whose mode sits at its minimum: the mirror of TriRight, for
 the case where the pessimistic end is the likeliest and a long tail stretches
 toward the optimistic one.
+
+![Left Triangular Distribution](img/TriLeft_Distribution.bmp)
 
 Parameters: `Xmin`, `Xmax`, then the point.
 
@@ -18467,6 +25538,8 @@ The general triangular law, with the mode xp anywhere between the two bounds.
 The honest form of a three-point estimate — minimum, maximum, most likely —
 when nothing more is known.
 
+![Asymmetric Triangular Distribution](img/TriAsym_Distribution.bmp)
+
 Parameters: `Xmin`, `Xmax`, `xp`, then the point.
 
 Entries: TriAsymPDF, TriAsymCDF, TriAsymCDFc, TriAsymQ, TriAsymRand, TriAsymMu, TriAsymSx, TriAsymArgs, TriAsymAll.
@@ -18476,6 +25549,8 @@ Entries: TriAsymPDF, TriAsymCDF, TriAsymCDFc, TriAsymQ, TriAsymRand, TriAsymMu, 
 Density highest at **both** edges and lowest in the middle: the law of a
 quantity that spends its time near its extremes, like the position of a
 pendulum sampled at random instants.
+
+![U-Shaped Distribution](img/UShape_Distribution.bmp)
 
 Parameters: `Xmin`, `Xmax`, then the point.
 
@@ -18487,6 +25562,12 @@ The law of **maxima**: whatever the underlying law, the largest of many draws
 tends to this one. The shape xi selects the family — Gumbel at zero, Fréchet
 above, reversed Weibull below. The tool of flood and gust engineering.
 
+When xi is not zero, the law has a bound at x0 − sc/xi: a lower bound for a
+positive xi, an upper bound for a negative one. Beyond the bound, the density
+is zero, and the distribution function is 0 or 1.
+
+![Generalized Extreme Value Distribution](img/GEV_Distribution.bmp)
+
 Parameters: `x0`, `sc`, `xi`, then the point.
 
 Entries: GEVPDF, GEVCDF, GEVCDFc, GEVQ, GEVRand, GEVMu, GEVSx, GEVArgs, GEVAll.
@@ -18495,6 +25576,8 @@ Entries: GEVPDF, GEVCDF, GEVCDFc, GEVQ, GEVRand, GEVMu, GEVSx, GEVArgs, GEVAll.
 
 One trial, one success or one failure. The atom from which Binom, Geom and
 NegBinom are built.
+
+![Bernoulli Distribution](img/Bernoulli_Distribution.bmp)
 
 Parameters: `p`, then the point.
 
@@ -18506,6 +25589,8 @@ The number of successes in nt independent trials of probability p. Note that
 its quantile is a staircase, which is why it is computed by summation and not
 by a solver — a step has no slope to follow.
 
+![Binomial Distribution](img/Binom_Distribution.bmp)
+
 Parameters: `nt`, `p`, then the point.
 
 Entries: BinomPDF, BinomCDF, BinomCDFc, BinomQ, BinomRand, BinomMu, BinomSx, BinomArgs, BinomAll.
@@ -18515,6 +25600,8 @@ Entries: BinomPDF, BinomCDF, BinomCDFc, BinomQ, BinomRand, BinomMu, BinomSx, Bin
 Rare events in a fixed window when they arrive independently at a constant
 rate: its mean and its variance are both λ, which is the quickest test of
 whether real counts are Poisson at all.
+
+![Poisson Distribution](img/Poiss_Distribution.bmp)
 
 Parameters: `λ`, then the point.
 
@@ -18526,6 +25613,8 @@ The number of trials up to the first success. The discrete memoryless law —
 the exponential's counterpart, and like it indifferent to how long one has
 already waited.
 
+![Geometric Distribution](img/Geom_Distribution.bmp)
+
 Parameters: `p`, then the point.
 
 Entries: GeomPDF, GeomCDF, GeomCDFc, GeomQ, GeomRand, GeomMu, GeomSx, GeomArgs, GeomAll.
@@ -18536,6 +25625,8 @@ Sampling **without** replacement: Ks favourable items among Np, of which nd are
 drawn. Where Binom would apply if the draws were put back. The difference
 matters when the sample is a noticeable fraction of the population.
 
+![Hypergeometric Distribution](img/Hyper_Distribution.bmp)
+
 Parameters: `Np`, `Ks`, `nd`, then the point.
 
 Entries: HyperPDF, HyperCDF, HyperCDFc, HyperQ, HyperRand, HyperMu, HyperSx, HyperArgs, HyperAll.
@@ -18544,6 +25635,8 @@ Entries: HyperPDF, HyperCDF, HyperCDFc, HyperQ, HyperRand, HyperMu, HyperSx, Hyp
 
 Equally likely integers between two bounds — the die, the lottery, the random
 index.
+
+![Discrete Uniform Distribution](img/UnifDis_Distribution.bmp)
 
 Parameters: `Xmin`, `Xmax`, then the point.
 
@@ -18555,6 +25648,8 @@ The waiting time until the a-th event of a Poisson process, hence the sum of a
 exponentials. With a = 1 it is the exponential, and with a half-integer shape
 it is the chi-square in disguise.
 
+![Gamma Distribution](img/Gamma_Distribution.bmp)
+
 Parameters: `a`, `sc`, then the point.
 
 Entries: GammaPDF, GammaCDF, GammaCDFc, GammaQ, GammaRand, GammaMu, GammaSx, GammaArgs, GammaAll.
@@ -18565,6 +25660,8 @@ A normal restricted to an interval and renormalised. What one needs when a
 quantity is normal in principle but cannot be negative, or cannot exceed a
 tolerance.
 
+![Truncated Normal Distribution](img/NormTrunc_Distribution.bmp)
+
 Parameters: `x0`, `sc`, `Xmin`, `Xmax`, then the point.
 
 Entries: NormTruncPDF, NormTruncCDF, NormTruncCDFc, NormTruncQ, NormTruncRand, NormTruncMu, NormTruncSx, NormTruncArgs, NormTruncAll.
@@ -18573,6 +25670,8 @@ Entries: NormTruncPDF, NormTruncCDF, NormTruncCDFc, NormTruncQ, NormTruncRand, N
 
 The number of trials until the rs-th success. Also used, with a real rs, as an
 over-dispersed Poisson — counts whose variance exceeds their mean.
+
+![Negative Binomial Distribution](img/NegBinom_Distribution.bmp)
 
 Parameters: `rs`, `p`, then the point.
 
@@ -18583,6 +25682,8 @@ Entries: NegBinomPDF, NegBinomCDF, NegBinomCDFc, NegBinomQ, NegBinomRand, NegBin
 The normal with its standard deviation **estimated** rather than known. The
 extra uncertainty widens the tails, and df governs how much: at df = 30 it is
 already close to the normal, at df = 2 it barely has a variance.
+
+![Student t Distribution](img/Student_Distribution.bmp)
 
 Parameters: `df`, then the point.
 
@@ -18596,6 +25697,8 @@ The ratio of two chi-squares, each divided by its degrees of freedom — hence
 the law of a **ratio of variances**, and the foundation of the analysis of
 variance.
 
+![Fisher F Distribution](img/Fisher_Distribution.bmp)
+
 Parameters: `dfn`, `dfd`, then the point.
 
 Entries: FisherPDF, FisherCDF, FisherCDFc, FisherQ, FisherRand, FisherMu, FisherSx, FisherArgs, FisherAll.
@@ -18607,6 +25710,8 @@ It is also the law behind the tests built on it — see [FisherTests](#fishertes
 A stable law with a tail so heavy that its mean is infinite. It is the law of
 the first time a Brownian motion reaches a level, and it appears wherever a
 sum of heavy-tailed quantities refuses to become normal.
+
+![Levy Distribution](img/Levy_Distribution.bmp)
 
 Parameters: `x0`, `sc`, then the point.
 
@@ -18664,7 +25769,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## NormlArgs
 
-Labels a row of values with the parameter names of Norml. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `μ`, `sx`, `X` — or `{ μ sx X }`.
+Labels a row of values with the parameter names of Norml. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `μ`, `sx`, `X` — or `{ μ sx X }`.
 
 ```rpl
 0 1 1.5 ⓁNormlArgs 3 →List
@@ -18749,7 +25854,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## LgNrmArgs
 
-Labels a row of values with the parameter names of LgNrm. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `μl`, `σl`, `X` — or `{ μl σl X }`.
+Labels a row of values with the parameter names of LgNrm. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `μl`, `σl`, `X` — or `{ μl σl X }`.
 
 ```rpl
 0 1 1.5 ⓁLgNrmArgs 3 →List
@@ -18834,7 +25939,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## ExponArgs
 
-Labels a row of values with the parameter names of Expon. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `λ`, `X` — or `{ λ X }`.
+Labels a row of values with the parameter names of Expon. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `λ`, `X` — or `{ λ X }`.
 
 ```rpl
 2 0.5 ⓁExponArgs 2 →List
@@ -18919,7 +26024,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## WeiblArgs
 
-Labels a row of values with the parameter names of Weibl. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `sh`, `λ`, `X` — or `{ sh λ X }`.
+Labels a row of values with the parameter names of Weibl. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `sh`, `λ`, `X` — or `{ sh λ X }`.
 
 ```rpl
 2 1 1 ⓁWeiblArgs 3 →List
@@ -19004,7 +26109,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## RayleighArgs
 
-Labels a row of values with the parameter names of Rayleigh. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `s`, `X` — or `{ s X }`.
+Labels a row of values with the parameter names of Rayleigh. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `s`, `X` — or `{ s X }`.
 
 ```rpl
 1 1 ⓁRayleighArgs 2 →List
@@ -19080,7 +26185,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## LogisArgs
 
-Labels a row of values with the parameter names of Logis. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `μ`, `s`, `X` — or `{ μ s X }`.
+Labels a row of values with the parameter names of Logis. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `μ`, `s`, `X` — or `{ μ s X }`.
 
 ```rpl
 0 1 1 ⓁLogisArgs 3 →List
@@ -19175,7 +26280,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## ParetoArgs
 
-Labels a row of values with the parameter names of Pareto. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `xm`, `ap`, `X` — or `{ xm ap X }`.
+Labels a row of values with the parameter names of Pareto. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `xm`, `ap`, `X` — or `{ xm ap X }`.
 
 ```rpl
 1 3 2 ⓁParetoArgs 3 →List
@@ -19224,6 +26329,8 @@ Upper tail of Cauch, the complement of its distribution function. Stack: `x0`, `
 
 Quantile of Cauch: the value below which the probability is the one given. Stack: `x0`, `sc`, `p` — or `{ x0 sc p }`.
 
+The quantile of this law has a closed form, x0 + sc·tan(π·(p − 1/2)), which is what is computed, whatever the angle mode. A probability of 0 gives minus the infinity constant, and a probability of 1 gives the infinity constant.
+
 ```rpl
 0 1 0.75 ⓁCauchQ
 @ Expecting 1.
@@ -19260,7 +26367,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## CauchArgs
 
-Labels a row of values with the parameter names of Cauch. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `x0`, `sc`, `X` — or `{ x0 sc X }`.
+Labels a row of values with the parameter names of Cauch. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `x0`, `sc`, `X` — or `{ x0 sc X }`.
 
 ```rpl
 0 1 1 ⓁCauchArgs 3 →List
@@ -19345,7 +26452,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## UnifContArgs
 
-Labels a row of values with the parameter names of UnifCont. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `X` — or `{ Xmin Xmax X }`.
+Labels a row of values with the parameter names of UnifCont. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `X` — or `{ Xmin Xmax X }`.
 
 ```rpl
 0 1 0.4 ⓁUnifContArgs 3 →List
@@ -19394,6 +26501,8 @@ Upper tail of TriSym, the complement of its distribution function. Stack: `Xmin`
 
 Quantile of TriSym: the value below which the probability is the one given. Stack: `Xmin`, `Xmax`, `p` — or `{ Xmin Xmax p }`.
 
+The quantile comes from the closed form: Xmin+(Xmax-Xmin)·√(p/2) up to p = 1/2, and Xmax-(Xmax-Xmin)·√((1-p)/2) above. A probability of 0 or less gives Xmin, and a probability of 1 or more gives Xmax.
+
 ```rpl
 0 1 0.18 ⓁTriSymQ
 @ Expecting 0.3
@@ -19430,7 +26539,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## TriSymArgs
 
-Labels a row of values with the parameter names of TriSym. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `X` — or `{ Xmin Xmax X }`.
+Labels a row of values with the parameter names of TriSym. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `X` — or `{ Xmin Xmax X }`.
 
 ```rpl
 0 1 0.3 ⓁTriSymArgs 3 →List
@@ -19515,7 +26624,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## Chi2Args
 
-Labels a row of values with the parameter names of Chi2. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `df`, `X` — or `{ df X }`.
+Labels a row of values with the parameter names of Chi2. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `df`, `X` — or `{ df X }`.
 
 ```rpl
 4 3 ⓁChi2Args 2 →List
@@ -19589,18 +26698,18 @@ Standard deviation of the Beta distribution, computed from its parameters alone.
 
 ## BetaRand
 
-Random draw from the Beta distribution. A uniform variate is drawn and fed to BetaQ, so the draw follows the law by inversion. Stack: `a`, `b` — or `{ a b }`.
+Random draw from the Beta distribution, by rejection: algorithm BA of Cheng (1978). Each trial takes two uniform variates, and a draw takes fewer than 1.5 trials on average when both shapes are above 1. No quantile is computed, so that a draw is much faster than the inversion of the distribution function would be. Stack: `a`, `b` — or `{ a b }`.
 
 Seed the generator with RDZ to make a sequence reproducible; without a seed each run differs.
 
 ```rpl
 42 rdz 2 3 ⓁBetaRand
-@ Expecting 0.48882 28829 11
+@ Expecting 0.51494 03873 73
 ```
 
 ## BetaArgs
 
-Labels a row of values with the parameter names of Beta. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `a`, `b`, `X` — or `{ a b X }`.
+Labels a row of values with the parameter names of Beta. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `a`, `b`, `X` — or `{ a b X }`.
 
 ```rpl
 2 3 0.4 ⓁBetaArgs 3 →List
@@ -19685,7 +26794,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## PhitArgs
 
-Labels a row of values with the parameter names of Phit. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `X` — or `{ X }`.
+Labels a row of values with the parameter names of Phit. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `X` — or `{ X }`.
 
 ```rpl
 1 ⓁPhitArgs 1 →List
@@ -19734,6 +26843,8 @@ Upper tail of TriRight, the complement of its distribution function. Stack: `Xmi
 
 Quantile of TriRight: the value below which the probability is the one given. Stack: `Xmin`, `Xmax`, `p` — or `{ Xmin Xmax p }`.
 
+The quantile comes from the closed form: Xmin+(Xmax-Xmin)·√p. A probability of 0 or less gives Xmin, and a probability of 1 or more gives Xmax.
+
 ```rpl
 0 3 0.444444444444 ⓁTriRightQ
 @ Expecting 2.
@@ -19770,7 +26881,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## TriRightArgs
 
-Labels a row of values with the parameter names of TriRight. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `X` — or `{ Xmin Xmax X }`.
+Labels a row of values with the parameter names of TriRight. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `X` — or `{ Xmin Xmax X }`.
 
 ```rpl
 0 3 2 ⓁTriRightArgs 3 →List
@@ -19819,6 +26930,8 @@ Upper tail of TriLeft, the complement of its distribution function. Stack: `Xmin
 
 Quantile of TriLeft: the value below which the probability is the one given. Stack: `Xmin`, `Xmax`, `p` — or `{ Xmin Xmax p }`.
 
+The quantile comes from the closed form: Xmax-(Xmax-Xmin)·√(1-p). A probability of 0 or less gives Xmin, and a probability of 1 or more gives Xmax.
+
 ```rpl
 0 3 0.555555555556 ⓁTriLeftQ
 @ Expecting 1.
@@ -19855,7 +26968,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## TriLeftArgs
 
-Labels a row of values with the parameter names of TriLeft. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `X` — or `{ Xmin Xmax X }`.
+Labels a row of values with the parameter names of TriLeft. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `X` — or `{ Xmin Xmax X }`.
 
 ```rpl
 0 3 1 ⓁTriLeftArgs 3 →List
@@ -19904,6 +27017,8 @@ Upper tail of TriAsym, the complement of its distribution function. Stack: `Xmin
 
 Quantile of TriAsym: the value below which the probability is the one given. Stack: `Xmin`, `Xmax`, `xp`, `p` — or `{ Xmin Xmax xp p }`.
 
+The quantile comes from the closed form: Xmin+√(p·(Xmax-Xmin)·(xp-Xmin)) up to the probability of the mode, (xp-Xmin)/(Xmax-Xmin), and Xmax-√((1-p)·(Xmax-Xmin)·(Xmax-xp)) above. A probability of 0 or less gives Xmin, and a probability of 1 or more gives Xmax.
+
 ```rpl
 0 3 1 0.213333333333 ⓁTriAsymQ
 @ Expecting 0.79999 99999 99
@@ -19940,7 +27055,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## TriAsymArgs
 
-Labels a row of values with the parameter names of TriAsym. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `xp`, `X` — or `{ Xmin Xmax xp X }`.
+Labels a row of values with the parameter names of TriAsym. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `xp`, `X` — or `{ Xmin Xmax xp X }`.
 
 ```rpl
 0 3 1 0.8 ⓁTriAsymArgs 4 →List
@@ -20025,7 +27140,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## UShapeArgs
 
-Labels a row of values with the parameter names of UShape. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `X` — or `{ Xmin Xmax X }`.
+Labels a row of values with the parameter names of UShape. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `X` — or `{ Xmin Xmax X }`.
 
 ```rpl
 0 1 0.25 ⓁUShapeArgs 3 →List
@@ -20052,6 +27167,13 @@ Density of the GEV distribution at X. Stack: `x0`, `sc`, `xi`, `X` — or `{ x0 
 @ Expecting 0.22406 77286 51
 ```
 
+Beyond the bound of the law, here 1/0.38 = 2.63, the density is zero:
+
+```rpl
+0 1 -0.38 3 ⓁGEVPDF
+@ Expecting 0
+```
+
 ## GEVCDF
 
 Distribution function of GEV: the probability of not exceeding X. Stack: `x0`, `sc`, `xi`, `X` — or `{ x0 sc xi X }`.
@@ -20061,6 +27183,20 @@ Distribution function of GEV: the probability of not exceeding X. Stack: `x0`, `
 @ Expecting 0.66906 26526 68
 ```
 
+Above the upper bound of a negative xi, here 2.63, no value can be exceeded:
+
+```rpl
+0 1 -0.38 3 ⓁGEVCDF
+@ Expecting 1
+```
+
+Below the lower bound of a positive xi, here -2, no value is possible:
+
+```rpl
+0 1 0.5 -3 ⓁGEVCDF
+@ Expecting 0
+```
+
 ## GEVCDFc
 
 Upper tail of GEV, the complement of its distribution function. Stack: `x0`, `sc`, `xi`, `X` — or `{ x0 sc xi X }`.
@@ -20068,6 +27204,13 @@ Upper tail of GEV, the complement of its distribution function. Stack: `x0`, `sc
 ```rpl
 0 1 0.2 1 ⓁGEVCDFc
 @ Expecting 0.33093 73473 32
+```
+
+Below the lower bound of a positive xi, here -2, every value is above:
+
+```rpl
+0 1 0.5 -3 ⓁGEVCDFc
+@ Expecting 1
 ```
 
 ## GEVQ
@@ -20110,7 +27253,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## GEVArgs
 
-Labels a row of values with the parameter names of GEV. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `x0`, `sc`, `xi`, `X` — or `{ x0 sc xi X }`.
+Labels a row of values with the parameter names of GEV. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `x0`, `sc`, `xi`, `X` — or `{ x0 sc xi X }`.
 
 ```rpl
 0 1 0.2 1 ⓁGEVArgs 4 →List
@@ -20195,7 +27338,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## BernoulliArgs
 
-Labels a row of values with the parameter names of Bernoulli. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `p`, `X` — or `{ p X }`.
+Labels a row of values with the parameter names of Bernoulli. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `p`, `X` — or `{ p X }`.
 
 ```rpl
 0.3 0 ⓁBernoulliArgs 2 →List
@@ -20244,6 +27387,8 @@ Upper tail of Binom, the complement of its distribution function. Stack: `nt`, `
 
 Quantile of Binom: the value below which the probability is the one given. Stack: `nt`, `p`, `prob` — or `{ nt p prob }`.
 
+The probabilities are added from the first one, each one coming from the one before by a simple ratio. No factorial and no large number is computed, so that large parameters are accepted, and the cost stays low. The distribution function and the upper tail are computed in the same way.
+
 ```rpl
 20 0.3 0.886668537123 ⓁBinomQ
 @ Expecting 8
@@ -20280,7 +27425,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## BinomArgs
 
-Labels a row of values with the parameter names of Binom. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `nt`, `p`, `X` — or `{ nt p X }`.
+Labels a row of values with the parameter names of Binom. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `nt`, `p`, `X` — or `{ nt p X }`.
 
 ```rpl
 20 0.3 8 ⓁBinomArgs 3 →List
@@ -20329,6 +27474,8 @@ Upper tail of Poiss, the complement of its distribution function. Stack: `λ`, `
 
 Quantile of Poiss: the value below which the probability is the one given. Stack: `λ`, `p` — or `{ λ p }`.
 
+The probabilities are added from the first one, each one coming from the one before by a simple ratio. No factorial and no large number is computed, so that large parameters are accepted, and the cost stays low. The distribution function and the upper tail are computed in the same way.
+
 ```rpl
 10 0.583039750193 ⓁPoissQ
 @ Expecting 11
@@ -20365,7 +27512,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## PoissArgs
 
-Labels a row of values with the parameter names of Poiss. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `λ`, `X` — or `{ λ X }`.
+Labels a row of values with the parameter names of Poiss. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `λ`, `X` — or `{ λ X }`.
 
 ```rpl
 10 10 ⓁPoissArgs 2 →List
@@ -20414,6 +27561,8 @@ Upper tail of Geom, the complement of its distribution function. Stack: `p`, `X`
 
 Quantile of Geom: the value below which the probability is the one given. Stack: `p`, `prob` — or `{ p prob }`.
 
+The quantile comes from the closed form: it is the smallest integer k for which 1-(1-p)^k reaches the probability asked, that is ln(1-prob)/ln(1-p) rounded up. The result is then checked against the distribution function itself, so that rounding cannot shift it by one. Its cost does not depend on `p`.
+
 ```rpl
 0.3 0.657 ⓁGeomQ
 @ Expecting 3
@@ -20450,7 +27599,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## GeomArgs
 
-Labels a row of values with the parameter names of Geom. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `p`, `X` — or `{ p X }`.
+Labels a row of values with the parameter names of Geom. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `p`, `X` — or `{ p X }`.
 
 ```rpl
 0.3 3 ⓁGeomArgs 2 →List
@@ -20499,6 +27648,8 @@ Upper tail of Hyper, the complement of its distribution function. Stack: `Np`, `
 
 Quantile of Hyper: the value below which the probability is the one given. Stack: `Np`, `Ks`, `nd`, `p` — or `{ Np Ks nd p }`.
 
+The probabilities are added from the first one, each one coming from the one before by a simple ratio. No factorial and no large number is computed, so that large parameters are accepted, and the cost stays low. The distribution function and the upper tail are computed in the same way. A probability of 1 gives the largest value the law can take.
+
 ```rpl
 50 10 5 0.741899979233 ⓁHyperQ
 @ Expecting 1
@@ -20535,7 +27686,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## HyperArgs
 
-Labels a row of values with the parameter names of Hyper. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Np`, `Ks`, `nd`, `X` — or `{ Np Ks nd X }`.
+Labels a row of values with the parameter names of Hyper. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Np`, `Ks`, `nd`, `X` — or `{ Np Ks nd X }`.
 
 ```rpl
 50 10 5 1 ⓁHyperArgs 4 →List
@@ -20620,7 +27771,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## UnifDisArgs
 
-Labels a row of values with the parameter names of UnifDis. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `X` — or `{ Xmin Xmax X }`.
+Labels a row of values with the parameter names of UnifDis. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `Xmin`, `Xmax`, `X` — or `{ Xmin Xmax X }`.
 
 ```rpl
 1 6 3 ⓁUnifDisArgs 3 →List
@@ -20705,7 +27856,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## GammaArgs
 
-Labels a row of values with the parameter names of Gamma. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `a`, `sc`, `X` — or `{ a sc X }`.
+Labels a row of values with the parameter names of Gamma. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `a`, `sc`, `X` — or `{ a sc X }`.
 
 ```rpl
 2 3 3 ⓁGammaArgs 3 →List
@@ -20754,6 +27905,8 @@ Upper tail of NormTrunc, the complement of its distribution function. Stack: `x0
 
 Quantile of NormTrunc: the value below which the probability is the one given. Stack: `x0`, `sc`, `Xmin`, `Xmax`, `p` — or `{ x0 sc Xmin Xmax p }`.
 
+The quantile is written with the normal one. With F the distribution function of the normal law of mean `x0` and standard deviation `sc`, it is the normal quantile of F(Xmin)+p·(F(Xmax)-F(Xmin)), followed by one step of Newton's method. When the interval lies above the mean, the same is written with the upper tails, which keeps the digits far in the tail. The parameters may carry units.
+
 ```rpl
 0 1 -1 2 0.650880421337 ⓁNormTruncQ
 @ Expecting 0.50000 00000 01
@@ -20790,7 +27943,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## NormTruncArgs
 
-Labels a row of values with the parameter names of NormTrunc. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `x0`, `sc`, `Xmin`, `Xmax`, `X` — or `{ x0 sc Xmin Xmax X }`.
+Labels a row of values with the parameter names of NormTrunc. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `x0`, `sc`, `Xmin`, `Xmax`, `X` — or `{ x0 sc Xmin Xmax X }`.
 
 ```rpl
 0 1 -1 2 0.5 ⓁNormTruncArgs 5 →List
@@ -20839,6 +27992,8 @@ Upper tail of NegBinom, the complement of its distribution function. Stack: `rs`
 
 Quantile of NegBinom: the value below which the probability is the one given. Stack: `rs`, `p`, `prob` — or `{ rs p prob }`.
 
+The probabilities are added from the first one, each one coming from the one before by a simple ratio. No factorial and no large number is computed, so that large parameters are accepted, and the cost stays low. The distribution function and the upper tail are computed in the same way.
+
 ```rpl
 3 0.5 0.5 ⓁNegBinomQ
 @ Expecting 2
@@ -20875,7 +28030,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## NegBinomArgs
 
-Labels a row of values with the parameter names of NegBinom. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `rs`, `p`, `X` — or `{ rs p X }`.
+Labels a row of values with the parameter names of NegBinom. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `rs`, `p`, `X` — or `{ rs p X }`.
 
 ```rpl
 3 0.5 2 ⓁNegBinomArgs 3 →List
@@ -20960,7 +28115,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## StudentArgs
 
-Labels a row of values with the parameter names of Student. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `df`, `X` — or `{ df X }`.
+Labels a row of values with the parameter names of Student. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `df`, `X` — or `{ df X }`.
 
 ```rpl
 4 1 ⓁStudentArgs 2 →List
@@ -21034,18 +28189,18 @@ Standard deviation of the Fisher distribution, computed from its parameters alon
 
 ## FisherRand
 
-Random draw from the Fisher distribution. A uniform variate is drawn and fed to FisherQ, so the draw follows the law by inversion. Stack: `dfn`, `dfd` — or `{ dfn dfd }`.
+Random draw from the Fisher distribution, by rejection. If B follows the Beta law of shapes dfn/2 and dfd/2, then (dfd/dfn)·B/(1−B) follows the Fisher law, and B is drawn as BetaRand does, by algorithm BA of Cheng (1978). No quantile is computed, so that a draw is much faster than the inversion of the distribution function would be. Stack: `dfn`, `dfd` — or `{ dfn dfd }`.
 
 Seed the generator with RDZ to make a sequence reproducible; without a seed each run differs.
 
 ```rpl
 42 rdz 4 6 ⓁFisherRand
-@ Expecting 1.43440 36535 5
+@ Expecting 1.59240 34097 1
 ```
 
 ## FisherArgs
 
-Labels a row of values with the parameter names of Fisher. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `dfn`, `dfd`, `X` — or `{ dfn dfd X }`.
+Labels a row of values with the parameter names of Fisher. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `dfn`, `dfd`, `X` — or `{ dfn dfd X }`.
 
 ```rpl
 4 6 1 ⓁFisherArgs 3 →List
@@ -21132,7 +28287,7 @@ Seed the generator with RDZ to make a sequence reproducible; without a seed each
 
 ## LevyArgs
 
-Labels a row of values with the parameter names of Levy. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is `LastArguments` straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `x0`, `sc`, `X` — or `{ x0 sc X }`.
+Labels a row of values with the parameter names of Levy. It takes the same arguments the other entries take, and hands them straight back with their names attached — it recalls nothing by itself, so the way to see what a call consumed is LastArguments straight before it - the list it reports is accepted here as readily as bare values - or Undo first and then this. The example collects the result into a list to be checked here; from the keyboard the values arrive one per stack level. Stack: `x0`, `sc`, `X` — or `{ x0 sc X }`.
 
 ```rpl
 0 1 1 ⓁLevyArgs 3 →List
@@ -21222,8 +28377,10 @@ the Args entries accept.
 Eleven tests built on the Student, chi-square and Fisher distributions, in three
 submenus: [StudentTests](#studenttestslibrary) compares means, [Chi2Tests](#chi2testslibrary) handles counts and
 variances, [FisherTests](#fishertestslibrary) compares variances and runs the analysis of
-variance. A fourth submenu, [TestDemos](#testdemoslibrary), runs a test
-on random samples, to see the risk α and the power at work.
+variance. Two demonstrations, in LIB → Demo →
+StatTests, run a test on random samples, to see the risk α and the power at
+work: [DemoTTest1](#demottest1) and [DemoTPower](#demotpower) (see
+[TestDemos](#testdemoslibrary)).
 
 Every entry returns the statistic, its degrees of freedom and the p-value,
 tagged, and **no verdict**. The rule is short, and its two halves are not
@@ -21377,7 +28534,7 @@ change the mean?
 
 ```rpl
 { 12 102.4 4.1 15 98.7 3.6 } ⓁTTest2 3 →List
-@ Expecting { t:2.49561 73768 5 df:25 p:0.01953 43252 08 }
+@ Expecting { t:2.49561 73768 5 df:25 p:1.95343 25207 9⁳⁻² }
 ```
 
 The trailing →List only gathers the results so that one value can be checked here — do not type it: from the keyboard they arrive one per stack level, and it would displace LastArguments.
@@ -21674,7 +28831,7 @@ Stack: `n1`, `s1`, `n2`, `s2` — or `{ n1 s1 n2 s2 }`.
 
 ```rpl
 { 16 7.4 21 4.9 } ⓁFTestVar 4 →List
-@ Expecting { F:2.28071 63681 8 df1:15 df2:20 p:8.63010 89576 4⁳⁻² }
+@ Expecting { F:2.28071 63681 8 df1:15 df2:20 p:0.08630 10895 76 }
 ```
 
 The trailing →List only gathers the results so that one value can be checked here — do not type it: from the keyboard they arrive one per stack level, and it would displace LastArguments.
@@ -21737,13 +28894,14 @@ How to read this p-value, and why α = 0.05 is a choice rather than a law: see [
 
 ## TestDemosLibrary
 
-Demonstrations of a test on random samples: each press draws a new sample of
+Demonstrations of a test on random samples, in LIB → Demo → StatTests: each
+press draws a new sample of
 ten values from a normal law of standard deviation 1, and tests its mean with
 TTest1 against μ₀ = 10. Seed the generator with RDZ to replay a sample.
 
-* DemoTTest1: the true mean is 10, so H₀ is true; the test still rejects it
+* [DemoTTest1](#demottest1): the true mean is 10, so H₀ is true; the test still rejects it
   about one time in twenty — the risk α of a false alarm.
-* DemoTPower: the true mean is 10.5, so H₀ is false; the test detects it only
+* [DemoTPower](#demotpower): the true mean is 10.5, so H₀ is false; the test detects it only
   about three times in ten — its power, with ten values and a shift of half a
   standard deviation.
 
@@ -21823,6 +28981,75 @@ result for presentation.
 Tools for measured values and their uncertainties, whether written as bounds
 (`a…b`, `a±b`, `a±p%`) or as a standard deviation (`a±σb`).
 
+**Two kinds of values.** A value only known to lie between bounds is written
+`a…b`, `a±b` or `a±p%`: nothing is assumed about where it lies inside. A
+measured value with a standard uncertainty is written `a±σb`: `b` is a
+standard deviation, and the true value lies outside `±σ` about one time in
+three. DB50X keeps the two kinds apart, and its arithmetic does not mix them.
+
+**1)** **Bounds: interval arithmetic.** On the stack, an operation on bounds gives
+the bounds of the result:
+
+```rpl
+9…11 2…3 *
+@ Expecting 18…33
+```
+
+**2)** Each operand is taken as independent, even when it is the same value: `x−x`
+gives `−2…2` for `x` in `3…5`, not 0. For a function where a variable comes
+back more than once, ΔRf (one variable) and ΔRFxjxi
+(several) search the true lowest and highest values instead:
+
+```rpl
+'x-x' 3…5 ⓁΔRf
+@ Expecting 0…0
+```
+
+**3)** **Standard uncertainties: quadratic sum.** On the stack, an operation on
+`a±σb` values combines their standard uncertainties in quadrature, as the GUM
+does for independent inputs:
+
+```rpl
+10±σ1 12±σ1 +
+@ Expecting 22±σ1.41421 35623 7
+```
+
+**4)** A correlation between the two values is given by the variable `ρ`, from −1 to
+1. Purge it afterwards, or it weighs on every later calculation:
+
+```rpl
+1 'ρ' STO 10±σ1 12±σ1 + 'ρ' PURGE
+@ Expecting 22±σ2.
+```
+
+**5)** The same value used twice is still taken as two independent values: `x·x`
+gives `100±σ14.1` for `x = 10±σ1`, where the uncertainty is 20.
+σRf and σRFxjxi differentiate the function instead:
+
+```rpl
+'x*x' 10±σ1 ⓁσRf
+@ Expecting 100±σ20.
+```
+
+The quadratic sum is a first-order approximation: for a strongly non-linear
+model, or to get a coverage interval directly, use
+MCPropagate.
+
+**6)** **From one kind to the other.** A bound is not a standard deviation. To use a
+bound as a standard uncertainty, a law must be chosen: Bound→σ
+does it, here with the rectangular law, which divides the half-width by √3
+(GUM 4.3.7):
+
+```rpl
+10 1 1 { } ⓁBound→σ
+@ Expecting 10±σ0.57735 02691 9
+```
+
+[Cycling](#cycling) only changes how a value is written, and tags as
+non-equivalent the step that would turn one kind into the other.
+
+**The tools of the section:**
+
 * [Rounding](#roundinglibrary) — present a result with the digits its
   uncertainty justifies: [SciRngRnd](#scirngrnd), and as text
   [SciRngText](#scirngtext) (`12.35±0.10`) or
@@ -21843,6 +29070,9 @@ Tools for measured values and their uncertainties, whether written as bounds
 * [Monte Carlo](#monte-carlolibrary) — propagate uncertainties through any
   model by random draws, with any distribution for each input:
   [MCPropagate](#mcpropagate).
+* Demonstrations, in LIB → Demo → Uncertainty: [DemoΔConcord](#demoΔconcord),
+  [DemoσConcord](#demoσconcord), [DemoExmnF2D](#demoexmnf2d) and
+  [DemoPendulum](#demopendulum), a new case at each press.
 
 Correlations are given by two global variables. `ρij` holds one coefficient
 for all the pairs, or the full correlation matrix, for the functions of
@@ -22218,7 +29448,7 @@ The first interval lies inside the second: `X∩Y:5.3594…5.364 g`, `X%:100`,
 
 **3)** Random pairs make a good exercise. This draws two intervals between −100 and
 100 and compares them; run it several times, or press DemoΔConcord in
-Applications/Demos:
+LIB → Demo → Uncertainty:
 
 ```rpl
 -100 100 RANDOM -100 100 RANDOM DUP2 MIN UNROT MAX →Range
@@ -22269,7 +29499,7 @@ also weigh on the arithmetic of every uncertain value.
 
 **3)** Random measurements make a good exercise too. This draws two measurements of
 the same true value 10, with standard deviations between 0.5 and 2; run it
-several times, or press DemoσConcord in Applications/Demos. About one run in
+several times, or press DemoσConcord in LIB → Demo → Uncertainty. About one run in
 twenty gives p < 0.05, although both measure the same thing:
 
 ```rpl
@@ -22389,9 +29619,33 @@ stable to two significant digits of the uncertainty, after 20 000 draws, or
 after one minute, whichever comes first. A distribution with a long tail may
 never be stable: N then tells where it stopped.
 
+A long run can show its progress: store 1 in a global variable MCProgress.
+While it draws, MCPropagate then shows on the screen the number of draws done,
+out of the number asked for, and below it the mean with its standard deviation
+and the 95 % interval reached so far, both rounded to two digits of the
+standard deviation. The count moves every 500 draws with one instance, and the
+figures settle as it grows. What a program shows stays on the screen until the next key: press
+any key to see the three results on the stack, with all their digits. Purge
+MCProgress to compute without showing anything.
+
+The draws can be shared between several instances of the calculator: store in
+a global variable MCInstances an integer K from 2 to 256. The instances are run
+by ParallelEval. On a computer or a phone, they run at the same time, each on
+its own processor core: on a computer with enough cores, 8 instances make
+40 000 draws in 4 seconds instead of 34. On a calculator, they run one after
+the other and nothing is gained. Each instance makes the same number of draws,
+so that N is rounded up to a multiple of K; with M = 0, the result is checked
+every 500 draws per instance. From 1 000 draws, the instances are run for a
+tenth of the draws at a time, so that the count shown moves. For a given seed, the result depends on K, but
+is the same on all the machines. An input given by a program must then leave
+its draw on the stack without changing any variable. Purge MCInstances to
+return to a single instance.
+
 Each run gives a slightly different result, and this is how to judge its
 stability. The examples below first set the seed of the random generator, so
-that they always give the same result; leave that line out for real use.
+that they always give the same result; leave that line out for real use. The
+result shown under each example is the first level of the stack, the mean and
+its standard deviation; N and the 95 % interval are on the two levels above.
 
 **1)** One distribution alone: the model is the variable itself. A
 rectangular distribution between 9 and 11 has a mean of 10 and a standard
@@ -22479,6 +29733,26 @@ million draws, and 2 000 draws give it to a few per cent:
 12345 RDZ
 'a+b' { a b } { 10±σ1 20±σ2 } ⓁMCPropagate
 @ Expecting 30.12500 40006±σ2.24588 10666 3
+```
+
+**10)** Several instances: the same sum, with the draws shared between
+4 instances. The draws are not those of example 2, and the result differs
+from it by what two runs of 2 000 draws usually differ:
+
+```rpl
+4 'MCInstances' STO 12345 RDZ
+'a+b' { a b } { 10±σ1 20±σ2 } 2000 ⓁMCPropagate
+'MCInstances' PURGE
+@ Expecting 29.96479 48067±σ2.22057 29875 2
+```
+
+**11)** The same sum again, with its progress shown. The screen keeps the
+count, the mean and the interval until a key is pressed:
+
+```rpl
+1 'MCProgress' STO 12345 RDZ
+'a+b' { a b } { 10±σ1 20±σ2 } 2000 ⓁMCPropagate
+'MCProgress' PURGE
 ```
 
 A model given as a program takes its values from the stack, and the list of
@@ -22893,6 +30167,9 @@ true maximum, 4.56:
 Over a wide interval, examine the drawing as well as the numbers, and narrow
 the interval around anything they do not account for.
 
+See also: [Visuf](#visuf), to travel along the curve with a crosshair, a zoom,
+the slope, the roots and the extrema.
+
 
 ## ΔRFxjxi
 
@@ -22983,6 +30260,9 @@ maximum. The profile shows both, with their hollow marks, yet the search keeps t
 '(x1^2+x2^2)/10+0.4*exp(-((x1-1)^2+(x2-1)^2)/0.1)-0.4*exp(-((x1-2)^2+(x2-2)^2)/0.1)' 1.5±1.5 1.5±1.5 ⓁExmnFxjxi
 ```
 
+See also: [VisuFxjxi](#visufxjxi), to travel along one variable, the others
+being held, and [ExmnF2D](#exmnf2d).
+
 
 ## ExmnF2D
 
@@ -23068,6 +30348,10 @@ variable at a time; a summit narrow compared with the box, off the lines it
 follows, may escape it. When a hollow triangle appears away from the filled ones, or rings
 of contours that the numbers do not explain, examine a smaller box around it.
 
+See also: [VisuF2D](#visuf2d), to travel on a map of F over two variables,
+[VisuFxjxi](#visufxjxi), to travel along one variable, and
+[ExmnFxjxi](#exmnfxjxi).
+
 
 ## Cycling
 
@@ -23145,25 +30429,25 @@ Wilson's Proposition for interval implementation in the RPL environment
 
 * [GUMS1](#gums1library): the four examples of Supplement 1 to the GUM
   (JCGM 101:2008), by the propagation formula and by Monte Carlo.
-* [Demos](#demoslibrary): commands of the section run on random inputs, a new
-  case at each press.
 * [Projectile](#projectilelibrary): a projectile experiment, in eight steps, from the
   Type B evaluation of the measurements to the Monte Carlo method.
-* [EqDemos](#eqdemoslibrary): equations of the Equation Library with uncertain
-  inputs, by the Monte Carlo method and by the propagation formula.
 * [Labs](#labslibrary): laboratory exercises on equations of your own, added to
   the Equation Library through `config/equations.csv`.
+
+The demonstrations of the section, [Demos](#demoslibrary) and
+[EqDemos](#eqdemoslibrary), are in LIB → Demo → Uncertainty.
 
 
 ## DemosLibrary
 
-Demonstrations: each key runs a command of the section on inputs drawn at
-random, so that every press shows a new case. Seed the generator with RDZ to
+Demonstrations, in LIB → Demo → Uncertainty: each key runs a command of the
+section on inputs drawn at random, so that every press shows a new case. Seed the generator with RDZ to
 replay the same sequence.
 
-* DemoΔConcord: two bounded intervals, compared by ΔConcord;
-* DemoσConcord: two measurements of the same quantity, compared by σConcord.
-* DemoExmnF2D: a narrow peak at random, examined by ExmnF2D.
+* [DemoΔConcord](#demoΔconcord): two bounded intervals, compared by ΔConcord;
+* [DemoσConcord](#demoσconcord): two measurements of the same quantity,
+  compared by σConcord;
+* [DemoExmnF2D](#demoexmnf2d): a narrow peak at random, examined by ExmnF2D.
 
 
 ## DemoΔConcord
@@ -24024,7 +31308,8 @@ error Eₙ of ISO 13528 and the validation comparison of ASME V&V 20.
 
 ## EqDemosLibrary
 
-Equations of the Equation Library with uncertain inputs.
+Equations of the Equation Library with uncertain inputs, in LIB → Demo →
+Uncertainty.
 Each input is drawn from a law, a normal law for a measured value, a
 rectangular law for a quantity only known to lie within bounds, and the
 result is drawn many times: its histogram shows the law of the result, which
@@ -24032,8 +31317,8 @@ the propagation formula of σRFxjxi sums up in two numbers. An
 input given as a range, like an amplitude between 60° and 80°, becomes in this
 way an input of the equation.
 
-* DemoPendulum: the period of the simple pendulum, for small and for large
-  amplitudes.
+* [DemoPendulum](#demopendulum): the period of the simple pendulum, for
+  small and for large amplitudes.
 
 
 ## DemoPendulum
@@ -24128,6 +31413,18 @@ water cw comes from the constants library, ⒸcpH2O, with its standard
 uncertainty ⓈcpH2O: →Num gives their values, and →σRange joins them. The
 temperatures are in kelvins, as the specific heats of the constants library.
 
+The two bounds, Ts and Ccal, are stored as standard uncertainties, by
+Bound→σ with the rectangular law (σ = half-width/√3), as σROOT would take
+them anyway; ΔROOT turns them back into the same bounds. All the variables
+being then of the same kind, a±σb, the solving menu of the Equation Library
+(Labs ▶ Calorimetry) can solve for them too, with their uncertainty, as long
+as it can isolate the unknown: cs, ms, mw, Ccal, Ts or Tw. Tf appears twice
+in the equation; the menu would have to search for it numerically, which it
+cannot do on uncertain values. The menu propagates the uncertainties one
+operation at a time, so that Tf counts as two independent readings: about
+16.6 J/(kg·K) for cs instead of 16.9. σROOT, which moves each variable once,
+remains the reference.
+
 The key Calorimetry runs the whole exercise: it stores the measurements, finds
 cs and its uncertainty with σROOT, compares it with the specific heats of
 copper, aluminium and iron of the constants library, ⒸcpCu, ⒸcpAl and ⒸcpFe,
@@ -24144,11 +31441,11 @@ comparison, and the metals compatible at the 5 % level.
 **2)** Step by step: the measurements, then cs and its standard uncertainty.
 
 ```rpl
-0.1±σ0.00001_kg 'ms' Sto  '372.85…373.05_K' →Num 'Ts' Sto  0.2±σ0.00001_kg 'mw' Sto
+0.1±σ0.00001_kg 'ms' Sto  372.95_K 0.1_K 1 { } ⓁBound→σ 'Ts' Sto  0.2±σ0.00001_kg 'mw' Sto
 ⒸcpH2O →Num Dup UVAL ⓈcpH2O →Num UVAL →σRange Swap →Unit 'cw' Sto
-'40…60_J/K' →Num 'Ccal' Sto  293.15±σ0.1_K 'Tw' Sto  296.45±σ0.1_K 'Tf' Sto
+50_J/K 10_J/K 1 { } ⓁBound→σ 'Ccal' Sto  293.15±σ0.1_K 'Tw' Sto  296.45±σ0.1_K 'Tf' Sto
 'ROOT(ⒺCalorimetry;[cs];[400_J/(kg*K)])' ⓁσROOT
-@ Expecting { cs:382.36862 7451±σ16.93050 00535 J/(kg·K) }
+@ Expecting { cs:382.36862 7451±σ16.93035 4181 J/(kg·K) }
 ```
 
 **3)** The same measurements as bounds, a±σb being taken as a±√3·b: ΔROOT gives
@@ -24156,20 +31453,20 @@ the range of cs. Copper, 385 J/(kg·K), lies inside; iron, 450 J/(kg·K), and
 aluminium, 902 J/(kg·K), do not.
 
 ```rpl
-0.1±σ0.00001_kg 'ms' Sto  '372.85…373.05_K' →Num 'Ts' Sto  0.2±σ0.00001_kg 'mw' Sto
+0.1±σ0.00001_kg 'ms' Sto  372.95_K 0.1_K 1 { } ⓁBound→σ 'Ts' Sto  0.2±σ0.00001_kg 'mw' Sto
 ⒸcpH2O →Num Dup UVAL ⓈcpH2O →Num UVAL →σRange Swap →Unit 'cw' Sto
-'40…60_J/K' →Num 'Ccal' Sto  293.15±σ0.1_K 'Tw' Sto  296.45±σ0.1_K 'Tf' Sto
+50_J/K 10_J/K 1 { } ⓁBound→σ 'Ccal' Sto  293.15±σ0.1_K 'Tw' Sto  296.45±σ0.1_K 'Tf' Sto
 'ROOT(ⒺCalorimetry;[cs];[400_J/(kg*K)])' ⓁΔROOT
-@ Expecting { cs:336.94582 2619…429.07956 0365 J/(kg·K) }
+@ Expecting { cs:337.00178 1317…429.00994 4117 J/(kg·K) }
 ```
 
 **4)** The comparison with copper, by σConcord, which draws the law of the
 difference D and returns d, σD, z and p: here z = 0.16 and p = 0.88.
 
 ```rpl
-0.1±σ0.00001_kg 'ms' Sto  '372.85…373.05_K' →Num 'Ts' Sto  0.2±σ0.00001_kg 'mw' Sto
+0.1±σ0.00001_kg 'ms' Sto  372.95_K 0.1_K 1 { } ⓁBound→σ 'Ts' Sto  0.2±σ0.00001_kg 'mw' Sto
 ⒸcpH2O →Num Dup UVAL ⓈcpH2O →Num UVAL →σRange Swap →Unit 'cw' Sto
-'40…60_J/K' →Num 'Ccal' Sto  293.15±σ0.1_K 'Tw' Sto  296.45±σ0.1_K 'Tf' Sto
+50_J/K 10_J/K 1 { } ⓁBound→σ 'Ccal' Sto  293.15±σ0.1_K 'Tw' Sto  296.45±σ0.1_K 'Tf' Sto
 'ROOT(ⒺCalorimetry;[cs];[400_J/(kg*K)])' ⓁσROOT 1 Get DeleteTag
 ⒸcpCu →Num Dup UVAL ⓈcpCu →Num UVAL →σRange Swap →Unit
 ⓁσConcord
@@ -24200,7 +31497,7 @@ See also: [σROOT](#σroot), [ΔROOT](#Δroot), [σConcord](#σconcord).
 
 ## WeakAcid
 
-The pH of a solution of acetic acid, a weak acid of pKa = 4.756 at 25 °C,
+The pH of a solution of acetic acid, a weak acid of pKa 4.756 at 25 °C,
 prepared by dilution: a volume V1 of a standard solution of concentration C0
 is taken with a pipette, and made up to V2 in a volumetric flask. Two
 equations, WeakAcid in the section Labs of `config/equations.csv`: the dilution
@@ -24211,7 +31508,10 @@ solved: ROOT does it. Concentrations are in mol/L, given as plain numbers.
 
 The measurements: C0 = 0.1000 mol/L, u = 0.0002; a pipette of class A,
 10 mL ± 0.02 mL, and a flask of class A, 100 mL ± 0.08 mL, two tolerances, that
-is bounds; pKa = 4.756, u = 0.010, and pKw = 14.00, u = 0.01, from tables.
+is bounds. The pKa and the pKw come from the constants library, at 25 °C:
+ⒸpKaAcetic, 4.756 with a standard uncertainty ⓈpKaAcetic of 0.002, and
+ⒸpKwH2O, 13.994 with 0.03. The examples turn each into a value with its
+standard uncertainty by →σRange.
 
 The key WeakAcid shows where the formula of the textbooks,
 pH ≈ ½(pKa − log C), holds: for C = 10⁻¹ … 10⁻⁸ mol/L it returns one line per
@@ -24222,7 +31522,7 @@ C=1E-8, is on the first level.
 
 ```rpl
 ⓁWeakAcid
-@ Expecting C=1E-8:{ 6.978 6.378 }
+@ Expecting C=1E-8:{ 6.976 6.378 }
 ```
 
 **2)** The dilution of the laboratory, 0.01 mol/L: the pH and its standard
@@ -24230,38 +31530,43 @@ uncertainty, by σROOT.
 
 ```rpl
 0.1000±σ0.0002 'C0' Sto  10±0.02_mL 'V1' Sto  100±0.08_mL 'V2' Sto
-4.756±σ0.010 'pKa' Sto  14±σ0.01 'pKw' Sto
+ⒸpKaAcetic →Num ⓈpKaAcetic →Num →σRange 'pKa' Sto
+ⒸpKwH2O →Num ⓈpKwH2O →Num →σRange 'pKw' Sto
 'ROOT(ⒺWeakAcid;[C;pH];[0.01;3])' ⓁσROOT
-@ Expecting { C:0.01±σ2.35513 62310 2⁳⁻⁵ pH:3.38709 33091±σ4.92308 91271 9⁳⁻³ }
+@ Expecting { C:0.01±σ2.35513 62310 2⁳⁻⁵ pH:3.38709 33089 1±σ1.10958 32198 4⁳⁻³ }
 ```
 
 **3)** The same as bounds, by ΔROOT:
 
 ```rpl
 0.1000±σ0.0002 'C0' Sto  10±0.02_mL 'V1' Sto  100±0.08_mL 'V2' Sto
-4.756±σ0.010 'pKa' Sto  14±σ0.01 'pKw' Sto
+ⒸpKaAcetic →Num ⓈpKaAcetic →Num →σRange 'pKa' Sto
+ⒸpKwH2O →Num ⓈpKwH2O →Num →σRange 'pKw' Sto
 'ROOT(ⒺWeakAcid;[C;pH];[0.01;3])' ⓁΔROOT
-@ Expecting { C:9.93747 82832 5⁳⁻³…0.01006 27605 07 pH:3.37722 86399 3…3.39696 39512 8 }
+@ Expecting { C:9.93747 82832 5⁳⁻³…0.01006 27605 07 pH:3.38401 05105 6…3.39017 9519 }
 ```
 
 **4)** A very dilute solution, 10⁻⁶ mol/L: the pH is 6.018, where the formula
-gives ½(4.756 + 6) = 5.378.
+gives ½(4.756 + 6) = 5.378. This assumes water free of carbon dioxide: in
+contact with the air, the dissolved CO₂ alone brings pure water near pH 5.6,
+and acidifies so dilute a solution more than its acid does.
 
 ```rpl
-0.0001 'C0' Sto  1_mL 'V1' Sto  100_mL 'V2' Sto  4.756 'pKa' Sto  14 'pKw' Sto
+0.0001 'C0' Sto  1_mL 'V1' Sto  100_mL 'V2' Sto
+ⒸpKaAcetic →Num 'pKa' Sto  ⒸpKwH2O →Num 'pKw' Sto
 'ROOT(ⒺWeakAcid;[C;pH];[0.000001;6])' Eval
-@ Expecting [ C=0.00000 1 pH=6.01835 89947 9 ]
+@ Expecting [ C=0.00000 1 pH=6.01829 71079 9 ]
 ```
 
 **5)** The calculation checked by a measurement: a pH meter reads 3.40, to
 ±0.02 according to its manual, a bound. ΔConcord compares this reading with the
-range of the pH found by ΔROOT, 3.377…3.397, and draws both: they overlap, and
-their intersection covers 86 % of the computed range. The measurement confirms
-the calculation.
+range of the pH found by ΔROOT, 3.384…3.390, and draws both: the computed range
+lies wholly inside the reading. The measurement confirms the calculation.
 
 ```rpl
 0.1000±σ0.0002 'C0' Sto  10±0.02_mL 'V1' Sto  100±0.08_mL 'V2' Sto
-4.756±σ0.010 'pKa' Sto  14±σ0.01 'pKw' Sto
+ⒸpKaAcetic →Num ⓈpKaAcetic →Num →σRange 'pKa' Sto
+ⒸpKwH2O →Num ⓈpKwH2O →Num →σRange 'pKw' Sto
 'ROOT(ⒺWeakAcid;[C;pH];[0.01;3])' ⓁΔROOT 2 Get DeleteTag
 3.40±0.02 ⓁΔConcord
 ```
@@ -24273,16 +31578,19 @@ which.
 
 ```rpl
 0.1000±σ0.0002 'C0' Sto  10±0.02_mL 'V1' Sto  100±0.08_mL 'V2' Sto
-4.756±σ0.010 'pKa' Sto  14±σ0.01 'pKw' Sto
+ⒸpKaAcetic →Num ⓈpKaAcetic →Num →σRange 'pKa' Sto
+ⒸpKwH2O →Num ⓈpKwH2O →Num →σRange 'pKw' Sto
 'ROOT(ⒺWeakAcid;[C;pH];[0.01;3])' ⓁΔROOT 2 Get DeleteTag
 3.45±0.02 ⓁΔConcord
 ```
 
-Three lessons. The budget is all in the pKa: it contributes 0.0049 of the
-0.0049 of the pH, the glassware 0.0005 together, since the logarithm flattens
-the relative errors of the volumes. To know the pH better, know the pKa
-better, at the temperature of the solution, rather than measure the volumes
-more finely. Then, the formula of the textbooks errs by less than 0.03 down
+Three lessons. The pKa still leads the budget: it contributes 0.0010 of the
+0.0011 of the pH, the glassware 0.0005 together, a fifth of the variance,
+since the logarithm flattens the relative errors of the volumes; the pKw does
+not count at this concentration. With the 0.010 of an ordinary table instead of
+the 0.002 of the constant, the pKa would make up almost all of 0.0049: to know
+the pH better, know the pKa better, at the temperature of the solution, before
+measuring the volumes more finely. Then, the formula of the textbooks errs by less than 0.03 down
 to 10⁻³ mol/L, but by 0.27 at 10⁻⁵ and 0.91 at 10⁻⁷: a dilute weak acid is
 almost wholly dissociated, and the water then gives as many ions as the acid.
 The exact pH never goes beyond 7, while the formula would. Last, an independent
@@ -24312,6 +31620,12 @@ The measurements, on a bar of an unknown light metal: L = 500 mm with a tape,
 ±0.5 mm, a bound; b = 25.00 mm and h = 3.00 mm with a caliper, u = 0.02 mm;
 m = 0.500 kg, u = 0.001 kg; δ = 3.29 mm with a dial gauge, u = 0.01 mm.
 
+The bound of L is stored as a standard uncertainty, by Bound→σ with the
+rectangular law, as for Calorimetry: σROOT and ΔROOT give the same results,
+and the solving menu of the Equation Library (Labs ▶ BeamYoung) can solve
+for E, I, δ or m too, with their uncertainty; not for L or h, which are
+cubed, and which it would have to search for numerically.
+
 The key BeamYoung runs the whole exercise: it stores the measurements, finds
 E±σ by σROOT and the range of E by ΔROOT, and compares that range with the
 usual ranges of handbooks: aluminium alloys 68…72 GPa, brasses 97…125 GPa,
@@ -24330,7 +31644,7 @@ on a phone, a few minutes on a calculator.
 **2)** Step by step: E and its standard uncertainty, by σROOT.
 
 ```rpl
-'500±0.5_mm' →Num 'L' Sto  25±σ0.02_mm 'b' Sto  3±σ0.02_mm 'h' Sto
+500_mm 0.5_mm 1 { } ⓁBound→σ 'L' Sto  25±σ0.02_mm 'b' Sto  3±σ0.02_mm 'h' Sto
 0.5±σ0.001_kg 'm' Sto  3.29±σ0.01_mm 'δ' Sto
 'ROOT(ⒺBeamYoung;[E;I];[50_GPa;50_mm^4])' ⓁσROOT
 @ Expecting { E:68.99871 94641±σ1.40878 87031 5 GPa I:56.25±σ1.12589 96419 5 mm↑4 }
@@ -24339,7 +31653,7 @@ on a phone, a few minutes on a calculator.
 **3)** The range of E, by ΔROOT:
 
 ```rpl
-'500±0.5_mm' →Num 'L' Sto  25±σ0.02_mm 'b' Sto  3±σ0.02_mm 'h' Sto
+500_mm 0.5_mm 1 { } ⓁBound→σ 'L' Sto  25±σ0.02_mm 'b' Sto  3±σ0.02_mm 'h' Sto
 0.5±σ0.001_kg 'm' Sto  3.29±σ0.01_mm 'δ' Sto
 'ROOT(ⒺBeamYoung;[E;I];[50_GPa;50_mm^4])' ⓁΔROOT
 @ Expecting { E:65.79463 64935…72.38884 63822 GPa I:54.24858 28957…58.30181 73443 mm↑4 }
@@ -24349,7 +31663,7 @@ on a phone, a few minutes on a calculator.
 draws both: the range of the handbook lies within that of the measurement.
 
 ```rpl
-'500±0.5_mm' →Num 'L' Sto  25±σ0.02_mm 'b' Sto  3±σ0.02_mm 'h' Sto
+500_mm 0.5_mm 1 { } ⓁBound→σ 'L' Sto  25±σ0.02_mm 'b' Sto  3±σ0.02_mm 'h' Sto
 0.5±σ0.001_kg 'm' Sto  3.29±σ0.01_mm 'δ' Sto
 'ROOT(ⒺBeamYoung;[E;I];[50_GPa;50_mm^4])' ⓁΔROOT 1 Get DeleteTag
 '68…72_GPa' →Num ⓁΔConcord
@@ -24359,7 +31673,7 @@ draws both: the range of the handbook lies within that of the measurement.
 caliper: the uncertainty of E falls from 1.41 GPa to about 0.32 GPa.
 
 ```rpl
-'500±0.5_mm' →Num 'L' Sto  25±σ0.02_mm 'b' Sto  3±σ0.002_mm 'h' Sto
+500_mm 0.5_mm 1 { } ⓁBound→σ 'L' Sto  25±σ0.02_mm 'b' Sto  3±σ0.002_mm 'h' Sto
 0.5±σ0.001_kg 'm' Sto  3.29±σ0.01_mm 'δ' Sto
 'ROOT(ⒺBeamYoung;[E;I];[50_GPa;50_mm^4])' ⓁσROOT
 @ Expecting { E:68.99871 94641±σ0.31527 69128 72 GPa I:56.25±σ0.12116 62081 62 mm↑4 }
@@ -24985,6 +32299,9 @@ and the atmospheres of three planets. It has three submenus:
 * [Planet Atmospheres](#planet-atmosphereslibrary): temperature, pressure and
   density versus altitude on the Earth, Mars and Venus.
 
+Four short example programs, [AstroExamples](#astroexampleslibrary), are in
+LIB → Demo → Astronomy.
+
 ## Ephemeris Orbital ElementsLibrary
 
 Orbital elements from a Julian Day, as vectors `[a e I L ϖ Ω]`:
@@ -25063,8 +32380,8 @@ design of interplanetary trajectories. It has two submenus:
 
 ## AstroExamplesLibrary
 
-Four short programs showing how to build your own RPL program from the
-astronomy library. Each asks for a planet (type 1 to 7, `ENTER`, then `=`),
+Four short programs, in LIB → Demo → Astronomy, showing how to build your
+own RPL program from the astronomy library. Each asks for a planet (type 1 to 7, `ENTER`, then `=`),
 computes a value for today's date, displays it and leaves it tagged on the
 stack. They are meant to be read and adapted.
 
@@ -25257,7 +32574,7 @@ hyperbola into a capture orbit (set `r_a = r_p` for circular capture).
 
 ```rpl
 2.5_km/s 3689_km 3689_km ⒸGM♂ ⓁTrToOrbi     @ (circular capture)
-@ Expecting { 2 021.27352 7 m/s 5 428.58216 969 m/s 3 407.30864 269 m/s }
+@ Expecting { 2 021.27350 47 m/s 5 428.58206 003 m/s 3 407.30855 533 m/s }
 ```
 
 ## LambertU
@@ -25301,14 +32618,14 @@ and differences against each body's velocity. The example below reproduces the
 Earth→Mars leg of NASA's **Mars 2020 (Perseverance)** mission — departure in the
 late-July 2020 window, ~200-day cruise.
 
-`t₁  t₂  'Af'  'Bf'` → `{ ΔV_tot  ΔV_dep  ΔV_arr }`   (km/s)
+**1)** `t₁  t₂  'Af'  'Bf'` → `{ ΔV_tot  ΔV_dep  ΔV_arr }`   (km/s)
 
 ```rpl
 2459050.5 2459250.5 'Ⓛ♁Pf' 'Ⓛ♂Pf' ⓁTrCost     @ (Earth→Mars ~200 d — Mars 2020 / Perseverance)
 @ Expecting { 6.37381 3392 3.64458 48380 2 2.72922 85539 7 }
 ```
 
-The Moon plugs in identically:
+**2)** The Moon plugs in identically:
 
 ```rpl
 2459050.5 2459250.5 'Ⓛ☾Hf' 'Ⓛ♂Pf' ⓁTrCost     @ (Moon→Mars)
@@ -25420,7 +32737,7 @@ is `Δv = 2·v∞/e`, maximal near `v∞ ≈ √(μ/r_p)`.
 
 ```rpl
 5_km/s 3500_km ⒸGM♂ ⓁGAssist     @ (Mars flyby, 3500 km periapsis)
-@ Expecting { 38.36994 72818 ° 3 286.18963 813 m/s 3.04303 80170 3 }
+@ Expecting { 38.36994 59092 ° 3 286.18952 5 m/s 3.04303 81217 9 }
 ```
 
 ---
@@ -25845,6 +33162,49 @@ Mapped to the _ R/S _ key
 
 `X` ▶ Result of `X` evaluation
 
+## ParallelEval
+
+Evaluate the same program in several instances, and return the list of what
+the instances gave. The shorter spelling is ParEval. This is meant for
+simulations by random draws, such as the Monte-Carlo method, where the same
+computation is repeated a large number of times.
+
+```rpl
+42 RandomSeed
+« 0 1 100 START RandomNumber + NEXT 100 ÷ » 4 ParallelEval
+@ Expecting { 0.50086 79120 05 0.49369 21546 02 0.52791 61196 94 0.44318 80542 59 }
+```
+
+`Program` `Count` ▶ `{ Result1 ... ResultCount }`
+
+On a computer, each instance is a copy of the calculator that runs on its own
+processor core. The evaluations then take about the time of a single one, as
+long as there are at least as many cores as instances.
+
+Each instance draws its random numbers from a stream of its own, derived from
+the seed of the generator and from the rank of the instance. The instances
+therefore give different draws, and a given seed gives the same list again.
+After the command, the generator is on yet another stream.
+
+* The result of an instance is what its program leaves on the stack. If the
+  program leaves anything other than one object, the result is the list of
+  what it left.
+
+* An instance works on a copy of the calculator. What it stores in a variable
+  or changes in the settings is lost when it ends. The program must leave on
+  the stack everything that is to be kept.
+
+* An error in an instance stops the command with that error. The _EXIT_ key
+  stops all the instances.
+
+* The number of instances is between 1 and 256.
+
+Where the system cannot duplicate a running program, which is the case of the
+hardware calculators, the instances are evaluated one after the other. They
+use the same streams of random numbers, so that the results are the same, but
+what an instance stores is then kept. A program should not depend on either
+behavior.
+
 ## Negate
 
 Negate the value in level 1.
@@ -26036,6 +33396,265 @@ the second input is false.
 
 ## TOSYSBITMAP
 
+# Chemistry library
+
+The chemistry section of the library. Its first part, [Elements](#elementslibrary),
+holds the periodic table and the data of the 118 elements.
+
+## ChemistryLibrary
+
+The Chemistry section of the library: the [Elements](#elementslibrary), with
+the interactive periodic table [PerTbl](#pertbl) and the data of each element.
+
+## ElementsLibrary
+
+The 118 chemical elements:
+
+* [PerTbl](#pertbl): the interactive periodic table;
+* [Element](#element): the data of an element, as a tagged list;
+* [ElmData](#elmdata): the same data as a plain list, for programs;
+* [AtWt](#atwt): the standard atomic weight, as an interval;
+* [AtWtσ](#atwtσ): the standard atomic weight, as a value with a standard
+  uncertainty;
+* [MolarMass](#molarmass) and [MolarMassσ](#molarmassσ): the molar mass of a
+  chemical formula, as an interval or with its standard uncertainty;
+* [Formula](#formula): the composition of a chemical formula.
+
+An element is given by its atomic number `Z`, its symbol (`"Fe"`) or its name
+(`"Iron"`).
+
+**Standard atomic weights.** They come from the Commission on Isotopic
+Abundances and Atomic Weights (CIAAW) of the IUPAC, *Standard Atomic Weights
+2024*: the values of the *Atomic Weights 2021* report, with gadolinium,
+lutetium and zirconium revised in 2024. For fourteen elements whose isotopic
+composition varies in nature, from hydrogen to lead, the CIAAW gives an
+interval `[a, b]`; for the others, a value with its uncertainty, `v(U)`. The
+CIAAW states that both mean the same thing: the atomic weight of any normal
+material lies, with great certitude, from `a` to `b`, or from `v − U` to
+`v + U`. DB50X therefore keeps every standard atomic weight as an interval
+`a…b`, which computes directly with interval arithmetic. When a value with a
+standard uncertainty is needed, [AtWtσ](#atwtσ) takes the interval as a
+uniform distribution, as recommended by the IUPAC Technical Report of
+Possolo *et al.* (2018). The symbol `Ar°` is the one of the CIAAW for the
+standard atomic weight. The abridged value, `Abridged`, is the five-digit value
+of the CIAAW, as printed in the periodic table of the IUPAC.
+
+Standard atomic weights have no unit: they are relative atomic masses, ratios
+to 1/12 of the mass of a carbon 12 atom. The molar mass of an element is
+`Ar°·Mu`, where `Mu` is the molar mass constant, `ⒸMu`. Since the SI of 2019,
+`Mu` differs from `1 g/mol` by `3.5×10⁻¹⁰` only, far below the uncertainty of
+any standard atomic weight: the data page of [PerTbl](#pertbl) shows the molar
+mass as `Ar°` in `g/mol`.
+
+**Isotopic compositions.** The most abundant isotope of each element and its
+amount fraction (fraction of the number of atoms, not of the mass) come from
+the *Isotopic Compositions of the Elements 2024* of the CIAAW, with the same
+two notations, `[a, b]` or `v(U)`, kept as `a…b` or `v±U`. The 26 elements
+from neptunium on, and those from polonium to actinium, have no standard
+isotopic composition.
+
+Thirty-four elements, all radioactive, have no standard atomic weight. For
+them, `A` is the mass number of the most stable isotope.
+
+**First ionization energies.** They come from the *Atomic Spectra Database*
+(ASD) of the NIST, with their uncertainty, for the 108 elements from hydrogen
+to hassium; there is none beyond. The NIST does not state the kind of this
+uncertainty; it is used here as a standard uncertainty. The value for radon
+has no uncertainty. Most values are evaluated from experiments; the NIST marks
+those of hydrogen, rutherfordium and dubnium as theoretical (ab initio), and
+those of praseodymium, protactinium, fermium, mendelevium, seaborgium, bohrium
+and hassium as semi-empirical (interpolated or extrapolated).
+
+**Other properties.** They come from the *Periodic Table of Elements* of
+PubChem (National Library of Medicine, NIH): family, standard state, melting
+and boiling points, density, electronegativity (Pauling) and electron
+configuration. PubChem gives them without uncertainty: melting and boiling
+points and densities depend on the allotrope and on the conditions, and the
+electronegativity of Pauling is a semi-empirical scale.
+
+**The data** are kept in twelve small files, `library/Chemistry/ElmD01.48s` to
+`ElmD12.48s`, ten elements each, so that reading an element only reads one of
+them.
+
+## PerTbl
+
+The interactive periodic table of the 118 elements, with lutetium and
+lawrencium in group 3, as recommended by an IUPAC project in 2021, and the
+lanthanides and actinides on two rows apart.
+
+The box in the empty part of periods 1 to 3 shows the element under the
+cursor: its atomic number, symbol and name, its abridged standard atomic
+weight (or `[A]`, the mass number of the most stable isotope, when there is
+none), and its family.
+
+* `8`, `4`, `6`, `2`, or `▲` and `▼`: move the cursor, skipping the empty cells;
+* `5`: show all the data of the element, as Element does, with its
+  molar mass; any key but EXIT comes back to the table;
+* `ENTER`: leave the table, with the element under the cursor on the stack;
+  the table stays on the screen until the next key.
+
+EXIT, or the Back gesture of a phone, cannot be caught by a program: as
+during any Wait, it suspends PerTbl. The table, or the card, stays on the
+screen, and a red mark in the status bar shows the suspended program; keys
+typed then go to the stack, and the next instruction of the program may show
+at the top of the screen. To leave, press Continue, in the Debug menu: PerTbl
+ends, from the table as from a card, whose drawing stays on the screen until
+the next key. Kill, in the same menu, also ends
+it, without the element on the stack.
+
+A list of key positions in level 1 is played first, then the keyboard takes
+over. Only a list of numbers is taken: the list that Element, or an earlier
+call to PerTbl, left in level 1 stays on the stack. This makes it possible to start on a given element, or to replay a
+demonstration. Key positions are given as `rc`: row and column on the
+keyboard, for example `61` for `▼` and `64` for `6`.
+
+```rpl
+@ Down three times, then right seven times: iron; ENTER leaves the table
+{ 61 61 61 64 64 64 64 64 64 64 41 } ⓁPerTbl
+```
+
+See also: [Element](#element).
+
+## Element
+
+The data of a chemical element, as a tagged list: atomic number `Z`, symbol,
+name, standard atomic weight `Ar°` (an interval), abridged value, group,
+period, family, state, melting and boiling points, density,
+electronegativity, first ionization energy (with its uncertainty), electron
+configuration, and the most abundant isotope with its amount fraction. Missing values
+are left out. `A`, the mass number of the most stable isotope, only appears
+when there is no standard atomic weight.
+
+`Z` or `"Symbol"` or `"Name"` ▶ `{ Z: Symbol: Name: Ar°: Abridged: … }`
+
+```rpl
+"Fe" ⓁElement
+@ Expecting { Z:26 Symbol:"Fe" Name:"Iron" Ar°:55.843…55.847 Abridged:55.845±0.002 Group:8 Period:4 Family:"Transition metal" State:"Solid" Tmelt:1 811 K Tboil:3 134 K Density:7.874 g/cm↑3 Electronegativity:1.83 Ionization:7.90246 81±σ0.00000 12 eV Configuration:"[Ar]4s2 3d6" Isotope:"⁵⁶Fe" Fraction:0.91754±0.00106 }
+```
+
+## ElmData
+
+The data of a chemical element as a plain list, in a fixed order, for
+programs. A missing value is the text `"—"`.
+
+`Z` or `"Symbol"` or `"Name"` ▶
+`{ Z "Symbol" "Name" Ar° Abridged A Group Period "Family" "State" Tmelt Tboil Density Electronegativity Ionization "Configuration" "Isotope" Fraction }`
+
+```rpl
+@ Technetium has no standard atomic weight: A is 97
+43 ⓁElmData
+@ Expecting { 43 "Tc" "Technetium" "—" "—" 97 7 5 "Transition metal" "Solid" 2 430 K 4 538 K 11 g/cm↑3 1.9 7.11938±σ0.00003 eV "[Kr]5s2 4d5" "—" "—" "⁹⁷Tc" 96.90636 }
+```
+
+## AtWt
+
+The standard atomic weight of an element, as the interval of the CIAAW.
+
+**1)** `Z` or `"Symbol"` or `"Name"` ▶ `a…b`
+
+```rpl
+"Hydrogen" ⓁAtWt
+@ Expecting 1.00784…1.00811
+```
+
+**2)** As an interval, it computes the relative molecular mass of a compound
+directly. For water, H₂O:
+
+```rpl
+'2*ⓁAtWt(1)+ⓁAtWt(8)' →Num
+@ Expecting 18.01471…18.01599
+```
+
+## AtWtσ
+
+The standard atomic weight of an element, as a value and a standard
+uncertainty: the interval `a…b` of the CIAAW taken as a uniform distribution,
+as recommended by the IUPAC, with the value `(a+b)/2` and the standard
+uncertainty `(b−a)/(2√3)`.
+
+`Z` or `"Symbol"` or `"Name"` ▶ `m±σu`
+
+```rpl
+"C" ⓁAtWtσ
+@ Expecting 12.0106±σ5.77350 26919⁳⁻⁴
+```
+
+## MolarMass
+
+The molar mass of a chemical formula, as an interval: the sum of the standard
+atomic weights of its atoms, times the molar mass constant `Mu`, that is
+`1 g/mol` to `3.5×10⁻¹⁰`. The bounds of the intervals of the CIAAW add up, so
+that the molar mass of any normal material lies between the two sums.
+
+The formula is a text: symbols with their counts, parentheses (which may be
+nested) with a count after them, and hydrates after a middle dot, a dot or a
+star, with their
+coefficient, as in `"CuSO4·5H2O"`.
+
+**1)** `"Formula"` ▶ `a…b` in g/mol
+
+```rpl
+"H2O" ⓁMolarMass
+@ Expecting 18.01471…18.01599 g/mol
+```
+
+**2)**
+```rpl
+@ Copper sulfate pentahydrate
+"CuSO4·5H2O" ⓁMolarMass
+@ Expecting 249.67167…249.70403 g/mol
+```
+
+## MolarMassσ
+
+The molar mass of a chemical formula, as a value with its standard
+uncertainty, from AtWtσ. The atoms of one element all have the same
+atomic weight: their uncertainties add linearly, `n·u`. The atomic weights of
+different elements are independent: their contributions add in quadrature.
+Hence `u(M)² = Σ (nᵢ·uᵢ)²`.
+
+`"Formula"` ▶ `M±σu` in g/mol
+
+```rpl
+@ Glucose
+"C6H12O6" ⓁMolarMassσ
+@ Expecting 180.1557±σ3.81019 68453 1⁳⁻³ g/mol
+```
+
+See also: [AtWtσ](#atwtσ), [MolarMass](#molarmass).
+
+## Formula
+
+The composition of a chemical formula: each element once, with its number of
+atoms, in the order of its first appearance. The atoms of an element found in
+several places, as the oxygen of a hydrate, are counted together.
+
+`"Formula"` ▶ `{ { "Symbol" count } … }`
+
+```rpl
+"Mg(NO3)2·6H2O" ⓁFormula
+@ Expecting { { "Mg" 1 } { "N" 2 } { "O" 12 } { "H" 12 } }
+```
+
+**References**
+
+* CIAAW, *Standard Atomic Weights 2024*,
+  [ciaaw.org/atomic-weights.htm](https://www.ciaaw.org/atomic-weights.htm),
+  and *Abridged Standard Atomic Weights*.
+* T. Prohaska *et al.*, *Standard atomic weights of the elements 2021 (IUPAC
+  Technical Report)*, Pure Appl. Chem. 94 (2022) 573–600.
+* A. Possolo, A. M. H. van der Veen, J. Meija, D. B. Hibbert, *Interpreting and
+  propagating the uncertainty of the standard atomic weights (IUPAC Technical
+  Report)*, Pure Appl. Chem. 90 (2018) 395–424.
+* CIAAW, *Isotopic Compositions of the Elements 2024*,
+  [ciaaw.org/isotopic-abundances.htm](https://www.ciaaw.org/isotopic-abundances.htm),
+  and J. Meija *et al.*, *Isotopic compositions of the elements 2013 (IUPAC
+  Technical Report)*, Pure Appl. Chem. 88 (2016) 293–306.
+* A. Kramida, Yu. Ralchenko, J. Reader and NIST ASD Team, *NIST Atomic
+  Spectra Database*, ionization energies,
+  [physics.nist.gov/PhysRefData/ASD/ionEnergy.html](https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html).
+* National Library of Medicine (NIH), PubChem, *Periodic Table of Elements*,
+  [pubchem.ncbi.nlm.nih.gov/periodic-table](https://pubchem.ncbi.nlm.nih.gov/periodic-table/).
 # Comparisons
 
 Comparison operators take two inputs and return a truth value,
@@ -26521,6 +34140,33 @@ Return the value for a given constant
 This also works for library items, library equations, standard and relative
 uncertainties.
 
+## ConstantRange
+
+Return a constant as an uncertain number, its value with its standard
+uncertainty. This is what the right-shifted key of a constant does in the
+constants menus.
+
+**1)**
+```rpl
+Ⓒμ₀ ConstantRange
+@ Expecting 1.25663 70612 7⁳⁻⁶±σ2.⁳⁻¹⁶ H/m
+```
+
+**2)** It can also be written in an algebraic expression, and the result can be used
+in further computations with uncertain numbers:
+
+```rpl
+'ConstantRange(ⒸG)·2'
+EVAL
+@ Expecting 1.33486⁳⁻¹⁰±σ3.⁳⁻¹⁵ m↑3/(s↑2·kg)
+```
+
+The argument is the constant itself, `Ⓒμ₀`, not its name. An exact constant
+gives a zero uncertainty, for example `299 792 458±σ0 m/s` for `Ⓒc`. The
+uncertainty is a standard deviation, as in CODATA, so the result combines with
+other `±σ` values. `Cycle` converts it to other range types only when it has no
+unit; for a value with a unit, use `Cycling` or remove the unit first.
+
 # Precision control
 
 Scientific calculations lead to the numerical evaluation of expressions whose
@@ -26635,17 +34281,19 @@ for `UrX`.
 
 Round a value based on a standard uncertainty, implementing [Rule 3](#rule-3).
 
+**1)**
 ```rpl
 -3.141592654_m  0.000045_m  StdRnd
 @ Expecting -3.14159 3 m
 ```
 
+**2)**
 ```rpl
 -3.141592654_m  0.000045  StdRnd
 @ Expecting -3.14159 3 m
 ```
 
-To compute the correct rounding of `Mu='ⒸNA*Ⓒu'`:
+**3)** To compute the correct rounding of `Mu='ⒸNA*Ⓒu'`:
 ```rpl
 'ⒸNA*Ⓒu'  Duplicate  ⓇMu  →Us  StdRnd →Num
 @ Expecting 1.00000 00010 5⁳⁻³ kg/mol
@@ -26658,12 +34306,13 @@ To compute the correct rounding of `Mu='ⒸNA*Ⓒu'`:
 Round a value based on a relative uncertainty, implementing [Rule 2](#rule-2)
 and [Rule 3](#rule-3).
 
+**1)**
 ```rpl
 -3.141592654_m  0.000012  RelRnd
 @ Expecting -3.14159 3 m
 ```
 
-To calculate `UrMu=ⓇMu` and then the correct rounding of `Mu='ⒸNA*Ⓒu'`,
+**2)** To calculate `UrMu=ⓇMu` and then the correct rounding of `Mu='ⒸNA*Ⓒu'`,
 you can use the following code:
 ```rpl
 'ⒸNA*Ⓒu'  Duplicate  ⓈMu →Ur RelRnd  →Num
@@ -26671,7 +34320,7 @@ you can use the following code:
 @ which is the correctly rounded value of ⒸMu
 ```
 
-To calculate `Urε₀=Ⓡε₀` and then the correct rounding of
+**3)** To calculate `Urε₀=Ⓡε₀` and then the correct rounding of
 `ε₀='CONVERT(1/(Ⓒc^2·Ⓒμ₀);1_F/m)'`:
 
 ```rpl
@@ -26685,7 +34334,7 @@ To calculate `Urε₀=Ⓡε₀` and then the correct rounding of
 
 Round one value to the precision of another one.
 
-This implements [Rule 4](#rule-4) and [Rule 5](#rule-5). The user has to judge
+**1)** This implements [Rule 4](#rule-4) and [Rule 5](#rule-5). The user has to judge
 carefully to establish the respective role of `X` and `Y`. There is no automatic
 use here, since it depends on the precise nature of the calculation.
 
@@ -26695,6 +34344,7 @@ use here, since it depends on the precise nature of the calculation.
 @ Expecting -3.14159 3 m
 ```
 
+**2)**
 ```rpl
 -3.141592654_m 0.00045  PrcRnd
 @ Expecting -3.14159 m
@@ -28575,6 +36225,20 @@ A dedication, in French, to all those who remember Maubert Électronique.
 A reminder that the library is defined by the file `config/library.csv`,
 which can be edited to add your own entries.
 
+## DemoLibrary
+
+Demonstration programs, in eleven submenus:
+[Mathematics](#mathematicslibrary), [Physics](#physicslibrary),
+[Graphics](#graphicslibrary), [Sound](#soundlibrary),
+[Performance](#performancelibrary), [Examples](#exampleslibrary),
+[Anagram](#anagramlibrary), [Probability](#probabilitylibrary),
+[StatTests](#stattestslibrary), [Uncertainty](#uncertaintylibrary) and
+[Astronomy](#astronomylibrary).
+
+Most of them were stored in the Demo state file. They are now library
+entries, which that state file refers to, so that they can be run from the
+library without loading the state.
+
 ## PhysicsLibrary
 
 Physics programs and formulas.
@@ -28594,8 +36258,9 @@ The intrinsic carrier density of silicon at a temperature `T`:
 ### Fanning
 
 The Fanning friction factor of a pipe, from its relative roughness and the
-Reynolds number: `16/Reynolds` in laminar flow (Reynolds up to 2100), an
-explicit approximation of the Colebrook equation above.
+Reynolds number: `16/Reynolds` in laminar flow (Reynolds up to 2100), and
+above, Serghides' explicit approximation of the Colebrook equation, which
+gives the Darcy factor, divided by 4.
 
 `Roughness` `Reynolds` ▶ friction factor
 
@@ -28626,6 +36291,21 @@ equations such as Pythagoras' theorem and the law of sines.
 ### RombergPlot
 
 Plots the function `x³·(sin(5x)+1)/(eˣ-1)`.
+
+### EquationSolving
+
+Stores in `EQ` a system of ten equations for a triangle: Pythagoras' theorem
+for the sides `AA`, `BB` and `CC` of a right triangle, and for any triangle
+the laws of sines and cosines, the sum of the angles and Heron's formula for
+the area `A`. It sets `AA` to 10 m, `BB` to 85 ft and `CC` to 1 cm, units
+mixed on purpose, and opens the solver menu: solving for `CC` gives the
+hypotenuse, 27.77 m.
+
+### MultiSolver
+
+Solves with the multiple-equation solver the system `sin(X)=0.5·cos(Y)` and
+`sin(X)=0.3·cos(X)` for `X` and `Y`, from 1 and 1, after opening the solver
+menu. In degrees, `X` is 16.70° and `Y` 54.92°.
 
 ## GraphicsLibrary
 
@@ -28665,6 +36345,13 @@ Draws one random point in each column of the screen.
 
 Draws 25 000 random points on the screen.
 
+### XYPlots
+
+Draws and times three plots of a function of `x` and `y` with `Truth`: the
+region where an inequality holds, the shades of gray of a real function, and
+a complex function. Each is drawn with 32, 128 and 64 for `XYPlotBins`, its
+time shown for 5 seconds; the nine times are left in a list.
+
 ## SoundLibrary
 
 Examples of sound programs.
@@ -28700,11 +36387,90 @@ does not decrease: tail recursion uses no memory. Stop it with `EXIT`.
 
 Times 26 conversions of speeds from `m/s` to `km/yr`.
 
+### MatrixMultiplyBenchmark
+
+Times the product of two random N×N matrices, N being 20 when the stack is
+empty. Each matrix is made with `RanM`, then the sine of its elements is
+taken; the times are shown on the screen, and the garbage collector runs
+between the steps. Its statistics before and after the product are stored in
+`PreGC` and `PostGC`.
+
 ### InteractiveMenu
 
 An example of interactive program, in the Examples section: it stops in the
 solver menu for `C=√(A²+B²)`; once `A`, `B` and `C` are solved, `=` resumes
 it, and it displays the results.
+
+### PathHeader
+
+Replaces the header of the screen with the time, the current directory, the
+date and the free memory, refreshed every 10 seconds.
+
+### BatteryLevelHeader
+
+Shows the battery voltage in the header, and whether the battery is low,
+refreshed every 10 seconds.
+
+### RuntimeStatsHeader
+
+Shows in the header the statistics of the main loop given by
+`RuntimeStatistics`: the number of runs, and the time spent running and
+sleeping, refreshed every 10 seconds.
+
+### BatteryStatsHeader
+
+Records the time and the battery voltage every 10 seconds, and shows in the
+header the number of records, the time, the voltage and whether the battery
+is low: a discharge curve. The records go to `ΣData`, which it first sets to
+the file `BATTERY.CSV`, so that they survive a crash at low battery.
+
+### IfTETest
+
+The two forms of `IFTE`. With programs, it tells whether the number on the
+stack is 1, less or more: "One", "Less" or "More". With expressions,
+`'1=1' '1+1' '1*3' IFTE` gives 2.
+
+### IfThenElseEval
+
+An `IF` whose test is an expression on a local variable, `'x<1'`: it gives
+"less" for a number below 1, and "more" otherwise.
+
+### CaseTest
+
+Gives "Alpha", "Beta", "Gamma" or "Delta" for the texts "A", "B", "C" or
+"D", with `CASE`; the last one uses the `WHEN` form. The text stays below
+the answer, and any other text is left alone.
+
+### Prompting
+
+Stops with `PROMPT` and its message. Enter a value and press the Run key: the
+program adds 1 to it and tags the result "Next value".
+
+### Inputting
+
+The same with `INPUT`, which opens the command line under the message, with
+the default text "What?".
+
+## AnagramLibrary
+
+A recursive program in three parts, which shows all the anagrams of a word.
+
+### ANAG
+
+Shows on the screen, one after the other, all the anagrams of the text on the
+stack, made by permuting its characters, each for 0.3 s: six for "ABC", 24 for
+"ABCD". It keeps its counters in the global variables `B` and `C`, which it
+purges at the end.
+
+### PRANAG
+
+The recursive part of `ANAG`: it permutes the characters on the stack, and
+shows each arrangement for 0.3 s.
+
+### PRDEPTH
+
+The number of characters on the stack above the depth that `ANAG` recorded
+in `C`.
 
 ## ConfigsLibrary
 
@@ -29910,8 +37676,15 @@ Two menus of the library are named Examples:
 * in Missions, Earth To Mars & Back: four worked missions with a Venus-flyby
   return, [ETMB1](#etmb1) (2022), [ETMB2](#etmb2) (2035), [ETMB3](#etmb3)
   (2042) and [ETMB4](#etmb4) (2048);
-* the Examples section: [InteractiveMenu](#interactivemenu), a program that
-  stops in the solver menu, then resumes with `=` to show the results.
+* in Demo, small programming examples: [InteractiveMenu](#interactivemenu),
+  a program that stops in the solver menu, then resumes with `=` to show the
+  results; four custom headers, [PathHeader](#pathheader),
+  [BatteryLevelHeader](#batterylevelheader),
+  [RuntimeStatsHeader](#runtimestatsheader) and
+  [BatteryStatsHeader](#batterystatsheader); the tests [IfTETest](#iftetest),
+  [IfThenElseEval](#ifthenelseeval) and [CaseTest](#casetest); the prompts
+  [Prompting](#prompting) and [Inputting](#inputting); and CustomMenu, a
+  matrix of names to give to the `CustomMenu` command.
 
 ## RTPlan
 
@@ -29919,6 +37692,18 @@ Conjunction-class Earth⇄Mars round-trip optimiser (heliocentric ΔV). It optim
 outbound Earth→Mars leg, then the return Mars→Earth leg departing after a minimum Mars
 surface stay, and returns the full itinerary. Slow, so the example sets a fast search
 precision first. It reproduces the real Perseverance outbound window.
+
+These optimisers compute in hardware floating point with 15 digits, about
+twice as fast, and restore your settings when they finish, or when they stop
+on an error, which also drops their intermediate values. To stop a long run,
+press EXIT. If the program is only suspended, its intermediate values left on
+the stack, Continue lets it finish and restore your settings. If you Kill it
+instead, the hardware floating point mode and the 15 digits stay on: clear the
+stack and restore your own settings, for instance with SFP 24 Precision.
+
+Without three numbers on the stack, RTPlan stops at once with a message that
+recalls its arguments and gives an example, leaving the stack and the settings
+unchanged.
 
 `t1lo t1hi stay` → `{ t1 t2 stay t3 t4 ΔVout ΔVret ΔVtot }`
 
@@ -29937,6 +37722,18 @@ favouring a ballistic and turn-feasible Venus swing-by. Keep the window narrow (
 each leg of the itineraries is computed once, so it takes about 2 s on the
 simulator, a few minutes on a calculator. The result is feasible when matchErr is near zero and turnReq
 does not exceed turnMax.
+
+These optimisers compute in hardware floating point with 15 digits, about
+twice as fast, and restore your settings when they finish, or when they stop
+on an error, which also drops their intermediate values. To stop a long run,
+press EXIT. If the program is only suspended, its intermediate values left on
+the stack, Continue lets it finish and restore your settings. If you Kill it
+instead, the hardware floating point mode and the 15 digits stay on: clear the
+stack and restore your own settings, for instance with SFP 24 Precision.
+
+Without two numbers on the stack, RTPlanOpp stops at once with a message that
+recalls its arguments and gives an example, leaving the stack and the settings
+unchanged.
 
 `t3lo t3hi` → `{ t3 tv t4 ΔVTEI matchErr turnReq turnMax tof }`
 
@@ -29984,11 +37781,19 @@ It chains both optimisers: about 5 s on the simulator, several minutes on a
 calculator. Then explore your own windows with RTPlan and
 RTPlanOpp directly.
 
+These optimisers compute in hardware floating point with 15 digits, about
+twice as fast, and restore your settings when they finish, or when they stop
+on an error, which also drops their intermediate values. To stop a long run,
+press EXIT. If the program is only suspended, its intermediate values left on
+the stack, Continue lets it finish and restore your settings. If you Kill it
+instead, the hardware floating point mode and the 15 digits stay on: clear the
+stack and restore your own settings, for instance with SFP 24 Precision.
+
 (no input) → `Conj_years Conj_dVtot Opp_return_d Opp_TEI Opp_entry`
 
 ```rpl
 ⓁMarsRoundTrip
-@ affichage complet : Conj_years:2.71 Conj_dVtot:12.80 Opp_return_d:290 Opp_TEI:5.90 Opp_entry:5.44
+@ Rounded: Conj_years:2.71 Conj_dVtot:12.80 Opp_return_d:290 Opp_TEI:5.90 Opp_entry:5.44
 @ Expecting Opp_entry:5.44155 12278 3D
 @ Conjunction 2.71 yr / 12.80 km/s; opposition Venus return, Earth entry only 5.4 km/s.
 ```
@@ -30022,7 +37827,7 @@ ascent 4.1, Earth entry 0 km/s), with parking orbits LEO 6678 km and Mars 3689 k
 
 ```rpl
 { 2459055.670 2459260.585 508.514 2459769.099 2460045.086 6.31705 6.48113 12.79819 } ⓁMissionΔV     @ AscentEarth 9.4, TMI 3.81, MOI 2.07, EDL 0.6,
-@ Expecting 8_TOTAL:22.48135 24918D
+@ Expecting 8_TOTAL:22.48135 24571D
 @ AscentMars 4.1, TEI 2.50, Entry 0. A typical chemical Mars round-trip budget.
 ```
 
@@ -30038,7 +37843,7 @@ returns the return-leg itinerary as tagged values. The original 2022 mission. Ve
 
 ```rpl
 ⓁETMB1
-@ affichage complet : MarsDeparture:2459930 VenusFlyby:2460150 EarthArrival:2460220 ReturnDays:290
+@ Rounded: MarsDeparture:2459930 VenusFlyby:2460150 EarthArrival:2460220 ReturnDays:290
 @ Expecting EarthEntry_kms:5.44155 12169 6
 @ dVTEI_kms:5.90 turnReq_deg:30.9° EarthEntry_kms:5.44
 ```
@@ -30055,7 +37860,7 @@ returns the return-leg itinerary as tagged values. **★ Featured mission.** The
 
 ```rpl
 ⓁETMB2
-@ affichage complet : MarsDeparture:2464635 VenusFlyby:2464825 EarthArrival:2464915 ReturnDays:280
+@ Rounded: MarsDeparture:2464635 VenusFlyby:2464825 EarthArrival:2464915 ReturnDays:280
 @ Expecting EarthEntry_kms:3.97248 80606 2
 @ dVTEI_kms:7.14 turnReq_deg:39.3° EarthEntry_kms:3.97
 ```
@@ -30072,7 +37877,7 @@ returns the return-leg itinerary as tagged values. Venus-light: the 6.4-year res
 
 ```rpl
 ⓁETMB3
-@ affichage complet : MarsDeparture:2466965 VenusFlyby:2467105 EarthArrival:2467170 ReturnDays:205
+@ Rounded: MarsDeparture:2466965 VenusFlyby:2467105 EarthArrival:2467170 ReturnDays:205
 @ Expecting EarthEntry_kms:14.68803 65576
 @ dVTEI_kms:9.19 turnReq_deg:7.5° EarthEntry_kms:14.69
 ```
@@ -30089,7 +37894,7 @@ returns the return-leg itinerary as tagged values. The cheapest full mission (ou
 
 ```rpl
 ⓁETMB4
-@ affichage complet : MarsDeparture:2469315 VenusFlyby:2469470 EarthArrival:2469535 ReturnDays:220
+@ Rounded: MarsDeparture:2469315 VenusFlyby:2469470 EarthArrival:2469535 ReturnDays:220
 @ Expecting EarthEntry_kms:9.57918 83462 1
 @ dVTEI_kms:6.24 turnReq_deg:9.7° EarthEntry_kms:9.58
 ```
@@ -32745,6 +40550,16 @@ than the maximum value 13.
 @ Expecting { [[ 5 ] [ 3 ] [ 5 ] [ 2 ] [ 2 ]] [ 1 1 ] }
 ```
 
+The outliers are given in the order of the values: below the range first, then
+above it. With two more values above the range, 14 and 15, the vector of the
+outliers left in level 1 is:
+
+```rpl
+[ 7 2 3 1 4 6 9 0 1 1 3 5 13 2 6 9 5 8 5 14 15 ] StoΣ
+1 2 5 BINS
+@ Expecting [ 1 3 ]
+```
+
 
 ## PopulationVariance
 
@@ -35333,7 +43148,7 @@ Access: 🟦 E (1/x); [RealMenu](#realmenu) 🟦 F6
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Tag→](#tag-1) | [→Tag](#tag) | [DeleteTag](#deletetag) | [Polynomial→](#frompolynomial) | [→Polynomial](#topolynomial) |   |
 | [StdRnd](#standardround) | [RelRnd](#relativeround) | [→StdUnc](#us) | [→RelUnc](#ur) | [PrcRnd](#precisionround) | ◀ |
-| [CstName](#constantname) | [CstValue](#constantvalue) | CstRng | [StdUnc](#standarduncertainty) | [RelUnc](#relativeuncertainty) | ▶ |
+| [CstName](#constantname) | [CstValue](#constantvalue) | [CstRng](#constantrange) | [StdUnc](#standarduncertainty) | [RelUnc](#relativeuncertainty) | ▶ |
 
 ### PlotMenu
 
@@ -35411,23 +43226,11 @@ Access: 🟨 E (1/x); [MathMenu](#mathmenu-reference) F4; [RealMenu](#realmenu) 
 
 Access: 🟨 W (×); [MathMenu](#mathmenu-reference) 🟨 F2; [RealMenu](#realmenu) 🟦 F4; [StatisticsMenu](#statisticsmenu) 🟦 F4
 
-*2 pages · 22 items total*
-
-**Page 1**
-
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| _Normal_ | _Student_ | _Chi²_ | _F-Distr_ | _FFT_ |   |
-| Γ | ln(Γ) | erf | erfc | RSeed | ◀ |
-| Comb | Perm | x! | Ran# | [Random](#random) | ▶ |
-
-**Page 2**
-
-| F1 | F2 | F3 | F4 | F5 | F6 |
-|:--:|:--:|:--:|:--:|:--:|:--:|
-|   |   |   |   |   |   |
-| [RandomGeneratorBits](#randomgeneratorbits) | [RandomGeneratorOrder](#randomgeneratororder) |   |   |   | ◀ |
-| _Normal⁻¹_ | _Studnt⁻¹_ | _Chi²⁻¹_ | _F-Dist⁻¹_ | _FFT⁻¹_ | ▶ |
+| \[Normal\] | \[Student\] | \[Chi²\] | \[Fisher\] | \[Laws\] | \[Tests\] |
+| Γ | ln(Γ) | erf | erfc | [RandomGeneratorBits](#randomgeneratorbits) | [RandomGeneratorOrder](#randomgeneratororder) |
+| Comb | Perm | x! | Ran# | [Random](#random) | RSeed |
 
 ### ProgramMenu
 
@@ -35445,7 +43248,7 @@ Access: [MathMenu](#mathmenu-reference) F6
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [Size](#size) |   |   |   |   |   |
+| [Size](#size) | [CstRng](#constantrange) | \[Uncertainty\] | SciRngRnd | Cycling | \[TypeB\] |
 | [→Range](#range) | [→∆Range](#range-1) | [→%Range](#range-2) | [→σRange](#range-3) | [∪](#rangeunion) | [∩](#rangeintersect) |
 | `…` | `±` | `±%` | `±σ` | [Range→](#fromrange) | `ρ` |
 
@@ -35611,7 +43414,7 @@ Access: 🟦 V (6); [AlarmMenu](#alarmmenu) 🟨 F2; [DateMenu](#datemenu-refere
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [→Time](#settime) | [→Date](#setdate) | _ClkAdj_ | \[[Dates](#datemenu-reference)\] | \[[Alarms](#alarmmenu)\] |   |
+| [→Time](#settime) | [→Date](#setdate) | _ClkAdj_ | \[[Dates](#datemenu-reference)\] | \[[Alarms](#alarmmenu)\] | [ParEval](#paralleleval) |
 | Chrono | [Ticks](#ticks) | [Dt+Tm](#datetime) | [T→Str](#totext) | [Wait](#wait) | [TEval](#teval) |
 | _hms | [Time](#time) | [→HMS](#hms) | [HMS→](#hms-1) | [HMS+](#hms-2) | [HMS-](#hms-) |
 
