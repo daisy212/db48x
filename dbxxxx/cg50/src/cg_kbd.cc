@@ -101,7 +101,12 @@ uint32_t key_DB_to_DM(uint32_t pos)
 // ----------------------------------------------------------------------------
 //   Position (row * 10 + column) -> DMCP key code, 0 if none
 // ----------------------------------------------------------------------------
+// SwEXE swaps only the unshifted keys: with Shift or Shift2, F5 and I5 keep
+// their own (printed) functions. Used by every reader of the mailbox
+// (main_db.cc, key_pop, wait_for_key_press, command.cc)
 {
+    if (swap_exe_on && (pos == POS_F5 || pos == POS_I5) && cg_kbd_shift_plane())
+        pos = pos == POS_F5 ? POS_I5 : POS_F5;
     return pos < MAX_DMCP_POS ? dmcp_position_casio[pos] : 0;
 }
 
@@ -283,15 +288,9 @@ void dbx_kbd_clear(void)
 
 
 static int event_code(const st_key_data &ev)
-// DMCP code of an event: 0 for a release. SwEXE swaps only the unshifted
-// keys: with Shift or Shift2, F5 and I5 keep their own (printed) functions
+// DMCP code of an event: 0 for a release
 {
-    if (ev.released)
-        return 0;
-    uint32_t pos = ev.key;
-    if (swap_exe_on && (pos == POS_F5 || pos == POS_I5) && cg_kbd_shift_plane())
-        pos = pos == POS_F5 ? POS_I5 : POS_F5;
-    return int(key_DB_to_DM(pos));
+    return ev.released ? 0 : int(key_DB_to_DM(ev.key));
 }
 
 
