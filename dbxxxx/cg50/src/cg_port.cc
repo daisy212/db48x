@@ -5,8 +5,8 @@
 //   File Description:
 //
 //     The one board hook of partie 1 that needs DB48x (cg_platform.h): save
-//     the state before the OS runs (SHIFT+MENU: another add-in may start)
-//     and before power off (SHIFT+EXIT, SHIFT+AC/ON, auto power off).
+//     the state before the OS runs (Shift then Shift2: another add-in may
+//     start) and before power off (Shift EXIT, auto power off).
 //     The STM32 boards keep their RAM when off and have no OS menu.
 //
 // ****************************************************************************

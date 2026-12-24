@@ -39,6 +39,15 @@ int cg_kbd_shift_plane(void)
 {
     return ui.shift_plane();
 }
+
+
+void cg_kbd_shift_clear(void)
+// ----------------------------------------------------------------------------
+//   No shift left in the user interface (OS menu)
+// ----------------------------------------------------------------------------
+{
+    ui.shift_plane(0);
+}
 #endif // DBcg50
 
 

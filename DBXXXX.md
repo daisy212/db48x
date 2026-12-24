@@ -212,7 +212,7 @@ starts with SHIFT, row C with ALPHA, and so on down to row I (0, ., ×10ˣ,
   | Voltage, USB?, Low? | battery voltage, USB powered, low battery |
   | NiMH | NiMH batteries instead of alkaline (battery gauge and low level) |
   | FCPU | `n FCPU`, n = 1 … 5: CPU clock, the Ptune / Ftune levels of gint, the label shows the CPU frequency (below) |
-  | SwEXE | EXE and AC/ON swapped: EXE becomes ENTER, AC/ON becomes EXE (SHIFT+AC/ON still powers off) |
+  | SwEXE | EXE and AC/ON swapped: EXE becomes ENTER, AC/ON becomes EXE; with Shift or Shift2, both keys keep their printed functions |
 
   | FCPU | CPU | Bus | |
   |---|---|---|---|
@@ -257,8 +257,8 @@ starts with SHIFT, row C with ALPHA, and so on down to row I (0, ., ×10ˣ,
   54) give the font height in pixels, see [Font numbers](#font-numbers).
 
 * **[B2] Shift2: MainMenu**, **[C2] Shift2: FilesMenu.**
-* **[B4] Shift: Casio**, back to the Casio world (the main menu of the OS);
-  the state is saved first.
+* **[B4] Shift: Casio**, back to the Casio world (the main menu of the OS):
+  Shift, then Shift2, one after the other; the state is saved first.
 * **[B3] VARS**, with two related functions: `UpDirectory` (Shift) and
   `DirectoryPath` (Shift2).
 * **[B5] LastMenu**, still available with Shift while editing (the key then
@@ -511,8 +511,9 @@ older versions:
 * **Backlight:** `BLlevel` uses the five Casio levels. After `BLTime`
   seconds without a key, the backlight goes down to level 1.
 * **Keys:**
-  * SHIFT + MENU saves the state and opens the Casio main menu;
-  * SHIFT + AC/ON switches the calculator off.
+  * Shift then Shift2 (one after the other) saves the state and opens the
+    Casio main menu;
+  * Shift EXIT switches the calculator off.
 * **Files:** state, fonts, help and library are read from and written to the
   calculator's storage memory, in the same folders as on the STM32 boards.
 

@@ -31,7 +31,7 @@ int32_t  offset_sec_utc_to_local(int i, time_t utc_time);
 void     cg_kbd_init(void);
 int      cg_kbd_pump(bool one_press);   // gint events -> mailbox, special keys
 uint32_t cg_kbd_last_activity(void);    // cg_ms of the last key event
-int      cg_kbd_special(void);          // SHIFT+MENU / SHIFT+AC/ON pending
+int      cg_kbd_special(void);          // Shift then Shift2 (OS menu) pending
 int      cg_kbd_count(void);            // events waiting in the mailbox
 
 // cg_lcd.cc
@@ -43,6 +43,7 @@ void     cg_lcd_backlight_poll(void);   // backlight level for the last key time
 void     cg_speed_set(int speed);       // Ptune level (gint clock_set_speed)
 void     cg_kbd_swap_exe(int on);       // SwEXE: EXE and AC/ON swapped
 int      cg_kbd_shift_plane(void);      // dbx_port.cc: 0 none, 1 Shift, 2 Shift2
+void     cg_kbd_shift_clear(void);      // dbx_port.cc: no Shift left (OS menu)
 void     cg_files_cache_setup(uint8_t *pool, uint32_t size);  // extra RAM pool
 uint32_t cg_xram_kb(void);              // Extra RAM used (KB), About
 
@@ -51,8 +52,8 @@ void     cg_files_cache_clear(void);    // files may have changed (OS menu)
 
 // dbx_api_cg.cc
 void     cg_platform_init(void);
-void     cg_os_menu(void);              // SHIFT+MENU
-void     cg_power_off(void);            // SHIFT+AC/ON, auto off, power_off()
+void     cg_os_menu(void);              // Shift then Shift2
+void     cg_power_off(void);            // Shift EXIT, auto off, power_off()
 
 // Optional hook of the board (weak, cg_port.cc): save the state before the
 // OS runs (OS menu: another add-in may be started)

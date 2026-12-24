@@ -12,8 +12,9 @@
 //     while it computes (program::interrupted).
 //
 //     Keys are positions row * 10 + column (A1 = 11, B1 = 21, I5 = 95), as
-//     dmcp_position[] of the STM32 boards. SHIFT+MENU (OS menu) and
-//     SHIFT+AC/ON (power off) are kept for the platform (cg_kbd_special).
+//     dmcp_position[] of the STM32 boards. Shift then Shift2 (MENU), one
+//     after the other, is kept for the platform: the OS menu
+//     (cg_kbd_special). Power off is Shift EXIT (OffWithImage, DB48x).
 //
 // ****************************************************************************
 
@@ -22,9 +23,7 @@
 extern "C" {
 #include <gint/keyboard.h>
 }
-static const int GK_SHIFT = KEY_SHIFT;
 static const int GK_MENU  = KEY_MENU;
-static const int GK_ACON  = KEY_ACON;
 
 #include "dbx_api.h"
 #include "cg_platform.h"
@@ -38,7 +37,7 @@ static st_key_data kbd_box[KBD_BOX];
 static volatile unsigned kbd_rd, kbd_wr;
 static uint64_t    kbd_sent;            // Keys whose press was sent
 static uint32_t    kbd_activity;        // cg_ms of the last key event
-static int         kbd_special;         // gint KEY_MENU / KEY_ACON, or 0
+static int         kbd_special;         // gint KEY_MENU, or 0
 
 
 static unsigned key_position(dbx_key k)
@@ -171,7 +170,9 @@ int cg_kbd_pump(bool one_press)
         dbx_key k = dbx_key_from_gint(ev.key);
         if (ev.type == KEYEV_DOWN)
         {
-            if (keydown(GK_SHIFT) && (ev.key == GK_MENU || ev.key == GK_ACON))
+            // Shift then Shift2 (one after the other): the OS main menu.
+            // Power off is Shift EXIT (OffWithImage, DB48x)
+            if (ev.key == GK_MENU && cg_kbd_shift_plane() == 1)
             {
                 kbd_special = ev.key;
                 kbd_activity = cg_ms;
@@ -225,7 +226,7 @@ int cg_kbd_count()
 
 int cg_kbd_special()
 // ----------------------------------------------------------------------------
-//   SHIFT+MENU / SHIFT+AC/ON seen (gint key code), then forgotten
+//   Shift then Shift2 seen (gint KEY_MENU), then forgotten
 // ----------------------------------------------------------------------------
 {
     int s = kbd_special;

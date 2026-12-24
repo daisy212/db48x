@@ -13,7 +13,7 @@
 //       EV_DBx_RTC     the RTC minute changed
 //       EV_DBx_PON     back from power off or from the OS menu: redraw
 //     The keyboard and power "task" of the STM32 boards is this function:
-//     SHIFT+MENU (OS menu), SHIFT+AC/ON and auto power off are handled here.
+//     Shift then Shift2 (OS menu) and auto power off are handled here.
 //
 // ****************************************************************************
 
@@ -29,7 +29,6 @@ extern "C" {
 #include <gint/kmalloc.h>
 #include <stdio.h>
 #include "dbx_os.h"
-static const int GK_MENU = KEY_MENU;
 
 #include "dbx_api.h"
 #include "cg_platform.h"
@@ -173,12 +172,10 @@ dbx_events_t dbx_wait_events(uint8_t wait_mode, uint32_t max_wait)
     minute_changed();
     for (;;)
     {
-        if (int s = cg_kbd_special())
+        if (cg_kbd_special())
         {
-            if (s == GK_MENU)
-                cg_os_menu();
-            else
-                cg_power_off();
+            cg_kbd_shift_clear();       // no Shift left at the return
+            cg_os_menu();
             return EV_DBx_PON;
         }
         if (power_off_requested)
@@ -281,7 +278,8 @@ void cg_speed_set(int speed)
 
 void cg_os_menu(void)
 // ----------------------------------------------------------------------------
-//   SHIFT+MENU: the OS main menu, state saved first (another add-in may run)
+//   Shift then Shift2: the OS main menu, state saved first (another add-in
+//   may run)
 // ----------------------------------------------------------------------------
 {
     DBx_App_SaveState();
