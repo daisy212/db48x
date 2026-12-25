@@ -412,11 +412,24 @@ void MainWindow::resizeEvent(QResizeEvent * event)
     int   sw = ui.screen->screen_width;
     int   sh = ui.screen->screen_height + 5;
 
+#if DBX_FONTS
+    // sim50*: the screen and the keyboard always fit in the window. When the
+    // window is too wide for its height (fixAspect() not applied yet, or
+    // undone by the window manager at a change of focus), both are narrower
+    // and centered, instead of the keyboard drawn over the screen
+    qreal fitw = nw;
+    qreal hw   = qreal(sh) / sw + qreal(keyboard_height) / keyboard_width;
+    if (nw * hw > nh)
+        fitw = nh / hw;
+    qreal sr       = fitw / sw;
+    qreal scaledSW = fitw;
+#else // !DBX_FONTS
     // Screen uses full window width
     qreal sr = qreal(nw) / sw;
 
     // Calculate scaled screen dimensions
     qreal scaledSW = nw;  // Full width
+#endif // DBX_FONTS
     qreal scaledSH = sh * sr;
 
     // Remaining space for the keyboard
