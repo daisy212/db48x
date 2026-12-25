@@ -511,6 +511,13 @@ void MainWindow::fixAspect()
     if (isMaximized() || isFullScreen())
         return;
 
+    // Wayland (WSLg): the compositor owns the window size and sets it again at
+    // each change of focus; a resize from here would only make the window
+    // jump between two sizes. The layout of resizeEvent() fits the screen and
+    // the keyboard in any window, with bars on the sides or below.
+    if (QGuiApplication::platformName().startsWith("wayland"))
+        return;
+
     qreal sw = ui.screen->screen_width;
     qreal sh = ui.screen->screen_height + 5;
     qreal hw = sh / sw + qreal(keyboard_height) / keyboard_width;
