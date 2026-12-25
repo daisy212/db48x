@@ -333,6 +333,15 @@ In this repository, `db50x.50k` is in the top-level `config/` folder:
 `make db50x-casio` copies `config/` to `casio/config/` and deletes the
 files that exist only there.
 
+The 50-key simulators load the same file, `config/db50x.50k`, from their
+data folder (`~/.local/share/DB48X/DB48X/`), with their own choice file
+`config/keymap50.cfg` (option `-k`): all the simulators share this folder,
+and `config/keymap.cfg` stays the choice of the DM42 / DM32 ones. The data
+folder is filled only at the first start or with `-I`: after a change of
+`db50x.50k`, start once with `-I` (it also overwrites the states of
+`state/` that have the same name, such as `Demo.48S`), or copy the file to
+`~/.local/share/DB48X/DB48X/config/`.
+
 ## Fonts
 
 DB48X draws text with two font families:

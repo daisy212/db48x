@@ -620,7 +620,7 @@ sim/%.qrc: $(MIQ_MAKEDEPS) $(GEN_QRC)
 				"../$(QRC_DOT_$*)$*"		\
 				> $@.$$$$ && mv $@.$$$$ $@
 
-QRC_EXT_config=*.csv *.cfg *.48k
+QRC_EXT_config=*.csv *.cfg *.48k *.50k
 QRC_EXT_help=$(NAME).md $(NAME).idx
 QRC_EXT_help/img=*.bmp
 QRC_DOT_help/img=../

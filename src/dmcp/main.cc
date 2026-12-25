@@ -356,6 +356,14 @@ int db48x_is_beep_mute()
 }
 
 
+#if KBD_CASIO_50
+#define KEYMAP_CFG      "config/keymap50.cfg"   // 50-key keyboard: own choice file
+#define KEYMAP_DEFAULT  "config/db50x.50k"
+#else
+#define KEYMAP_CFG      "config/keymap.cfg"
+#define KEYMAP_DEFAULT  "config/db48x.48k"
+#endif
+
 bool load_saved_keymap(cstring name)
 // ----------------------------------------------------------------------------
 //   Load the default system state file
@@ -365,12 +373,12 @@ bool load_saved_keymap(cstring name)
     char keymap_name[80] = { 0 };
     if (name)
     {
-        file kcfg("config/keymap.cfg", file::WRITING);
+        file kcfg(KEYMAP_CFG, file::WRITING);
         if (kcfg.valid())
             kcfg.write(name, strlen(name));
     }
 
-    file kcfg("config/keymap.cfg", file::READING);
+    file kcfg(KEYMAP_CFG, file::READING);
     if (kcfg.valid())
     {
         kcfg.read(keymap_name, sizeof(keymap_name)-1);
@@ -380,11 +388,9 @@ bool load_saved_keymap(cstring name)
     }
     else
     {
-        strncpy(keymap_name, "config/db48x.48k", sizeof(keymap_name));
+        strncpy(keymap_name, KEYMAP_DEFAULT, sizeof(keymap_name));
         isdefault = true;
     }
-
-#if  KBD_CASIO_50   == (0)
 
     // Load default keymap
     if (!ui.load_keymap(keymap_name))
@@ -397,7 +403,6 @@ bool load_saved_keymap(cstring name)
         return false;
     }
 
-#endif
     return true;
 }
 
