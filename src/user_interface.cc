@@ -1787,17 +1787,35 @@ bool user_interface::draw_menus()
                 ? Settings.RoundMenuBackground()
                 : Settings.RoundMenuForeground();
 
+#if CONFIG_COLOR
+            // Color screens: the row of the current shift has the color of
+            // the shift key, yellow for Shift (second row), blue for Shift2
+            // (third row). The unshifted row and the other rows are unchanged.
+            bool    tinted = !alt && plane > 0;
+            pattern tintbg = plane == 1 ? Settings.LeftShiftBackground()
+                                        : Settings.RightShiftBackground();
+            pattern tintfg = plane == 1 ? Settings.LeftShiftForeground()
+                                        : Settings.RightShiftForeground();
+#else // !CONFIG_COLOR
+            bool    tinted = false;
+            pattern tintbg = color;
+            pattern tintfg = color;
+#endif // CONFIG_COLOR
+
             if (square)
             {
                 mrect.x2++;
                 mrect.y2++;
-                color = Settings.SquareMenuForeground();
+                color = tinted ? tintfg
+                               : pattern(Settings.SquareMenuForeground());
                 pattern border = alt
                     ? Settings.SkippedMenuBackground()
                     : Settings.SelectedMenuForeground();
                 Screen.fill(mrect, border);
                 mrect.inset(1, 1);
-                Screen.fill(mrect, pattern(Settings.SquareMenuBackground()));
+                Screen.fill(mrect, tinted
+                            ? tintbg
+                            : pattern(Settings.SquareMenuBackground()));
                 if (!alt)
                 {
                     rect trect(x - mw/2-1, my, x + mw/2, my+1);
@@ -1809,8 +1827,11 @@ bool user_interface::draw_menus()
             else
             {
                 pattern clr = Settings.MenuBackground();
-                pattern bg  = Settings.RoundMenuBackground();
+                pattern bg  = tinted ? tintbg
+                                     : pattern(Settings.RoundMenuBackground());
                 pattern fg  = Settings.RoundMenuForeground();
+                if (tinted)
+                    color = tintfg;
                 Screen.fill(mrect, clr);
                 mrect.inset(3,  1);
                 Screen.fill(mrect, bg);
@@ -1902,7 +1923,7 @@ bool user_interface::draw_menus()
                     if (dossier)
                     {
                         pattern fldcol = Settings.FolderCornerForeground();
-                        if (alt || square)
+                        if (alt || square || tinted)
                             Screen.glyph(mkx+3, ty-3, marker, font, color);
                         trect.inset(-2,-2);
                         Screen.clip(trect);
