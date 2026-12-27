@@ -86,7 +86,28 @@ At its first start, a simulator copies `config/`, `fonts/`, `help/`,
 and starts from the demo state, `state/Demo.48S`, as the calculator does
 (see [Installing](#installing)). The state is
 saved to that file when the simulator quits. `./db50c-casio -I` copies the
-files again (overwriting them).
+files again. It overwrites them, except the files that already exist in
+`state/` and the existing `*.cfg` files; `data/` is never changed.
+`config/keymap50.cfg` goes back to its initial content, `config/db50x.50k`.
+
+The `Calculator` menu of `sim50vga` exchanges files with a DBxxxx board
+connected by USB, through its FTP server (192.168.137.2, or the address given
+by the environment variable `DB50X_FTP`):
+
+* `Test connection`: list `/state`;
+* `Simulator to calculator`: send `/state` and `/config`;
+* `Calculator to simulator`: receive `/state` and `/data`, then reload the
+  state;
+* `Init Calc`: make `/config`, `/fonts`, `/help` and `/library` the same as in
+  the `casio/` folder of this repository (updated by `make db50x-casio`).
+  `/state`, `/data` and the existing `*.cfg` files are not changed, except
+  `config/keymap50.cfg`, set to `config/db50x.50k`;
+* `Init Simulator`: same as the option `-I`.
+
+The files replaced are first copied to the `backup/` folder of the
+simulator, except `/fonts`, `/help` and `/library`, which are only copied
+when `Init Calc` deletes a file that is not in `casio/`. Under WSL,
+the menu needs `curl.exe`, the one of Windows.
 
 ### fx-CG50 tools (fxSDK, gint)
 
@@ -307,8 +328,10 @@ another menu, it goes on from where the cycle was left.
 
 At start, the fx-CG50 and the DBxxxx boards with the 50-key keyboard load
 the keymap `config/db50x.50k`. To use another file, write its name (for
-instance `config/mykeys.50k`) in `config/keymap50.cfg`. Without a keymap
-file, the keymap built into the program is used, with no error message.
+instance `config/mykeys.50k`, without a leading `/`) in
+`config/keymap50.cfg`. Without this file, `config/db50x.50k` is used. Without
+a keymap file either, the keymap built into the program is used, with no error
+message.
 
 The format is the one of `db48x.48k` (DM42 keyboard):
 
@@ -338,8 +361,8 @@ data folder (`~/.local/share/DB48X/DB48X/`), with their own choice file
 `config/keymap50.cfg` (option `-k`): all the simulators share this folder,
 and `config/keymap.cfg` stays the choice of the DM42 / DM32 ones. The data
 folder is filled only at the first start or with `-I`: after a change of
-`db50x.50k`, start once with `-I` (it also overwrites the states of
-`state/` that have the same name, such as `Demo.48S`), or copy the file to
+`db50x.50k`, start once with `-I` (the existing states are kept, `keymap50.cfg`
+selects `db50x.50k` again), or copy the file to
 `~/.local/share/DB48X/DB48X/config/`.
 
 ## Fonts

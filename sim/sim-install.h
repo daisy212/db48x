@@ -30,10 +30,20 @@
 
 class QString;
 
+#if DBX_FILES
+// Choice of the keymap of the 50-key keyboard, and its initial content (without
+// a leading '/', which the simulator would take as the root of the computer)
+#define SIM_KEYMAP50_CFG "config/keymap50.cfg"
+#define SIM_KEYMAP50     "config/db50x.50k"
+#endif // DBX_FILES
+
 bool sim_install_copy_file(const QString &from,
                            const QString &to,
                            const QString &relativePath,
                            unsigned     perms);
 void sim_install_regenerate_help_indices(const QString &destRoot);
+#if DBX_FTP
+void sim_install_resources();
+#endif // DBX_FTP
 
 #endif // SIM_INSTALL_H

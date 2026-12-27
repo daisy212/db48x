@@ -4,7 +4,7 @@
 //
 //   File Description:
 //
-//     "Calculatrice" menu of the simulator: exchange of the /state, /config
+//     "Calculator" menu of the simulator: exchange of the /state, /config
 //     and /data files with a DBxxxx board, through its FTP server
 //
 //     The transfers are done by curl. Under WSL, this is the curl.exe of
@@ -31,6 +31,7 @@
 #include "main.h"
 #include "runtime.h"
 #include "settings.h"
+#include "sim-install.h"
 #include "sim-dmcp.h"
 #include "sim-window.h"
 #include "sysmenu.h"
@@ -55,6 +56,7 @@
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QSaveFile>
+#include <QSet>
 #include <QSettings>
 #include <QTimer>
 #include <QUrl>
@@ -69,7 +71,14 @@ static const char FTP_LOGIN[] = "Admin:Secret";
 
 static const char STATE_CFG[] = "state/state.cfg";
 
-enum { CONNECT_S = 5, TRANSFER_S = 60, SAVE_MS = 5000, MAX_DEPTH = 8 };
+enum
+{
+    CONNECT_S  = 5,             // Timeouts
+    TRANSFER_S = 60,
+    SAVE_MS    = 5000,
+    MAX_DEPTH  = 8,             // Subdirectories
+    BATCH      = 32,            // Requests in one run of curl
+};
 
 
 class MenuBarStyle : public QProxyStyle
@@ -102,13 +111,19 @@ FtpSync::FtpSync(MainWindow *window)
     style->setParent(bar);
     bar->setStyle(style);
 
-    QMenu *menu = bar->addMenu("Calculatrice");
-    menu->addAction("Tester la connexion", this, [this] { run(&FtpSync::testConnection); });
+    QMenu *menu = bar->addMenu("Calculator");
+    menu->addAction("Test connection",
+                    this, [this] { run(&FtpSync::testConnection); });
     menu->addSeparator();
-    menu->addAction("Simulateur vers calculatrice (/state, /config)...",
+    menu->addAction("Simulator to calculator (/state, /config)...",
                     this, [this] { run(&FtpSync::push); });
-    menu->addAction("Calculatrice vers simulateur (/state, /data)...",
+    menu->addAction("Calculator to simulator (/state, /data)...",
                     this, [this] { run(&FtpSync::pull); });
+    menu->addSeparator();
+    menu->addAction("Init Calc (/config, /fonts, /help, /library)...",
+                    this, [this] { run(&FtpSync::initCalculator); });
+    menu->addAction("Init Simulator (option -I)...",
+                    this, [this] { run(&FtpSync::initSimulator); });
 }
 
 
@@ -123,8 +138,8 @@ void FtpSync::run(void (FtpSync::*command)())
     error.clear();
     curl.clear();
 
-    QProgressDialog box("Connexion...", "Annuler", 0, 0, window);
-    box.setWindowTitle("Calculatrice");
+    QProgressDialog box("Connecting...", "Cancel", 0, 0, window);
+    box.setWindowTitle("Calculator");
     box.setWindowModality(Qt::WindowModal);
     box.setMinimumDuration(0);
     box.setAutoReset(false);
@@ -136,7 +151,7 @@ void FtpSync::run(void (FtpSync::*command)())
     box.reset();
 
     if (!error.isEmpty())
-        QMessageBox::warning(window, "Calculatrice", error);
+        QMessageBox::warning(window, "Calculator", error);
     busy = false;
 }
 
@@ -163,11 +178,13 @@ void FtpSync::info(const QString &message)
 
 
 bool FtpSync::show(const QString &title, const QString &text,
-                   const QStringList &lines, bool question)
+                   const QStringList &lines, const QString &accept)
 // ----------------------------------------------------------------------------
 //   Show a list of files, true if the user accepts
 // ----------------------------------------------------------------------------
+//   accept is the button that confirms, empty if there is nothing to confirm
 {
+    bool question = !accept.isEmpty();
     if (progress)
         progress->hide();
 
@@ -176,6 +193,7 @@ bool FtpSync::show(const QString &title, const QString &text,
     dialog.setWindowTitle(title);
     QLabel *label = new QLabel(text);
     label->setWordWrap(true);
+    label->setFixedWidth(440);
     layout->addWidget(label);
     if (!lines.isEmpty())
     {
@@ -188,16 +206,16 @@ bool FtpSync::show(const QString &title, const QString &text,
     QDialogButtonBox *buttons = new QDialogButtonBox;
     if (question)
     {
-        buttons->addButton("Transférer", QDialogButtonBox::AcceptRole)
+        buttons->addButton(accept, QDialogButtonBox::AcceptRole)
             ->setAutoDefault(false);
-        QPushButton *no = buttons->addButton("Annuler",
+        QPushButton *no = buttons->addButton("Cancel",
                                              QDialogButtonBox::RejectRole);
         no->setDefault(true);
         no->setFocus();
     }
     else
     {
-        buttons->addButton("Fermer", QDialogButtonBox::AcceptRole);
+        buttons->addButton("Close", QDialogButtonBox::AcceptRole);
     }
     connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
@@ -245,7 +263,7 @@ int FtpSync::execute(const QString &program, const QStringList &args,
     {
         process.kill();
         process.waitForFinished();
-        message = "Transfert interrompu";
+        message = "Transfer interrupted";
         return -1;
     }
     output  = process.readAllStandardOutput();
@@ -281,15 +299,25 @@ bool FtpSync::findCurl()
         }
     }
     if (progress && progress->wasCanceled())
-        return fail("Transfert interrompu");
+        return fail("Transfer interrupted");
     if (!wsl)
-        return fail("curl ne démarre pas. Pour l'installer :\n\n"
+        return fail("curl does not start. To install it:\n\n"
                     "sudo apt install curl");
-    return fail("WSL ne peut pas lancer curl.exe, le programme de Windows qui "
-                "communique avec la calculatrice.\n\n"
-                "Le fichier /etc/binfmt.d/WSLInterop.conf doit contenir :\n"
+    return fail("WSL cannot run curl.exe, the Windows program that talks to the "
+                "calculator.\n\n"
+                "The file /etc/binfmt.d/WSLInterop.conf must contain:\n"
                 ":WSLInterop:M::MZ::/init:PF\n\n"
-                "Ensuite, tapez wsl --shutdown dans Windows et relancez WSL.");
+                "Then type wsl --shutdown in Windows and start WSL again.");
+}
+
+
+QString FtpSync::url(const QString &path)
+// ----------------------------------------------------------------------------
+//   Address of a file of the calculator
+// ----------------------------------------------------------------------------
+{
+    return "ftp://" + host + "/"
+        + QString::fromLatin1(QUrl::toPercentEncoding(path, "/"));
 }
 
 
@@ -298,23 +326,25 @@ int FtpSync::request(const QString &path, const QStringList &options,
 // ----------------------------------------------------------------------------
 //   One FTP request, returns the exit code of curl
 // ----------------------------------------------------------------------------
+//   With an empty path, the addresses are in the options
 {
     if (!findCurl())
         return -1;
     if (progress && progress->wasCanceled())
     {
-        fail("Transfert interrompu");
+        fail("Transfer interrupted");
         return -1;
     }
 
-    QString     url  = "ftp://" + host + "/"
-        + QString::fromLatin1(QUrl::toPercentEncoding(path, "/"));
     QStringList args = { "-q", "-sS", "--globoff", "--noproxy", "*",
                          "--connect-timeout", QString::number(CONNECT_S),
                          "--max-time", QString::number(TRANSFER_S),
                          "-u", FTP_LOGIN };
+    args += options;
+    if (!path.isEmpty())
+        args << url(path);
     QString     message;
-    int         rc   = execute(curl, args + options + QStringList(url),
+    int         rc   = execute(curl, args,
                                input, output, message);
     lastMessage = message;
     return rc;
@@ -328,16 +358,17 @@ bool FtpSync::requestFailed(const QString &path, int rc)
 {
     QString why = lastMessage;
     if (rc == 6 || rc == 7 || rc == 28)
-        why += "\n\nVérifiez que la calculatrice est branchée et allumée, et "
-               "que FileZilla est fermé (deux connexions au plus).";
+        why += "\n\nCheck that the calculator is connected and switched on, "
+               "and that FileZilla is closed (two connections at most).";
     else if (rc == 67)
-        why += "\n\nLa calculatrice refuse l'utilisateur ou le mot de passe.";
-    return fail(QString("Échec FTP sur /%1 (%2)\n\n%3")
+        why += "\n\nThe calculator refuses the user name or the password.";
+    return fail(QString("FTP failure on /%1 (%2)\n\n%3")
                 .arg(path, host, why));
 }
 
 
-bool FtpSync::list(const QString &dir, files_t &files, int depth)
+bool FtpSync::list(const QString &dir, files_t &files, int depth,
+                   QStringList *dirs)
 // ----------------------------------------------------------------------------
 //   Files of a directory of the calculator, with subdirectories if depth
 // ----------------------------------------------------------------------------
@@ -348,7 +379,7 @@ bool FtpSync::list(const QString &dir, files_t &files, int depth)
         "^([-d])\\S+\\s+\\d+\\s+\\S+\\s+(?:\\S+\\s+)?(\\d+)\\s+"
         "[A-Za-z]{3}\\s+\\d+\\s+[\\d:]+\\s(.+)$");
 
-    info("Lecture de /" + dir);
+    info("Reading /" + dir);
     QByteArray output;
     int        rc = request(dir + "/", {}, "", output);
     if (rc == 9)
@@ -364,7 +395,7 @@ bool FtpSync::list(const QString &dir, files_t &files, int depth)
             continue;
         QRegularExpressionMatch match = entry.match(line);
         if (!match.hasMatch())
-            return fail(QString("Réponse FTP inattendue pour /%1 :\n\n%2")
+            return fail(QString("Unexpected FTP answer for /%1:\n\n%2")
                         .arg(dir, line));
         QString name = match.captured(3);
         if (name.startsWith('.') || name.contains('/') || name.contains('\\'))
@@ -372,8 +403,13 @@ bool FtpSync::list(const QString &dir, files_t &files, int depth)
         QString path = dir + "/" + name;
         if (match.captured(1) == "-")
             files[path] = match.captured(2).toLongLong();
-        else if (depth > 0 && !list(path, files, depth - 1))
-            return false;
+        else
+        {
+            if (dirs)
+                *dirs << path;
+            if (depth > 0 && !list(path, files, depth - 1, dirs))
+                return false;
+        }
     }
     return true;
 }
@@ -384,12 +420,12 @@ bool FtpSync::download(const QString &path, qint64 size, QByteArray &data)
 //   Read a file of the calculator, and check its size if it is known
 // ----------------------------------------------------------------------------
 {
-    info("Réception de /" + path);
+    info("Receiving /" + path);
     int rc = request(path, {}, "", data);
     if (rc != 0)
         return requestFailed(path, rc);
     if (size >= 0 && data.size() != size)
-        return fail(QString("/%1 : %2 octets reçus au lieu de %3")
+        return fail(QString("/%1: %2 bytes received instead of %3")
                     .arg(path).arg(data.size()).arg(size));
     return true;
 }
@@ -400,7 +436,7 @@ bool FtpSync::upload(const QString &path, const QByteArray &data)
 //   Write a file on the calculator, then read it again to check it
 // ----------------------------------------------------------------------------
 {
-    info("Envoi de /" + path);
+    info("Sending /" + path);
     QByteArray output;
     int rc = request(path, { "--ftp-create-dirs", "-T", "-" }, data, output);
     if (rc != 0)
@@ -408,7 +444,100 @@ bool FtpSync::upload(const QString &path, const QByteArray &data)
     if (!download(path, -1, output))
         return false;
     if (output != data)
-        return fail(QString("/%1 : le fichier relu est différent").arg(path));
+        return fail(QString("/%1: the file read back is different").arg(path));
+    return true;
+}
+
+
+static QByteArray curlQuote(QString text)
+// ----------------------------------------------------------------------------
+//   Quoted value in a curl configuration file
+// ----------------------------------------------------------------------------
+{
+    text.replace("\\", "\\\\").replace("\"", "\\\"");
+    return "\"" + text.toUtf8() + "\"\n";
+}
+
+
+bool FtpSync::uploadAll(const QString &root, const QStringList &names)
+// ----------------------------------------------------------------------------
+//   Write many files: several in each run of curl, much faster than upload()
+// ----------------------------------------------------------------------------
+//   Here curl opens the files itself: curl.exe needs their Windows path. The
+//   caller checks the result and sends again what is missing with upload(),
+//   so that an error is not fatal here, except when the connection is lost.
+{
+    if (!findCurl())
+        return false;
+
+    QString base = root + "/";
+    if (curl.endsWith(".exe"))
+    {
+        QByteArray output;
+        QString    message;
+        if (execute("wslpath", { "-w", root }, "", output, message) != 0)
+            return true;
+        base = QString::fromUtf8(output).trimmed() + "\\";
+    }
+
+    for (int i = 0; i < names.size(); i += BATCH)
+    {
+        QByteArray        config;
+        const QStringList batch = names.mid(i, BATCH);
+        info(QString("Sending files: %1 / %2").arg(i).arg(names.size()));
+        for (const QString &name : batch)
+        {
+            QString from = name;
+            if (curl.endsWith(".exe"))
+                from.replace('/', '\\');
+            config += "upload-file = " + curlQuote(base + from);
+            config += "url = " + curlQuote(url(name));
+        }
+        QByteArray output;
+        int rc = request("", { "--fail-early", "--ftp-create-dirs",
+                               "-K", "-" },
+                         config, output);
+        if (!error.isEmpty())
+            return false;
+        if (rc == 6 || rc == 7 || rc == 28 || rc == 67)
+            return requestFailed(batch[0], rc);
+    }
+    return true;
+}
+
+
+bool FtpSync::remove(const QStringList &files, const QStringList &dirs)
+// ----------------------------------------------------------------------------
+//   Delete files, then directories, the deepest first
+// ----------------------------------------------------------------------------
+//   With '*', curl goes on when a command is refused: the caller lists the
+//   directories again to check what remains. CWD has no '*': nothing is
+//   deleted if the directory is not the right one.
+{
+    QStringList paths = files;
+    for (int i = dirs.size() - 1; i >= 0; i--)
+        paths << dirs[i];
+    for (int i = 0; i < paths.size(); i += BATCH)
+    {
+        QByteArray config;
+        QString    current;
+        info(QString("Deleting: %1 / %2").arg(i).arg(paths.size()));
+        for (int j = i; j < paths.size() && j < i + BATCH; j++)
+        {
+            QString dir = "/" + paths[j].section('/', 0, -2);
+            if (dir != current)
+                config += "quote = " + curlQuote("CWD " + dir);
+            current = dir;
+            config += "quote = "
+                + curlQuote((j < files.size() ? "*DELE " : "*RMD ")
+                            + paths[j].section('/', -1));
+        }
+        config += "url = " + curlQuote(url(""));
+        QByteArray output;
+        int rc = request("", { "-K", "-" }, config, output);
+        if (rc != 0)
+            return requestFailed("", rc);
+    }
     return true;
 }
 
@@ -442,7 +571,7 @@ bool FtpSync::writeFile(const QString &path, const QByteArray &data)
     QSaveFile file(path);
     if (!file.open(QIODevice::WriteOnly) ||
         file.write(data) != data.size() || !file.commit())
-        return fail(QString("Écriture impossible : %1\n%2")
+        return fail(QString("Cannot write %1\n%2")
                     .arg(path, file.errorString()));
     return true;
 }
@@ -520,7 +649,7 @@ bool FtpSync::saveState()
     if (path.isEmpty())
         return true;
 
-    info("Enregistrement de l'état du simulateur");
+    info("Saving the state of the simulator");
     pause(20);                  // The time of a very recent save must differ
     QDateTime     before = QFileInfo(path).lastModified();
     QElapsedTimer timer;
@@ -533,8 +662,8 @@ bool FtpSync::saveState()
         if (now.exists() && now.lastModified() != before)
             return true;
     }
-    return fail("L'état du simulateur n'a pas pu être enregistré.\n\n"
-                "Terminez le programme en cours, puis recommencez.");
+    return fail("The state of the simulator could not be saved.\n\n"
+                "End the running program, then try again.");
 }
 
 
@@ -557,6 +686,7 @@ void FtpSync::startCalculator()
 // ----------------------------------------------------------------------------
 {
     ::ui.clear_editor();
+    rt.clear_error();
     rt.reset();
     Settings = settings();
     connect(&window->rpl, &QThread::finished,
@@ -582,11 +712,11 @@ void FtpSync::testConnection()
         return;
     QStringList lines;
     for (auto it = files.cbegin(); it != files.cend(); ++it)
-        lines << QString("/%1  (%2 octets)").arg(it.key()).arg(it.value());
-    show("Connexion réussie",
-         QString("La calculatrice répond à l'adresse %1.\n"
-                 "Contenu de /state : %2 fichier(s).")
-         .arg(host).arg(lines.size()), lines, false);
+        lines << QString("/%1  (%2 bytes)").arg(it.key()).arg(it.value());
+    show("Connection OK",
+         QString("The calculator answers at the address %1.\n"
+                 "Content of /state: %2 file(s).")
+         .arg(host).arg(lines.size()), lines);
 }
 
 
@@ -613,9 +743,9 @@ void FtpSync::push()
         for (int j = i + 1; j < names.size(); j++)
             if (names[i].compare(names[j], Qt::CaseInsensitive) == 0)
             {
-                fail(QString("Ces deux fichiers n'en feraient qu'un sur la "
-                             "calculatrice. Renommez ou supprimez l'un des "
-                             "deux :\n\n%1\n%2").arg(names[i], names[j]));
+                fail(QString("These two files would be only one on the "
+                             "calculator. Rename or delete one of "
+                             "them:\n\n%1\n%2").arg(names[i], names[j]));
                 return;
             }
 
@@ -623,7 +753,7 @@ void FtpSync::push()
     for (const QString &name : names)
         if (!readFile(name, local[name]))
         {
-            fail("Lecture impossible : " + name);
+            fail("Cannot read " + name);
             return;
         }
 
@@ -636,17 +766,17 @@ void FtpSync::push()
     const QStringList there = remote.keys();
     QStringList       lines;
     for (auto it = local.cbegin(); it != local.cend(); ++it)
-        lines << (findName(there, it.key()).isEmpty() ? "nouveau   /"
-                                                     : "remplacé  /") + it.key();
-    if (!show("Simulateur vers calculatrice",
-              "Ces fichiers vont être envoyés à la calculatrice. Ceux qu'ils "
-              "remplacent seront d'abord copiés dans le dossier backup du "
-              "simulateur. Les fichiers identiques ne sont pas récrits.",
-              lines, true))
+        lines << (findName(there, it.key()).isEmpty() ? "new        /"
+                                                     : "replaced   /") + it.key();
+    if (!show("Simulator to calculator",
+              "These files will be sent to the calculator. The ones they replace "
+              "are first copied to the backup folder of the simulator. "
+              "Identical files are not written again.",
+              lines, "Transfer"))
         return;
 
     // Everything is saved before the first write
-    QString     backup = backupDir() + "/calculatrice/";
+    QString     backup = backupDir() + "/calculator/";
     QStringList changed, same;
     for (auto it = local.cbegin(); it != local.cend(); ++it)
     {
@@ -676,8 +806,8 @@ void FtpSync::push()
         QString target = findName(there, name);
         if (!upload(target.isEmpty() ? name : target, local[name]))
         {
-            error += QString("\n\n%1 fichier(s) envoyé(s) sur %2. Les anciens "
-                             "sont dans :\n%3")
+            error += QString("\n\n%1 file(s) sent out of %2. The previous "
+                             "ones are in:\n%3")
                 .arg(sent.size()).arg(changed.size())
                 .arg(QDir().absoluteFilePath(backup));
             return;
@@ -685,18 +815,18 @@ void FtpSync::push()
         sent << "/" + name;
     }
 
-    QString text = QString("%1 fichier(s) envoyé(s), %2 identique(s).")
+    QString text = QString("%1 file(s) sent, %2 identical.")
         .arg(sent.size()).arg(same.size());
     if (QDir(backup).exists())
-        text += "\nAnciens fichiers : " + QDir().absoluteFilePath(backup);
+        text += "\nPrevious files: " + QDir().absoluteFilePath(backup);
     if (current.isEmpty())
-        text += "\n\nL'état courant du simulateur n'a pas de nom dans /state : "
-                "le choix de l'état de la calculatrice n'a pas changé.";
+        text += "\n\nThe current state of the simulator has no name in /state: "
+                "the state selected on the calculator is unchanged.";
     else
-        text += QString("\n\nSur la calculatrice, faites maintenant \"%1\" "
-                        "StLoad. Un StSave avant ce chargement remplacerait "
-                        "l'état reçu.").arg(QFileInfo(current).completeBaseName());
-    show("Transfert terminé", text, sent, false);
+        text += QString("\n\nOn the calculator, now do \"%1\" StLoad. "
+                        "A StSave before that would replace the state "
+                        "it received.").arg(QFileInfo(current).completeBaseName());
+    show("Transfer done", text, sent);
 }
 
 
@@ -710,7 +840,7 @@ void FtpSync::pull()
         return;
     if (remote.isEmpty())
     {
-        fail("La calculatrice n'a aucun fichier dans /state et /data.");
+        fail("The calculator has no file in /state and /data.");
         return;
     }
 
@@ -719,14 +849,14 @@ void FtpSync::pull()
     localFiles("data", here);
     QStringList lines;
     for (auto it = remote.cbegin(); it != remote.cend(); ++it)
-        lines << (findName(here, it.key()).isEmpty() ? "nouveau   /"
-                                                    : "remplacé  /") + it.key();
-    if (!show("Calculatrice vers simulateur",
-              "Avez-vous fait StSave sur la calculatrice ? Seul l'état "
-              "enregistré est reçu.\n\n"
-              "Ces fichiers vont être copiés dans le simulateur, qui "
-              "rechargera ensuite son état. Ceux qu'ils remplacent seront "
-              "d'abord copiés dans son dossier backup.", lines, true))
+        lines << (findName(here, it.key()).isEmpty() ? "new        /"
+                                                    : "replaced   /") + it.key();
+    if (!show("Calculator to simulator",
+              "Did you do StSave on the calculator? Only the saved state is "
+              "received.\n\n"
+              "These files will be copied to the simulator, which then "
+              "reloads its state. The ones they replace are first copied "
+              "to its backup folder.", lines, "Transfer"))
         return;
 
     // Everything is received before the first change in the simulator
@@ -739,9 +869,9 @@ void FtpSync::pull()
 
     // The simulator is stopped while its files change, otherwise it would
     // save its previous state over the one that was received
-    info("Mise à jour du simulateur");
+    info("Updating the simulator");
     stopCalculator();
-    QString     backup = backupDir() + "/simulateur/";
+    QString     backup = backupDir() + "/simulator/";
     QStringList copied;
     int         same   = 0;
     here.clear();
@@ -755,7 +885,7 @@ void FtpSync::pull()
             QByteArray old;
             if (!readFile(name, old))
             {
-                fail("Lecture impossible : " + name);
+                fail("Cannot read " + name);
                 break;
             }
             if (old == it.value())
@@ -793,20 +923,236 @@ void FtpSync::pull()
     }
     startCalculator();
 
-    QString text = QString("%1 fichier(s) reçu(s), %2 identique(s).")
+    QString text = QString("%1 file(s) received, %2 identical.")
         .arg(copied.size()).arg(same);
     if (QDir(backup).exists())
-        text += "\nAnciens fichiers : " + QDir().absoluteFilePath(backup);
+        text += "\nPrevious files: " + QDir().absoluteFilePath(backup);
     if (!error.isEmpty())
     {
         error += "\n\n" + text;
         return;
     }
     if (current.isEmpty())
-        text += "\n\nL'état choisi sur la calculatrice (state.cfg) n'a pas été "
-                "trouvé : le simulateur a rechargé son état précédent, "
+        text += "\n\nThe state selected on the calculator (state.cfg) was not "
+                "found: the simulator reloaded its previous state, "
             + QString::fromUtf8(get_reset_state_file());
     else
-        text += "\n\nÉtat chargé dans le simulateur : /" + current;
-    show("Transfert terminé", text, copied, false);
+        text += "\n\nState loaded in the simulator: /" + current;
+    show("Transfer done", text, copied);
+}
+
+
+void FtpSync::initCalculator()
+// ----------------------------------------------------------------------------
+//   Make /config, /fonts, /help and /library the same as in casio/
+// ----------------------------------------------------------------------------
+//   The files are written first, and those that are not in casio/ are deleted
+//   at the end: if the transfer is cut, the calculator still has its fonts and
+//   its help, and the command only has to be run again. The *.cfg files that
+//   exist on the calculator are kept, except the choice of the 50-key keymap,
+//   which always goes back to config/db50x.50k.
+{
+    static const char *const DIRS[] = { "config", "fonts", "help", "library" };
+
+    const QString root = DBX_CASIO_DIR;
+    QStringList   names;
+    {
+        QStringList paths;
+        for (const char *dir : DIRS)
+        {
+            int before = paths.size();
+            localFiles(root + "/" + dir, paths);
+            if (paths.size() == before)
+            {
+                fail(QString("No file in %1/%2\n\n"
+                             "Run make db50x-casio.").arg(root, dir));
+                return;
+            }
+        }
+        for (const QString &path : paths)
+            names << path.mid(root.size() + 1);
+        names.removeAll(SIM_KEYMAP50_CFG);
+        if (!names.contains(SIM_KEYMAP50))
+        {
+            fail(QString("%1/%2 is missing").arg(root, SIM_KEYMAP50));
+            return;
+        }
+    }
+
+    files_t     remote;
+    QStringList remoteDirs;
+    for (const char *dir : DIRS)
+        if (!list(dir, remote, MAX_DEPTH, &remoteDirs))
+            return;
+
+    // The names of the calculator ignore the case
+    QMap<QString, QString> source;      // lower case -> name in casio/
+    QSet<QString>          sourceDirs;
+    for (const QString &name : names)
+    {
+        source[name.toLower()] = name;
+        for (QString dir = name.section('/', 0, -2); !dir.isEmpty();
+             dir = dir.section('/', 0, -2))
+            sourceDirs << dir.toLower();
+    }
+    QStringList extra, extraDirs, configs, kept;
+    for (auto it = remote.cbegin(); it != remote.cend(); ++it)
+    {
+        const QString &name = it.key();
+        if (name.compare(SIM_KEYMAP50_CFG, Qt::CaseInsensitive) == 0)
+        {
+            configs << name;
+        }
+        else if (name.endsWith(".cfg", Qt::CaseInsensitive))
+        {
+            kept << name;
+            names.removeAll(source.take(name.toLower()));
+        }
+        else if (!source.contains(name.toLower()))
+            extra << name;
+        else if (name.startsWith("config/"))
+            configs << name;
+    }
+    for (const QString &dir : remoteDirs)
+    {
+        bool used = sourceDirs.contains(dir.toLower());
+        for (const QString &name : kept)
+            used = used || name.startsWith(dir + "/");
+        if (!used)
+            extraDirs << dir;
+    }
+
+    QStringList lines;
+    for (const QString &name : extra)
+        lines << "deleted    /" + name;
+    for (const QString &dir : extraDirs)
+        lines << "deleted    /" + dir + "/";
+    for (const QString &name : kept)
+        lines << "kept       /" + name;
+    lines << "written    /" SIM_KEYMAP50_CFG "  (" SIM_KEYMAP50 ")";
+    for (const QString &name : names)
+        lines << "written    /" + name;
+    if (!show("Init Calc",
+              QString("/config, /fonts, /help and /library of the calculator "
+                      "will be the same as in\n%1\n\n"
+                      "%2 file(s) written, %3 deleted. The deleted files and "
+                      "the modified files of /config are first copied to the "
+                      "backup folder of the simulator. /state, /data and the "
+                      "existing *.cfg files are not changed, except "
+                      "keymap50.cfg, set to %4.")
+              .arg(root).arg(names.size() + 1).arg(extra.size())
+              .arg(SIM_KEYMAP50), lines, "Init Calc"))
+        return;
+
+    // Everything is saved before the first change
+    QString backup = backupDir() + "/calculator/";
+    for (const QString &name : configs + extra)
+    {
+        QByteArray old, data;
+        if (!download(name, remote[name], old))
+            return;
+        if (name.compare(SIM_KEYMAP50_CFG, Qt::CaseInsensitive) == 0)
+            data = SIM_KEYMAP50;
+        else if (source.contains(name.toLower()))
+            readFile(root + "/" + source[name.toLower()], data);
+        if (!data.isEmpty() && data == old)
+            continue;
+        if (!writeFile(backup + name, old))
+            return;
+    }
+
+    // Write, then send one by one the files that did not arrive
+    const QString again = "\n\nThe calculator is only partly updated: "
+        "run Init Calc again.";
+    bool ok = uploadAll(root, names);
+    if (ok)
+    {
+        remote.clear();
+        for (const char *dir : DIRS)
+            ok = ok && list(dir, remote, MAX_DEPTH);
+    }
+    if (ok)
+    {
+        QMap<QString, qint64> sizes;
+        for (auto it = remote.cbegin(); it != remote.cend(); ++it)
+            sizes[it.key().toLower()] = it.value();
+        for (const QString &name : names)
+        {
+            QByteArray data;
+            if (!readFile(root + "/" + name, data))
+                ok = fail("Cannot read " + root + "/" + name);
+            else if (sizes.value(name.toLower(), -1) != data.size())
+                ok = upload(name, data);
+            if (!ok)
+                break;
+        }
+    }
+
+    // The keymap is there: select it, then delete what is not in casio/
+    if (ok)
+        ok = upload(SIM_KEYMAP50_CFG, SIM_KEYMAP50);
+    if (ok)
+        ok = remove(extra, extraDirs);
+    if (ok && !extra.isEmpty())
+    {
+        remote.clear();
+        for (const char *dir : DIRS)
+            ok = ok && list(dir, remote, MAX_DEPTH);
+        for (const QString &name : extra)
+            if (ok && remote.contains(name))
+                ok = fail("The calculator refuses to delete /" + name);
+    }
+    if (!ok)
+    {
+        error += again;
+        return;
+    }
+
+    QString text = QString("%1 file(s) written, %2 deleted, %3 *.cfg kept.")
+        .arg(names.size() + 1).arg(extra.size()).arg(kept.size());
+    if (QDir(backup).exists())
+        text += "\nPrevious files: " + QDir().absoluteFilePath(backup);
+    text += "\n\nRestart the calculator to load its new fonts and keymap.";
+    show("Init Calc done", text, {});
+}
+
+
+void FtpSync::initSimulator()
+// ----------------------------------------------------------------------------
+//   Install the files of the simulator again, as with the option -I
+// ----------------------------------------------------------------------------
+//   Files of config/ may have been edited: they are saved first
+{
+    if (!show("Init Simulator",
+              "/config, /fonts, /help and /library of the simulator will be "
+              "installed again, as with the option -I. The present /config is "
+              "first copied to the backup folder.\n\n"
+              "/data, the existing states and the existing *.cfg files are "
+              "not changed, except keymap50.cfg, set to " SIM_KEYMAP50 ".",
+              {}, "Init Simulator"))
+        return;
+    if (!saveState())
+        return;
+
+    info("Updating the simulator");
+    QString     backup = backupDir() + "/simulator/";
+    QStringList configs;
+    localFiles("config", configs);
+    for (const QString &name : configs)
+    {
+        QByteArray data;
+        if (!readFile(name, data))
+        {
+            fail("Cannot read " + name);
+            return;
+        }
+        if (!writeFile(backup + name, data))
+            return;
+    }
+    stopCalculator();
+    sim_install_resources();
+    startCalculator();
+    show("Init Simulator done",
+         "The files of the simulator are installed.\nPrevious /config: "
+         + QDir().absoluteFilePath(backup), {});
 }

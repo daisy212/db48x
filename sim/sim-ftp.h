@@ -49,23 +49,29 @@ private:
     void testConnection();
     void push();
     void pull();
+    void initCalculator();
+    void initSimulator();
 
     // Messages
     bool fail(const QString &message);
     void info(const QString &message);
     bool show(const QString &title, const QString &text,
-              const QStringList &lines, bool question);
+              const QStringList &lines, const QString &accept = QString());
 
     // FTP requests
     int  execute(const QString &program, const QStringList &args,
                  const QByteArray &input, QByteArray &output, QString &message);
     bool findCurl();
+    QString url(const QString &path);
     int  request(const QString &path, const QStringList &options,
                  const QByteArray &input, QByteArray &output);
     bool requestFailed(const QString &path, int rc);
-    bool list(const QString &dir, files_t &files, int depth);
+    bool list(const QString &dir, files_t &files, int depth,
+              QStringList *dirs = nullptr);
     bool download(const QString &path, qint64 size, QByteArray &data);
     bool upload(const QString &path, const QByteArray &data);
+    bool uploadAll(const QString &root, const QStringList &names);
+    bool remove(const QStringList &files, const QStringList &dirs);
     bool writeFile(const QString &path, const QByteArray &data);
 
     // Calculator of the simulator

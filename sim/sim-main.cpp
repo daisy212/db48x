@@ -106,6 +106,19 @@ size_t recorder_render_object(intptr_t tracing,
 }
 
 
+#if DBX_FILES
+static bool keep_file(const QString &relPath)
+// ----------------------------------------------------------------------------
+//   Files of the user that an installation never replaces (sim50* targets)
+// ----------------------------------------------------------------------------
+{
+    return relPath.startsWith("state/")
+        || relPath.startsWith("data/")
+        || relPath.endsWith(".cfg", Qt::CaseInsensitive);
+}
+#endif // DBX_FILES
+
+
 static void copy(const QString &fromName, const QString &toName)
 // ----------------------------------------------------------------------------
 //   Copy resource files to the target destination
@@ -132,6 +145,10 @@ static void copy(const QString &fromName, const QString &toName)
             }
             else if (fi.isFile())
             {
+#if DBX_FILES
+                if (keep_file(relPath) && QFile::exists(absPath))
+                    continue;
+#endif // DBX_FILES
                 auto perms = fi.permissions()
                     | QFile::WriteUser | QFile::WriteOwner;
                 QFile::remove(absPath);
@@ -141,7 +158,25 @@ static void copy(const QString &fromName, const QString &toName)
         }
     }
     sim_install_regenerate_help_indices(toName);
+
+#if DBX_FILES
+    // The choice of the 50-key keymap goes back to config/db50x.50k
+    QFile keymap(to.filePath(SIM_KEYMAP50_CFG));
+    if (keymap.open(QIODevice::WriteOnly))
+        keymap.write(SIM_KEYMAP50);
+#endif // DBX_FILES
 }
+
+
+#if DBX_FTP
+void sim_install_resources()
+// ----------------------------------------------------------------------------
+//   Same as option -I, in the current directory (menu Init Simulator)
+// ----------------------------------------------------------------------------
+{
+    copy(":/", QDir::currentPath());
+}
+#endif // DBX_FTP
 
 
 // Ensure linker keeps debug code
