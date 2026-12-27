@@ -78,17 +78,24 @@ for r, row in enumerate((rowB, rowC)):
     for i, (p, s, s2, a) in enumerate(row):
         key(2+i*13.4, 14+r*11, 11, 6.5, p, s, s2, a, fL=fBC)
 
-# Cursor pad : B5 left, B6 up, C5 down, C6 right (shift labels inside)
-cx, cy, R = 71, 22.7, 10.3
+# Cursor pad : B5 left, B6 up, C5 down, C6 right (labels above and at the right)
+cx, cy, R = 68, 22.7, 10.3
 d.ellipse([*P(cx-R, cy-R), *P(cx+R, cy+R)], fill=KEY, outline=EDGE, width=max(1, round(K/6)))
-for dx, dy, arrow, lab in ((-1,0,'◀','Last'),(0,-1,'▲','Hist'),(0,1,'▼','Edit'),(1,0,'▶','Char')):
+# Arrows inside; above the circle: <Menu (black), Hist (blue, Shift2), Char (black);
+# outside, right of up and down: Stack, Edit (black)
+for dx, dy, arrow, side in ((-1,0,'◀',None),(0,-1,'▲','Stack'),(0,1,'▼','Edit'),(1,0,'▶',None)):
     d.text(P(cx+dx*7.6, cy+dy*7.6), arrow, font=fP, fill=BLACK, anchor='mm')
-    d.text(P(cx+dx*3.4, cy+dy*3.6), lab, font=fL, fill=YEL, anchor='mm')
+    if side:
+        # outside the circle, at the height of the arrow
+        xo = cx + (R*R - 7.6*7.6) ** 0.5 + 0.8
+        d.text(P(xo, cy+dy*7.6), side, font=fL, fill=BLACK, anchor='lm')
+for x, lab, col in ((cx-6.8, '<Menu', BLACK), (cx, 'Hist', BLUE), (cx+6.8, 'Char', BLACK)):
+    d.text(P(x, cy-R-0.4), lab, font=fL, fill=col, anchor='md')
 
 # Rows D, E : 6 function keys
 rowD = [('Trig','Angl','Hyp','A'),('Base','ℤ','ℚ','B'),('Pow','ℝ','ℂ','C'),
         ('√x','π','x²','D'),('y^x','x√y','|x|','E'),('1/x','e^x','ln','F')]
-rowE = [('Unit',None,'Const','G'),('Solv','Eqns',None,'H'),('Prg','Debug',None,'I'),
+rowE = [('Unit','CV','Const','G'),('Solv','Eqns',None,'H'),('Prg','Debug',None,'I'),
         ('Stk','{}','[]','J'),('x⇄y','LastX',None,'K'),("'()",'→Num',None,'L')]
 fDE = row_font([(2+i*13.4, 2+i*13.4+11.2, s, s2, a) for row in (rowD, rowE) for i, (p, s, s2, a) in enumerate(row)])
 for r, row in enumerate((rowD, rowE)):
@@ -97,10 +104,10 @@ for r, row in enumerate((rowD, rowE)):
 
 # Rows F .. I : 5 large keys
 rowsN = [
- [('7','∫ d',None,'M'),('8','Plot',None,'N'),('9','Graph',None,'O'),('DEL','Undo','Clear',None),('ENTER','"Text"',None,'Cr')],
- [('4','Text',None,'P'),('5','Time',None,'Q'),('6','Stat',None,'R'),('×','Prob',None,'S'),('÷','Fin',None,'T')],
- [('1','Parts',None,'U'),('2','Symb',None,'V'),('3','Alg',None,'W'),('+','Poly',None,'X'),('−','Obj',None,'Y')],
- [('0','Math',None,'Z'),('.','I/O',None,','),('EEX','Show',None,':'),('±','Range',None,';'),('Run','Help',None,'SPC')],
+ [('7','∫ d','Ω','M'),('8','Plot','?','N'),('9','Graph','Σ','O'),('DEL','Undo','Clear',None),('ENTER','"Text"','Cr',None)],
+ [('4','Text','@','P'),('5','Time','#','Q'),('6','Stat','$','R'),('×','Prob','€','S'),('÷','Fin','/','T')],
+ [('1','Parts','&','U'),('2','Symb','|','V'),('3','Alg','^','W'),('+','Poly','!','X'),('−','Obj','…','Y')],
+ [('0','Math','µ','Z'),('.','I/O','<',','),('EEX','Show','=',':'),('±','Range','>',';'),('Run','Help','_','SPC')],
 ]
 fN = row_font([(2+i*16.1, 2+i*16.1+14, s, s2, a) for row in rowsN for i, (p, s, s2, a) in enumerate(row)], top=2.8)
 for r, row in enumerate(rowsN):

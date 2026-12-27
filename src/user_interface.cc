@@ -5711,6 +5711,12 @@ bool user_interface::handle_editing(int key)
     bool   consumed = false;
     size_t isEditing  = rt.editing();
 
+#if KBD_CASIO_50
+    // STO is never an editing key: it runs Store, also while editing
+    // (in the interactive stack, STO does nothing, as other unlisted keys)
+    if ( key == KEY_STO)
+        return false;
+#endif
     if (uint interactive = Stack.interactive)
     {
         uint amount;
@@ -5787,8 +5793,12 @@ bool user_interface::handle_editing(int key)
             }
             else
             {
+#if KBD_CASIO_50
+        case KEY_E:
+#else       
         case KEY_DOT:
-                // Show
+#endif
+// Show
                 if (object_g obj = rt.stack(interactive - 1))
                     show(obj);
             }
@@ -6217,8 +6227,19 @@ bool user_interface::handle_alpha(int key)
 // ----------------------------------------------------------------------------
 {
     // Things that we never handle in alpha mode
+    #if (KBD_CASIO_50 == 1) // raws B & C
+    if (   !key 
+        || (key >= KEY_F1 && key <= KEY_F6) 
+        || (key >= K_B2 && key <= K_B6)
+        || (key >= K_C4 && key <= K_C6)
+        || key == KEY_EXIT
+        || key == K_C2
+        )
+        return false;
+    #else
     if (!key || (key >= KEY_F1 && key <= KEY_F6) || key == KEY_EXIT)
         return false;
+    #endif
 
     // Allow "alpha" mode for keys A-F in based number mode
     // xshift-ENTER inserts quotes, xshift-BSP inserts \n
@@ -6230,18 +6251,18 @@ bool user_interface::handle_alpha(int key)
 
     #if (KBD_CASIO_50 == 1)
     static const char upper[] =
-        "______"        // ligne b1-b6
+        "______"        // Raw b1-b6
         "______"
         "ABCDEF"
         "GHIJKL"
         "MNO__"
         "PQRST"
         "UVWXY"
-        "Z,:; "         // ligne i1 i6
-        "______"        // ligne a1 a6
+        "Z,:; "         // Raw i1 i6
+        "______"        // Raw a1 a6
         ;
     static const char lower[] =
-        "______"        // ligne b1-b6
+        "______"        // Raw b1-b6
         "______"
         "abcdef"
         "ghijkl"
@@ -6253,12 +6274,12 @@ bool user_interface::handle_alpha(int key)
 
     static const unicode shifted[] =
     {
-        L'←', L'↓','_', L'→', L'↑', '_', // ligne b1-b6
+        L'←', L'↓','_', L'→', L'↑', '_', // Raw b1-b6
         '_',  '_', '_', '_', '_', '_', 
 
         L'Σ', '^', L'√', L'∂', L'σ', L'▶',
         '(', 'd',  L'⇄', L'±', L'∡', 'd',
-        '7', '8', '9','_', '\n', 
+        '7', '8', '9','{', '"',             // F: [F4] {, [F5] ENTER quotes
         '4', '5', '6', L'×',L'÷',
           '1', '2', '3', '+', '-',
         '0', '.', '_', L'±', ' '
@@ -6266,16 +6287,16 @@ bool user_interface::handle_alpha(int key)
 
     static const  unicode xshifted[] =
     {
-        L'≤', L'μ', '_', L'≥', L'≠', '\'', // ligne b1-b6
-        L'∏', 'd', L'↑', L'μ', L'θ', '\'',
+        L'≤', L'μ', '_', L'≥', L'≠', '\'',  // Raw B1-b6
+        L'∏', 'd', L'↑', L'μ', L'θ', '\'',  // C
+        L'∏', L'∆', L'↑', L'μ', L'θ', '\'', // D: as the DM42 (letters A-F)
+        L'→', L'←', L'↓', L'≤', L'≠', L'≥', // E: as the DM42 (letters G-L)
 
-        L'∏', L'∆', L'°', L'μ', L'θ', 'd',
-        '\'', ')', '~', L'%', L'ε', '\n',
-        L'Ω',  '?', L'∫',   '[',  '/',
-        L'€',  '#',  L'∞', '|' , '*',
-        '_', '&',   '@', '$',  L'…',
-        ';',  L'·', '{',  '!', '_',
-        L'→', L'←', L'↓', L'≤', L'≠', L'≥'
+        L'Ω',  '?', L'Σ',   '[', '\n',     // F
+        L'@',  '#',  L'$', L'€' , '/',      // G
+        '&', '|',   '^', '!',  L'…',        // H
+        L'µ',  L'<', '=',  '>', '_',        // I
+        L'→', L'←', L'↓', L'≤', L'≠', L'≥'  // A
     };
     // Special case: [CAT] / + in alpha mode shows the catalog
     //  KBD_CASIO_50 has a dedicated catalog key, for DM keybard KEY_CAT is defined with KEY_PLUS in dmcp.h
