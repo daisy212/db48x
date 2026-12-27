@@ -118,6 +118,12 @@ contains(DEFINES, DBX_FILES=1) {
         ../src/dmcp/dbx_files.cc
 }
 
+# "Calculatrice" menu: files exchanged with the board by FTP (DBX_FTP=1)
+contains(DEFINES, DBX_FTP=1) {
+    SOURCES += sim-ftp.cpp
+    HEADERS += sim-ftp.h
+}
+
 HEADERS +=                                      \
         sim-install.h                           \
 	sim-window.h                            \

@@ -135,6 +135,9 @@ class MainWindow : public QMainWindow
 // ----------------------------------------------------------------------------
 {
     Q_OBJECT;
+#if DBX_FTP
+    friend class FtpSync;       // Stops and starts the RPL thread
+#endif // DBX_FTP
 
     static MainWindow             *mainWindow;
     Ui::MainWindow                 ui;

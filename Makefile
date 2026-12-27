@@ -375,6 +375,10 @@ SIM50_EXE_sim50casio     = db50c-casio
 SIM50_EXE_sim50vs        = db50c-vs
 SIM50_EXE_sim50vga       = db50c-vga
 
+# Defines of one variant: DBX_FTP is the menu that exchanges files with a
+# DBxxxx board by FTP (sim/sim-ftp.cpp)
+SIM50_DEFINES_sim50vga   = DBX_FTP=1
+
 # qmake assignments made after the .pro files (db50x.pro always sets
 # CONFIG += color, db48x.pro never does)
 SIM50_COLOR_OFF          = DEFINES-=CONFIG_COLOR
@@ -391,7 +395,7 @@ $(1)-%:
 		KIND=sim					\
 		BUILDENV=auto					\
 		RECURSE=.config					\
-		QT_DEFINES="KBD_CASIO_50=1 DBX_FONTS=1 DBX_FILES=1 DBX_STACK_CACHE=1 DBX_CONFIG_INDEX=1 LCD_PROFILE=$$(SIM50_PROFILE_$(1))" \
+		QT_DEFINES="KBD_CASIO_50=1 DBX_FONTS=1 DBX_FILES=1 DBX_STACK_CACHE=1 DBX_CONFIG_INDEX=1 LCD_PROFILE=$$(SIM50_PROFILE_$(1)) $$(SIM50_DEFINES_$(1))" \
 		QT_TARGET=$$(SIM50_EXE_$(1))			\
 		QT_AFTER="$$(SIM50_AFTER_$(1))"			\
 		VARIANT=$$(MODEL)-$(1)

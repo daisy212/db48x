@@ -33,6 +33,10 @@
 #include "sim-eval.h"
 #include "recorder.h"
 #include "sim-dmcp.h"
+#if DBX_FTP
+#include "sim-ftp.h"
+#include <QMenuBar>
+#endif // DBX_FTP
 #include "symbol.h"
 #include "sysmenu.h"
 #include "target.h"
@@ -163,6 +167,9 @@ MainWindow::MainWindow(QWidget *parent, bool console)
     }
 
     ui.setupUi(this);
+#if DBX_FTP
+    new FtpSync(this);          // Menu bar, deleted with the window
+#endif // DBX_FTP
 
     // Disable automatic layout management for manual control
     QLayout *pageLayout = ui.stackedWidget->widget(0)->layout();
@@ -361,6 +368,9 @@ void MainWindow::resizeEvent(QResizeEvent * event)
     int    ny      = newPos.y();
     int    nw      = newSize.width();
     int    nh      = newSize.height();
+#if DBX_FTP
+    nh -= menuBar()->sizeHint().height();       // The content is below
+#endif // DBX_FTP
 
     record(sim_window,
            "Resize   x=%d y=%d w=%d h=%d dw=%d dh=%d",
@@ -524,10 +534,16 @@ void MainWindow::fixAspect()
 
     int w = width();
     int h = height();
+#if DBX_FTP
+    const int bar = menuBar()->sizeHint().height();
+    h -= bar;
+#else // !DBX_FTP
+    const int bar = 0;
+#endif // DBX_FTP
     bool keepWidth = true;
     if (aspectStart.isValid())
         keepWidth = qAbs(w - aspectStart.width())
-                 >= qAbs(h - aspectStart.height());
+                 >= qAbs(h + bar - aspectStart.height());
 
     int nw = w;
     int nh = h;
@@ -539,7 +555,7 @@ void MainWindow::fixAspect()
     record(sim_window, "Aspect   w=%d h=%d -> w=%d h=%d (keep %s)",
            w, h, nw, nh, keepWidth ? "width" : "height");
     if (qAbs(nw - w) > 1 || qAbs(nh - h) > 1)
-        QMainWindow::resize(nw, nh);
+        QMainWindow::resize(nw, nh + bar);
     aspectStart = QSize();
 }
 #endif // DBX_FONTS
