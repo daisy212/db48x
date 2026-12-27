@@ -6006,16 +6006,17 @@ bool user_interface::handle_editing(int key)
         case KEY_RUN:
             if (shift)
             {
+#if KBD_CASIO_50
+                // [I5] Shift is Help when not editing, nothing while editing
+                if (!isEditing)
+                    return false;
+#else // !KBD_CASIO_50
                 // Shift R/S = PRGM enters a program symbol
                 if (isEditing && (mode == ALGEBRAIC || mode == PARENTHESES))
                     insert('=', ALGEBRAIC);
-#if KBD_CASIO_50
-                // [I5] Shift is Help: only when not editing
-                else if (!isEditing)
-                    return false;
-#endif // KBD_CASIO_50
                 else
                     insert(U'«', PROGRAM);
+#endif // KBD_CASIO_50
                 last = 0;
                 return true;
             }
