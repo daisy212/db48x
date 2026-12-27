@@ -143,13 +143,11 @@ static const byte dmcp_position[] =
     K_H4,      84,
     K_H5,      85,
     
-    K_I1,  //   91
+    K_I1,      91,
     K_I2,      92,
     K_I3,      93,
     K_I4,      94,
     K_I5,      95,
-//    K_I5,      95,
-    0, 
 
 #endif
 };

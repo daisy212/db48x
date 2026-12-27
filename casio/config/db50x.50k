@@ -47,7 +47,7 @@ Unit_Cnv_Cte        Solver_Eq_Solving   Prg_Dbg_Mem         STK_List_Matrix     
 @ PLANE 1: Shift (yellow).
 @ Printed above the key, on the left, in yellow.
 [
-UINoShift           ModesMenu           UpDir               UINoShift           LastMenu            UINoShift
+UINoShift           ModesMenu           UpDir               UINoShift           LastMenu            EditorHistory
 ToggleUserMode      MemoryMenu          Library             OffWithImage        EditMenu            CharactersMenu
 AnglesMenu          NumbersMenu         RealMenu            Pi                  xroot               exp
 UnitsConversionsMenu EquationsMenu       DebugMenu           ListMenu            LastArg             ToDecimal
@@ -86,10 +86,10 @@ UIAlpha             Main_Mem            Cat_Lib             UIExit              
 @ PLANE 4: Uppercase alpha, Shift.
 @ Table 'shifted' of handle_alpha.
 [
-UILeftShift         ModesMenu           UpDir               UIRightShift        UILeft              UIUp
+UILeftShift         ModesMenu           UpDir               UIRightShift        UILeft              EditorHistory
 UIAlpha             MemoryMenu          Library             OffWithImage        UIDown              UIRight
 "Σ"                 "^"                 "√"                 "∂"                 "σ"                 "▶"
-"("                 "d"                 "⇄"                 "±"                 "∡"                 "d"
+"("                 "%"                 "⇄"                 "±"                 "∡"                 "π"
 "7"                 "8"                 "9"                 "{"                 UIText
 "4"                 "5"                 "6"                 "×"                 "÷"
 "1"                 "2"                 "3"                 "+"                 "-"
@@ -126,10 +126,10 @@ UIAlpha             Main_Mem            Cat_Lib             UIExit              
 @ PLANE 7: Lowercase alpha, Shift.
 @ Same table as plane 4 ('shifted').
 [
-UILeftShift         ModesMenu           UpDir               UIRightShift        UILeft              UIUp
+UILeftShift         ModesMenu           UpDir               UIRightShift        UILeft              EditorHistory
 UIAlpha             MemoryMenu          Library             OffWithImage        UIDown              UIRight
 "Σ"                 "^"                 "√"                 "∂"                 "σ"                 "▶"
-"("                 "d"                 "⇄"                 "±"                 "∡"                 "d"
+"("                 "%"                 "⇄"                 "±"                 "∡"                 "π"
 "7"                 "8"                 "9"                 "{"                 UIText
 "4"                 "5"                 "6"                 "×"                 "÷"
 "1"                 "2"                 "3"                 "+"                 "-"

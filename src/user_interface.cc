@@ -5714,7 +5714,7 @@ bool user_interface::handle_editing(int key)
 #if KBD_CASIO_50
     // STO is never an editing key: it runs Store, also while editing
     // (in the interactive stack, STO does nothing, as other unlisted keys)
-    if ( key == KEY_STO)
+    if (key == KEY_STO && !Stack.interactive)
         return false;
 #endif
     if (uint interactive = Stack.interactive)
@@ -6009,13 +6009,13 @@ bool user_interface::handle_editing(int key)
                 // Shift R/S = PRGM enters a program symbol
                 if (isEditing && (mode == ALGEBRAIC || mode == PARENTHESES))
                     insert('=', ALGEBRAIC);
-                #if (KBD_CASIO_50 == 0)
+#if KBD_CASIO_50
+                // [I5] Shift is Help: only when not editing
+                else if (!isEditing)
+                    return false;
+#endif // KBD_CASIO_50
                 else
                     insert(U'«', PROGRAM);
-                #else
-                dirtyStack = true;
-                return false;
-                #endif
                 last = 0;
                 return true;
             }
@@ -6039,6 +6039,7 @@ bool user_interface::handle_editing(int key)
             }
             break;
 
+#if !KBD_CASIO_50
         case KEY_9:
             if (shift)
             {
@@ -6048,6 +6049,7 @@ bool user_interface::handle_editing(int key)
                 return true;
             }
             break;
+#endif // !KBD_CASIO_50
         }
     }
 
@@ -6113,10 +6115,8 @@ bool user_interface::handle_editing(int key)
                     return false;
                 return do_right();
             case KEY_UP:
-                if (shift)
+                if (shift || xshift)
                     return editor_history();
-                if (xshift)
-                    return false;
                 return do_up();
 
             case KEY_DOWN:
@@ -6233,7 +6233,9 @@ bool user_interface::handle_alpha(int key)
         || (key >= K_B2 && key <= K_B6)
         || (key >= K_C4 && key <= K_C6)
         || key == KEY_EXIT
+        || key == K_C1
         || key == K_C2
+        || (key == K_C3 && (shift || xshift))
         )
         return false;
     #else
@@ -6245,7 +6247,12 @@ bool user_interface::handle_alpha(int key)
     // xshift-ENTER inserts quotes, xshift-BSP inserts \n
     bool editing = rt.editing();
     bool hex = editing && !alpha && mode == BASED && key >= KB_A && key <= KB_F;
+#if KBD_CASIO_50
+    // [F5] Shift2 inserts \n, [F4] Shift2 is the Clear menu
+    bool special = xshift && key == KEY_ENTER;
+#else // !KBD_CASIO_50
     bool special = xshift && (key == KEY_ENTER || (key == KEY_BSP && editing));
+#endif // KBD_CASIO_50
     if (!alpha && !hex && !special)
         return false;
 
@@ -6278,7 +6285,7 @@ bool user_interface::handle_alpha(int key)
         '_',  '_', '_', '_', '_', '_', 
 
         L'Σ', '^', L'√', L'∂', L'σ', L'▶',
-        '(', 'd',  L'⇄', L'±', L'∡', 'd',
+        '(', '%',  L'⇄', L'±', L'∡', L'π',
         '7', '8', '9','{', '"',             // F: [F4] {, [F5] ENTER quotes
         '4', '5', '6', L'×',L'÷',
           '1', '2', '3', '+', '-',
@@ -6914,10 +6921,10 @@ static const byte defaultShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(KEY_SH_DOWN, 0),
 #endif
  #if KBD_CASIO_50   == (1)
-    OP2BYTES(K_B1,		0),                                 // shift
+    OP2BYTES(K_B1,      command::ID_UINoShift),             // shift
 	OP2BYTES(K_B2,		menu::ID_ModesMenu ),				// files menu
     OP2BYTES(K_B3,		command::ID_UpDir),			        // current path
-    OP2BYTES(K_B4,		0),                                 // shift2
+    OP2BYTES(K_B4,      command::ID_UINoShift),             // shift2
     OP2BYTES(K_B5,		menu::ID_LastMenu),                 // left     , last menu
     OP2BYTES(K_B6,		command::ID_EditorHistory),         // up       , hist
 
@@ -7038,19 +7045,19 @@ static const byte defaultSecondShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(KEY_SH_DOWN, 0),
 #endif
  #if KBD_CASIO_50 == (1)
-    OP2BYTES(K_B1,      0  ),                                // shift
+    OP2BYTES(K_B1,      command::ID_UINoShift),             // shift
     OP2BYTES(K_B2,      menu::ID_MainMenu),                  // STO    , modes , main
     OP2BYTES(K_B3,      command::ID_Path),                   // var      , up   , path
-    OP2BYTES(K_B4,      0),                                  // shift2
-    OP2BYTES(K_B5,      0),                                  //left      , last menu
-    OP2BYTES(K_B6,      0),                                  // up       , hist    , (system)
+    OP2BYTES(K_B4,      command::ID_UINoShift),             // shift2
+    OP2BYTES(K_B5,      command::ID_UINoShift),             //left      , last menu
+    OP2BYTES(K_B6,      command::ID_EditorHistory),         // up       , hist    , (system)
 
-    OP2BYTES(K_C1,      0),                                  // alpha      , usr
+    OP2BYTES(K_C1,      command::ID_UINoShift),             // alpha      , usr
     OP2BYTES(K_C2,      menu::ID_FilesMenu),                 // quick menu , mem  , files
-    OP2BYTES(K_C3,      0 ),                                // catalog,    lib
+    OP2BYTES(K_C3,      command::ID_UINoShift),             // catalog,    lib
     OP2BYTES(K_C4,      menu::ID_SaveState),
-    OP2BYTES(K_C5,      0),                                  // down       , edit    , (show)
-    OP2BYTES(K_C6,      0),                                  // right      , char    , (xxx)
+    OP2BYTES(K_C5,      command::ID_UINoShift),             // down       , edit    , (show)
+    OP2BYTES(K_C6,      command::ID_UINoShift),             // right      , char    , (xxx)
 
     OP2BYTES(K_D1,      menu::ID_HyperbolicMenu),
     OP2BYTES(K_D2,      menu::ID_FractionsMenu),
@@ -7064,31 +7071,31 @@ static const byte defaultSecondShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_E3,      command::ID_MemoryMenu),                       // prg        , debug   , memory
     OP2BYTES(K_E4,      menu::ID_MatrixMenu),                          // stack, list, matrix
     OP2BYTES(K_E5,      function::ID_Undo),
-    OP2BYTES(K_E6,      0),
+    OP2BYTES(K_E6,      command::ID_UINoShift),
 
-    OP2BYTES(K_F1,		0),
-    OP2BYTES(K_F2,		0),
-    OP2BYTES(K_F3,		0),
+    OP2BYTES(K_F1,      command::ID_UINoShift),
+    OP2BYTES(K_F2,      command::ID_UINoShift),
+    OP2BYTES(K_F3,      command::ID_UINoShift),
     OP2BYTES(K_F4,		menu::ID_ClearThingsMenu),           // <--    , undo,  delmenu
-    OP2BYTES(K_F5,		0),           // Text
+    OP2BYTES(K_F5,      command::ID_UINoShift),             // Text
 
-    OP2BYTES(K_G1,		0),
-    OP2BYTES(K_G2,		0),
-    OP2BYTES(K_G3,		0),
-    OP2BYTES(K_G4,		0),
-    OP2BYTES(K_G5,		0),
+    OP2BYTES(K_G1,      command::ID_UINoShift),
+    OP2BYTES(K_G2,      command::ID_UINoShift),
+    OP2BYTES(K_G3,      command::ID_UINoShift),
+    OP2BYTES(K_G4,      command::ID_UINoShift),
+    OP2BYTES(K_G5,      command::ID_UINoShift),
 
-    OP2BYTES(K_H1,		0),                                   // DBxxxx : no menu
-    OP2BYTES(K_H2,		0),
-    OP2BYTES(K_H3,		0),
-    OP2BYTES(K_H4,		0),
-    OP2BYTES(K_H5,		0),
+    OP2BYTES(K_H1,      command::ID_UINoShift),             // DBxxxx : no menu
+    OP2BYTES(K_H2,      command::ID_UINoShift),
+    OP2BYTES(K_H3,      command::ID_UINoShift),
+    OP2BYTES(K_H4,      command::ID_UINoShift),
+    OP2BYTES(K_H5,      command::ID_UINoShift),
 
-    OP2BYTES(K_I1,		0),
-    OP2BYTES(K_I2,		0),                                   // DBxxxx : ex FilesMenu
-    OP2BYTES(K_I3,		0),
-    OP2BYTES(K_I4,		0),
-    OP2BYTES(K_I5,		0),
+    OP2BYTES(K_I1,      command::ID_UINoShift),
+    OP2BYTES(K_I2,      command::ID_UINoShift),             // DBxxxx : ex FilesMenu
+    OP2BYTES(K_I3,      command::ID_UINoShift),
+    OP2BYTES(K_I4,      command::ID_UINoShift),
+    OP2BYTES(K_I5,      command::ID_UINoShift),
 
     OP2BYTES(K_A1,		0),                                   // F1
     OP2BYTES(K_A2,		0),                                   // F2
@@ -7103,6 +7110,58 @@ static const byte defaultSecondShiftedCommand[2*user_interface::NUM_KEYS] =
 #endif
 
 };
+
+
+#if KBD_CASIO_50
+static const byte defaultAlphaCommand[user_interface::NUM_PLANES][2*K_C6] =
+// ----------------------------------------------------------------------------
+//   Rows B and C in alpha mode (same as planes 3 to 8 of config/db50x.50k)
+// ----------------------------------------------------------------------------
+{
+    {
+        OP2BYTES(K_B1, object::ID_UILeftShift),
+        OP2BYTES(K_B2, object::ID_Sto),
+        OP2BYTES(K_B3, object::ID_ToggleCustomMenu),
+        OP2BYTES(K_B4, object::ID_UIRightShift),
+        OP2BYTES(K_B5, object::ID_UILeft),
+        OP2BYTES(K_B6, object::ID_UIUp),
+        OP2BYTES(K_C1, object::ID_UIAlpha),
+        OP2BYTES(K_C2, object::ID_Main_Mem),
+        OP2BYTES(K_C3, object::ID_Cat_Lib),
+        OP2BYTES(K_C4, object::ID_UIExit),
+        OP2BYTES(K_C5, object::ID_UIDown),
+        OP2BYTES(K_C6, object::ID_UIRight),
+    },
+    {
+        OP2BYTES(K_B1, object::ID_UILeftShift),
+        OP2BYTES(K_B2, object::ID_ModesMenu),
+        OP2BYTES(K_B3, object::ID_UpDir),
+        OP2BYTES(K_B4, object::ID_UIRightShift),
+        OP2BYTES(K_B5, object::ID_UILeft),
+        OP2BYTES(K_B6, object::ID_EditorHistory),
+        OP2BYTES(K_C1, object::ID_UIAlpha),
+        OP2BYTES(K_C2, object::ID_MemoryMenu),
+        OP2BYTES(K_C3, object::ID_Library),
+        OP2BYTES(K_C4, object::ID_OffWithImage),
+        OP2BYTES(K_C5, object::ID_UIDown),
+        OP2BYTES(K_C6, object::ID_UIRight),
+    },
+    {
+        OP2BYTES(K_B1, object::ID_UILeftShift),
+        OP2BYTES(K_B2, object::ID_MainMenu),
+        OP2BYTES(K_B3, object::ID_Path),
+        OP2BYTES(K_B4, object::ID_UIRightShift),
+        OP2BYTES(K_B5, object::ID_UILeft),
+        OP2BYTES(K_B6, object::ID_EditorHistory),
+        OP2BYTES(K_C1, object::ID_UIAlpha),
+        OP2BYTES(K_C2, object::ID_FilesMenu),
+        OP2BYTES(K_C3, object::ID_UINoShift),
+        OP2BYTES(K_C4, object::ID_SaveState),
+        OP2BYTES(K_C5, object::ID_UIDown),
+        OP2BYTES(K_C6, object::ID_UIRight),
+    },
+};
+#endif // KBD_CASIO_50
 
 
 const byte *const defaultCommand[user_interface::NUM_PLANES] =
@@ -7232,6 +7291,10 @@ object_p user_interface::object_for_key(int key)
                     return keyobj;
 
     const byte *ptr = defaultCommand[plane] + 2 * (key - 1);
+#if KBD_CASIO_50
+    if (alpha && key >= K_B1 && key <= K_C6)
+        ptr = defaultAlphaCommand[plane] + 2 * (key - 1);
+#endif // KBD_CASIO_50
     if (*ptr)
         obj = (object_p) ptr;
     return obj;
