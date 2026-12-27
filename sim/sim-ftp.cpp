@@ -120,7 +120,7 @@ FtpSync::FtpSync(MainWindow *window)
     menu->addAction("Calculator to simulator (/state, /data)...",
                     this, [this] { run(&FtpSync::pull); });
     menu->addSeparator();
-    menu->addAction("Init Calc (/config, /fonts, /help, /library)...",
+    menu->addAction("Init Calc (/config, /fonts, /help, /library, /state)...",
                     this, [this] { run(&FtpSync::initCalculator); });
     menu->addAction("Init Simulator (option -I)...",
                     this, [this] { run(&FtpSync::initSimulator); });
@@ -951,8 +951,10 @@ void FtpSync::initCalculator()
 //   its help, and the command only has to be run again. The *.cfg files that
 //   exist on the calculator are kept, except the choice of the 50-key keymap,
 //   which always goes back to config/db50x.50k.
+//   The state of casio/state/ and state.cfg, which selects it, are copied too.
+//   The other states of the calculator are kept.
 {
-    static const char *const DIRS[] = { "config", "fonts", "help", "library" };
+    static const char *const DIRS[] = { "config", "fonts", "help", "library", "state" };
 
     const QString root = DBX_CASIO_DIR;
     QStringList   names;
@@ -1003,6 +1005,11 @@ void FtpSync::initCalculator()
         {
             configs << name;
         }
+        else if (name.startsWith("state/"))
+        {
+            if (source.contains(name.toLower()))
+                configs << name;
+        }
         else if (name.endsWith(".cfg", Qt::CaseInsensitive))
         {
             kept << name;
@@ -1015,7 +1022,8 @@ void FtpSync::initCalculator()
     }
     for (const QString &dir : remoteDirs)
     {
-        bool used = sourceDirs.contains(dir.toLower());
+        bool used = sourceDirs.contains(dir.toLower())
+            || dir.startsWith("state/");
         for (const QString &name : kept)
             used = used || name.startsWith(dir + "/");
         if (!used)
@@ -1036,10 +1044,11 @@ void FtpSync::initCalculator()
               QString("/config, /fonts, /help and /library of the calculator "
                       "will be the same as in\n%1\n\n"
                       "%2 file(s) written, %3 deleted. The deleted files and "
-                      "the modified files of /config are first copied to the "
-                      "backup folder of the simulator. /state, /data and the "
-                      "existing *.cfg files are not changed, except "
-                      "keymap50.cfg, set to %4.")
+                      "the modified files of /config and /state are first "
+                      "copied to the backup folder of the simulator.\n\n"
+                      "The state of casio/state is copied and selected by "
+                      "state.cfg. The other states, /data and the other *.cfg "
+                      "files are not changed, except keymap50.cfg, set to %4.")
               .arg(root).arg(names.size() + 1).arg(extra.size())
               .arg(SIM_KEYMAP50), lines, "Init Calc"))
         return;
@@ -1112,7 +1121,8 @@ void FtpSync::initCalculator()
         .arg(names.size() + 1).arg(extra.size()).arg(kept.size());
     if (QDir(backup).exists())
         text += "\nPrevious files: " + QDir().absoluteFilePath(backup);
-    text += "\n\nRestart the calculator to load its new fonts and keymap.";
+    text += "\n\nRestart the calculator to load its new state, fonts and keymap. "
+        "A StSave before that would replace the state it received.";
     show("Init Calc done", text, {});
 }
 

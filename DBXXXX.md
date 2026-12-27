@@ -100,8 +100,9 @@ by the environment variable `DB50X_FTP`):
   state;
 * `Init Calc`: make `/config`, `/fonts`, `/help` and `/library` the same as in
   the `casio/` folder of this repository (updated by `make db50x-casio`).
-  `/state`, `/data` and the existing `*.cfg` files are not changed, except
-  `config/keymap50.cfg`, set to `config/db50x.50k`;
+  The state of `casio/state/` and `state.cfg`, which selects it, are copied
+  too. The other states, `/data` and the other existing `*.cfg` files are not
+  changed, except `config/keymap50.cfg`, set to `config/db50x.50k`;
 * `Init Simulator`: same as the option `-I`.
 
 The files replaced are first copied to the `backup/` folder of the
