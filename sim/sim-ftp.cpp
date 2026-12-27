@@ -69,7 +69,8 @@
 static const char FTP_HOST[]  = "192.168.137.2";
 static const char FTP_LOGIN[] = "Admin:Secret";
 
-static const char STATE_CFG[] = "state/state.cfg";
+static const char STATE_CFG[]  = "state/state.cfg";
+static const char DEMO_STATE[] = "state/Demo.48S";
 
 enum
 {
@@ -122,7 +123,7 @@ FtpSync::FtpSync(MainWindow *window)
     menu->addSeparator();
     menu->addAction("Init Calc (/config, /fonts, /help, /library, /state)...",
                     this, [this] { run(&FtpSync::initCalculator); });
-    menu->addAction("Init Simulator (option -I)...",
+    menu->addAction("Init Simulator (option -I, Demo state)...",
                     this, [this] { run(&FtpSync::initSimulator); });
 }
 
@@ -574,6 +575,26 @@ bool FtpSync::writeFile(const QString &path, const QByteArray &data)
         return fail(QString("Cannot write %1\n%2")
                     .arg(path, file.errorString()));
     return true;
+}
+
+
+bool FtpSync::replaceFile(const QString &path, const QByteArray &data,
+                          const QString &backup)
+// ----------------------------------------------------------------------------
+//   Write a file of the simulator, after a copy of the previous one
+// ----------------------------------------------------------------------------
+{
+    QByteArray old;
+    if (QFile::exists(path))
+    {
+        if (!readFile(path, old))
+            return fail("Cannot read " + path);
+        if (old == data)
+            return true;
+        if (!writeFile(backup + path, old))
+            return false;
+    }
+    return writeFile(path, data);
 }
 
 
@@ -1129,15 +1150,20 @@ void FtpSync::initCalculator()
 
 void FtpSync::initSimulator()
 // ----------------------------------------------------------------------------
-//   Install the files of the simulator again, as with the option -I
+//   Install the files of the simulator again, and start from the demo state
 // ----------------------------------------------------------------------------
-//   Files of config/ may have been edited: they are saved first
+//   This is the option -I, plus the original demo state, which becomes the
+//   current one as on the calculator after Init Calc. Files of config/ may have
+//   been edited, and the demo state may have changed: they are saved first.
 {
     if (!show("Init Simulator",
               "/config, /fonts, /help and /library of the simulator will be "
               "installed again, as with the option -I. The present /config is "
               "first copied to the backup folder.\n\n"
-              "/data, the existing states and the existing *.cfg files are "
+              "The simulator saves its current state, then starts from the "
+              "original Demo state. A modified Demo state is first copied to "
+              "the backup folder.\n\n"
+              "/data, the other states and the other *.cfg files are "
               "not changed, except keymap50.cfg, set to " SIM_KEYMAP50 ".",
               {}, "Init Simulator"))
         return;
@@ -1159,10 +1185,21 @@ void FtpSync::initSimulator()
         if (!writeFile(backup + name, data))
             return;
     }
+
+    // The simulator saves its state when it stops, maybe in the demo state
     stopCalculator();
     sim_install_resources();
+    QByteArray cfg = QByteArray("/") + DEMO_STATE;
+    QByteArray demo;
+    bool ok = readFile(QString(":/") + DEMO_STATE, demo)
+        || fail(QString("Cannot read :/") + DEMO_STATE);
+    ok = ok && replaceFile(DEMO_STATE, demo, backup)
+        && replaceFile(STATE_CFG, cfg, backup);
+    if (ok)
+        set_reset_state_file(DEMO_STATE);
     startCalculator();
-    show("Init Simulator done",
-         "The files of the simulator are installed.\nPrevious /config: "
-         + QDir().absoluteFilePath(backup), {});
+    if (ok)
+        show("Init Simulator done",
+             "The files of the simulator are installed, and the Demo state is "
+             "loaded.\nPrevious files: " + QDir().absoluteFilePath(backup), {});
 }

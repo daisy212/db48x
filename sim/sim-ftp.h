@@ -73,6 +73,8 @@ private:
     bool uploadAll(const QString &root, const QStringList &names);
     bool remove(const QStringList &files, const QStringList &dirs);
     bool writeFile(const QString &path, const QByteArray &data);
+    bool replaceFile(const QString &path, const QByteArray &data,
+                     const QString &backup);
 
     // Calculator of the simulator
     void pause(int ms);

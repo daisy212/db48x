@@ -103,7 +103,8 @@ by the environment variable `DB50X_FTP`):
   The state of `casio/state/` and `state.cfg`, which selects it, are copied
   too. The other states, `/data` and the other existing `*.cfg` files are not
   changed, except `config/keymap50.cfg`, set to `config/db50x.50k`;
-* `Init Simulator`: same as the option `-I`.
+* `Init Simulator`: same as the option `-I`, then start from the original demo
+  state. The current state is saved before.
 
 The files replaced are first copied to the `backup/` folder of the
 simulator, except `/fonts`, `/help` and `/library`, which are only copied
