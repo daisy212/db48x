@@ -191,8 +191,12 @@ the DBxxxx boards in a Graph 75 / 85 case). On each key is its direct
 function; above it are printed:
 
 * in **yellow** (left), the function with **Shift**;
-* in **blue**, the function with **Shift2**;
-* in **black** (right), the letter in **alpha** mode.
+* in **blue**, the function with **Shift2**; on the keys of rows F to I (7 to
+  Run), the blue characters are typed with Shift2 in alpha mode only, except
+  `Clear` ([F4]) and `Cr` ([F5]), which do not need alpha mode;
+* in **black** (right), the letter in **alpha** mode. Around the arrows, the
+  black labels are not letters but direct functions, without shift:
+  `<Menu` (◀), `Stack` (▲), `Edit` (▼) and `Char` (▶).
 
 The image is [`keyb_50/DB50X-keyboard-300dpi.png`](keyb_50/DB50X-keyboard-300dpi.png),
 at 300 dpi: printed at 100 % it measures about 84 × 109 mm, the size of the
@@ -284,10 +288,14 @@ starts with SHIFT, row C with ALPHA, and so on down to row I (0, ., ×10ˣ,
   Shift, then Shift2, one after the other; the state is saved first.
 * **[B3] VARS**, with two related functions: `UpDirectory` (Shift) and
   `DirectoryPath` (Shift2).
-* **[B5] LastMenu**, still available with Shift while editing (the key then
+* **[B5] ◀ LastMenu**, still available with Shift while editing (the key then
   moves the cursor).
+* **[B6] ▲**: interactive stack, or cursor up while editing. Shift and Shift2
+  both open the history of the editor (`Hist`, in blue on the image).
 * **[C4] EXIT**: `Off` (Shift) and `SaveState` (Shift2) are still available.
-* **[C6] CharactersMenu**, available with Shift while editing.
+* **[C5] ▼**: edit the object on level 1 of the stack, or cursor down while
+  editing. Shift opens the Edit menu.
+* **[C6] ▶ CharactersMenu**, available with Shift while editing.
 * **[I2] Shift: IO.** File commands on the `/data` tree of the file system
   (`"name" STO` / `RCL`).
 
@@ -303,6 +311,12 @@ starts with SHIFT, row C with ALPHA, and so on down to row I (0, ., ×10ˣ,
   | Purge | `"name.ext" Purge`: delete a file |
   | DiskFree, DiskSize | free space and size of the file system |
   | Save | save the state |
+
+* **[I5] Run**: evaluate the object on level 1 of the stack, or resume a halted
+  program. While editing, insert a space, `=` in an equation, or `;` between
+  parentheses.
+  Shift: Help, or nothing while editing. Shift2: `{ }`. `« »` is in the
+  Program menu ([E3]).
 
 ### Menu keys that cycle
 
@@ -346,9 +360,10 @@ The format is the one of `db48x.48k` (DM42 keyboard):
 * an entry is a command (`NumbersMenu`, `Swap`), a text (`"7"`), or
   `UINoShift` for a key without a function.
 
-In alpha mode, letters and characters come from tables built into the
-program, before the keymap: planes 3 to 8 of `db50x.50k` are given for
-reference only.
+In alpha mode, the letters and characters of rows D to I come from tables
+built into the program, before the keymap: in planes 3 to 8 of `db50x.50k`,
+these rows are given for reference only. Rows B and C of these planes are
+used: they give the commands of these keys in alpha mode.
 
 To change a key, edit its entry in its plane. For instance, to get the
 `Numbers` menu with Shift2 on [E6], replace the last entry of row E (the
