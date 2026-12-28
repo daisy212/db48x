@@ -4,7 +4,7 @@
 
 @ See "Keyboard interaction" and "Key positions" in the Help / Documentation,
 @ src/user_interface.cc at "load_keymap", and the keyboard image
-@ keyb_50/DB50X-keyboard-300dpi.png.
+@ sim/graph_75.png.
 
 @ Each Plane is an Array or List. There should be 9 planes.
 @ Each plane should define 44 Mappings, in the order of the key codes
@@ -46,25 +46,27 @@ Unit_Cnv_Cte        Solver_Eq_Solving   Prg_Dbg_Mem         STK_List_Matrix     
 
 @ PLANE 1: Shift (yellow).
 @ Printed above the key, on the left, in yellow.
+@ E4 and E5 enter { and [: handled by handle_editing, before this keymap.
 [
 UINoShift           ModesMenu           UpDir               UINoShift           LastMenu            EditorHistory
 ToggleUserMode      MemoryMenu          Library             OffWithImage        EditMenu            CharactersMenu
 AnglesMenu          NumbersMenu         RealMenu            Pi                  xroot               exp
-UnitsConversionsMenu EquationsMenu       DebugMenu           ListMenu            LastArg             ToDecimal
-IntegrationMenu     PlotMenu            GraphicsMenu        Undo                UIText
+UnitsConversionsMenu EquationsMenu       DebugMenu           UINoShift           UINoShift           ToDecimal
+IntegrationMenu     PlotMenu            GraphicsMenu        LastArg             UIText
 TextMenu            TimeMenu            StatisticsMenu      ProbabilitiesMenu   FinanceSolverMenu
 PartsMenu           SymbolicMenu        AlgebraMenu         PolynomialsMenu     ObjectMenu
-MathMenu            IOMenu              Show                RangeMenu           Help
+MathMenu            FilesMenu           Show                RangeMenu           Help
 ]
 
 @ PLANE 2: Shift2 (blue).
 @ Printed above the key, on the right, in blue.
+@ F5 is the Clear menu, or a new line while editing or in alpha mode.
 [
 UINoShift           MainMenu            Path                UINoShift           UINoShift           EditorHistory
-UINoShift           FilesMenu           UINoShift           SaveState           UINoShift           UINoShift
+UINoShift           IOMenu              UINoShift           SaveState           UINoShift           UINoShift
 HyperbolicMenu      FractionsMenu       ComplexMenu         sq                  abs                 ln
-ConstantsMenu       SolvingMenu         MemoryMenu          MatrixMenu          Undo                UINoShift
-UINoShift           UINoShift           UINoShift           ClearThingsMenu     UINoShift
+ConstantsMenu       SolvingMenu         MemoryMenu          ListMenu            MatrixMenu          UINoShift
+UINoShift           UINoShift           UINoShift           Undo                ClearThingsMenu
 UINoShift           UINoShift           UINoShift           UINoShift           UINoShift
 UINoShift           UINoShift           UINoShift           UINoShift           UINoShift
 UINoShift           UINoShift           UINoShift           UINoShift           UINoShift
@@ -89,8 +91,8 @@ UIAlpha             Main_Mem            Cat_Lib             UIExit              
 UILeftShift         ModesMenu           UpDir               UIRightShift        UILeft              EditorHistory
 UIAlpha             MemoryMenu          Library             OffWithImage        UIDown              UIRight
 "Σ"                 "^"                 "√"                 "∂"                 "σ"                 "▶"
-"("                 "%"                 "⇄"                 "±"                 "∡"                 "π"
-"7"                 "8"                 "9"                 "{"                 UIText
+"("                 "%"                 "⇄"                 "{"                 "["                 "π"
+"7"                 "8"                 "9"                 "±"                 UIText
 "4"                 "5"                 "6"                 "×"                 "÷"
 "1"                 "2"                 "3"                 "+"                 "-"
 "0"                 "."                 "_"                 "±"                 " "
@@ -100,10 +102,10 @@ UIAlpha             MemoryMenu          Library             OffWithImage        
 @ Table 'xshifted' of handle_alpha.
 [
 UILeftShift         MainMenu            Path                UIRightShift        UILeft              EditorHistory
-UIAlpha             FilesMenu           UINoShift           SaveState           UIDown              UIRight
+UIAlpha             IOMenu              UINoShift           SaveState           UIDown              UIRight
 "∏"                 "∆"                 "↑"                 "μ"                 "θ"                 "'"
 "→"                 "←"                 "↓"                 "≤"                 "≠"                 "≥"
-"Ω"                 "?"                 "Σ"                 "["                 "
+"Ω"                 "?"                 "Σ"                 "∡"                 "
 "
 "@"                 "#"                 "$"                 "€"                 "/"
 "&"                 "|"                 "^"                 "!"                 "…"
@@ -129,8 +131,8 @@ UIAlpha             Main_Mem            Cat_Lib             UIExit              
 UILeftShift         ModesMenu           UpDir               UIRightShift        UILeft              EditorHistory
 UIAlpha             MemoryMenu          Library             OffWithImage        UIDown              UIRight
 "Σ"                 "^"                 "√"                 "∂"                 "σ"                 "▶"
-"("                 "%"                 "⇄"                 "±"                 "∡"                 "π"
-"7"                 "8"                 "9"                 "{"                 UIText
+"("                 "%"                 "⇄"                 "{"                 "["                 "π"
+"7"                 "8"                 "9"                 "±"                 UIText
 "4"                 "5"                 "6"                 "×"                 "÷"
 "1"                 "2"                 "3"                 "+"                 "-"
 "0"                 "."                 "_"                 "±"                 " "
@@ -140,10 +142,10 @@ UIAlpha             MemoryMenu          Library             OffWithImage        
 @ Same table as plane 5 ('xshifted').
 [
 UILeftShift         MainMenu            Path                UIRightShift        UILeft              EditorHistory
-UIAlpha             FilesMenu           UINoShift           SaveState           UIDown              UIRight
+UIAlpha             IOMenu              UINoShift           SaveState           UIDown              UIRight
 "∏"                 "∆"                 "↑"                 "μ"                 "θ"                 "'"
 "→"                 "←"                 "↓"                 "≤"                 "≠"                 "≥"
-"Ω"                 "?"                 "Σ"                 "["                 "
+"Ω"                 "?"                 "Σ"                 "∡"                 "
 "
 "@"                 "#"                 "$"                 "€"                 "/"
 "&"                 "|"                 "^"                 "!"                 "…"

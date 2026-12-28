@@ -5751,6 +5751,15 @@ bool user_interface::handle_editing(int key)
             last = 0;
             break;
         case KEY_BSP:
+#if KBD_CASIO_50
+            if (xshift)
+            {
+                // [F4] Shift2 is Undo: exit stack and restore stack
+                Stack.interactive = 0;
+                last = 0;       // Not a second time at key release
+                return false;
+            }
+#endif // KBD_CASIO_50
             rt.roll(interactive);
             rt.drop();
             if (interactive > rt.depth())
@@ -5940,9 +5949,11 @@ bool user_interface::handle_editing(int key)
         case KEY_SWAP:
             if (xshift)
             {
+#if !KBD_CASIO_50
                 // UNDO: Exit stack and restore stack
                 Stack.interactive = 0;
                 return false;
+#endif // !KBD_CASIO_50
             }
             else if (shift)
             {
@@ -6003,6 +6014,26 @@ bool user_interface::handle_editing(int key)
                 if (do_algebraic())
                     return true;
             break;
+#if KBD_CASIO_50
+        case K_E4:
+            if (shift)
+            {
+                // [E4] Shift enters a list
+                insert('{', PROGRAM);
+                last = 0;
+                return true;
+            }
+            break;
+        case K_E5:
+            if (shift)
+            {
+                // [E5] Shift enters a vector or matrix
+                insert('[', MATRIX);
+                last = 0;
+                return true;
+            }
+            break;
+#endif // KBD_CASIO_50
         case KEY_RUN:
             if (shift)
             {
@@ -6150,8 +6181,11 @@ bool user_interface::handle_editing(int key)
         switch(key)
         {
         case KEY_ENTER:
+#if !KBD_CASIO_50
+            // KBD_CASIO_50: Shift is the quotes, Shift2 the Clear menu
             if (xshift)
                 return do_text();
+#endif // !KBD_CASIO_50
             break;
         case KEY_EXIT:
             if (shift || xshift)
@@ -6249,8 +6283,8 @@ bool user_interface::handle_alpha(int key)
     bool editing = rt.editing();
     bool hex = editing && !alpha && mode == BASED && key >= KB_A && key <= KB_F;
 #if KBD_CASIO_50
-    // [F5] Shift2 inserts \n, [F4] Shift2 is the Clear menu
-    bool special = xshift && key == KEY_ENTER;
+    // [F5] Shift2 inserts \n while editing, else it is the Clear menu
+    bool special = xshift && key == KEY_ENTER && editing;
 #else // !KBD_CASIO_50
     bool special = xshift && (key == KEY_ENTER || (key == KEY_BSP && editing));
 #endif // KBD_CASIO_50
@@ -6286,8 +6320,8 @@ bool user_interface::handle_alpha(int key)
         '_',  '_', '_', '_', '_', '_', 
 
         L'Σ', '^', L'√', L'∂', L'σ', L'▶',
-        '(', '%',  L'⇄', L'±', L'∡', L'π',
-        '7', '8', '9','{', '"',             // F: [F4] {, [F5] ENTER quotes
+        '(', '%',  L'⇄', '{', '[', L'π',    // E: [E4] {, [E5] [
+        '7', '8', '9', L'±', '"',           // F: [F5] ENTER quotes
         '4', '5', '6', L'×',L'÷',
           '1', '2', '3', '+', '-',
         '0', '.', '_', L'±', ' '
@@ -6300,7 +6334,7 @@ bool user_interface::handle_alpha(int key)
         L'∏', L'∆', L'↑', L'μ', L'θ', '\'', // D: as the DM42 (letters A-F)
         L'→', L'←', L'↓', L'≤', L'≠', L'≥', // E: as the DM42 (letters G-L)
 
-        L'Ω',  '?', L'Σ',   '[', '\n',     // F
+        L'Ω',  '?', L'Σ',  L'∡', '\n',     // F
         L'@',  '#',  L'$', L'€' , '/',      // G
         '&', '|',   '^', '!',  L'…',        // H
         L'µ',  L'<', '=',  '>', '_',        // I
@@ -6947,14 +6981,14 @@ static const byte defaultShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_E2,		menu::ID_EquationsMenu),            // solv   , equations
     OP2BYTES(K_E3,		menu::ID_DebugMenu),				// prg    , debug
 
-    OP2BYTES(K_E4,		menu::ID_ListMenu),	             // stk   , Parts
-    OP2BYTES(K_E5,		function::ID_LastArg),               // x<>y  , lastx
+    OP2BYTES(K_E4,      command::ID_UINoShift),             // stk    , { in handle_editing
+    OP2BYTES(K_E5,      command::ID_UINoShift),             // x<>y   , [ in handle_editing
     OP2BYTES(K_E6,		command::ID_ToDecimal),              // '()   , >num
 
     OP2BYTES(K_F1,		menu::ID_IntegrationMenu),           // 7      , Dx
     OP2BYTES(K_F2,		menu::ID_PlotMenu),                  // 8      , Plot
     OP2BYTES(K_F3,		menu::ID_GraphicsMenu),              // 9      , Grph
-    OP2BYTES(K_F4,		menu::ID_Undo),                      // <--    , undo
+    OP2BYTES(K_F4,      function::ID_LastArg),              // <--    , lastx
     OP2BYTES(K_F5,		menu::ID_UIText),                    // enter
 
     OP2BYTES(K_G1,		menu::ID_TextMenu),                  // 4     , text
@@ -6970,7 +7004,7 @@ static const byte defaultShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_H5,		menu::ID_ObjectMenu),                // -     , object
  
     OP2BYTES(K_I1,		menu::ID_MathMenu),                // 0      , math
-    OP2BYTES(K_I2,		menu::ID_IOMenu),                  // .      , list
+    OP2BYTES(K_I2,      menu::ID_FilesMenu),                // .      , files
     OP2BYTES(K_I3,		command::ID_Show),                   // 10^x   , show
     OP2BYTES(K_I4,		menu::ID_RangeMenu),                 // chs    , range
     OP2BYTES(K_I5,		menu::ID_Help),				        // run    ,spc, =, help
@@ -7054,7 +7088,7 @@ static const byte defaultSecondShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_B6,      command::ID_EditorHistory),         // up       , hist    , (system)
 
     OP2BYTES(K_C1,      command::ID_UINoShift),             // alpha      , usr
-    OP2BYTES(K_C2,      menu::ID_FilesMenu),                 // quick menu , mem  , files
+    OP2BYTES(K_C2,      menu::ID_IOMenu),                   // quick menu , mem  , i/o
     OP2BYTES(K_C3,      command::ID_UINoShift),             // catalog,    lib
     OP2BYTES(K_C4,      menu::ID_SaveState),
     OP2BYTES(K_C5,      command::ID_UINoShift),             // down       , edit    , (show)
@@ -7070,15 +7104,15 @@ static const byte defaultSecondShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_E1,      menu::ID_ConstantsMenu),
     OP2BYTES(K_E2,      menu::ID_SolvingMenu),         // Alpha
     OP2BYTES(K_E3,      command::ID_MemoryMenu),                       // prg        , debug   , memory
-    OP2BYTES(K_E4,      menu::ID_MatrixMenu),                          // stack, list, matrix
-    OP2BYTES(K_E5,      function::ID_Undo),
+    OP2BYTES(K_E4,      menu::ID_ListMenu),                 // stack  , {    , list
+    OP2BYTES(K_E5,      menu::ID_MatrixMenu),               // x<>y   , [    , matrix
     OP2BYTES(K_E6,      command::ID_UINoShift),
 
     OP2BYTES(K_F1,      command::ID_UINoShift),
     OP2BYTES(K_F2,      command::ID_UINoShift),
     OP2BYTES(K_F3,      command::ID_UINoShift),
-    OP2BYTES(K_F4,		menu::ID_ClearThingsMenu),           // <--    , undo,  delmenu
-    OP2BYTES(K_F5,      command::ID_UINoShift),             // Text
+    OP2BYTES(K_F4,      function::ID_Undo),                 // <--    , lastx, undo
+    OP2BYTES(K_F5,      menu::ID_ClearThingsMenu),          // enter  , text , clear
 
     OP2BYTES(K_G1,      command::ID_UINoShift),
     OP2BYTES(K_G2,      command::ID_UINoShift),
@@ -7155,7 +7189,7 @@ static const byte defaultAlphaCommand[user_interface::NUM_PLANES][2*K_C6] =
         OP2BYTES(K_B5, object::ID_UILeft),
         OP2BYTES(K_B6, object::ID_EditorHistory),
         OP2BYTES(K_C1, object::ID_UIAlpha),
-        OP2BYTES(K_C2, object::ID_FilesMenu),
+        OP2BYTES(K_C2, object::ID_IOMenu),
         OP2BYTES(K_C3, object::ID_UINoShift),
         OP2BYTES(K_C4, object::ID_SaveState),
         OP2BYTES(K_C5, object::ID_UIDown),
