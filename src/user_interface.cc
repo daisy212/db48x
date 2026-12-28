@@ -6988,7 +6988,7 @@ static const byte defaultShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_F1,		menu::ID_IntegrationMenu),           // 7      , Dx
     OP2BYTES(K_F2,		menu::ID_PlotMenu),                  // 8      , Plot
     OP2BYTES(K_F3,		menu::ID_GraphicsMenu),              // 9      , Grph
-    OP2BYTES(K_F4,      function::ID_LastArg),              // <--    , lastx
+    OP2BYTES(K_F4,      function::ID_LastX),                // <--    , lastx
     OP2BYTES(K_F5,		menu::ID_UIText),                    // enter
 
     OP2BYTES(K_G1,		menu::ID_TextMenu),                  // 4     , text

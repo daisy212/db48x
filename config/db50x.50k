@@ -52,7 +52,7 @@ UINoShift           ModesMenu           UpDir               UINoShift           
 ToggleUserMode      MemoryMenu          Library             OffWithImage        EditMenu            CharactersMenu
 AnglesMenu          NumbersMenu         RealMenu            Pi                  xroot               exp
 UnitsConversionsMenu EquationsMenu       DebugMenu           UINoShift           UINoShift           ToDecimal
-IntegrationMenu     PlotMenu            GraphicsMenu        LastArg             UIText
+IntegrationMenu     PlotMenu            GraphicsMenu        LastX               UIText
 TextMenu            TimeMenu            StatisticsMenu      ProbabilitiesMenu   FinanceSolverMenu
 PartsMenu           SymbolicMenu        AlgebraMenu         PolynomialsMenu     ObjectMenu
 MathMenu            FilesMenu           Show                RangeMenu           Help
