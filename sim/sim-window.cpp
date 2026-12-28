@@ -1357,6 +1357,16 @@ void MainWindow::keyPressEvent(QKeyEvent * ev)
         return;
     }
 
+#if KBD_CASIO_50
+    // The release of Shift or Alt is lost when another window takes the focus
+    // (Alt+Tab): use the actual modifiers, else A enters "a", not [TRIG]
+    if (k != Qt::Key_Shift && k != Qt::Key_Alt)
+    {
+        shift_held = ev->modifiers() & Qt::ShiftModifier;
+        alt_held   = ev->modifiers() & Qt::AltModifier;
+    }
+#endif // KBD_CASIO_50
+
     if (k == Qt::Key_Shift)
     {
         shift_held = true;

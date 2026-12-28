@@ -168,6 +168,47 @@ static void copy(const QString &fromName, const QString &toName)
 }
 
 
+#if DBX_FILES
+static void update_keymap(const QString &files)
+// ----------------------------------------------------------------------------
+//   Install the 50-key keymap again when the one of the simulator changed
+// ----------------------------------------------------------------------------
+//   The resources are only copied at the first start: after a new build, the
+//   old keymap would still replace the key tables of user_interface.cc.
+//   keymap50.ref is the keymap last installed: the changes made by the user
+//   are kept until the simulator has a new one, then saved in keymap50.bak
+{
+    auto read = [](const QString &name)
+    {
+        QFile in(name);
+        return in.open(QIODevice::ReadOnly) ? in.readAll() : QByteArray();
+    };
+    auto write = [](const QString &name, const QByteArray &data)
+    {
+        QFile out(name);
+        return out.open(QIODevice::WriteOnly) && out.write(data) == data.size();
+    };
+
+    QDir       dir(files);
+    QString    path   = dir.filePath(SIM_KEYMAP50);
+    QString    ref    = dir.filePath("keymap50.ref");
+    QByteArray latest = read(":/" SIM_KEYMAP50);
+    if (latest.isEmpty() || read(ref) == latest)
+        return;
+
+    QByteArray current = read(path);
+    if (current != latest)
+    {
+        if (!current.isEmpty() && !write(dir.filePath("keymap50.bak"), current))
+            return;
+        if (!write(path, latest))
+            return;
+    }
+    write(ref, latest);
+}
+#endif // DBX_FILES
+
+
 #if DBX_FTP
 void sim_install_resources()
 // ----------------------------------------------------------------------------
@@ -667,6 +708,9 @@ int main(int argc, char *argv[])
         install = true;
     if (install)
         copy(":/", files);
+#if DBX_FILES
+    update_keymap(files);
+#endif // DBX_FILES
 #endif // ANDROID
     QDir::setCurrent(files);
     QDir::current().mkdir("screens");
