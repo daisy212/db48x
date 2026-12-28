@@ -120,8 +120,8 @@ contains(DEFINES, DBX_FILES=1) {
 
 # "Calculator" menu: files exchanged with the board by FTP (DBX_FTP=1)
 contains(DEFINES, DBX_FTP=1) {
-    SOURCES += sim-ftp.cpp
-    HEADERS += sim-ftp.h
+    SOURCES += sim-ftp.cpp sim-link.cpp
+    HEADERS += sim-ftp.h sim-link.h
     # Files copied to the calculator by Init Calc
     DEFINES += DBX_CASIO_DIR=\\\"$$clean_path($$PWD/../casio)\\\"
 }

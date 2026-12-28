@@ -32,11 +32,13 @@
 #include "runtime.h"
 #include "settings.h"
 #include "sim-install.h"
+#include "sim-link.h"
 #include "sim-dmcp.h"
 #include "sim-window.h"
 #include "sysmenu.h"
 #include "user_interface.h"
 
+#include <QAction>
 #include <QApplication>
 #include <QDateTime>
 #include <QDialog>
@@ -115,6 +117,12 @@ FtpSync::FtpSync(MainWindow *window)
     QMenu *menu = bar->addMenu("Calculator");
     menu->addAction("Test connection",
                     this, [this] { run(&FtpSync::testConnection); });
+
+    link       = new BoardLink(this);
+    linkAction = menu->addAction("Synchronize keyboards");
+    linkAction->setCheckable(true);
+    connect(linkAction, &QAction::triggered,
+            this, [this](bool on) { synchronizeKeyboards(on); });
     menu->addSeparator();
     menu->addAction("Simulator to calculator (/state, /config)...",
                     this, [this] { run(&FtpSync::push); });
@@ -738,6 +746,35 @@ void FtpSync::testConnection()
          QString("The calculator answers at the address %1.\n"
                  "Content of /state: %2 file(s).")
          .arg(host).arg(lines.size()), lines);
+}
+
+
+void FtpSync::synchronizeKeyboards(bool on)
+// ----------------------------------------------------------------------------
+//   Each key of the simulator or of the calculator acts on both, or not
+// ----------------------------------------------------------------------------
+//   Only the keys are exchanged: both must start from the same state. The title
+//   of the window shows the name of the calculator while the link works.
+{
+    QString title = window->windowTitle().section(" - keyboards: ", 0, 0);
+    if (!on)
+    {
+        link->close();
+        window->setWindowTitle(title);
+        return;
+    }
+    link->onOpened = [this, title](const QString &name)
+    {
+        window->setWindowTitle(title + " - keyboards: " + name);
+    };
+    link->onLost = [this, title](const QString &reason)
+    {
+        linkAction->setChecked(false);
+        window->setWindowTitle(title);
+        QMessageBox::warning(window, "Synchronize keyboards", reason);
+    };
+    window->setWindowTitle(title + " - keyboards: connecting...");
+    link->open(host);
 }
 
 

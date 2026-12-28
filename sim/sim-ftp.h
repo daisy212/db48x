@@ -28,7 +28,9 @@
 #include <QObject>
 #include <QStringList>
 
+class BoardLink;
 class MainWindow;
+class QAction;
 class QProgressDialog;
 
 
@@ -51,6 +53,7 @@ private:
     void pull();
     void initCalculator();
     void initSimulator();
+    void synchronizeKeyboards(bool on);
 
     // Messages
     bool fail(const QString &message);
@@ -84,6 +87,8 @@ private:
 
 private:
     MainWindow      *window;
+    BoardLink       *link;
+    QAction         *linkAction;
     QProgressDialog *progress = nullptr;
     bool             busy;
     QString          host;

@@ -35,6 +35,7 @@
 #include "sim-dmcp.h"
 #if DBX_FTP
 #include "sim-ftp.h"
+#include "sim-link.h"
 #include <QMenuBar>
 #endif // DBX_FTP
 #include "symbol.h"
@@ -1946,6 +1947,9 @@ void ui_push_key(int k)
 // ----------------------------------------------------------------------------
 {
     MainWindow::theMainWindow()->pushKey(k);
+#if DBX_FTP
+    BoardLink::keyPushed(k);    // Keyboard synchronization with the board
+#endif // DBX_FTP
 }
 
 

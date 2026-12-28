@@ -95,6 +95,12 @@ connected by USB, through its FTP server (192.168.137.2, or the address given
 by the environment variable `DB50X_FTP`):
 
 * `Test connection`: list `/state`;
+* `Synchronize keyboards`: while it is checked, each key pressed in the
+  simulator or on the calculator acts on both. The title of the window shows
+  the name of the calculator. Only the keys are exchanged: start from the same
+  state on both sides (`Simulator to calculator`, then `StLoad` on the
+  calculator). The messages, on TCP port 4850, are described in
+  `sim/sim-link.h`;
 * `Simulator to calculator`: send `/state` and `/config`;
 * `Calculator to simulator`: receive `/state` and `/data`, then reload the
   state;
