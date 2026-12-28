@@ -2220,17 +2220,20 @@ static const uint alpha_width = 30;
 #if DBxxxx
 static coord dbx_busy_zone_left(coord batteryLeft)
 // ----------------------------------------------------------------------------
-//   Bord gauche (fixe) de la zone du curseur running dans la barre d'etat
+//   Left edge (fixed) of the running cursor zone in the status bar
 // ----------------------------------------------------------------------------
-//   La zone fait DBX_BUSY_WIDTH_CHARS largeurs de 'M' et se termine a gauche
-//   des indicateurs shift / alpha. Tout ce qui est a gauche appartient au
-//   texte de la barre (date, heure, nom d'etat), efface a chaque redessin.
+//   The zone is LCD_W / DBX_BUSY_WIDTH_DIV wide, but at least two 'M' so that
+//   the cursor can move, and ends at the left of the shift / alpha
+//   annunciators. All that is on its left belongs to the text of the bar
+//   (date, time, state name), erased each time it is redrawn.
 {
     if (batteryLeft <= 0)
         return header_width;            // batterie pas encore dessinee
     font_p f     = Settings.header_font();
     coord  right = batteryLeft - coord(alpha_width + ann_width);
-    coord  left  = right - coord(DBX_BUSY_WIDTH_CHARS * f->width('M'));
+    coord  width = std::max(coord(LCD_W / DBX_BUSY_WIDTH_DIV),
+                            coord(2 * f->width('M')));
+    coord  left  = right - width;
     if (left < 1)
         left = 1;
     return left;

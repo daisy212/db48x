@@ -16,9 +16,9 @@
 #define FIRMWARE   (1)
 
 
-// Largeur de la zone du curseur "running" dans la barre d'etat, en largeurs de 'M'
-// (le curseur se deplace sur DBX_BUSY_WIDTH_CHARS - 1 caracteres)
-#define DBX_BUSY_WIDTH_CHARS   8
+// Width of the "running" cursor zone in the status bar: LCD_W / DBX_BUSY_WIDTH_DIV
+// (at least two 'M' of the header font, see dbx_busy_zone_left)
+#define DBX_BUSY_WIDTH_DIV     12
 
 // Optimisations locales du cœur db48x (commenter pour revenir au code upstream)
 // DBX_STACK_CACHE  : le nettoyage des temporaires n'invalide que les entrees
