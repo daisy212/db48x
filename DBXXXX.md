@@ -89,6 +89,8 @@ saved to that file when the simulator quits. `./db50c-casio -I` copies the
 files again. It overwrites them, except the files that already exist in
 `state/` and the existing `*.cfg` files; `data/` is never changed.
 `config/keymap50.cfg` goes back to its initial content, `config/db50x.50k`.
+The keymap `config/db50x.50k` is also updated without `-I`, see
+[Keymap file](#keymap-file).
 
 The `Calculator` menu of `sim50vga` exchanges files with a DBxxxx board
 connected by USB, through its FTP server (192.168.137.2, or the address given
@@ -190,23 +192,25 @@ changes by hand, as shown by
 
 ## Keyboard
 
-<img src="keyb_50/DB50X-keyboard-300dpi.png" alt="DB50X keyboard of the fx-CG50 / Graph 90+E" width="420">
+<img src="sim/graph_75.png" alt="DB50X keyboard of the fx-CG50 / Graph 90+E" width="420">
 
 The DB50X functions of the 50-key Casio keyboard (fx-CG50 / Graph 90+E, and
 the DBxxxx boards in a Graph 75 / 85 case). On each key is its direct
 function; above it are printed:
 
 * in **yellow** (left), the function with **Shift**;
-* in **blue**, the function with **Shift2**; on the keys of rows F to I (7 to
-  Run), the blue characters are typed with Shift2 in alpha mode only, except
-  `Clear` ([F4]) and `Cr` ([F5]), which do not need alpha mode;
-* in **black** (right), the letter in **alpha** mode. Around the arrows, the
-  black labels are not letters but direct functions, without shift:
-  `<Menu` (◀), `Stack` (▲), `Edit` (▼) and `Char` (▶).
+* in **blue**, the function with **Shift2**. On the keys of rows F to I (7 to
+  EVAL), the blue character at the right of the letter is typed with Shift2 in
+  alpha mode only. [F4] and [F5] have no letter: `Undo` and `CLR` do not need
+  alpha mode;
+* in **white**, the letter in **alpha** mode. Around the arrows, the white
+  labels are not letters but direct functions, without shift:
+  `MENU` (◀, the last menu), `STACK` (▲), `EDIT` (▼) and `CHAR` (▶).
 
-The image is [`keyb_50/DB50X-keyboard-300dpi.png`](keyb_50/DB50X-keyboard-300dpi.png),
-at 300 dpi: printed at 100 % it measures about 84 × 109 mm, the size of the
-calculator keyboard. Key sizes are approximate.
+Menus are in capitals (`LIST`, `PLOT`), functions are not (`Undo`, `LstX`).
+
+The image is [`sim/graph_75.png`](sim/graph_75.png), the keyboard of the
+50-key simulators; [`sim/graph_75.svg`](sim/graph_75.svg) is its source.
 
 ### Keys and menus
 
@@ -289,7 +293,7 @@ starts with SHIFT, row C with ALPHA, and so on down to row I (0, ., ×10ˣ,
   Fonts are chosen in UI: numbers 0 to 12 are the DB48X fonts, 15 to 50 (and
   54) give the font height in pixels, see [Font numbers](#font-numbers).
 
-* **[B2] Shift2: MainMenu**, **[C2] Shift2: FilesMenu.**
+* **[B2] Shift2: MainMenu.**
 * **[B4] Shift: Casio**, back to the Casio world (the main menu of the OS):
   Shift, then Shift2, one after the other; the state is saved first.
 * **[B3] VARS**, with two related functions: `UpDirectory` (Shift) and
@@ -302,7 +306,7 @@ starts with SHIFT, row C with ALPHA, and so on down to row I (0, ., ×10ˣ,
 * **[C5] ▼**: edit the object on level 1 of the stack, or cursor down while
   editing. Shift opens the Edit menu.
 * **[C6] ▶ CharactersMenu**, available with Shift while editing.
-* **[I2] Shift: IO.** File commands on the `/data` tree of the file system
+* **[C2] Shift2: IOMenu.** File commands on the `/data` tree of the file system
   (`"name" STO` / `RCL`).
 
   <img src="keyb_50/menu-io.png" alt="IO menu" width="640">
@@ -318,11 +322,30 @@ starts with SHIFT, row C with ALPHA, and so on down to row I (0, ., ×10ˣ,
   | DiskFree, DiskSize | free space and size of the file system |
   | Save | save the state |
 
-* **[I5] Run**: evaluate the object on level 1 of the stack, or resume a halted
+* **[I2] Shift: FilesMenu**, the Files menu of DB48X.
+* **[E4] STK**: `ListMenu` (Shift) and `MatrixMenu` (Shift2).
+* **[E5] x⇄y**: Shift enters a list `{ }`, Shift2 a vector or a matrix `[ ]`,
+  in alpha mode too.
+* **[F4] ←**: `LastX` (Shift), the last argument of the previous command, and
+  `Undo` (Shift2). While editing, Shift deletes the character on the right.
+* **[F5] ENTER**: Shift enters a text `" "`. Shift2 opens the Clear menu, or
+  inserts a new line while editing or in alpha mode.
+* **[I5] EVAL**: evaluate the object on level 1 of the stack, or resume a halted
   program. While editing, insert a space, `=` in an equation, or `;` between
   parentheses.
   Shift: Help, or nothing while editing. Shift2: `{ }`. `« »` is in the
   Program menu ([E3]).
+
+### Characters not printed on the keyboard
+
+In alpha mode, Shift and Shift2 with the keys of rows D and E also type:
+
+| Row | | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| D | Shift | Σ | ^ | √ | ∂ | σ | ▶ |
+| D | Shift2 | ∏ | ∆ | ↑ | μ | θ | ' |
+| E | Shift | ( | … | ⇄ | ≠ | { | π |
+| E | Shift2 | → | ← | ↓ | ≤ | [ | ≥ |
 
 ### Menu keys that cycle
 
@@ -383,10 +406,16 @@ The 50-key simulators load the same file, `config/db50x.50k`, from their
 data folder (`~/.local/share/DB48X/DB48X/`), with their own choice file
 `config/keymap50.cfg` (option `-k`): all the simulators share this folder,
 and `config/keymap.cfg` stays the choice of the DM42 / DM32 ones. The data
-folder is filled only at the first start or with `-I`: after a change of
-`db50x.50k`, start once with `-I` (the existing states are kept, `keymap50.cfg`
-selects `db50x.50k` again), or copy the file to
-`~/.local/share/DB48X/DB48X/config/`.
+folder is filled at the first start or with `-I`. When the simulator is built
+with a new `db50x.50k`, it installs it at its next start; your own changes
+to the installed file are kept until then, and the replaced file is saved as
+`keymap50.bak` in the data folder. To keep a personal keymap, give it another
+name and select it in `config/keymap50.cfg`.
+
+On a calculator, the keymap is not updated with the program: send the new
+`db50x.50k` too, with `Simulator to calculator` or `Init Calc` for a DBxxxx
+board, or by copying it to `/config`. An old keymap keeps the old functions
+of the keys. It is read again at start and by `StLoad`.
 
 ## Fonts
 
