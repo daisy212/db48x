@@ -6018,20 +6018,14 @@ bool user_interface::handle_editing(int key)
                     return true;
             break;
 #if KBD_CASIO_50
-        case K_E4:
-            if (shift)
-            {
-                // [E4] Shift enters a list
-                insert('{', PROGRAM);
-                last = 0;
-                return true;
-            }
-            break;
         case K_E5:
-            if (shift)
+            if (shift || xshift)
             {
-                // [E5] Shift enters a vector or matrix
-                insert('[', MATRIX);
+                // [E5] Shift enters a list, Shift2 a vector or matrix
+                if (xshift)
+                    insert('[', MATRIX);
+                else
+                    insert('{', PROGRAM);
                 last = 0;
                 return true;
             }
@@ -6323,7 +6317,7 @@ bool user_interface::handle_alpha(int key)
         '_',  '_', '_', '_', '_', '_', 
 
         L'Σ', '^', L'√', L'∂', L'σ', L'▶',
-        '(', L'…', L'⇄', '{', '[', L'π',    // E: [E4] {, [E5] [
+        '(', L'…', L'⇄', L'≠', '{', L'π',   // E: [E5] {
         '7', '8', '9', L'±', '"',           // F: [F5] ENTER quotes
         '4', '5', '6', L'×',L'÷',
           '1', '2', '3', '+', '-',
@@ -6335,7 +6329,7 @@ bool user_interface::handle_alpha(int key)
         L'≤', L'μ', '_', L'≥', L'≠', '\'',  // Raw B1-b6
         L'∏', 'd', L'↑', L'μ', L'θ', '\'',  // C
         L'∏', L'∆', L'↑', L'μ', L'θ', '\'', // D: as the DM42 (letters A-F)
-        L'→', L'←', L'↓', L'≤', L'≠', L'≥', // E: as the DM42 (letters G-L)
+        L'→', L'←', L'↓', L'≤', '[', L'≥',  // E: as the DM42 (letters G-L), [E5] [
 
         L'Ω',  '?',  '%',  L'∡', '\n',     // F
         L'@',  '#',  L'$', L'€' , '/',      // G
@@ -6984,8 +6978,8 @@ static const byte defaultShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_E2,		menu::ID_EquationsMenu),            // solv   , equations
     OP2BYTES(K_E3,		menu::ID_DebugMenu),				// prg    , debug
 
-    OP2BYTES(K_E4,      command::ID_UINoShift),             // stk    , { in handle_editing
-    OP2BYTES(K_E5,      command::ID_UINoShift),             // x<>y   , [ in handle_editing
+    OP2BYTES(K_E4,      menu::ID_ListMenu),                 // stack  , list
+    OP2BYTES(K_E5,      command::ID_UINoShift),             // x<>y   , { in handle_editing
     OP2BYTES(K_E6,		command::ID_ToDecimal),              // '()   , >num
 
     OP2BYTES(K_F1,		menu::ID_IntegrationMenu),           // 7      , Dx
@@ -7107,8 +7101,8 @@ static const byte defaultSecondShiftedCommand[2*user_interface::NUM_KEYS] =
     OP2BYTES(K_E1,      menu::ID_ConstantsMenu),
     OP2BYTES(K_E2,      menu::ID_SolvingMenu),         // Alpha
     OP2BYTES(K_E3,      command::ID_MemoryMenu),                       // prg        , debug   , memory
-    OP2BYTES(K_E4,      menu::ID_ListMenu),                 // stack  , {    , list
-    OP2BYTES(K_E5,      menu::ID_MatrixMenu),               // x<>y   , [    , matrix
+    OP2BYTES(K_E4,      menu::ID_MatrixMenu),               // stack  , list , matrix
+    OP2BYTES(K_E5,      command::ID_UINoShift),             // x<>y   , {    , [ in handle_editing
     OP2BYTES(K_E6,      command::ID_UINoShift),
 
     OP2BYTES(K_F1,      command::ID_UINoShift),
