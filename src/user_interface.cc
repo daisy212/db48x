@@ -1994,6 +1994,9 @@ bool user_interface::draw_header()
                | (uint(Settings.Time24H())        << 8)
                | (uint(Settings.ShowVoltage())    << 9)
                | (uint(Settings.DateSeparator())  << 16);
+#if DBxxxx || DBX_FONTS
+    style |= uint(Settings.HeaderFont()) << 24;     // DBxxxx : bar height
+#endif // DBxxxx
     bool restyle = style != lastStyle;
     if (restyle)
     {
