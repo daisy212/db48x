@@ -234,11 +234,7 @@ Access: [AlarmMenu](#alarmmenu) 🟨 F3; [TimeMenu](#timemenu-reference) 🟦 F4
 
 Access: [ModesMenu](#modesmenu-reference) 🟨 F5
 
-| F1 | F2 | F3 | F4 | F5 | F6 |
-|:--:|:--:|:--:|:--:|:--:|:--:|
-|   |   |   |   |   |   |
-| [→Time](#settime) | [→Date](#setdate) | [Voltage](#batteryvoltage) | _Temp_ |   |   |
-| PoffTime | BLlevel | BLTime | TMzone | CpuFreq | _HardReset_ |
+The contents depend on the machine, see [DBxxxx settings](#dbxxxx-settings).
 
 ### DebugMenu Reference
 
@@ -386,11 +382,7 @@ Access: 🟨 Q (8); [SymbolicMenu](#symbolicmenu) 🟦 F1
 
 Access: 🟦 (-); [MainMenu](#mainmenu-reference) 🟦 F5
 
-| F1 | F2 | F3 | F4 | F5 | F6 |
-|:--:|:--:|:--:|:--:|:--:|:--:|
-|   |   |   |   |   |   |
-| [Save](#savestate) | [MinimumBatteryVoltage](#minimumbatteryvoltage) |   |   |   |   |
-| [Save](#savestate) | _Load_ | _Print_ | [Voltage](#batteryvoltage) | [USB?](#usbpowered) | [Low?](#lowbattery) |
+The contents depend on the machine, see [File commands](#file-commands).
 
 ### LinearSolverMenu
 
@@ -780,11 +772,7 @@ Access: I (R↓); [MainMenu](#mainmenu-reference) 🟨 F5; [ProgramMenu](#progra
 
 Access: [ModesMenu](#modesmenu-reference) 🟨 F6
 
-| F1 | F2 | F3 | F4 | F5 | F6 |
-|:--:|:--:|:--:|:--:|:--:|:--:|
-|   |   |   |   |   |   |
-| _Clean_ | _Delete_ |   |   |   |   |
-| [Save](#savestate) | _SaveUpV_ | _List_ | _SetName_ | _Load_ | _Merge_ |
+The contents depend on the machine, see [State commands](#state-commands).
 
 ### StatisticsMenu
 

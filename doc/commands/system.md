@@ -330,11 +330,17 @@ Capture the current state of the screen in a dated file stored on the flash stor
 
 ## BatteryVoltage
 
-Return the current battery voltage as a decimal value.
+Return the current battery voltage in millivolts, with its unit, for example
+`2950_mV`.
 
 ## USBPowered
 
 Returns `True` if the calculator is connected to USB power.
+
+<!--- DM32 --->
+On the fx-CG50, the result is always `False`. On the u5g9, it is always `True`.
+
+<!--- !DM32 --->
 
 Programmers can use this command in a long-running program to alter the
 frequency of power-hungry operations such as displaying on the screen.
@@ -352,6 +358,14 @@ Returns `True` if the calculator is running low on battery, which is defined as
 having less than 1/4th of the charge between 3000 mV and the value defined in
 `MinimumBatteryVoltage`.
 
+<!--- DM32 --->
+On the fx-CG50 and the u5g7, the limit is 4200 mV for alkaline cells and
+4400 mV for NiMH cells, see [NiMHBatteries](#nimhbatteries). On the u585 and
+the u5g9, it is 1/8th of the charge between 3600 mV and
+`MinimumBatteryVoltage`.
+
+<!--- !DM32 --->
+
 Programmers can use this command in long-running programs to automatically pause
 their programs in order to avoid draining the battery and losing memory.
 
@@ -365,7 +379,7 @@ reliable in detecting low-battery conditions. Use `LowBattery` instead.
 
 This setting defines the minimum battery voltage in millivolts where the
 calculator will automatically switch off to preserve battery. The default
-value is 2600mV, which appears to be safe even with no-brand batteries.
+value is 2500mV, which appears to be safe even with no-brand batteries.
 
 Experimentally, the DM42 can operate at much lower voltages than 2.4V, but some
 operations become unreliable or even cause a reset. Notably, the calculator may
@@ -376,6 +390,12 @@ automatically switch off with a message on the screen requesting to connect to
 USB power or to change the battery. Selecting a higher value than the
 default can be used to have an early reminder that you need to purchase
 replacement batteries.
+
+<!--- DM32 --->
+This setting has no effect on the fx-CG50 and the u5g7, which use the levels of
+[NiMHBatteries](#nimhbatteries).
+
+<!--- !DM32 --->
 
 
 ## BatteryRefresh

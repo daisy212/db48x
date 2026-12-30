@@ -85,6 +85,15 @@ KEY_LETTERS = {
 
 SHIFT_SYMBOLS = ['', '🟨 ', '🟦 ']   # plane 0/1/2
 
+# Menus with several definitions in menu.cc, selected by #if for each DBxxxx
+# machine: a link to doc/commands/dbxxxx.md instead of a table (dm32 only,
+# the model used for the 50-key keyboard)
+DBXXXX_MENUS = {
+    'DBxxxxMenu': 'DBxxxx settings',
+    'IOMenu':     'File commands',
+    'StateMenu':  'State commands',
+}
+
 
 # ─────────────────────────── helpers ────────────────────────────────────────
 
@@ -663,6 +672,11 @@ def main():
                                     key_labels, conflicts)
         if access:
             out.append(access)
+        if model == 'dm32' and name in DBXXXX_MENUS:
+            topic = DBXXXX_MENUS[name]
+            out.append(f'The contents depend on the machine, see '
+                       f'[{topic}](#{_gh_anchor(topic)}).\n')
+            continue
         out.append(menu_table(name, items, name_map, doc_index, menu_names, conflicts))
 
     # ── placeholder sections for external (dynamically populated) menus ──────

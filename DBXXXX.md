@@ -92,6 +92,11 @@ files again. It overwrites them, except the files that already exist in
 The keymap `config/db50x.50k` is also updated without `-I`, see
 [Keymap file](#keymap-file).
 
+`make sim50` ... `make sims50` also copy the help, `db50x.md` and its index
+`db50x.idx`, into that data folder when it exists, and into
+`ftp_dir/help/` of the repository of the STM32 boards when it is found
+(`DBX_SES`, by default `/mnt/d/db48x_ses`).
+
 The `Calculator` menu of `sim50vga` exchanges files with a DBxxxx board
 connected by USB, through its FTP server (192.168.137.2, or the address given
 by the environment variable `DB50X_FTP`):

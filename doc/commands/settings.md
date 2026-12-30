@@ -1116,6 +1116,12 @@ Number of bins used to draw statistical plots (e.g. `BarPlot`) when the
 The calculator can save and restore state in files with extension `.48S`.
 This feature is available through the `Setup` menu (Shift-`0`).
 
+<!--- DM32 --->
+On the 50-key keyboard, it is in the `State` menu of the `Modes` menu, see
+[State commands](#state-commands).
+
+<!--- !DM32 --->
+
 The following information is stored in state files:
 
 * Global variables

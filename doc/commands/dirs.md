@@ -134,6 +134,10 @@ value for `X` from an enclosing directory. Use [PurgeAll](#PurgeAll) if you want
 to purge a variable including in enclosing directories. The same non-empty
 directory restriction applies to `PurgeAll`.
 
+If `Name` is a text, `Purge` deletes the file with that name on the
+[flash storage](#flash-storage), without confirmation. The name must include
+the extension: `"notes.txt" Purge`.
+
 ## PurgeAll
 
 Delete a global variable from the current directory and enclosing directories.

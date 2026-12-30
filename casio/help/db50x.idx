@@ -1,106 +1,109 @@
 238633:# Aeronautics functions
-1590511:# Alarms and System Commands
-1607352:# Analytic functions
-1526468:# Angle settings
+1600802:# Alarms and System Commands
+1618106:# Analytic functions
+1536647:# Angle settings
 1323462:# Arithmetic
 1335409:# Astronomy & Astronautics Library
 1363129:# Base functions
-1532557:# Base settings
-1434637:# Bitmap operations
+1542736:# Base settings
+1444816:# Bitmap operations
 1368638:# Bitmaps
 1365293:# Bitwise operations
 1368665:# Chemistry library
 257326:# Climatology functions
-1527977:# Command display
-1533233:# Command tuning
+1538156:# Command display
+1543412:# Command tuning
 1380023:# Comparisons
-1543511:# Compatibility settings
+1553690:# Compatibility settings
 1385941:# Constants
-1494811:# Continued fractions
-1401786:# Debugging
-1524434:# Display Grouping and Spacing
-1516689:# Display settings
+1504990:# Continued fractions
+1401786:# DBxxxx settings
+1411783:# Debugging
+1534613:# Display Grouping and Spacing
+1526868:# Display settings
 459777:# Equations library
-1547362:# Evaluation settings
-1417765:# Finance
-1422173:# Flags
-1415319:# Flow control
-1423204:# Fonts
-1424306:# Graphic commands
+1557541:# Evaluation settings
+1406248:# File commands
+1427944:# Finance
+1432352:# Flags
+1425498:# Flow control
+1433383:# Fonts
+1434485:# Graphic commands
 1014105:# Graphing functions
 218956:# Implementation status
 1326740:# Integer arithmetic and polynomials
 47505:# Introduction to RPL
-1441180:# Library Management
+1451359:# Library Management
 1385259:# Lists, Matrix and String commands
 1367245:# Logical operations
 1032036:# Menus
 1034308:# Meteorology functions
-1480585:# Missions — Earth To Mars & Back
+1490764:# Missions — Earth To Mars & Back
 1038397:# Navigation functions
-1550888:# Numeric solvers
-1495833:# Numerical conversions
-1493531:# Numerical integration
-1497506:# Objects
-1603567:# Operations on text
+1561179:# Numeric solvers
+1506012:# Numerical conversions
+1503710:# Numerical integration
+1507685:# Objects
+1614321:# Operations on text
 1322496:# Operations with Angles
 1382294:# Operations with Complex Numbers
-1460245:# Operations with Matrices and vectors
-1509688:# Operations with Ranges
-1574075:# Operations with Symbolic Expressions
-1619878:# Operations with Units
-1451972:# Operations with data
+1470424:# Operations with Matrices and vectors
+1519867:# Operations with Ranges
+1584366:# Operations with Symbolic Expressions
+1630632:# Operations with Units
+1462151:# Operations with data
 0:# Overview
 238536:# Performance measurements
 1069688:# Phyphox functions
-1549377:# Plot settings
-1521412:# Polynomial settings
+1559556:# Plot settings
+1531591:# Polynomial settings
 1389862:# Precision control
-1529730:# Precision settings
+1539909:# Precision settings
 1078635:# Probability functions
 53091:# Quickstart guide
 148060:# RPL Programming
 187449:# Release notes
-1513034:# SD Card
-1500622:# Scalable plots and graphics
-1514642:# Settings
-1627686:# Soft Menus Tree
-1558936:# Stack manipulation
-1550639:# States
+1523213:# SD Card
+1510801:# Scalable plots and graphics
+1524821:# Settings
+1638440:# Soft Menus Tree
+1569227:# Stack manipulation
+1409247:# State commands
+1560818:# States
 1189590:# Statistical tests
-1561052:# Statistics
-1541877:# Statistics settings
-1602597:# Tagged objects
+1571343:# Statistics
+1552056:# Statistics settings
+1613351:# Tagged objects
 1395539:# Time and Date Commands
-1607855:# Transcendental functions
+1618609:# Transcendental functions
 125291:# Types
-1621441:# USB Communications
+1632195:# USB Communications
 1218056:# Uncertainty
-1612056:# User Interface
-1534652:# User interface
-1621815:# UserModeMenu
-1404431:# Variables
+1622810:# User Interface
+1544831:# User interface
+1632569:# UserModeMenu
+1414428:# Variables
 1381341:## <
 1380347:## =
 1380877:## ==
 1381812:## >
 384473:## A. GASES (at `StdT = 273.15 K = 0°C`, `StdP = 101.325 kPa`)
-1590598:## ACK
-1590850:## ACK
-1590642:## ACKALL
-1590894:## ACKALL
-1610493:## ACOS
-1611022:## ACOSH
-1458246:## ADDROT
+1600889:## ACK
+1601141:## ACK
+1600933:## ACKALL
+1601185:## ACKALL
+1621247:## ACOS
+1621776:## ACOSH
+1468425:## ADDROT
 1328283:## ADDTMOD
-1584563:## ALLROOTS
-1610463:## ASIN
-1610980:## ASINH
-1584722:## ASSUME
-1610525:## ATAN
-1610754:## ATAN2
-1611066:## ATANH
-1468249:## AXL
+1594854:## ALLROOTS
+1621217:## ASIN
+1621734:## ASINH
+1595013:## ASSUME
+1621279:## ATAN
+1621508:## ATAN2
+1621820:## ATANH
+1478428:## AXL
 1326530:## Abs
 406349:## Acetic Acid constants
 38887:## Acknowledgements and credits
@@ -114,12 +117,13 @@
 435503:## Al Alloy constants
 425548:## Al Metal constants
 418432:## Al2O3 Sapphire constants
-1585630:## AlgebraConfiguration
-1586106:## AlgebraVariable
+1595921:## AlgebraConfiguration
+1596397:## AlgebraVariable
 49169:## Algebraic mode
-1418887:## Amort
-1419793:## AmortTable
-1450764:## AnagramLibrary
+1405263:## AlkalineBatteries
+1429066:## Amort
+1429972:## AmortTable
+1460943:## AnagramLibrary
 1367678:## And
 62580:## Angle operations
 1029952:## Anim
@@ -132,9 +136,9 @@
 1366269:## ArithmeticShiftRight
 1366385:## ArithmeticShiftRightByte
 1366517:## ArithmeticShiftRightCount
-1461464:## Array→
-1624413:## AssignKey
-1412281:## Assignment
+1471643:## Array→
+1635167:## AssignKey
+1422460:## Assignment
 1340419:## AstroExamplesLibrary
 1350985:## AstronTXPrecision
 732112:## Astronautics
@@ -143,25 +147,27 @@
 1336588:## AstronomyLibrary
 1376399:## AtWt
 1376775:## AtWtσ
-1442309:## Attach
-1538833:## AutoScaleStack
-1581770:## AutoSimplify
-1540492:## AutomaticConstants
-1541274:## AutomaticXLibs
-1592058:## AvailableMemory
-1563681:## Average
+1452488:## Attach
+1549012:## AutoScaleStack
+1592061:## AutoSimplify
+1550671:## AutomaticConstants
+1551453:## AutomaticXLibs
+1602349:## AvailableMemory
+1573972:## Average
 402108:## B. LIQUIDS (at `T = 293.15 K = 0°C`, `StdP = 101.325 kPa`)
-1468298:## BASIS
+1478477:## BASIS
 416233:## BK7 Glass constants
-1508603:## BarPlot
-1532890:## Base
-1619977:## BaseUnits
+1402676:## BLTime
+1402380:## BLlevel
+1518782:## BarPlot
+1543069:## Base
+1630731:## BaseUnits
 132442:## Based numbers
-1525361:## BasedSpacing
-1601926:## BatteryRefresh
-1600085:## BatteryVoltage
+1535540:## BasedSpacing
+1612680:## BatteryRefresh
+1610376:## BatteryVoltage
 1318237:## BeamYoung
-1623933:## Behaviour of assigned object
+1634687:## Behaviour of assigned object
 1158114:## BernoulliAll
 1157495:## BernoulliArgs
 1156273:## BernoulliCDF
@@ -172,12 +178,12 @@
 1156621:## BernoulliQ
 1157161:## BernoulliRand
 1156967:## BernoulliSx
-1568348:## BestFit
+1578639:## BestFit
 1138622:## BetaAll
 1138005:## BetaArgs
 1136638:## BetaCDF
 1136809:## BetaCDFc
-1572502:## BetaI
+1582793:## BetaI
 1099876:## BetaLibrary
 1137154:## BetaMu
 1136447:## BetaPDF
@@ -186,9 +192,9 @@
 1137309:## BetaSx
 1345615:## BiElliptic
 125964:## Big integers
-1520974:## BigFractions
-1532775:## Binary
-1423130:## BinaryToFlags
+1531153:## BigFractions
+1542954:## Binary
+1433309:## BinaryToFlags
 1160960:## BinomAll
 1160335:## BinomArgs
 1158786:## BinomCDF
@@ -199,37 +205,37 @@
 1159168:## BinomQ
 1160005:## BinomRand
 1159812:## BinomSx
-1546614:## BitwiseLogicForIntegers
-1426531:## BlankBitmap
-1426296:## BlankGROB
-1425940:## BlankGraphic
-1426834:## BlankPixmap
+1556793:## BitwiseLogicForIntegers
+1436710:## BlankBitmap
+1436475:## BlankGROB
+1436119:## BlankGraphic
+1437013:## BlankPixmap
 132934:## Boolean values
 1231047:## Bound→σ
-1594055:## Bytes
+1604346:## Bytes
 423011:## C Diamond constants
 406165:## C. SOLIDS (at `T = 293.15 K = 20°C`, `StdP = 101.325 kPa`)
 406297:## C1. Materials for optical fibers and waveguides
 416199:## C2. Reference optical glasses
 418397:## C3. Optical crystals (UV & IR)
 425309:## C4. Reference metals (thermal and mechanical engineering)
-1611533:## CBRT
-1468380:## CHOLESKY
-1584637:## CLISTCLOSEBRACKET
-1414987:## CLVAR
+1622287:## CBRT
+1478559:## CHOLESKY
+1594928:## CLISTCLOSEBRACKET
+1425166:## CLVAR
 398669:## CO2 constants
-1462348:## COL+
-1463425:## COL-
-1610899:## COSH
-1469909:## CSWP
+1472527:## COL+
+1473604:## COL-
+1621653:## COSH
+1480088:## CSWP
 420799:## CaF2 constants
 1391202:## Calculating uncertainty
 1308254:## Calorimetry
-1529122:## Capitalized
-1529512:## CapitalizedNames
+1539301:## Capitalized
+1539691:## CapitalizedNames
 438098:## Carbon Steel constants
-1415918:## Case
-1475847:## Catalog
+1426097:## Case
+1486026:## Catalog
 1128170:## CauchAll
 1127548:## CauchArgs
 1126088:## CauchCDF
@@ -240,11 +246,13 @@
 1126436:## CauchQ
 1127202:## CauchRand
 1127018:## CauchSx
+1406907:## Cd
+1407234:## CdUp
 1326398:## Ceil
 1064110:## Celestial NavigationLibrary
 822154:## Celestial Navigation
-1476700:## CharactersMenu
-1606116:## Char→Code
+1486879:## CharactersMenu
+1616870:## Char→Code
 628805:## Chemistry
 269480:## Chemistry constants
 1368830:## ChemistryLibrary
@@ -263,35 +271,36 @@
 1196306:## Chi2TestsLibrary
 1210839:## Chi2Var
 1212176:## Chi2VarArgs
-1591189:## Chuck
-1520094:## ClassicExponent
-1422646:## ClearFlag
-1425856:## ClearLCD
-1558958:## ClearStack
-1563638:## ClearΣ (CLΣ)
+1601480:## Chuck
+1530273:## ClassicExponent
+1411264:## CleanState
+1432825:## ClearFlag
+1436035:## ClearLCD
+1569249:## ClearStack
+1573929:## ClearΣ (CLΣ)
 977840:## Climatology
 257351:## ClimatologyLibrary
 247752:## ClimbVxVy
-1606408:## Code→Text
-1429019:## Color
-1468437:## ColumnNorm
+1617162:## Code→Text
+1439198:## Color
+1478616:## ColumnNorm
 460226:## Columns and Beams
-1464346:## Columns→
+1474525:## Columns→
 85922:## Command line history
 1233063:## CompareLibrary
 117897:## Comparisons and tests
-1521264:## CompatibleBasedNumbers
-1544318:## CompatibleGROBs
-1522490:## CompatiblePolynomials
-1544110:## CompatibleTypes
-1603758:## Compile
-1604093:## CompileToAlgebraic
-1605831:## CompileToExpression
-1604333:## CompileToInteger
-1603891:## CompileToNumber
-1605318:## CompileToObject
-1604826:## CompileToPositive
-1605048:## CompileToReal
+1531443:## CompatibleBasedNumbers
+1554497:## CompatibleGROBs
+1532669:## CompatiblePolynomials
+1554289:## CompatibleTypes
+1614512:## Compile
+1614847:## CompileToAlgebraic
+1616585:## CompileToExpression
+1615087:## CompileToInteger
+1614645:## CompileToNumber
+1616072:## CompileToObject
+1615580:## CompileToPositive
+1615802:## CompileToReal
 64517:## Complex number operations
 133303:## Complex numbers
 94596:## Computations on complex numbers
@@ -299,55 +308,56 @@
 96381:## Computations on vectors
 101497:## Computations with based numbers
 441802:## Computing constants
-1469822:## Cond
+1480001:## Cond
 183018:## Conditional Structures & Commands
-1451342:## ConfigsLibrary
+1461521:## ConfigsLibrary
 264066:## Configuration file
 1382574:## Conj
 1387436:## Constant
-1468586:## ConstantArray
+1478765:## ConstantArray
 1388519:## ConstantName
 1388937:## ConstantRange
 1388724:## ConstantValue
 142622:## Constants
-1477683:## ConstantsMenu
-1628389:## Contents
-1403756:## Continue
-1620060:## Convert
-1424448:## Coordinates
-1411825:## Copy
-1565632:## Correlation
+1487862:## ConstantsMenu
+1639143:## Contents
+1413753:## Continue
+1630814:## Convert
+1434627:## Coordinates
+1422004:## Copy
+1575923:## Correlation
 377338:## Cosmology constants
-1566044:## Covariance
-1410764:## CreateDirectory
+1576335:## Covariance
+1403874:## CpuFreq
+1420943:## CreateDirectory
 159689:## Creating programs on a computer
-1469873:## Cross
+1480052:## Cross
 428413:## Cu Metal constants
-1542122:## CurrentFitSums
-1536535:## CursorBlinkRate
-1535965:## CustomHeaderRefresh
-1478376:## CustomMenu
-1497517:## Cycle
+1552301:## CurrentFitSums
+1546714:## CursorBlinkRate
+1546144:## CustomHeaderRefresh
+1488555:## CustomMenu
+1507696:## Cycle
 1269823:## Cycling
 1343800:## DABf
 1359316:## DAToB
 12:## DB50X on DM32
 1400285:## DDays
-1590757:## DELALARM
-1591009:## DELALARM
+1601048:## DELALARM
+1601300:## DELALARM
 1359782:## DEarthToA
-1494834:## DFC
-1495435:## DFC2F
+1505013:## DFC
+1505614:## DFC2F
 1331654:## DIGITS
-1602298:## DMCPDisplayRefresh
-1600881:## DMCPLowBattery
+1613052:## DMCPDisplayRefresh
+1611520:## DMCPLowBattery
 1399306:## DMS+
 1399509:## DMS-
 1398903:## DMS→
-1417115:## DO
-1619010:## DOFORM
-1470681:## DOT
-1571863:## DataColumns
+1427294:## DO
+1629764:## DOFORM
+1480860:## DOT
+1582154:## DataColumns
 1399812:## Date
 1395933:## Date format
 1396531:## Date+
@@ -355,21 +365,22 @@
 1400047:## DateTime
 1401407:## Datefromjuliandaynumber
 440579:## Dates constants
-1402270:## Debug
-1402021:## DebugMenu
-1546197:## DebugOnError
-1532828:## Decimal
+1412267:## Debug
+1412018:## DebugMenu
+1556376:## DebugOnError
+1543007:## Decimal
 126532:## Decimal numbers
 73215:## Decimal values
-1526395:## DecimalComma
-1526327:## DecimalDot
-1409528:## Decrement
-1526834:## Degrees
-1626097:## DeleteKeys
-1603424:## DeleteTag
+1536574:## DecimalComma
+1536506:## DecimalDot
+1419525:## Decrement
+1537013:## Degrees
+1636851:## DeleteKeys
+1411603:## DeleteState
+1614178:## DeleteTag
 1274169:## DemoExmnF2D
 1086561:## DemoHisto
-1444086:## DemoLibrary
+1454265:## DemoLibrary
 1093245:## DemoMarkov
 1304853:## DemoPendulum
 1217308:## DemoTPower
@@ -378,78 +389,80 @@
 1272488:## DemosLibrary
 1272975:## DemoΔConcord
 1273454:## DemoσConcord
-1571731:## DependentColumn
-1503819:## Depnd
-1559009:## Depth
-1580274:## Derivative
+1582022:## DependentColumn
+1513998:## Depnd
+1569300:## Depth
+1590565:## Derivative
 2309:## Design overview
-1443003:## Detach
-1543630:## DetailedTypes
-1470628:## Determinant
+1453182:## Detach
+1553809:## DetailedTypes
+1480807:## Determinant
 15426:## Differences with other RPLs
-1411520:## DirectoryPath
-1517179:## DisplayModesMenu
+1421699:## DirectoryPath
+1408124:## DiskFree
+1408330:## DiskSize
+1527358:## DisplayModesMenu
 76565:## Displaying decimal values
 61878:## Displaying the on-line help for a function
-1545469:## DistinguishSymbolCase
+1555648:## DistinguishSymbolCase
 1325311:## Divide
-1434171:## DrawLine
-1432713:## DrawStyledText
-1430675:## DrawText
-1559048:## Drop
-1559099:## Drop2
-1559144:## DropN
+1444350:## DrawLine
+1442892:## DrawStyledText
+1440854:## DrawText
+1569339:## Drop
+1569390:## Drop2
+1569435:## DropN
 384804:## Dry Air constants
-1559214:## Duplicate
-1559262:## Duplicate2
-1559377:## DuplicateN
-1559313:## DuplicateTwice
+1569505:## Duplicate
+1569553:## Duplicate2
+1569668:## DuplicateN
+1569604:## DuplicateTwice
 1323283:## D→R
-1619689:## EDACTOKEN
-1619324:## EDDOWN
-1619427:## EDEND
-1619066:## EDINSERT
-1619183:## EDLEFT
-1619552:## EDLEND
-1619483:## EDLSTART
-1619780:## EDMODE
-1619114:## EDREMOVE
-1619233:## EDRIGHT
-1619367:## EDSTART
-1619617:## EDTOKEN
-1619285:## EDUP
-1470733:## EGV
-1470742:## EGVL
-1417542:## ELSEERR
-1416865:## ENDCASE
-1417206:## ENDDO
-1417609:## ENDERR
-1416791:## ENDTHEN
-1417356:## ENDWHILE
+1630443:## EDACTOKEN
+1630078:## EDDOWN
+1630181:## EDEND
+1629820:## EDINSERT
+1629937:## EDLEFT
+1630306:## EDLEND
+1630237:## EDLSTART
+1630534:## EDMODE
+1629868:## EDREMOVE
+1629987:## EDRIGHT
+1630121:## EDSTART
+1630371:## EDTOKEN
+1630039:## EDUP
+1480912:## EGV
+1480921:## EGVL
+1427721:## ELSEERR
+1427044:## ENDCASE
+1427385:## ENDDO
+1427788:## ENDERR
+1426970:## ENDTHEN
+1427535:## ENDWHILE
 1056321:## ENU→LLH
-1490383:## ETMB1
-1491160:## ETMB2
-1492137:## ETMB3
-1492852:## ETMB4
-1610823:## EXP
-1611455:## EXP10
-1481646:## Earth To Mars & BackLibrary
+1500562:## ETMB1
+1501339:## ETMB2
+1502316:## ETMB3
+1503031:## ETMB4
+1621577:## EXP
+1622209:## EXP10
+1491825:## Earth To Mars & BackLibrary
 319720:## Earth constants
 1338365:## EarthLibrary
 1360555:## EaΦf
-1474226:## EchelonFormKeepLastColumn
-1474532:## EchelonFormReduceLastColumn
-1612074:## EditorCopy
-1612131:## EditorCut
-1612188:## EditorPaste
-1612256:## EditorSearch
-1539595:## EditorWrapColumn
+1484405:## EchelonFormKeepLastColumn
+1484711:## EchelonFormReduceLastColumn
+1622828:## EditorCopy
+1622885:## EditorCut
+1622942:## EditorPaste
+1623010:## EditorSearch
+1549774:## EditorWrapColumn
 465482:## Electricity
 286680:## Electromagnetism constants
 1374850:## Element
 1369008:## ElementsLibrary
 1375807:## ElmData
-1517778:## EngineeringDisplay
+1527957:## EngineeringDisplay
 120284:## Enjoy the calculator!
 104907:## Entering a program
 91201:## Entering an algebraic expression
@@ -460,25 +473,25 @@
 90269:## Entering text
 1337260:## Ephemeris Orbital ElementsLibrary
 1304243:## EqDemosLibrary
-1587809:## Equation
+1598100:## Equation
 147573:## Equations Library
 1368356:## Equiv
 1386602:## EulerianNumber
-1589076:## EvalEq
+1599367:## EvalEq
 1363147:## Evaluate
-1482187:## ExamplesLibrary
+1492366:## ExamplesLibrary
 261129:## ExcessFit
 1368492:## Excludes
-1539960:## ExitClearsMenu
-1539805:## ExitKeepsMenu
+1550139:## ExitClearsMenu
+1549984:## ExitKeepsMenu
 1266384:## ExmnF2D
 1264974:## ExmnFxjxi
 1261509:## Exmnf
-1611619:## Exp2
-1540347:## ExplicitConstants
-1541138:## ExplicitXLibs
-1498785:## Explode
-1611565:## Expm1
+1622373:## Exp2
+1550526:## ExplicitConstants
+1551317:## ExplicitXLibs
+1508964:## Explode
+1622319:## Expm1
 1114800:## ExponAll
 1114190:## ExponArgs
 1112982:## ExponCDF
@@ -489,45 +502,49 @@
 1113344:## ExponQ
 1113855:## ExponRand
 1113690:## ExponSx
-1568585:## ExponentialFit
-1575359:## Expression rewrite
-1583692:## ExpressionVariables
+1578876:## ExponentialFit
+1585650:## Expression rewrite
+1593983:## ExpressionVariables
 135947:## Expressions
 1385729:## Extract
-1590796:## FINDALARM
-1591048:## FINDALARM
-1423394:## FNT1STK
-1423508:## FNTCMDL
-1423686:## FNTFORM
-1424100:## FNTHELP
-1424150:## FNTHLPT
-1423453:## FNTMENU
-1423293:## FNTPG
-1423628:## FNTPLOT
-1423260:## FNTRCL
-1423571:## FNTSTAT
-1423339:## FNTSTK
-1423213:## FNTSTO
-1416939:## FOR
-1417721:## FORDN
-1417675:## FORUP
+1405409:## FCPU
+1408790:## FFormat
+1601087:## FINDALARM
+1601339:## FINDALARM
+1407554:## FMkDir
+1433573:## FNT1STK
+1433687:## FNTCMDL
+1433865:## FNTFORM
+1434279:## FNTHELP
+1434329:## FNTHLPT
+1433632:## FNTMENU
+1433472:## FNTPG
+1433807:## FNTPLOT
+1433439:## FNTRCL
+1433750:## FNTSTAT
+1433518:## FNTSTK
+1433392:## FNTSTO
+1427118:## FOR
+1427900:## FORDN
+1427854:## FORUP
 242915:## FPlan
-1468185:## FROMDIAG
-1603649:## FROMUTF
+1478364:## FROMDIAG
+1614403:## FROMUTF
+1407819:## FRmDir
 1207057:## FTestLR
 1212589:## FTestVar
 1213891:## FTestVarArgs
-1620367:## FactorUnit
+1631121:## FactorUnit
 1327277:## Factorial
 1333903:## Factors
 1380282:## False
-1519949:## FancyExponent
+1530128:## FancyExponent
 431920:## Fe Metal constants
-1454881:## Filter
-1582787:## FinalAlgebraResults
+1465060:## Filter
+1593078:## FinalAlgebraResults
 701862:## Finance
-1418162:## FinanceRounding
-1417876:## FinanceSolverMenu
+1428341:## FinanceRounding
+1428055:## FinanceSolverMenu
 1186469:## FisherAll
 1185838:## FisherArgs
 1184357:## FisherCDF
@@ -539,35 +556,36 @@
 1185278:## FisherRand
 1185079:## FisherSx
 1197053:## FisherTestsLibrary
-1517481:## FixedDisplay
-1423066:## FlagsToBinary
-1407053:## Flash storage
-1536333:## FlatMenus
+1527660:## FixedDisplay
+1433245:## FlagsToBinary
+1417050:## Flash storage
+1408536:## FlashId
+1546512:## FlatMenus
 239394:## Flight ManagementLibrary
 1339413:## Flight ParametersLibrary
-1422689:## FlipFlag
+1432868:## FlipFlag
 1326350:## Floor
 484027:## Fluids
 488536:## Forces and Energy
 1378452:## Formula
 1326487:## FracPart
-1525049:## FractionSpacing
+1535228:## FractionSpacing
 126274:## Fractions
-1591838:## FreeMemory
-1568875:## FrequencyBins
-1429985:## FromLCD
-1587157:## FromPolynomial
-1512164:## FromRange
+1602129:## FreeMemory
+1579166:## FrequencyBins
+1440164:## FromLCD
+1597448:## FromPolynomial
+1522343:## FromRange
 1384834:## FromVector
-1505128:## FunctionPlot
+1515307:## FunctionPlot
 1247134:## FunctionsLibrary
-1438536:## GAnd
+1448715:## GAnd
 1351695:## GAssist
 1327944:## GCD
 1045827:## GCPoint
 1385341:## GETI
 1326996:## GETPREC
-1619866:## GETTHEME
+1630620:## GETTHEME
 1155540:## GEVAll
 1154904:## GEVArgs
 1153215:## GEVCDF
@@ -578,11 +596,11 @@
 1153974:## GEVQ
 1154554:## GEVRand
 1154355:## GEVSx
-1437812:## GOr
+1447991:## GOr
 1057325:## GPS→UTC
-1470788:## GRAMSCHMIDT
+1480967:## GRAMSCHMIDT
 1275169:## GUMS1Library
-1436915:## GXor
+1447094:## GXor
 444082:## Galactic and extragalactic data
 1174711:## GammaAll
 1174092:## GammaArgs
@@ -590,13 +608,13 @@
 1173027:## GammaCDFc
 1105273:## GammaLibrary
 1173401:## GammaMu
-1572016:## GammaP
+1582307:## GammaP
 1172629:## GammaPDF
 1173215:## GammaQ
 1173749:## GammaRand
 1173559:## GammaSx
-1592701:## GarbageCollect
-1593225:## GarbageCollectorStatistics
+1602992:## GarbageCollect
+1603516:## GarbageCollectorStatistics
 493960:## Gases
 411739:## GeO2 constants
 1040742:## GeodesyLibrary
@@ -610,48 +628,49 @@
 1164762:## GeomQ
 1165578:## GeomRand
 1165400:## GeomSx
-1455537:## Get
-1527037:## Grads
-1550216:## GraphRenderingSizeLimit
-1439271:## GraphicAppend
-1439947:## GraphicExponent
-1441049:## GraphicIntegral
-1440622:## GraphicNorm
-1440461:## GraphicParentheses
-1440908:## GraphicProduct
-1440142:## GraphicRatio
-1537830:## GraphicResultDisplay
-1440317:## GraphicRoot
-1439508:## GraphicStack
-1538333:## GraphicStackDisplay
-1439748:## GraphicSubscript
-1440774:## GraphicSum
-1446731:## GraphicsLibrary
+1465716:## Get
+1537216:## Grads
+1560395:## GraphRenderingSizeLimit
+1449450:## GraphicAppend
+1450126:## GraphicExponent
+1451228:## GraphicIntegral
+1450801:## GraphicNorm
+1450640:## GraphicParentheses
+1451087:## GraphicProduct
+1450321:## GraphicRatio
+1548009:## GraphicResultDisplay
+1450496:## GraphicRoot
+1449687:## GraphicStack
+1548512:## GraphicStackDisplay
+1449927:## GraphicSubscript
+1450953:## GraphicSum
+1456910:## GraphicsLibrary
 1014127:## GraphingLibrary
-1549442:## GraphingTimeLimit
-1427588:## Gray
+1559621:## GraphingTimeLimit
+1437767:## Gray
 402345:## H2O constants
-1470805:## HADAMARD
-1414895:## HIDEVAR
-1470863:## HILBERT
+1480984:## HADAMARD
+1425074:## HIDEVAR
+1481042:## HILBERT
 1398087:## HMS+
 1398281:## HMS-
 1397778:## HMS→
-1428508:## HSV
-1611641:## HYPOT
-1403866:## Halt
-1453109:## Head
-1534928:## Header
+1438687:## HSV
+1622395:## HYPOT
+1413863:## Halt
+1404222:## HardReset
+1463288:## Head
+1545107:## Header
 1035024:## HeatIndex
 498983:## Heat transfer
 1337725:## Heliocentric CoordsLibrary
 37100:## Help
-1532857:## Hexadecimal
-1536769:## HideBuiltinUnits
-1540215:## HideEmptyMenu
-1509124:## HistogramPlot
+1543036:## Hexadecimal
+1546948:## HideBuiltinUnits
+1550394:## HideEmptyMenu
+1519303:## HistogramPlot
 1345247:## Hohmann
-1411468:## HomeDirectory
+1421647:## HomeDirectory
 1169508:## HyperAll
 1168866:## HyperArgs
 1167192:## HyperCDF
@@ -663,71 +682,71 @@
 1168526:## HyperRand
 1168320:## HyperSx
 1330367:## IABCUV
-1470910:## IBASIS
+1481089:## IBASIS
 1330327:## IEGCD
-1417410:## IFERR
-1560576:## IFT
-1560629:## IFTE
-1472068:## IMAGE
+1427589:## IFERR
+1570867:## IFT
+1570920:## IFTE
+1482247:## IMAGE
 1328239:## IQUOT
-1472129:## ISOM
-1470976:## IdentityMatrix
-1415335:## If
-1545308:## IgnoreSymbolCase
+1482308:## ISOM
+1481155:## IdentityMatrix
+1425514:## If
+1555487:## IgnoreSymbolCase
 1382402:## Im
 219297:## Implemented commands
 1368209:## Implies
-1520773:## ImproperFractions
-1409476:## Increment
-1503064:## Indep
-1571595:## IndependentColumn
+1530952:## ImproperFractions
+1419473:## Increment
+1513243:## Indep
+1581886:## IndependentColumn
 143371:## Infinite results
 1386911:## Infinity
-1613503:## Input
+1624257:## Input
 121587:## Installation
 1326448:## IntPart
 125381:## Integers
-1493556:## Integrate
-1568084:## Intercept
+1503735:## Integrate
+1578375:## Intercept
 1365213:## Inv
 70122:## Invoking the on-line Help
 1333329:## IsPrime
-1577912:## Isolate
-1472139:## JORDAN
+1588203:## Isolate
+1482318:## JORDAN
 1400665:## JulianDayNumber
 341527:## Jupiter constants
-1472151:## KER
-1618960:## Key
-1623133:## Key positions
-1618054:## KeyCode
-1616817:## KeyEval
-1622335:## KeyMap
+1482330:## KER
+1629714:## Key
+1633887:## Key positions
+1628808:## KeyCode
+1627571:## KeyEval
+1633089:## KeyMap
 3071:## Keyboard interaction
-1404015:## Kill
-1545993:## KillOnError
+1414012:## Kill
+1556172:## KillOnError
 1328079:## LCM
-1475718:## LDUP
+1485897:## LDUP
 1055684:## LLH→ENU
 1043431:## LLH→XYZ
 1058092:## LL→DDM
 1057692:## LL→DMS
 1048606:## LL→MGRS
 1046573:## LL→UTM
-1610789:## LN
-1415064:## LOCKVAR
-1611415:## LOG10
+1621543:## LN
+1425243:## LOCKVAR
+1622169:## LOG10
 1068669:## LOPFix
-1472212:## LQ
-1472220:## LSQ
-1472229:## LU
+1482391:## LQ
+1482399:## LSQ
+1482408:## LU
 1307409:## LabsLibrary
 1362505:## LamUF
 1346364:## LambertU
-1559455:## LastArguments
+1569746:## LastArguments
 1034170:## LastMenu
-1559614:## LastX
+1569905:## LastX
 1086125:## LawDemosLibrary
-1520230:## LeadingZero
+1530409:## LeadingZero
 1189213:## LevyAll
 1188594:## LevyArgs
 1187099:## LevyCDF
@@ -751,22 +770,23 @@
 147066:## Library
 1388142:## LibraryEquation
 1388321:## LibraryItem
-1443522:## Libs
-1568492:## LinearFit
-1541900:## LinearFitSums
-1566786:## LinearRegression
-1545842:## ListAsData
-1545616:## ListAsProgram
-1459430:## ListDifferences
-1583023:## ListExpressionNames
-1458978:## ListProduct
-1546887:## ListRecursionDepth
-1458373:## ListSum
+1453701:## Libs
+1578783:## LinearFit
+1552079:## LinearFitSums
+1577077:## LinearRegression
+1556021:## ListAsData
+1555795:## ListAsProgram
+1469609:## ListDifferences
+1593314:## ListExpressionNames
+1469157:## ListProduct
+1557066:## ListRecursionDepth
+1468552:## ListSum
 137174:## Lists
-1452655:## List→
-1611593:## Ln1p
+1462834:## List→
+1622347:## Ln1p
+1410479:## LoadState
 116025:## Localized number display preferences
-1568686:## LogarithmicFit
+1578977:## LogarithmicFit
 1122330:## LogisAll
 1121711:## LogisArgs
 1120618:## LogisCDF
@@ -776,17 +796,18 @@
 1120992:## LogisQ
 1121367:## LogisRand
 1121177:## LogisSx
-1529208:## LongForm
-1529628:## LongFormNames
-1600527:## LowBattery
-1528950:## LowerCase
-1529280:## LowerCaseNames
-1472790:## MAD
+1539387:## LongForm
+1539807:## LongFormNames
+1610933:## LowBattery
+1539129:## LowerCase
+1539459:## LowerCaseNames
+1407366:## Ls
+1482969:## MAD
 1327314:## MANT
 1239105:## MCPropagate
 1049562:## MGRS→LL
-1472799:## MKISOM
-1475783:## MMAP
+1482978:## MKISOM
+1485962:## MMAP
 1327206:## MOD
 1327107:## MODRCL
 1327042:## MODSTO
@@ -795,58 +816,59 @@
 1328408:## MULTMOD
 503795:## Magnetism
 1032386:## MainMenu
-1524733:## MantissaSpacing
-1453371:## Map
+1534912:## MantissaSpacing
+1463550:## Map
 335275:## Mars constants
 1338621:## MarsLibrary
-1487241:## MarsRoundTrip
+1497420:## MarsRoundTrip
 279097:## Mass constants
 453062:## Materials & Fluids data
 384449:## Materials constants
 780548:## Math
 1032785:## MathMenu
-1532423:## MathModesMenu
+1542602:## MathModesMenu
 56968:## Mathematical functions
 265656:## Mathematics constants
-1445336:## MathematicsLibrary
+1455515:## MathematicsLibrary
 258736:## MaunaLoaCO2
 1331510:## Max
-1548711:## MaxCallRecursion
-1531596:## MaxFactorIterations
-1531141:## MaxFactorsBits
-1523308:## MaxLaguerreIterations
-1548120:## MaxNameChainLength
-1530426:## MaxNumberBits
-1522934:## MaxPolynomialDegree
-1533390:## MaxRewrites
-1523632:## MaxRootDivisor
-1548929:## MaxStackDepth
-1539492:## MaximumShowHeight
-1539388:## MaximumShowWidth
-1564045:## MaxΣ
-1563876:## Median
-1478840:## Menu
+1558890:## MaxCallRecursion
+1541775:## MaxFactorIterations
+1541320:## MaxFactorsBits
+1533487:## MaxLaguerreIterations
+1558299:## MaxNameChainLength
+1540605:## MaxNumberBits
+1533113:## MaxPolynomialDegree
+1543569:## MaxRewrites
+1533811:## MaxRootDivisor
+1559108:## MaxStackDepth
+1549671:## MaximumShowHeight
+1549567:## MaximumShowWidth
+1574336:## MaxΣ
+1574167:## Median
+1489019:## Menu
 109723:## Menus with too many entries
 307826:## Mercury constants
+1410937:## MergeState
 1068344:## MeridLat
 938176:## Meteorology
 1034333:## MeteorologyLibrary
 1331479:## Min
 1348326:## MinTofDV
-1601127:## MinimumBatteryVoltage
-1518470:## MinimumSignificantDigits
+1611766:## MinimumBatteryVoltage
+1528649:## MinimumSignificantDigits
 1350029:## MinΔDTraj
 1348633:## MinΔVTraj
 1350633:## MinΔtTraj
-1563960:## MinΣ
-1481412:## MissionsLibrary
-1488525:## MissionΔV
-1520664:## MixedFractions
+1574251:## MinΣ
+1491591:## MissionsLibrary
+1498704:## MissionΔV
+1530843:## MixedFractions
 57973:## Mixing algebraic and reverse-polish operations
-1521053:## ModernBasedNumbers
+1531232:## ModernBasedNumbers
 600297:## Modern Physics
-1515072:## Modes
-1516388:## ModesMenu
+1525251:## Modes
+1526567:## ModesMenu
 1377155:## MolarMass
 1377912:## MolarMassσ
 1238622:## Monte CarloLibrary
@@ -854,25 +876,25 @@
 118903:## More sophisticated programming
 513739:## Motion
 89570:## Multi-line text editor
-1536931:## MultiLineResult
-1537372:## MultiLineStack
-1557916:## MultipleEquationsSolver
-1403471:## MultipleSteps
-1557998:## MultipleVariablesSolver
+1547110:## MultiLineResult
+1547551:## MultiLineStack
+1568207:## MultipleEquationsSolver
+1413468:## MultipleSteps
+1568289:## MultipleVariablesSolver
 1324550:## Multiply
 388833:## N2 constants
 254034:## NACA4
 1367989:## NAnd
-1559998:## NDUPN
-1599458:## NEWOB
-1417027:## NEXT
+1570289:## NDUPN
+1609749:## NEWOB
+1427206:## NEXT
 1368101:## NOr
 1385537:## NPOS
 1385664:## NPOSREV
-1606887:## NTHTOKEN
-1606933:## NTHTOKENPOS
-1606845:## NTOKENS
-1550907:## NUMINT
+1617641:## NTHTOKEN
+1617687:## NTHTOKENPOS
+1617599:## NTOKENS
+1561198:## NUMINT
 807622:## Navigation
 1038421:## NavigationLibrary
 1181058:## NegBinomAll
@@ -888,19 +910,20 @@
 1365130:## Negate
 1387164:## NegativeInfinity
 360867:## Neptune constants
-1521776:## NewStylePolynomials
-1588699:## NextEq
+1531955:## NewStylePolynomials
+1598990:## NextEq
 1334627:## NextPr
-1560051:## Nip
-1527762:## NoAngleUnits
-1582041:## NoAutoSimplify
-1547686:## NoLastArguments
-1520469:## NoLeadingZero
-1545107:## NoNumberedVariables
-1547940:## NoProgramLastArguments
-1539163:## NoStackAutoScale
-1519658:## NoTrailingDecimal
-1468538:## Norm
+1404769:## NiMHBatteries
+1570342:## Nip
+1537941:## NoAngleUnits
+1592332:## NoAutoSimplify
+1557865:## NoLastArguments
+1530648:## NoLeadingZero
+1555286:## NoNumberedVariables
+1558119:## NoProgramLastArguments
+1549342:## NoStackAutoScale
+1529837:## NoTrailingDecimal
+1478717:## Norm
 1178081:## NormTruncAll
 1177397:## NormTruncArgs
 1175435:## NormTruncCDF
@@ -911,6 +934,7 @@
 1175905:## NormTruncQ
 1177004:## NormTruncRand
 1176768:## NormTruncSx
+1406134:## NormalEXE
 1109705:## NormlAll
 1109079:## NormlArgs
 1108160:## NormlCDF
@@ -921,38 +945,38 @@
 1108733:## NormlRand
 1367895:## Not
 614007:## Nuclear Physics
-1525810:## NumberDotOrComma
-1525667:## NumberSpaces
-1526071:## NumberTicks
-1526198:## NumberUnderscore
-1544895:## NumberedVariables
+1535989:## NumberDotOrComma
+1535846:## NumberSpaces
+1536250:## NumberTicks
+1536377:## NumberUnderscore
+1555074:## NumberedVariables
 113857:## Numerical integration
-1582565:## NumericalResults
+1592856:## NumericalResults
 392195:## O2 constants
 1385386:## OBJDECOMP
-1414223:## ORDER
-1532802:## Octal
+1424402:## ORDER
+1542981:## Octal
 66799:## Operations on whole numbers
-1486089:## OppRoute
+1496268:## OppRoute
 522472:## Optics
 1367569:## Or
 531129:## Oscillations
-1560098:## Over
+1570389:## Over
 144685:## Overflow and underflow
-1415269:## PACKDIR
+1425448:## PACKDIR
 1331364:## PADD
 1329191:## PCoef
 1331185:## PDER
 1331122:## PDIV2
-1599374:## PEEK
+1609665:## PEEK
 1328475:## PEval
 1330500:## PHERMITE
 1330621:## PHERMITE2
 1331242:## PINT
 1330461:## PLEGENDRE
-1472811:## PMINI
+1482990:## PMINI
 1331301:## PMUL
-1599414:## POKE
+1609705:## POKE
 1385481:## POS
 1385597:## POSREV
 1327149:## POWMOD
@@ -961,9 +985,9 @@
 1330416:## PTCHEBYCHEFF
 1330556:## PTCHEBYCHEFF2
 1385296:## PUTI
-1544525:## PackedBitmaps
+1554704:## PackedBitmaps
 1363260:## ParallelEval
-1505436:## ParametricPlot
+1515615:## ParametricPlot
 1125458:## ParetoAll
 1124833:## ParetoArgs
 1122984:## ParetoCDF
@@ -974,14 +998,14 @@
 1123340:## ParetoQ
 1124488:## ParetoRand
 1123924:## ParetoSx
-1584794:## PartFrac
+1595085:## PartFrac
 1077803:## PendulumData
 1071685:## PendulumG
 1372965:## PerTbl
 1327726:## Percent
 1327790:## PercentChange
 1327872:## PercentTotal
-1447912:## PerformanceLibrary
+1458091:## PerformanceLibrary
 1362767:## PeriSel
 1140883:## PhitAll
 1140296:## PhitArgs
@@ -995,23 +1019,24 @@
 1139835:## PhitSx
 1069709:## PhyphoxLibrary
 274361:## Physics constants
-1444679:## PhysicsLibrary
-1527110:## PiRadians
-1560149:## Pick
-1560203:## Pick3
-1434391:## Pict
-1427193:## PixColor
-1427067:## PixTest
+1454858:## PhysicsLibrary
+1537289:## PiRadians
+1570440:## Pick
+1570494:## Pick3
+1444570:## Pict
+1437372:## PixColor
+1437246:## PixTest
 1338195:## Planet AtmospheresLibrary
 451223:## Planetary and lunar data
 537825:## Plane Geometry
-1481828:## PlannersLibrary
-1501648:## PlotMax
-1501058:## PlotMin
-1504252:## PlotParameters
+1492007:## PlannersLibrary
+1511827:## PlotMax
+1511237:## PlotMin
+1514431:## PlotParameters
 111620:## Plotting a function
 112795:## Plotting data
 367569:## Pluto constants
+1402083:## PoffTime
 1163759:## PoissAll
 1163149:## PoissArgs
 1161670:## PoissCDF
@@ -1023,81 +1048,82 @@
 1162831:## PoissRand
 1162649:## PoissSx
 246563:## PolarFit
-1505294:## PolarPlot
+1515473:## PolarPlot
 1383232:## PolarToReal
 1054540:## PolyArea
-1571188:## PopulationCovariance
-1570891:## PopulationStandardDeviation
-1570546:## PopulationVariance
+1581479:## PopulationCovariance
+1581182:## PopulationStandardDeviation
+1580837:## PopulationVariance
 1342562:## PosΦf
 1325795:## Pow
-1568787:## PowerFit
-1599522:## PowerOff
-1529752:## Precision
+1579078:## PowerFit
+1609813:## PowerOff
+1539931:## Precision
 1395083:## PrecisionRound
 1335000:## PrevPr
 442558:## Primary physics data reference
 1085245:## ProbabilityLibrary
-1547784:## ProgramLastArguments
+1557963:## ProgramLastArguments
 136783:## Programs
 1284881:## ProjectileLibrary
-1612853:## Prompt
-1409583:## Purge
-1410460:## PurgeAll
-1411063:## PurgeDirectory
-1455982:## Put
+1623607:## Prompt
+1419580:## Purge
+1420639:## PurgeAll
+1421242:## PurgeDirectory
+1466161:## Put
+1406812:## Pwd
 1355772:## P♀Atm
 1356153:## P♁StdAtm
 1354814:## P♂DayAtm
 1355407:## P♂NightAtm
-1472853:## QR
-1414788:## QUOTEID
+1483032:## QR
+1424967:## QUOTEID
 301393:## Quantum constants
-1456986:## QuickSort
-1458017:## QuickUnique
-1578638:## Quote
+1467165:## QuickSort
+1468196:## QuickUnique
+1588929:## Quote
 1330684:## QuotientRemainder
-1561391:## RAND
-1584660:## RANGE
-1472890:## RANK
-1473004:## RCI
-1473042:## RCIJ
-1409069:## RCL+
-1409133:## RCL-
-1590687:## RCLALARM
-1590939:## RCLALARM
-1409203:## RCL×
-1409407:## RCL÷
-1473102:## RDM
-1561066:## RDZ
-1473141:## REF
-1415141:## RENAME
-1417304:## REPEAT
+1571682:## RAND
+1594951:## RANGE
+1483069:## RANK
+1483183:## RCI
+1483221:## RCIJ
+1419066:## RCL+
+1419130:## RCL-
+1600978:## RCLALARM
+1601230:## RCLALARM
+1419200:## RCL×
+1419404:## RCL÷
+1483281:## RDM
+1571357:## RDZ
+1483320:## REF
+1425320:## RENAME
+1427483:## REPEAT
 1385439:## REPL
-1428000:## RGB
+1438179:## RGB
 1385832:## RHEAD
 1331540:## RND
-1465423:## ROW+
-1466584:## ROW-
-1415226:## RPROP
-1473304:## RREF
-1474109:## RREFMOD
-1473655:## RREFP
-1474699:## RSD
-1474744:## RSWP
+1475602:## ROW+
+1476763:## ROW-
+1425405:## RPROP
+1483483:## RREF
+1484288:## RREFMOD
+1483834:## RREFP
+1484878:## RSD
+1484923:## RSWP
 1385887:## RTAIL
-1483028:## RTPlan
-1484479:## RTPlanOpp
-1607027:## RTRIM
-1584182:## RULEAPPLY1
+1493207:## RTPlan
+1494658:## RTPlanOpp
+1617781:## RTRIM
+1594473:## RULEAPPLY1
 1044834:## RadialFix
-1526913:## Radians
-1561704:## Random
-1542388:## RandomGeneratorBits
-1543115:## RandomGeneratorOrder
-1472917:## RandomMatrix
-1512822:## RangeIntersect
-1512619:## RangeUnion
+1537092:## Radians
+1571995:## Random
+1552567:## RandomGeneratorBits
+1553294:## RandomGeneratorOrder
+1483096:## RandomMatrix
+1523001:## RangeIntersect
+1522798:## RangeUnion
 134028:## Ranges
 1119935:## RayleighAll
 1119323:## RayleighArgs
@@ -1109,18 +1135,18 @@
 1118414:## RayleighQ
 1118979:## RayleighRand
 1118790:## RayleighSx
-1588414:## RcEq
+1598705:## RcEq
 1382329:## Re
 262730:## ReadAnnual
 1383584:## RealToPolar
 1382994:## RealToRectangular
-1405949:## Recall
-1625415:## RecallKeys
-1480438:## RecallMenu
-1533161:## RecallWordSize
-1563471:## RecallΣ (RCLΣ)
+1415946:## Recall
+1636169:## RecallKeys
+1490617:## RecallMenu
+1543340:## RecallWordSize
+1573762:## RecallΣ (RCLΣ)
 1382656:## RectangularToReal
-1454206:## Reduce
+1464385:## Reduce
 1394295:## RelativeRound
 1387865:## RelativeUncertainty
 570840:## Relativity
@@ -1139,135 +1165,137 @@
 218579:## Release 0.9.9 "Headrest" - Ranges
 1232610:## ResN0
 1229525:## ResN0→σR
-1515744:## ResetModes
-1549708:## ResultGraphingTimeLimit
-1457487:## ReverseList
-1457358:## ReverseQuickSort
-1457273:## ReverseSort
+1525923:## ResetModes
+1559887:## ResultGraphingTimeLimit
+1467666:## ReverseList
+1467537:## ReverseQuickSort
+1467452:## ReverseSort
 50546:## Rich data types
 1237229:## RngRel
 702911:## Rocketry
-1560255:## Roll
-1560299:## RollD
-1552056:## Root
-1560346:## Rot
+1570546:## Roll
+1570590:## RollD
+1562347:## Root
+1570637:## Rot
 1366667:## RotateLeft
 1366748:## RotateLeftByte
 1366841:## RotateLeftCount
 1366954:## RotateRight
 1367036:## RotateRightByte
 1367132:## RotateRightCount
-1536412:## RoundedMenus
+1546591:## RoundedMenus
 1223196:## RoundingLibrary
 1058335:## RouteLibrary
-1468488:## RowNorm
-1467453:## Rows→
-1404110:## Run
-1593612:## RuntimeStatistics
+1478667:## RowNorm
+1477632:## Rows→
+1414107:## Run
+1603903:## RuntimeStatistics
 1323102:## R→D
 1276851:## S1Additive
 1283349:## S1Converge
 1281713:## S1Gauge
 1278481:## S1Mass
 1279990:## S1Power
-1475469:## SCHUR
-1514484:## SDARCHIVE
-1513204:## SDCHDIR
-1513557:## SDCLOSE
-1514361:## SDCOPY
-1513282:## SDCRDIR
-1514030:## SDEOF
-1513987:## SDFILESIZE
-1514431:## SDFREE
-1514595:## SDGETPART
-1514327:## SDMOVE
-1514204:## SDNEXTDIR
-1514276:## SDNEXTENTRY
-1514139:## SDNEXTFILE
-1513473:## SDOPENAPP
-1514091:## SDOPENDIR
-1513515:## SDOPENMOD
-1513385:## SDOPENRD
-1513435:## SDOPENWR
-1514385:## SDPATH
-1513318:## SDPGDIR
-1513358:## SDPURGE
-1513164:## SDRCL
-1513705:## SDREADLINE
-1513589:## SDREADTEXT
-1513045:## SDRESET
-1514541:## SDRESTORE
-1513881:## SDSEEKCUR
-1513819:## SDSEEKEND
-1513755:## SDSEEKSTA
-1513087:## SDSETPART
-1513123:## SDSTO
-1513950:## SDTELL
-1513242:## SDUPDIR
-1513650:## SDWRITETEXT
-1458312:## SEQ
-1422419:## SETLOCALE
-1422463:## SETNFMT
+1485648:## SCHUR
+1524663:## SDARCHIVE
+1523383:## SDCHDIR
+1523736:## SDCLOSE
+1524540:## SDCOPY
+1523461:## SDCRDIR
+1524209:## SDEOF
+1524166:## SDFILESIZE
+1524610:## SDFREE
+1524774:## SDGETPART
+1524506:## SDMOVE
+1524383:## SDNEXTDIR
+1524455:## SDNEXTENTRY
+1524318:## SDNEXTFILE
+1523652:## SDOPENAPP
+1524270:## SDOPENDIR
+1523694:## SDOPENMOD
+1523564:## SDOPENRD
+1523614:## SDOPENWR
+1524564:## SDPATH
+1523497:## SDPGDIR
+1523537:## SDPURGE
+1523343:## SDRCL
+1523884:## SDREADLINE
+1523768:## SDREADTEXT
+1523224:## SDRESET
+1524720:## SDRESTORE
+1524060:## SDSEEKCUR
+1523998:## SDSEEKEND
+1523934:## SDSEEKSTA
+1523266:## SDSETPART
+1523302:## SDSTO
+1524129:## SDTELL
+1523421:## SDUPDIR
+1523829:## SDWRITETEXT
+1468491:## SEQ
+1432598:## SETLOCALE
+1432642:## SETNFMT
 1326950:## SETPREC
-1619829:## SETTHEME
-1610861:## SINH
+1630583:## SETTHEME
+1621615:## SINH
 1385788:## SIZE
-1475480:## SNRM
-1415184:## SPROP
+1485659:## SNRM
+1425363:## SPROP
 1327249:## SQ
-1611500:## SQRT
-1475490:## SRAD
-1607218:## SREPL
-1606800:## SREV
-1607075:## SSTRLEN
-1416981:## START
-1417071:## STEP
-1560912:## STKDEPTH
-1560804:## STKDROP
-1560958:## STKNEW
-1560853:## STKPICK
-1560751:## STKPOP
-1560683:## STKPUSH
-1408058:## STO+
-1408341:## STO-
-1590724:## STOALARM
-1590976:## STOALARM
-1423787:## STOFNT1STK
-1423891:## STOFNTCMDL
-1424054:## STOFNTFORM
-1424206:## STOFNTHELP
-1424256:## STOFNTHLPT
-1423841:## STOFNTMENU
-1424001:## STOFNTPLOT
-1423949:## STOFNTSTAT
-1423737:## STOFNTSTK
-1408586:## STO×
-1408822:## STO÷
-1607119:## STRLENCP
+1622254:## SQRT
+1485669:## SRAD
+1617972:## SREPL
+1617554:## SREV
+1617829:## SSTRLEN
+1427160:## START
+1427250:## STEP
+1571203:## STKDEPTH
+1571095:## STKDROP
+1571249:## STKNEW
+1571144:## STKPICK
+1571042:## STKPOP
+1570974:## STKPUSH
+1418055:## STO+
+1418338:## STO-
+1601015:## STOALARM
+1601267:## STOALARM
+1433966:## STOFNT1STK
+1434070:## STOFNTCMDL
+1434233:## STOFNTFORM
+1434385:## STOFNTHELP
+1434435:## STOFNTHLPT
+1434020:## STOFNTMENU
+1434180:## STOFNTPLOT
+1434128:## STOFNTSTAT
+1433916:## STOFNTSTK
+1418583:## STO×
+1418819:## STO÷
+1617873:## STRLENCP
 1328344:## SUBTMOD
-1475500:## SVD
-1475509:## SVL
-1475518:## SYLVESTER
+1485679:## SVD
+1485688:## SVL
+1485697:## SYLVESTER
 1381204:## Same
 347760:## Saturn constants
-1547460:## SaveLastArguments
-1599626:## SaveState
+1557639:## SaveLastArguments
+1609917:## SaveState
+1409885:## SaveUpV
 110454:## Saving your state to disk
-1508261:## ScatterPlot
+1518440:## ScatterPlot
 298501:## Scattering constants
 1226709:## SciRngParen
 1224443:## SciRngRnd
 1225902:## SciRngText
 78461:## Scientific functions
-1517563:## ScientificDisplay
-1599810:## ScreenCapture
-1443726:## SecretsLibrary
+1527742:## ScientificDisplay
+1610101:## ScreenCapture
+1453905:## SecretsLibrary
 60492:## Selecting display modes
 1075721:## SensorPeriod
-1524628:## SeparatorModesMenu
-1527226:## SetAngleUnits
+1534807:## SeparatorModesMenu
+1537405:## SetAngleUnits
 1396241:## SetDate
-1422514:## SetFlag
+1432693:## SetFlag
+1409650:## SetStateName
 1397322:## SetTime
 1066241:## Sextant
 1365737:## ShiftLeft
@@ -1276,68 +1304,69 @@
 1366000:## ShiftRight
 1366073:## ShiftRightByte
 1366162:## ShiftRightCount
-1433621:## Show
-1523933:## ShowAsDecimal
-1536673:## ShowBuiltinUnits
-1540065:## ShowEmptyMenu
-1524258:## ShowIntegersAndFractions
-1549569:## ShowTimeLimit
+1443800:## Show
+1534112:## ShowAsDecimal
+1546852:## ShowBuiltinUnits
+1550244:## ShowEmptyMenu
+1534437:## ShowIntegersAndFractions
+1559748:## ShowTimeLimit
 413953:## Si3N4 constants
 409060:## SiO2 constants
 1327475:## SigDig
 1067366:## SightRed
 1327575:## Sign
-1517916:## SignificantDisplay
+1528095:## SignificantDisplay
 406929:## Silicon constants
-1537153:## SingleLineResult
-1537603:## SingleLineStack
-1536248:## SingleRowMenus
-1402936:## SingleStep
+1547332:## SingleLineResult
+1547782:## SingleLineStack
+1546427:## SingleRowMenus
+1412933:## SingleStep
 297724:## Size constants
-1568220:## Slope
-1520887:## SmallFractions
+1578511:## Slope
+1531066:## SmallFractions
 75089:## Soft keys and menus
 13421:## Soft menus
-1602464:## SoftwareDisplayRefresh
+1613218:## SoftwareDisplayRefresh
 545026:## Solid State Device
 545053:## Solid State Devices
 542344:## Solid geometry
-1530185:## SolverImprecision
-1532237:## SolverImprecision
-1532159:## SolverIterations
-1532313:## SolverShuffles
-1557608:## Solving Menu Recall Key
-1557489:## Solving Menu Solve Key
-1557754:## Solving Menu Store Key
-1456535:## Sort
-1447777:## SoundLibrary
-1536479:## SquareMenus
-1588032:## StEq
-1549868:## StackGraphingTimeLimit
-1566449:## StandardDeviation
-1517333:## StandardDisplay
-1518277:## StandardExponent
-1626755:## StandardKey
+1540364:## SolverImprecision
+1542416:## SolverImprecision
+1542338:## SolverIterations
+1542492:## SolverShuffles
+1567899:## Solving Menu Recall Key
+1567780:## Solving Menu Solve Key
+1568045:## Solving Menu Store Key
+1466714:## Sort
+1457956:## SoundLibrary
+1546658:## SquareMenus
+1598323:## StEq
+1410277:## StList
+1560047:## StackGraphingTimeLimit
+1576740:## StandardDeviation
+1527512:## StandardDisplay
+1528456:## StandardExponent
+1637509:## StandardKey
 1393809:## StandardRound
 1387584:## StandardUncertainty
 1193620:## StatTestsLibrary
 1165:## State of the project
-1550502:## StatsPlotBins
+1560681:## StatsPlotBins
 1286892:## StepA
 1288711:## StepB
-1582924:## StepByStepAlgebraResults
+1593215:## StepByStepAlgebraResults
 1290420:## StepC
 1291513:## StepD
 1292624:## StepE
 1293727:## StepF
 1297512:## StepG
 1300169:## StepH
-1403399:## StepOut
-1403033:## StepOver
-1404489:## Store
-1587456:## StoreAlgebraVariable
-1624977:## StoreKeys
-1563541:## StoreΣ (STOΣ)
+1413396:## StepOut
+1413030:## StepOver
+1414486:## Store
+1597747:## StoreAlgebraVariable
+1635731:## StoreKeys
+1573832:## StoreΣ (STOΣ)
 107664:## Storing and modifying programs
 106221:## Storing values in global variables
 554548:## Stress Analysis
@@ -1357,30 +1386,32 @@
 1324234:## Subtract
 374298:## Sun constants
 1065482:## SunGP
-1560391:## Swap
+1405891:## SwEXE
+1570682:## Swap
 124420:## Switching between DM32 and DB50X
 114677:## Symbolic expression manipulation
-1582329:## SymbolicResults
+1592620:## SymbolicResults
 136325:## Symbols
-1599574:## SystemSetup
-1610939:## TANH
+1609865:## SystemSetup
+1621693:## TANH
 244879:## TAS3GS
 1399763:## TEVAL
-1416716:## THENCASE
-1417475:## THENERR
-1480076:## TMenu
-1468133:## TODIAG
-1607263:## TODISPSTR
-1607310:## TOEDITSTR
-1607173:## TONFC
+1426895:## THENCASE
+1427654:## THENERR
+1490255:## TMenu
+1403189:## TMzone
+1478312:## TODIAG
+1618017:## TODISPSTR
+1618064:## TOEDITSTR
+1617927:## TONFC
 249477:## TORoll
 1368649:## TOSYSBITMAP
-1603590:## TOUTF
-1475533:## TRACE
-1475589:## TRAN
-1584248:## TRIGSIN
-1606982:## TRIM
-1475652:## TRN
+1614344:## TOUTF
+1485712:## TRACE
+1485768:## TRAN
+1594539:## TRIGSIN
+1617736:## TRIM
+1485831:## TRN
 1331595:## TRNC
 1197785:## TTest1
 1199285:## TTest1Args
@@ -1391,27 +1422,28 @@
 1205306:## TTestPArgs
 1201887:## TTestW
 1203388:## TTestWArgs
-1420867:## TVMPayAtBeginningOfPeriod
-1421525:## TVMPayAtEndOfPeriod
-1418515:## TVMRoot
-1539750:## TabWidth
+1431046:## TVMPayAtBeginningOfPeriod
+1431704:## TVMPayAtEndOfPeriod
+1428694:## TVMRoot
+1549929:## TabWidth
 553:## Table of contents
-1603193:## Tag→
-1453232:## Tail
+1613947:## Tag→
+1463411:## Tail
+1404549:## Temp
 1215960:## TestDemosLibrary
-1422771:## TestFlagClear
-1422814:## TestFlagClearThenClear
-1422944:## TestFlagClearThenSet
-1422732:## TestFlagSet
-1422881:## TestFlagSetThenClear
-1423007:## TestFlagSetThenSet
+1432950:## TestFlagClear
+1432993:## TestFlagClearThenClear
+1433123:## TestFlagClearThenSet
+1432911:## TestFlagSet
+1433060:## TestFlagSetThenClear
+1433186:## TestFlagSetThenSet
 181892:## Testing Object Types
 173747:## Tests and Conditional Structures
 136544:## Text
-1550014:## TextRenderingSizeLimit
-1538164:## TextResultDisplay
-1538663:## TextStackDisplay
-1606256:## Text→Code
+1560193:## TextRenderingSizeLimit
+1548343:## TextResultDisplay
+1548842:## TextStackDisplay
+1617010:## Text→Code
 48499:## The RPL stack
 93546:## The Tools menu
 71807:## The annunciator area
@@ -1419,31 +1451,31 @@
 84406:## The editor menu
 113067:## The numerical solver
 108517:## The variables menu
-1536115:## ThreeRowsMenus
+1546294:## ThreeRowsMenus
 1399715:## Ticks
 1400537:## Time
 1396138:## Time format
 1395744:## TimeMenu
 1384439:## To2DVector
 1384632:## To3DVector
-1435896:## ToBitmap
+1446075:## ToBitmap
 1384326:## ToCylindrical
-1434658:## ToGrob
-1435391:## ToHPGrob
-1430300:## ToLCD
-1436421:## ToPixmap
+1444837:## ToGrob
+1445570:## ToHPGrob
+1440479:## ToLCD
+1446600:## ToPixmap
 1384070:## ToPolar
-1586460:## ToPolynomial
+1596751:## ToPolynomial
 1383823:## ToRectangular
 1384384:## ToSpherical
-1603700:## ToText
-1478077:## ToggleCustomMenu
-1627025:## ToggleUserMode
+1614454:## ToText
+1488256:## ToggleCustomMenu
+1637779:## ToggleUserMode
 1034066:## ToolsMenu
 1347481:## TrCost
 1345971:## TrToOrbi
 1053939:## TrackLen
-1519442:## TrailingDecimal
+1529621:## TrailingDecimal
 1339760:## TrajectoryLibrary
 1149669:## TriAsymAll
 1149009:## TriAsymArgs
@@ -1487,32 +1519,32 @@
 1132397:## TriSymSx
 59058:## Trigonometric functions
 1380220:## True
-1546351:## TruthLogicForIntegers
-1505796:## TruthPlot
-1594511:## Type
+1556530:## TruthLogicForIntegers
+1515975:## TruthPlot
+1604802:## Type
 1228138:## TypeBLibrary
-1597325:## TypeName
-1411657:## TypedVariables
+1607616:## TypeName
+1421836:## TypedVariables
 1344050:## T₀SDAToB
 1360238:## T₀SDEarthToA
 1353956:## T♀Atm
 1352234:## T♁StdAtm
 1353101:## T♂DayAtm
 1355230:## T♂NightAtm
-1414941:## UNHIDEVAR
-1415101:## UNLOCKVAR
-1414838:## UNQUOTEID
-1417159:## UNTIL
-1621709:## USBARCHIVE
-1621660:## USBAUTORCV
-1599505:## USBFWUPDATE
-1621604:## USBOFF
-1621633:## USBON
-1600160:## USBPowered
-1621507:## USBRECV
-1621761:## USBRESTORE
-1621555:## USBSEND
-1621463:## USBSTATUS
+1425120:## UNHIDEVAR
+1425280:## UNLOCKVAR
+1425017:## UNQUOTEID
+1427338:## UNTIL
+1632463:## USBARCHIVE
+1632414:## USBAUTORCV
+1609796:## USBFWUPDATE
+1632358:## USBOFF
+1632387:## USBON
+1610484:## USBPowered
+1632261:## USBRECV
+1632515:## USBRESTORE
+1632309:## USBSEND
+1632217:## USBSTATUS
 1152387:## UShapeAll
 1151744:## UShapeArgs
 1150400:## UShapeCDF
@@ -1525,17 +1557,17 @@
 1151182:## UShapeSx
 1056704:## UTC→GPS
 1048148:## UTM→LL
-1572914:## UTPC
-1573842:## UTPF
-1573222:## UTPN
-1573538:## UTPT
-1560529:## UnRot
+1583205:## UTPC
+1584133:## UTPF
+1583513:## UTPN
+1583829:## UTPT
+1570820:## UnRot
 237664:## Unapplicable commands
 135206:## Uncertain numbers
 1218815:## UncertaintyLibrary
 146636:## Undefined
 148449:## Understanding programming
-1559803:## Undo
+1570094:## Undo
 1130804:## UnifContAll
 1130157:## UnifContArgs
 1128823:## UnifContCDF
@@ -1557,37 +1589,37 @@
 1171210:## UnifDisRand
 1171004:## UnifDisSx
 234205:## Unimplemented commands
-1457544:## Unique
+1467723:## Unique
 65718:## Unit conversions
 103860:## Unit objects
-1619903:## UnitValue
+1630657:## UnitValue
 138293:## Units
-1620850:## UnitsSIPrefixCycle
-1560480:## Unpick
-1411412:## UpDirectory
-1529036:## UpperCase
-1529396:## UpperCaseNames
+1631604:## UnitsSIPrefixCycle
+1570771:## Unpick
+1421591:## UpDirectory
+1539215:## UpperCase
+1539575:## UpperCaseNames
 354314:## Uranus constants
 116691:## User interface preferences
-1626881:## UserMode
-1627321:## UserModeLock
-1626953:## UserModeOff
-1627508:## UserModeOnce
+1637635:## UserMode
+1638075:## UserModeLock
+1637707:## UserModeOff
+1638262:## UserModeOnce
 56124:## Using Fractions
 80244:## Using an infinite stack
 161251:## Using local variables
 68855:## Using the shift key
-1475701:## VANDERMONDE
-1411575:## Variables
+1485880:## VANDERMONDE
+1421754:## Variables
 1033235:## VariablesMenu
 1033614:## VariablesMenuExecute
 1033742:## VariablesMenuRecall
 1033901:## VariablesMenuStore
-1565494:## Variance
+1575785:## Variance
 137393:## Vectors and matrices
 313929:## Venus constants
 1338911:## VenusLibrary
-1591104:## Version
+1601395:## Version
 158407:## Viewing and editing programs
 1042898:## VincentyDir
 1041490:## VincentyInv
@@ -1601,7 +1633,7 @@
 1343482:## VΦf
 241519:## WBEnv
 239998:## WBLoad
-1417253:## WHILE
+1427432:## WHILE
 1050142:## WMM
 1059366:## WPAdd
 1060625:## WPDel
@@ -1609,7 +1641,7 @@
 1059993:## WPIns
 1061026:## WPLegs
 1061635:## WPNext
-1612314:## Wait
+1623068:## Wait
 558377:## Waves
 1313165:## WeakAcid
 1117353:## WeiblAll
@@ -1623,55 +1655,55 @@
 1116386:## WeiblRand
 1116193:## WeiblSx
 1036923:## WetBulb
-1589569:## Where
+1599860:## Where
 251908:## WingPanels
-1532942:## WordSize
+1543121:## WordSize
 1327396:## XPON
-1502232:## XRange
-1550375:## XYPlotBins
+1512411:## XRange
+1560554:## XYPlotBins
 1044168:## XYZ→LLH
 1367779:## Xor
-1502649:## YRange
+1512828:## YRange
 260241:## YearGrowth
 260828:## YearSpan
 259709:## YearValue
-1550960:## Zeros
+1561251:## Zeros
 1350383:## aTr
-1608396:## cos
-1610089:## cot
-1611211:## coth
-1611364:## coth⁻¹
-1610712:## cot⁻¹
-1609718:## csc
-1611111:## csch
-1611266:## csch⁻¹
-1610634:## csc⁻¹
+1619150:## cos
+1620843:## cot
+1621965:## coth
+1622118:## coth⁻¹
+1621466:## cot⁻¹
+1620472:## csc
+1621865:## csch
+1622020:## csch⁻¹
+1621388:## csc⁻¹
 1386317:## pi
 1347176:## rv2coe
 1360947:## rΦf
-1609346:## sec
-1611162:## sech
-1611316:## sech⁻¹
-1610558:## sec⁻¹
-1607883:## sin
-1608810:## tan
+1620100:## sec
+1621916:## sech
+1622070:## sech⁻¹
+1621312:## sec⁻¹
+1618637:## sin
+1619564:## tan
 1361166:## uΦf
 1326241:## xroot
 1234128:## ΔConcord
 1263281:## ΔRFxjxi
 1256564:## ΔROOT
 1259830:## ΔRf
-1563150:## Σ+
-1563380:## Σ-
-1562323:## ΣData
-1562551:## ΣParameters
-1564129:## ΣSize
-1565411:## ΣTotal
-1564211:## ΣX
-1564663:## ΣXY
-1564917:## ΣX²
-1564437:## ΣY
-1565164:## ΣY²
+1573441:## Σ+
+1573671:## Σ-
+1572614:## ΣData
+1572842:## ΣParameters
+1574420:## ΣSize
+1575702:## ΣTotal
+1574502:## ΣX
+1574954:## ΣXY
+1575208:## ΣX²
+1574728:## ΣY
+1575455:## ΣY²
 1361546:## βΦf
 1344372:## θs
 1361342:## λΦf
@@ -1685,34 +1717,34 @@
 1250312:## σRFxjxi
 1252188:## σROOT
 1249171:## σRf
-1574115:## ↑Match
-1511053:## →%Range
-1460285:## →Array
-1461987:## →Columns
+1584406:## ↑Match
+1521232:## →%Range
+1470464:## →Array
+1472166:## →Columns
 1398476:## →DMS
 1322522:## →Degrees
 1322806:## →Grads
 1397453:## →HMS
-1497307:## →Integer
-1452373:## →List
-1495858:## →Num
+1507486:## →Integer
+1462552:## →List
+1506037:## →Num
 1322943:## →PiRadians
-1500133:## →Program
-1495973:## →Q
-1533932:## →QDigits
-1533690:## →QIterations
-1496261:## →Qπ
-1534109:## →QπMaxPrime
+1510312:## →Program
+1506152:## →Q
+1544111:## →QDigits
+1543869:## →QIterations
+1506440:## →Qπ
+1544288:## →QπMaxPrime
 1322664:## →Radians
-1509892:## →Range
-1465087:## →Rows
-1602965:## →Tag
-1620491:## →Unit
+1520071:## →Range
+1475266:## →Rows
+1613719:## →Tag
+1631245:## →Unit
 1393532:## →Ur
 1393254:## →Us
-1511674:## →σRange
-1510457:## →∆Range
-1574744:## ↓Match
+1521853:## →σRange
+1520636:## →∆Range
+1585035:## ↓Match
 1380736:## ≠
 1381564:## ≤
 1382041:## ≥
@@ -1720,7 +1752,7 @@
 1341931:## ☾Pos
 1341745:## ☾Φf
 1356899:## ☿Φf
-1486902:## ♀Pf
+1497081:## ♀Pf
 1357246:## ♀Φf
 1343100:## ♁Pf
 1341390:## ♁Φf
@@ -1741,7 +1773,7 @@
 172244:### ACyl: Using algebraic expressions
 170734:### ACyl: Using global variables
 172655:### ACyl: Using local variables
-1450860:### ANAG
+1461039:### ANAG
 672038:### Acids & Bases
 103680:### Adding a suffix to force a base (DM32 only)
 98479:### Adding and subtracting matrices
@@ -1749,17 +1781,17 @@
 100754:### Adding elements to a list
 109881:### Adding more variables overflows
 163432:### Advantages of Local Variables
-1630768:### AlarmMenu
-1631126:### AlgebraMenu
-1554835:### Algebraic form
-1554258:### Algebraic isolation
+1641522:### AlarmMenu
+1641880:### AlgebraMenu
+1565126:### Algebraic form
+1564549:### Algebraic isolation
 25379:### Alignment with SwissMicros calculators
 5585:### Alpha mode
 87044:### Alpha mode with Long Shift
 86835:### Alpha mode with Shift Enter
 440599:### America constants
 81198:### An example of complicated calculation - The Mach number benchmark
-1631590:### AnglesMenu
+1642344:### AnglesMenu
 491125:### Angular Mechanics
 1341125:### ApparentSize
 100924:### Applying a function to a list
@@ -1769,20 +1801,20 @@
 73902:### Arithmetic on decimal values
 74142:### Arithmetic on fractions
 67381:### Arithmetic on integers
-1632070:### ArithmeticMenu
-1413141:### Assignments with the solver
+1642824:### ArithmeticMenu
+1423320:### Assignments with the solver
 440861:### Australia constants
 440927:### AustraliaDay constant
 39081:### Authors
 89018:### Auto-completion
 92654:### Automatic elimination of parentheses
 93304:### Automatic simplification of `0+x`, `1*x`, etc.
-1632383:### BasesMenu
+1643137:### BasesMenu
 441237:### BastilleDay constant
 71969:### Battery level
-1449303:### BatteryLevelHeader
-1449625:### BatteryStatsHeader
-1447823:### Beeps
+1459482:### BatteryLevelHeader
+1459804:### BatteryStatsHeader
+1458002:### Beeps
 485710:### Bernoulli Equation
 130193:### Binary floating-point
 103123:### Binary operations
@@ -1802,7 +1834,7 @@
 68612:### Built-in functions: example of 1/x
 88174:### C and L cursor indicators in text
 442593:### CODATA
-1633611:### CalculationMenu
+1644365:### CalculationMenu
 151082:### Calculations in a program
 464201:### Cantilever Deflection
 464887:### Cantilever Moment
@@ -1812,7 +1844,7 @@
 479073:### Capacitor Charge
 999504:### Carbon & Methane
 106784:### Case insensitivity
-1450289:### CaseTest
+1460468:### CaseTest
 88823:### Catalog with + key
 492014:### Centripetal Force
 117587:### Changing editor font size
@@ -1827,22 +1859,22 @@
 116320:### Changing the spacing for numbers
 102585:### Changing to an arbitrary base
 102382:### Changing to common bases (2, 8, 10, 16)
-1667904:### CharactersMenu Reference
-1633957:### CircularMenu
-1634366:### ClearThingsMenu
-1445422:### CollatzBenchmark
-1445568:### CollatzConjecture
+1678138:### CharactersMenu Reference
+1644711:### CircularMenu
+1645120:### ClearThingsMenu
+1455601:### CollatzBenchmark
+1455747:### CollatzConjecture
 114839:### Collecting terms
 647926:### Colligative Properties
 952936:### Comfort Indices
 84190:### Command line: entering three numbers at once
 160102:### Comments
-1634628:### CompareMenu
+1645382:### CompareMenu
 92194:### Comparing the `sin` key in direct and algebraic mode
 114488:### Comparing with LN(2) - LN(2)
 174988:### Comparison Functions
 168613:### Compiled Local Variables
-1635065:### ComplexMenu
+1645819:### ComplexMenu
 97436:### Component-wise functions: 1/x
 97053:### Component-wise multiplication and division
 105038:### Computing a VAT
@@ -1854,7 +1886,7 @@
 501481:### Conduction
 502105:### Conduction & Convection
 122415:### Connecting the calculator to a computer
-1668040:### ConstantsMenu Reference
+1678274:### ConstantsMenu Reference
 71547:### Contextual help
 501792:### Convection
 104556:### Converting to a unit
@@ -1862,46 +1894,46 @@
 123667:### Copying DM32 installation files
 81691:### Correcting an error in the middle
 470343:### Coulomb’s Law & E Field
-1445779:### CountPrimes
+1455958:### CountPrimes
 119371:### Counted loop with START NEXT
 162166:### Creating Local Variables
 107799:### Creating a new `VAT` command
 72709:### Current state file name
 475567:### Current Divider
 92019:### Cursor in algebraic mode
-1446783:### CurvePlottingExamples
+1456962:### CurvePlottingExamples
 85364:### Cut, copy and paste
 141884:### Cycle command customization
 74358:### Cycling between decimal and fraction with _×10ⁿ_
 481047:### Cylindrical Capacitor
-1596263:### DB48x detailed types
+1606554:### DB48x detailed types
 182106:### DB48x detailed types
-1636089:### DBxxxxMenu
+1646843:### DBxxxxMenu
 478632:### DC Capacitor Current
 479292:### DC Inductor Voltage
 79498:### DM32 layout difference: EXP LN instead of LOG LN
 383481:### DNGC224 constant
 273263:### Da constant
-1635585:### DateMenu Reference
-1636404:### DebugMenu Reference
-1443861:### Dedicace
+1646339:### DateMenu Reference
+1646988:### DebugMenu Reference
+1454040:### Dedicace
 166674:### Defining the Scope of Local Variables
 83825:### Deleting characters left and right
 894159:### Design
 118328:### Differences between = and ==
-1556515:### Differences with HP calculators
-1636895:### DifferentialSolverMenu
+1566806:### Differences with HP calculators
+1647479:### DifferentialSolverMenu
 77459:### Digits to show for small values
 802158:### Discrete distributions
-1637216:### DisplayModesMenu Reference
+1647800:### DisplayModesMenu Reference
 104733:### Dividing by a unit
 121775:### Downloading the software
 493102:### Drag Force
 112301:### Drawing two functions on the same screen
-1447068:### DrawingLines
-1447273:### DrawingPatterns
-1447188:### DrawingShapes
-1447120:### DrawingText
+1457247:### DrawingLines
+1457452:### DrawingPatterns
+1457367:### DrawingShapes
+1457299:### DrawingText
 482489:### Drift Speed & Current Density
 82122:### Dropping results and cleaning up with Drop
 381334:### D●SgrA* constant
@@ -1926,7 +1958,7 @@
 158538:### Edit from level 1
 158829:### Edit from the stack
 159235:### Edit from variables
-1638044:### EditMenu
+1648628:### EditMenu
 82950:### Editing an object on the stack with Right key
 96168:### Effect of angle mode on display in polar form
 75814:### Effect of shift state on the menu
@@ -1959,12 +1991,12 @@
 90409:### Entering text with 2nd shift ENTER
 67133:### Entering whole numbers
 305197:### Epl constant
-1451703:### Eqns
+1461882:### Eqns
 177098:### Equality comparisons
 118196:### Equality tests
-1446090:### EquationSolving
+1456269:### EquationSolving
 113547:### Equations A=B
-1668173:### EquationsMenu
+1678407:### EquationsMenu
 654829:### Equilibria
 165833:### Evaluating Local Names
 107987:### Evaluating a program by name
@@ -1980,7 +2012,7 @@
 88607:### Executing a command by typing its name
 86481:### Exiting the command line
 71307:### Exiting the on-line help
-1638350:### ExpLogIdentitiesMenu
+1648934:### ExpLogIdentitiesMenu
 114964:### Expanding terms
 79072:### Exponential and Log
 79275:### Exponential and log in base 10
@@ -1992,18 +2024,18 @@
 474209:### E Field Infinite Plate
 270632:### F constant
 76977:### FIX display mode
-1445017:### Fanning
-1638625:### FilesMenu
-1556145:### Finding complex solutions
+1455196:### Fanning
+1649209:### FilesMenu
+1566436:### Finding complex solutions
 69253:### First shifted function: y^x and square
-1638947:### FlagsMenu
+1649531:### FlagsMenu
 834192:### Flight Management
 487425:### Flow In Full Pipes
 486543:### Flow with Losses
 70846:### Following links
 990441:### Forcing & Sensitivity
 306888:### Fpl constant
-1639523:### FractionsMenu
+1650107:### FractionsMenu
 441049:### France constants
 80004:### Functions in menus: example of hyperbolic functions
 95959:### Functions on complex numbers, e.g. `sin` and `log`.
@@ -2039,12 +2071,12 @@
 733148:### Geocentric / Stationary
 744292:### Geocentric / Trajectory
 110067:### Going from 6 to 7 entries
-1640020:### GraphicsMenu
+1650604:### GraphicsMenu
 493312:### Gravitation Law
-1552587:### Guess range
+1562878:### Guess range
 268017:### Gⓒ constant
 43004:### HP Museum
-1594732:### HP-compatible types
+1605023:### HP-compatible types
 182328:### HP-compatible types
 43253:### HPCalc
 131549:### HardwareFloatingPoint
@@ -2057,15 +2089,15 @@
 492413:### Hooke’s Law
 81458:### How to proceed with that computation
 946011:### Humidity
-1641655:### HyperbolicMenu
+1652239:### HyperbolicMenu
 377687:### H₀ constant
 443204:### IAU 2015 Resolution B3
-1642430:### IOMenu
+1653014:### IOMenu
 495613:### IdealGas
 495627:### Ideal Gas
 495897:### Ideal Gas Law Change
-1449949:### IfTETest
-1450142:### IfThenElseEval
+1460128:### IfTETest
+1460321:### IfThenElseEval
 195868:### Improvements
 199364:### Improvements
 203593:### Improvements
@@ -2079,7 +2111,7 @@
 441502:### IndependenceDay constant
 440679:### IndigenousPeoplesDay constant
 477944:### Inductive Energy
-1450646:### Inputting
+1460825:### Inputting
 83621:### Inserting characters in the middle
 115637:### Inserting local variables in a program
 115863:### Inserting local variables in equations
@@ -2087,34 +2119,34 @@
 124139:### Installing the DB50X program file
 113981:### Integrating x^2 from 0 to 1 (exact results)
 114321:### Integration 1/x from 2 to 22
-1493916:### IntegrationImprecision
-1494507:### IntegrationIterations
-1642130:### IntegrationMenu
-1448945:### InteractiveMenu
+1504095:### IntegrationImprecision
+1504686:### IntegrationIterations
+1652714:### IntegrationMenu
+1459124:### InteractiveMenu
 100140:### Inverse and determinant of 2x2 symbolic matrix
 497004:### Isentropic Flow
 496136:### Isothermal Expansion
 278787:### I₀ constant
-1553759:### Jacobian solver
+1564050:### Jacobian solver
 296972:### KJ constant
 1009193:### Kaya
 404836:### KbH2O constant
 297264:### Kc constant
 7390:### Key mapping
 405504:### KfH2O constant
-1444730:### KineticEnergy
+1454909:### KineticEnergy
 660199:### Kinetics
 498511:### Kinetic Theory
 268327:### K₀ constant
 82334:### LastArg to recall last arguments
-1451851:### Lib
-1668234:### Library Reference
-1443950:### LibraryHelp
+1462030:### Lib
+1678468:### Library Reference
+1454129:### LibraryHelp
 1340745:### LightTime
-1642796:### LinearSolverMenu
+1653159:### LinearSolverMenu
 490541:### Linear Mechanics
 26898:### List operation differences
-1643072:### ListMenu
+1653435:### ListMenu
 101302:### Lists containing lists
 74853:### Live separators during number editing
 150508:### Local variables
@@ -2122,14 +2154,14 @@
 102027:### Logical operations
 118706:### Logical operations (AND, OR, NOT)
 70347:### Long-press on a function key
-1643927:### LoopsMenu
+1654290:### LoopsMenu
 303830:### Lpl constant
 384129:### L★Vega constant
 374805:### L☉ constant
 272767:### MC12 constant
 380112:### MG constant
 382299:### MNGC224 constant
-1644379:### MainMenu Reference
+1654742:### MainMenu Reference
 441284:### MartinLutherKingDeath constant
 453090:### Materials 1
 454574:### Materials 10
@@ -2162,19 +2194,19 @@
 454105:### Materials 7
 454270:### Materials 8
 454408:### Materials 9
-1645061:### MathMenu Reference
-1645797:### MathModesMenu Reference
+1655424:### MathMenu Reference
+1656160:### MathModesMenu Reference
 33557:### Mathematics
 99743:### Matrix of complex numbers
-1646424:### MatrixMenu
-1448594:### MatrixMultiplyBenchmark
+1656787:### MatrixMenu
+1458773:### MatrixMultiplyBenchmark
 164188:### Memory Usage Comparison
-1647436:### MemoryMenu
+1657799:### MemoryMenu
 15312:### Menu Tree
 76319:### Menu history (Last Menu)
 111100:### Merging states
 90820:### Mixed operations, e.g. adding text
-1648497:### ModesMenu Reference
+1658860:### ModesMenu Reference
 105428:### Modifying a program with LastArg
 105612:### Modifying a program with Undo
 105794:### Modifying a program with command-line history
@@ -2185,10 +2217,10 @@
 304725:### Mpl constant
 272164:### Mu constant
 89712:### Multi-line Text editor
-1446509:### MultiSolver
-1649159:### MultiSolverMenu
-1553252:### Multiple equation solver
-1552819:### Multiple variables
+1456688:### MultiSolver
+1659522:### MultiSolverMenu
+1563543:### Multiple equation solver
+1563110:### Multiple variables
 98657:### Multiplication and division by a constant
 99009:### Multiplying a matrix and a vector
 98822:### Multiplying square matrices
@@ -2206,7 +2238,7 @@
 368501:### M♇ constant
 355223:### M⛢ constant
 269504:### NA constant
-1447981:### NQueens
+1458160:### NQueens
 119668:### Named loop with FOR NEXT
 119828:### Named loop with FOR STEP
 106917:### Naming a variable on the command line
@@ -2230,31 +2262,31 @@
 441826:### No constant
 110225:### No next key, using F6 and shift F6 for next and previous
 20359:### Numbers
-1649437:### NumbersMenu
-1649864:### NumericalSolverMenu
-1650100:### ObjectMenu
+1659800:### NumbersMenu
+1660227:### NumericalSolverMenu
+1660463:### ObjectMenu
 475164:### Ohm’s Law & Power
 97253:### Operations between vector and a constant
 86274:### Optimization of command-line space
 107305:### Overwriting a variable value
-1451123:### PRANAG
-1451245:### PRDEPTH
+1461302:### PRANAG
+1461424:### PRDEPTH
 442216:### PageSize constant
 443022:### Particle Data Group 2024
 449944:### Particle physics data
-1650603:### PartsMenu
-1449156:### PathHeader
+1660966:### PartsMenu
+1459335:### PathHeader
 857518:### Performance
 93081:### Performing RPN operations on algebraic expressions
 442834:### Planck 2020
 480599:### Plate Capacitor
 194888:### Platform and build
-1651981:### PlotMenu
+1662344:### PlotMenu
 112116:### Plotting a parametric function
 111960:### Plotting a polar function
 111740:### Plotting a wave function sin(x * a) * cos(x * b)
-1653610:### PolynomialSolverMenu
-1652860:### PolynomialsMenu
+1663973:### PolynomialSolverMenu
+1663223:### PolynomialsMenu
 681021:### Polyprotic Acids
 496440:### Polytropic Processes
 333520:### Porb☽ constant
@@ -2267,16 +2299,16 @@
 366418:### Porb♆ constant
 373270:### Porb♇ constant
 359869:### Porb⛢ constant
-1653890:### PowersMenu
+1664253:### PowersMenu
 955179:### Pressure & Stability
 485305:### Pressure At Depth
 69042:### Primary function: 1/x
-1654324:### PrintingMenu
-1654522:### ProbabilitiesMenu
+1664687:### PrintingMenu
+1664885:### ProbabilitiesMenu
 780624:### Probability
 149961:### Program Structures
-1655002:### ProgramMenu
-1450497:### Prompting
+1665365:### ProgramMenu
+1460676:### Prompting
 376748:### Prot☉ constant
 330409:### Prot☽ constant
 309824:### Prot☿ constant
@@ -2288,8 +2320,8 @@
 363251:### Prot♆ constant
 370068:### Prot♇ constant
 356686:### Prot⛢ constant
-1414044:### PushEvaluatedAssignment
-1414131:### PushOriginalAssignment
+1424223:### PushEvaluatedAssignment
+1424310:### PushOriginalAssignment
 270179:### R constant
 386540:### RAir constant
 396632:### RAr constant
@@ -2302,16 +2334,16 @@
 383124:### RNGC224 constant
 393431:### RO2 constant
 986362:### Radiative Balance
-1447343:### RandomPlot
-1447413:### RandomXYPlot
-1655696:### RangeMenu
+1457522:### RandomPlot
+1457592:### RandomXYPlot
+1666059:### RangeMenu
 109362:### Rationale for the difference with HP48
-1656127:### RealMenu
+1666490:### RealMenu
 497575:### Real Gas Law
 498023:### Real Gas State Change
 86073:### Recalling a previous command line
 109006:### Recalling a variable with shift F1
-1448355:### Recursion
+1458534:### Recursion
 445169:### Reference 10
 445407:### Reference 13
 445578:### Reference 14
@@ -2374,7 +2406,7 @@
 80727:### Result vs. other levels
 111297:### Returning to the calculator
 295418:### Rk constant
-1446025:### RombergPlot
+1456204:### RombergPlot
 375102:### Rp☉ constant
 329240:### Rp☽ constant
 308646:### Rp☿ constant
@@ -2392,7 +2424,7 @@
 1391667:### Rule 4
 1392047:### Rule 5
 155212:### Running programs
-1449429:### RuntimeStatsHeader
+1459608:### RuntimeStatsHeader
 288485:### R∞ constant
 381650:### R●SgrA* constant
 77674:### SCI display mode
@@ -2406,7 +2438,7 @@
 69517:### Second shifted function: Help
 85196:### Selecting text
 84610:### Selecting the editor menu
-1656678:### SeparatorModesMenu Reference
+1667041:### SeparatorModesMenu Reference
 74641:### Separators for the fractional part
 68365:### Separators to make large numbers more readable
 476800:### Series & Parallel C
@@ -2418,8 +2450,8 @@
 80468:### Showing multiple stack levels
 72464:### Showing or hiding the date and time
 108681:### Showing the variables menu
-1444880:### SiDensity
-1657356:### SignalProcessingMenu
+1455059:### SiDensity
+1667719:### SignalProcessingMenu
 462897:### Simple Deflection
 463586:### Simple Moment
 463915:### Simple Shear
@@ -2434,8 +2466,8 @@
 481395:### Solenoid Inductance
 687675:### Solubility
 641807:### Solutions
-1555148:### Solver (im)precision
-1657585:### SolverMenu
+1565439:### Solver (im)precision
+1667948:### SolverMenu
 113199:### Solving an equation
 113690:### Solving for different variables
 84020:### Space key on R/S
@@ -2444,12 +2476,12 @@
 78659:### Square and power
 116843:### Square and rounded menu styles
 78856:### Square root and xroot
-1658616:### StackMenu
+1668979:### StackMenu
 76753:### Standard display mode
-1659407:### StateMenu
+1669770:### StateMenu
 732581:### Stationary
-1659678:### StatisticsMenu
-1660815:### StatusBarMenu
+1669912:### StatisticsMenu
+1671049:### StatusBarMenu
 271529:### StdP constant
 270917:### StdT constant
 119510:### Stepping loop with START STEP
@@ -2457,24 +2489,24 @@
 106394:### Storing a value in a new variable 'VATRate'
 109187:### Storing in an existing variable with xshift F1
 76089:### Submenus
-1448110:### SumTestWithFunction
-1448255:### SumTestWithLoop
+1458289:### SumTestWithFunction
+1458434:### SumTestWithLoop
 971317:### Sun & Rain
 45424:### SwissMicros DMCP
 95282:### Switching between polar and rectangular with Cycle key
 77206:### Switching to scientific mode
 92844:### Symbolic algebraic expressions
 99952:### Symbolic matrix
-1661115:### SymbolicMenu
-1661967:### SymbolicSolverMenu
+1671349:### SymbolicMenu
+1672201:### SymbolicSolverMenu
 122540:### System menu
 702501:### TVMBeg
 702705:### TVMEnd
 108329:### Taking input and computing output
 174066:### Testing conditions
 119046:### Testing with IF THEN ELSE END
-1662263:### TestsMenu
-1662770:### TextMenu
+1672497:### TestsMenu
+1673004:### TextMenu
 90595:### The C and L cursors
 148850:### The Contents of a Program
 103486:### The Cycle key on based numbers
@@ -2496,7 +2528,7 @@
 104208:### The units menus
 501129:### Thermal Expansion
 667155:### Thermochemistry
-1663295:### TimeMenu Reference
+1673529:### TimeMenu Reference
 684094:### Titrations
 93907:### Tools menu for a decimal value
 94246:### Tools menu for a text
@@ -2507,16 +2539,16 @@
 304284:### Tpl constant
 732870:### Trajectory
 87230:### Transient Alpha mode, upper and lowercase
-1445871:### TriangleEquations
-1663916:### TrigIdentitiesMenu
+1456050:### TriangleEquations
+1674150:### TrigIdentitiesMenu
 79740:### Trigonometric functions and their inverse
 118033:### Truth: True, False, 0, 1
-1506898:### Truth plot with a complex value
-1507672:### Truth plot with a list
-1507964:### Truth plot with a name
-1506712:### Truth plot with a real value
-1506510:### Truth plot with a truth value
-1507344:### Truth plot with a vector
+1517077:### Truth plot with a complex value
+1517851:### Truth plot with a list
+1518143:### Truth plot with a name
+1516891:### Truth plot with a real value
+1516689:### Truth plot with a truth value
+1517523:### Truth plot with a vector
 182708:### Type names
 305949:### T°pl constant
 334064:### T₀☽ constant
@@ -2535,23 +2567,23 @@
 1392257:### Uncertainty-related commands
 82529:### Undo to restore previous stack state
 36032:### Unicode support
-1554508:### Unit management
+1564799:### Unit management
 139591:### Units file
-1448519:### UnitsBenchmark
-1664221:### UnitsConversionsMenu
-1668349:### UnitsMenu
+1458698:### UnitsBenchmark
+1674455:### UnitsConversionsMenu
+1678583:### UnitsMenu
 441917:### UnixEpoch constant
 89896:### Up and down by shifting
-1555817:### Updating global variables
+1566108:### Updating global variables
 15942:### User interface
 168288:### User-defined functions
-1665012:### UserInterfaceModesMenu
-1666946:### UserModeMenu Reference
+1675246:### UserInterfaceModesMenu
+1677180:### UserModeMenu Reference
 179314:### Using Logical Functions
 107109:### Using quotes to avoid evaluation
 109550:### Using variables menu while editing a program
 127785:### Variable-precision decimal
-1667434:### VectorMenu
+1677668:### VectorMenu
 29982:### Vectors and matrices differences
 376446:### Ve☉ constant
 330146:### Ve☽ constant
@@ -2570,7 +2602,7 @@
 443436:### WGS-84
 119970:### WHILE conditional loop
 44462:### WP43 and C47 projects
-1446909:### WalkMan
+1457088:### WalkMan
 154218:### What defines a RPL program?
 89333:### What happens if the name is not a command
 114155:### What happens with 0.0 to 1.0
@@ -2579,7 +2611,7 @@
 115428:### Why use local variables
 964305:### Wind
 475755:### Wire Resistance
-1447474:### XYPlots
+1457653:### XYPlots
 328305:### YGreg♁ constant
 328155:### YJul♁ constant
 441871:### Yes constant
@@ -3303,55 +3335,58 @@
 623984:#### β⊕ Decay
 622093:#### β⊖ Decay
 219413:* `!`
+1407013:* `"../tests"`
+1407055:* `"/data/prog"`
+1406963:* `"prog"`
 219425:* `%Ch`
 219433:* `%T`
 219419:* `%`
 600878:* `%rFr12`
 600971:* `%rFr34`
-1577840:* `'(A+B)^3' { 'X^N' 'X*X^(N-1)' } ↓Match`
-1577729:* `'A+B+0' {'X+0' 'X' } ↓Match`
-1577781:* `'A+B+C' { 'X+Y' 'Y-X' } ↓Match`
+1588131:* `'(A+B)^3' { 'X^N' 'X*X^(N-1)' } ↓Match`
+1588020:* `'A+B+0' {'X+0' 'X' } ↓Match`
+1588072:* `'A+B+C' { 'X+Y' 'Y-X' } ↓Match`
 235477:* `*H`
 237545:* `*W`
 219440:* `*`
 219446:* `+`
 219452:* `-`
-1407609:* `.48b`
-1407476:* `.48s`
-1407841:* `.csv`
-1407436:* `.txt`
+1417606:* `.48b`
+1417473:* `.48s`
+1417838:* `.csv`
+1417433:* `.txt`
 219458:* `/`
-1498699:* `0.0001_km`
-1498713:* `0.001_hm`
-1498726:* `0.01_dam`
-1498238:* `0.1_m`
-1498739:* `0.1_m`
+1508878:* `0.0001_km`
+1508892:* `0.001_hm`
+1508905:* `0.01_dam`
+1508417:* `0.1_m`
+1508918:* `0.1_m`
 193554:* `0^y`
-1623472:* `0`
-1498301:* `1._dm`
-1498598:* `1/10000_km`
-1498584:* `1/1000_hm`
-1498570:* `1/100_dam`
-1498559:* `1/10_m`
-1498311:* `10._cm`
-1498322:* `100._mm`
-1498334:* `100000._μm`
-1498457:* `100000_μm`
-1498529:* `100_mm`
-1498540:* `10_cm`
+1634226:* `0`
+1508480:* `1._dm`
+1508777:* `1/10000_km`
+1508763:* `1/1000_hm`
+1508749:* `1/100_dam`
+1508738:* `1/10_m`
+1508490:* `10._cm`
+1508501:* `100._mm`
+1508513:* `100000._μm`
+1508636:* `100000_μm`
+1508708:* `100_mm`
+1508719:* `10_cm`
 788748:* `1<ap≤2`
-1498550:* `1_dm`
-1623535:* `1`
-1623552:* `2`
-1623570:* `3`
-1623589:* `4`
+1508729:* `1_dm`
+1634289:* `1`
+1634306:* `2`
+1634324:* `3`
+1634343:* `4`
 1373497:* `5`
-1623612:* `5`
-1623646:* `6`
-1623681:* `7`
+1634366:* `5`
+1634400:* `6`
+1634435:* `7`
 1373412:* `8`
-1623704:* `8`
-1623738:* `9`
+1634458:* `8`
+1634492:* `9`
 237645:* `;`
 175200:* `<`
 219464:* `<`
@@ -3453,7 +3488,7 @@
 745624:* `AtoM`
 219898:* `Attach`
 219983:* `AutoScaleStack`
-1532538:* `AutoSimplify`
+1542717:* `AutoSimplify`
 220002:* `AutoSimplify`
 219909:* `AutomaticConstants`
 219932:* `AutomaticTemporariesCleanup`
@@ -3533,13 +3568,13 @@
 234637:* `CHINREM`
 234649:* `CHOLESKY`
 234662:* `CHOOSE`
-1591398:* `CHUCK`
-1591459:* `CHUCK`
-1591564:* `CHUCK`
-1591612:* `CHUCK`
-1591662:* `CHUCK`
-1591720:* `CHUCK`
-1591781:* `CHUCK`
+1601689:* `CHUCK`
+1601750:* `CHUCK`
+1601855:* `CHUCK`
+1601903:* `CHUCK`
+1601953:* `CHUCK`
+1602011:* `CHUCK`
+1602072:* `CHUCK`
 234673:* `CIRC`
 237988:* `CKSM`
 237997:* `CLKADJ`
@@ -3672,7 +3707,7 @@
 631161:* `Csl`
 221386:* `CstRU`
 221396:* `CstSU`
-1451476:* `Cst`
+1461655:* `Cst`
 221378:* `Cst`
 704174:* `Cstar`
 639311:* `Cta`
@@ -3891,7 +3926,7 @@
 574659:* `Epz`
 222931:* `Eq`
 222938:* `EqnLib`
-1451524:* `Eqns`
+1461703:* `Eqns`
 222949:* `Equiv`
 467014:* `Er`
 223003:* `ErrorBackground`
@@ -3906,7 +3941,7 @@
 574238:* `Ex`
 223137:* `ExitClearsMenu`
 223156:* `ExitKeepsMenu`
-1567783:* `ExpFit`
+1578074:* `ExpFit`
 223201:* `ExpFit`
 223274:* `ExpLogIdentitiesMenu`
 223299:* `ExpLogMenu`
@@ -4338,12 +4373,12 @@
 225522:* `LeftShiftForeground`
 704730:* `Li`
 225546:* `LibEq`
-1451573:* `Lib`
+1461752:* `Lib`
 225556:* `Library`
 225568:* `Libs`
 734954:* `Life`
 859098:* `Lift`
-1567699:* `LinFit`
+1577990:* `LinFit`
 225639:* `LinFit`
 225625:* `LineWidth`
 225577:* `Line`
@@ -4357,7 +4392,7 @@
 225719:* `List→`
 707244:* `Lnz`
 125188:* `Load state`
-1567739:* `LogFit`
+1578030:* `LogFit`
 225783:* `LogFit`
 225807:* `LongFormNames`
 225794:* `LongForm`
@@ -4724,7 +4759,7 @@
 228416:* `PutI`
 228408:* `Put`
 942946:* `Pwd`
-1567828:* `PwrFit`
+1578119:* `PwrFit`
 228434:* `PwrFit`
 941436:* `Pz`
 575628:* `Pθ`
@@ -5071,7 +5106,7 @@
 231232:* `SymbolicConstants`
 231254:* `SymbolicIntegration`
 231278:* `SymbolicMenu`
-1532518:* `SymbolicResults`
+1542697:* `SymbolicResults`
 231295:* `SymbolicResults`
 231334:* `SymbolicSolverMenu`
 231315:* `SymbolicSolver`
@@ -5313,7 +5348,7 @@
 232746:* `UnitsConversionsMenu`
 232771:* `UnitsMenu`
 232785:* `UnitsSIPrefixCycle`
-1451617:* `Units`
+1461796:* `Units`
 232829:* `UpDir`
 232853:* `UpperCaseNames`
 232839:* `UpperCase`
@@ -5474,6 +5509,9 @@
 861769:* `Wini`
 830002:* `Wn`
 899756:* `WoS`
+1410042:* `Work1`
+1410100:* `Work1a`
+1410162:* `Work`
 829680:* `Wsh`
 860234:* `Wt0`
 829555:* `Wt`
@@ -5557,7 +5595,7 @@
 759762:* `aEV`
 823094:* `aHo`
 811457:* `aN`
-1576529:* `a`
+1586820:* `a`
 460570:* `a`
 514357:* `a`
 523559:* `a`
@@ -5583,7 +5621,7 @@
 219541:* `acsc`
 219550:* `acsch`
 745482:* `ad`
-1614776:* `alg`
+1625530:* `alg`
 219632:* `alog`
 759808:* `amax`
 759877:* `amaxg`
@@ -5818,10 +5856,10 @@
 746519:* `hp`
 984087:* `hw`
 896726:* `hwl`
-1576605:* `i`
-1615884:* `i`
-1415451:* `if`
-1415567:* `if`
+1586896:* `i`
+1626638:* `i`
+1425630:* `if`
+1425746:* `if`
 224969:* `im`
 180073:* `implies`
 224998:* `implies`
@@ -5841,7 +5879,7 @@
 900290:* `kVC`
 935214:* `kVC`
 935372:* `kVD`
-1576727:* `k`
+1587018:* `k`
 489474:* `k`
 494340:* `k`
 499923:* `k`
@@ -5906,8 +5944,8 @@
 524331:* `n2`
 859127:* `nLF`
 860347:* `nPU`
-1576847:* `n`
-1615641:* `n`
+1587138:* `n`
+1626395:* `n`
 469932:* `n`
 484719:* `n`
 494456:* `n`
@@ -5952,12 +5990,12 @@
 634384:* `pH`
 639151:* `pKa1`
 634487:* `pOH`
-1615453:* `p`
+1626207:* `p`
 575756:* `p`
 603345:* `p`
 781572:* `p`
 227805:* `perm`
-1615993:* `positive`
+1626747:* `positive`
 576024:* `ppx`
 576109:* `ppy`
 576194:* `ppz`
@@ -5994,7 +6032,7 @@
 762332:* `rSa`
 762413:* `rV`
 762444:* `rX`
-1615819:* `r`
+1626573:* `r`
 461233:* `r`
 468215:* `r`
 490020:* `r`
@@ -6095,7 +6133,7 @@
 981104:* `tyr`
 505025:* `uB`
 469509:* `uE`
-1576898:* `u`
+1587189:* `u`
 524669:* `u`
 561307:* `u`
 942761:* `ufr`
@@ -6120,7 +6158,7 @@
 577204:* `v2`
 490202:* `v2f`
 763170:* `vEarth`
-1615202:* `v`
+1625956:* `v`
 490133:* `v`
 505104:* `v`
 515255:* `v`
@@ -6132,7 +6170,7 @@
 603598:* `v`
 735372:* `v`
 747293:* `va`
-1615073:* `value`
+1625827:* `value`
 747349:* `varr`
 485178:* `vavg`
 747447:* `vcg`
@@ -6356,7 +6394,7 @@
 545138:* `αF`
 545180:* `αR`
 469574:* `αT`
-1614677:* `α`
+1625431:* `α`
 488617:* `α`
 499055:* `α`
 513795:* `α`
