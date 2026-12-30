@@ -9,7 +9,8 @@
 #    make db50x-casio CASIO_OUT=/mnt/d/DB50X
 #
 #  Help of the 50-key keyboard and its index, font files (make dbf), add-in
-#  (fxsdk build-cg in dbxxxx/cg50), config, library, demo state selected by
+#  (fxsdk build-cg in dbxxxx/cg50), config, library, keymap selected by
+#  config/keymap50.cfg (no "File not found" at start), demo state selected by
 #  state/state.cfg. Do not set CASIO_OUT to the calculator drive: its
 #  state/ would be replaced.
 #
@@ -30,6 +31,7 @@ db50x-casio:
 	rsync -a --delete fonts/dbf/ $(CASIO_OUT)/fonts/
 	rsync -a --delete help/img $(CASIO_OUT)/help/
 	cp help/db50x.md help/db50x.idx $(CASIO_OUT)/help/
+	printf 'config/db50x.50k' > $(CASIO_OUT)/config/keymap50.cfg
 	printf '/state/Demo.48S' > $(CASIO_OUT)/state/state.cfg
 	printf 'Your own files.\r\n' > $(CASIO_OUT)/data/README.txt
 
