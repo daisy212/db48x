@@ -462,15 +462,17 @@ How it works (`src/dmcp/dbx_fonts.cc`):
 
 * The fonts needed by the current settings are loaded into a RAM arena of
   `DBX_FONT_RAM_KB` KB: 256 on the fx-CG50 (128 without its extra RAM)
-  and on the Lcd_u5g7 board, 4096 in the simulators.
+  and on the Lcd_u5g7 and u5g9 boards, 4096 in the simulators.
 * Height 20 is always loaded, because it is used by the help and the menus.
   Smaller steps of the stack font are loaded if they fit, since expressions
   shrink their font.
-* If a needed file is missing, invalid or too large for the arena, the
-  previous fonts and settings are kept and an error is shown.
-* With `DBX_FONT_ROM_FALLBACK` (simulators), a missing file is replaced by
-  the compiled font of the same height, if there is one (20, 24, 27, 32, 36,
-  54).
+* If a needed file is missing, the nearest height in `/fonts` is loaded (the
+  smaller one if two are equally near). The setting keeps its value: `72
+  ResultFont` shows FogSans 54.
+* If `/fonts` has no font at all, the nearest compiled FogSans is used
+  (simulators, `DBX_FONT_ROM_FALLBACK`), else Iosevka Fixed (boards).
+* If the font asked for makes the fonts too large for the arena, the previous
+  fonts and settings are kept and an error is shown.
 * `DBX_FONT_MIN_H` is the smallest height a setting may use (15 in the
   simulators).
 * The file header is little endian, and is read byte by byte so that it also
@@ -509,7 +511,7 @@ Fonts compiled into the program (flash):
 
 | Font | Size | Boards |
 |---|---|---|
-| FogSans 20, 24, 27, 32, 36 | 16.5, 20.3, 24.5, 31.5, 40.4 KB | boards without font files (`DBX_FONT_RAM_KB` 0: u5g9, u585), simulators (when a file is missing) |
+| FogSans 20, 24, 27, 32, 36 | 16.5, 20.3, 24.5, 31.5, 40.4 KB | boards without font files (`DBX_FONT_RAM_KB` 0: u585), simulators (when `/fonts` is empty) |
 | Iosevka Fixed 20, 23 | 15.4, 18.1 KB | all |
 
 FogSans 54 is only available as a file (`Fog54.dbf`, 82 KB).

@@ -398,7 +398,7 @@ void program_init()
     RTT_vprintf_cr_time( "Db48x Memory : %dkb", sizeof(db48x_mem)>>10);
 
     // Check if we have a state file to load
-    dbx_fonts_lenient(true);        // fonts loaded once after the state, missing ones skipped
+    dbx_fonts_lenient(true);        // fonts loaded once after the state, missing ones replaced
     bool res = load_system_state();
     dbx_fonts_lenient(false);
     RTT_vprintf_cr_time( "Load state ==> %s", res ? "ok":"err");

@@ -26,7 +26,7 @@
 #  define DBX_FONT_MIN_H        (15)    // font settings down to Fog15.dbf (help stays 20)
 #endif
 #ifndef DBX_FONT_ROM_FALLBACK
-#  define DBX_FONT_ROM_FALLBACK (1)     // missing FogNN.dbf : ROM font (20 24 27 32 36 54)
+#  define DBX_FONT_ROM_FALLBACK (1)     // /fonts empty : ROM fonts (20 24 27 32 36)
 #endif
 
 typedef void *dbx_file_t;

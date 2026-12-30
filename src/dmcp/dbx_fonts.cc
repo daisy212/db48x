@@ -12,8 +12,9 @@
 //    - hard : 20 (help, menus) and every font setting that is not Iosevka
 //    - soft : smaller steps of the stack/result fonts (expressions reduce
 //             their font), help titles 36 and 27 ; loaded if they fit
-//  A hard font missing, invalid or too large -> previous fonts and settings
-//  kept, error shown. Only the two Iosevka fonts stay in STM32 flash.
+//  A hard font missing -> nearest height in /fonts, else in ROM (the setting
+//  keeps its value). Fonts too large -> previous settings kept, error shown.
+//  Only the two Iosevka fonts stay in STM32 flash.
 //
 //  DBX_FONT_RAM_KB == 0 : same logic, the FogSans fonts are the ROM fonts
 //  compiled in db48x/fonts (20, 24, 27, 32, 36 px).
@@ -51,6 +52,7 @@ extern const byte IosevkaFixed23Font_sparse_font_data[];
 #define DBX_FONT_MIN_H  FONT_HELP_H     // smallest height a font setting may use
 #endif
 #define FONT_MIN_H      DBX_FONT_MIN_H
+#define FONT_MAX_H      54              // largest /fonts/FogNN.dbf
 #define FONT_MAX_WANT   16              // heights wanted at most
 #define FONT_ROLES      8               // font settings
 
@@ -122,14 +124,12 @@ static font_p rom_read(uint h, byte *dst, uint32_t size)
 #if DBX_FONT_RAM_KB == 0
 
 #define ARENA_SIZE      0xFFFFFFFFu
-#define FONT_MISSING    "Font %u not in ROM"
 #define ARENA_AT(off)   ((byte *) nullptr)
 #define font_probe      rom_probe
 #define font_read       rom_read
 
 #else // DBX_FONT_RAM_KB
 
-#define FONT_MISSING    "Font %u not in /fonts"
 #if CG50
 // fx-CG50: arena allocated by the platform (OS heap), size 0 if it failed
 extern byte    *dbx_cg_font_arena;
@@ -298,8 +298,16 @@ struct font_slot
     font_p  font;
 };
 
+struct font_subst
+{
+    uint8_t height;                     // height of the setting, no such font
+    uint8_t nearest;                    // height loaded in its place
+};
+
 static font_slot slots[FONT_MAX_WANT];  // loaded FogSans fonts
 static uint      nslots;
+static font_subst substs[FONT_MAX_WANT];
+static uint      nsubsts;
 static uint32_t  arena_used;            // bytes, for the RTT log
 static uint8_t   loaded_roles[FONT_ROLES];
 static uint8_t   loaded_want[FONT_MAX_WANT];
@@ -313,6 +321,7 @@ struct font_want
 {
     uint8_t height;
     bool    hard;
+    bool    asked;                      // by the setting being modified
 };
 
 
@@ -371,6 +380,9 @@ static uint effective_height(uint id)
     id = dbx_font_from_index(id);
     if (id >= settings::MONO)
         return 0;
+    for (uint i = 0; i < nsubsts; i++)
+        if (substs[i].height == id && loaded(substs[i].nearest))
+            return substs[i].nearest;
     uint best = 0, smallest = 0;
     for (uint i = 0; i < nslots; i++)
     {
@@ -388,7 +400,7 @@ static uint effective_height(uint id)
 
 font_p dbx_font(uint id)
 // ----------------------------------------------------------------------------
-//   Font for a font_id : exact height, else nearest smaller, else smallest
+//   Font for a font_id : exact height, else its substitute, else a smaller one
 // ----------------------------------------------------------------------------
 {
     id = dbx_font_from_index(id);
@@ -511,6 +523,7 @@ static void want_add(font_want *w, uint *n, uint h, bool hard)
     {
         w[*n].height = h;
         w[*n].hard   = hard;
+        w[*n].asked  = false;
         (*n)++;
     }
 }
@@ -570,31 +583,106 @@ static void globals_refresh()
 }
 
 
-static bool fonts_load(const font_want *w, uint n, bool strict)
+static uint font_search(uint h, bool (*probe)(uint h, uint32_t *size))
+// ----------------------------------------------------------------------------
+//   Available height nearest to h (the smaller one if equal), 0 if none
+// ----------------------------------------------------------------------------
+{
+    uint32_t size = 0;
+    if (probe(h, &size))
+        return h;
+    for (uint d = 1; d < settings::MONO; d++)
+    {
+        if (h >= FONT_MIN_H + d && h - d <= FONT_MAX_H && probe(h - d, &size))
+            return h - d;
+        if (h + d >= FONT_MIN_H && h + d <= FONT_MAX_H && probe(h + d, &size))
+            return h + d;
+    }
+    return 0;
+}
+
+
+static uint font_nearest(uint h)
+// ----------------------------------------------------------------------------
+//   Height to load for h : nearest one in /fonts, else in ROM, 0 if none
+// ----------------------------------------------------------------------------
+//   With 0, dbx_font() returns Iosevka, always in ROM
+{
+#if DBX_FONT_RAM_KB == 0
+    return font_search(h, rom_probe);
+#else
+    uint nearest = font_search(h, file_probe);
+#if DBX_FONT_ROM_FALLBACK
+    if (!nearest)
+        nearest = font_search(h, rom_probe);
+#endif // DBX_FONT_ROM_FALLBACK
+    return nearest;
+#endif // DBX_FONT_RAM_KB
+}
+
+
+static bool role_changed(uint h)
+// ----------------------------------------------------------------------------
+//   Height asked by a setting modified since the last load
+// ----------------------------------------------------------------------------
+{
+    for (uint r = 0; r <= 5; r++)                   // result .. header
+        if (role_get(r) != loaded_roles[r] &&
+            dbx_font_from_index(role_get(r)) == h)
+            return true;
+    return false;
+}
+
+
+static bool fonts_load(const font_want *want, uint nwant, bool strict)
 // ----------------------------------------------------------------------------
 //   Load the wanted heights ; strict : fail before touching the arena
 // ----------------------------------------------------------------------------
-//   strict == false (boot, restore) : missing or too large fonts skipped
+//   A missing font is replaced by the nearest one, never an error
+//   strict == false (boot, restore) : too large or bad fonts skipped
+//   strict == true : they are an error for the setting being modified only
 {
-    uint32_t sizes[FONT_MAX_WANT];
-    bool     use[FONT_MAX_WANT];
-    uint32_t total = 0;
+    font_want  w[FONT_MAX_WANT];
+    font_subst sub[FONT_MAX_WANT];
+    uint32_t   sizes[FONT_MAX_WANT];
+    bool       use[FONT_MAX_WANT];
+    uint32_t   total = 0;
+    uint       n     = 0;
+    uint       nsub  = 0;
+
+    // Missing hard fonts : nearest height
+    for (uint i = 0; i < nwant; i++)
+    {
+        uint h     = want[i].height;
+        bool asked = want[i].hard && role_changed(h);
+        if (want[i].hard)
+        {
+            uint nearest = font_nearest(h);
+            if (!nearest)                           // no font at all
+                break;
+            if (nearest != h)
+            {
+                sub[nsub].height  = h;
+                sub[nsub].nearest = nearest;
+                nsub++;
+                h = nearest;
+            }
+        }
+        want_add(w, &n, h, want[i].hard);
+        for (uint j = 0; j < n; j++)
+            if (w[j].height == h)
+                w[j].asked |= asked;
+    }
 
     // Pass 1 : files present and sizes, hard fonts must all fit
     for (uint i = 0; i < n; i++)
     {
         use[i] = font_probe(w[i].height, &sizes[i]);
-        if (!use[i] && w[i].hard && strict)
-        {
-            snprintf(font_error, sizeof(font_error),
-                     FONT_MISSING, w[i].height);
-            return false;
-        }
         if (use[i] && w[i].hard)
         {
             if (total + sizes[i] > ARENA_SIZE)
             {
-                if (strict)
+                if (strict && (w[i].asked || loaded(w[i].height)))
                 {
                     snprintf(font_error, sizeof(font_error),
                              "Fonts too large (%u KB max)",
@@ -621,7 +709,10 @@ static bool fonts_load(const font_want *w, uint n, bool strict)
     // Pass 2 : read (arena overwritten from here)
     arena_touched = true;
     uint32_t off = 0;
-    nslots = 0;
+    nslots  = 0;
+    nsubsts = nsub;
+    for (uint i = 0; i < nsub; i++)
+        substs[i] = sub[i];
     for (uint i = 0; i < n; i++)
     {
         if (!use[i])
@@ -629,7 +720,7 @@ static bool fonts_load(const font_want *w, uint n, bool strict)
         font_p f = font_read(w[i].height, ARENA_AT(off), sizes[i]);
         if (!f)
         {
-            if (w[i].hard && strict)
+            if (w[i].asked && strict)
             {
                 snprintf(font_error, sizeof(font_error),
                          "Font %u read error", w[i].height);
@@ -681,7 +772,7 @@ static bool fonts_apply(bool strict)
 // ----------------------------------------------------------------------------
 //   Reload if the font settings changed ; on error restore the previous ones
 // ----------------------------------------------------------------------------
-//   strict == false : missing or too large fonts skipped, never an error
+//   strict == false : too large or bad fonts skipped, never an error
 {
     roles_normalize();
     if (lenient)                                    // loaded at the end
@@ -691,7 +782,7 @@ static bool fonts_apply(bool strict)
     uint      n = want_build(w);
     bool      same = loaded_once && n == loaded_nwant;
     for (uint i = 0; same && i < n; i++)            // hard ones in RAM too
-        same = loaded_want[i] == w[i].height && (!w[i].hard || loaded(w[i].height));
+        same = loaded_want[i] == w[i].height && (!w[i].hard || loaded(effective_height(w[i].height)));
     if (same)                                       // e.g. cursor font only
     {
         loaded_save(w, n);
