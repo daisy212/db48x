@@ -53,6 +53,9 @@ RECORDER(font_cache,    16, "Font cache data");
 // NN = hauteur en pixels. Format sparse (choisi par ttf2font, plus compact).
 extern const byte IosevkaFixed20Font_sparse_font_data[];
 extern const byte IosevkaFixed23Font_sparse_font_data[];
+#if DBX_TERMINUS_FONT                   // fx-CG50 : status bar
+extern const byte Ter16BoldFont_sparse_font_data[];
+#endif // DBX_TERMINUS_FONT
 
 static font_p dbx_mono_fallback(const font *f)
 // ----------------------------------------------------------------------------
@@ -64,6 +67,10 @@ static font_p dbx_mono_fallback(const font *f)
         alt = HelpFont;                 // 20 px
     else if (f == (font_p) IosevkaFixed23Font_sparse_font_data)
         alt = Fog24Font;                // 24 px
+#if DBX_TERMINUS_FONT
+    else if (f == (font_p) Ter16BoldFont_sparse_font_data)
+        alt = HelpFont;                 // 20 px
+#endif // DBX_TERMINUS_FONT
     // No FogSans font loaded (empty /fonts) : HelpFont may be Iosevka itself
     if (alt == (font_p) IosevkaFixed20Font_sparse_font_data ||
         alt == (font_p) IosevkaFixed23Font_sparse_font_data)

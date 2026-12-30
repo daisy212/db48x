@@ -52,6 +52,7 @@
 #define DBX_CPU_FREQ_MAX    (116)   // no overclocking
 #define DBX_FONT_RAM_KB     (256)   // /fonts/FogNN.dbf in a RAM arena (extra RAM)
 #define DBX_FONT_FALLBACK_KB (128)  // Font arena in the OS stack arena without extra RAM
+#define DBX_TERMINUS_FONT   (1)     // font number 9 : Terminus 16 bold (status bar)
 #define DBX_LCD_DPI         (180)   // 2.8in 396x224
 
 // battery : 4 AAA cells, voltage read by the OS. Levels in mV (empty : power

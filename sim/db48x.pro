@@ -108,6 +108,11 @@ contains(DEFINES, DBX_FONTS=1) {
         ../fonts/Fog32Font.cc                   \
         ../fonts/IosevkaFixed20Font.cc          \
         ../fonts/IosevkaFixed23Font.cc
+    # fx-CG50 only: status bar font
+    contains(DEFINES, LCD_PROFILE=2) {
+        DEFINES += DBX_TERMINUS_FONT=1
+        SOURCES += ../fonts/Ter16BoldFont.cc
+    }
     # /fonts/FogNN.dbf, copied with the other files at the first start
     RESOURCES += fonts.qrc
 }

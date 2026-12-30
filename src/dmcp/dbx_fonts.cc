@@ -3,7 +3,8 @@
 // ****************************************************************************
 //  Font settings (ResultFont, StackFont, EditorFont, MultilineEditorFont,
 //  MenuFont, HeaderFont, CursorFont, MultilineCursorFont) hold a FogSans line
-//  height in pixels, or settings::MONO + h for Iosevka Fixed h px (h = 20/23).
+//  height in pixels, or settings::MONO + h for Iosevka Fixed h px (h = 20/23),
+//  and MONO + 16 for Terminus 16 bold (fx-CG50 only, DBX_TERMINUS_FONT).
 //
 //  DBX_FONT_RAM_KB > 0 (board_cfg.h) : the FogSans fonts are pre-rendered
 //  files /fonts/FogNN.dbf (NN = line height) loaded into a static RAM arena
@@ -46,6 +47,9 @@ extern settings Settings;
 
 extern const byte IosevkaFixed20Font_sparse_font_data[];
 extern const byte IosevkaFixed23Font_sparse_font_data[];
+#if DBX_TERMINUS_FONT                   // fx-CG50 : status bar
+extern const byte Ter16BoldFont_sparse_font_data[];
+#endif // DBX_TERMINUS_FONT
 
 #define FONT_HELP_H     20              // help text font, always needed
 #ifndef DBX_FONT_MIN_H
@@ -330,6 +334,10 @@ static font_p iosevka(uint h)
 //   Iosevka Fixed in STM32 flash, 20 or 23 px
 // ----------------------------------------------------------------------------
 {
+#if DBX_TERMINUS_FONT
+    if (h < 20)                         // Terminus 16 bold
+        return (font_p) Ter16BoldFont_sparse_font_data;
+#endif // DBX_TERMINUS_FONT
     return h >= 23 ? (font_p) IosevkaFixed23Font_sparse_font_data
                    : (font_p) IosevkaFixed20Font_sparse_font_data;
 }
@@ -347,12 +355,20 @@ uint dbx_font_from_index(uint index)
     static const uint8_t fonts[] =
     {
         20,  27,  36,  36,                       // HELP REDUCED STACK EDITOR
+#if DBX_TERMINUS_FONT
+        123, 123, 123, 120, 120, 116,            // LIB28 .. LIB18, Terminus 16
+#else
         123, 123, 123, 120, 120, 120,            // LIB28 .. LIB17
+#endif // DBX_TERMINUS_FONT
         123, 120,                                // SKR24 SKR18
         120,                                     // FREE42
     };
     if (index < sizeof(fonts))
         return fonts[index];
+#if DBX_TERMINUS_FONT
+    if (index == settings::MONO + 16)
+        return index;
+#endif // DBX_TERMINUS_FONT
     if (index >= settings::MONO)        // Iosevka : 20 or 23 px only
         return index < settings::MONO + 23 ? settings::MONO + 20
                                            : settings::MONO + 23;
@@ -408,7 +424,7 @@ font_p dbx_font(uint id)
         return iosevka(id - settings::MONO);
     if (uint h = effective_height(id))
         return loaded(h);
-    return iosevka(id);                 // no FogSans font loaded
+    return iosevka(id < 20 ? 20 : id);  // no FogSans font loaded
 }
 
 

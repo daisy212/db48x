@@ -423,7 +423,9 @@ DB48X draws text with two font families:
 
 * **FogSans**, a proportional font, for the stack, results, editor, menus
   and help;
-* **Iosevka Fixed**, a monospace font (20 and 23 pixels).
+* **Iosevka Fixed**, a monospace font (20 and 23 pixels);
+* **Terminus** 16 bold, a monospace bitmap font, for the status bar of the
+  fx-CG50.
 
 ### Fonts compiled into the program
 
@@ -439,6 +441,7 @@ format:
 | `StackFont.cc` | FogSans | 36 |
 | `EditorFont.cc` | FogSans | 54 (DM42 builds only: not used on DBxxxx) |
 | `IosevkaFixed20Font.cc`, `IosevkaFixed23Font.cc` | Iosevka Fixed | 20, 23 |
+| `Ter16BoldFont.cc` | Terminus 16 bold (8 x 16 bitmap, `fonts/LICENSE_Terminus.md`) | 16 (fx-CG50 and `sim50casio` only) |
 
 `make` regenerates `HelpFont`, `ReducedFont`, `StackFont` and `EditorFont`
 from `fonts/FogSans-ddd.ttf` with `tools/ttf2font`.
@@ -499,7 +502,7 @@ Iosevka Fixed of a close size:
 | 6 | LIB22 | Iosevka Fixed 23 |
 | 7 | LIB20 | Iosevka Fixed 20 |
 | 8 | LIB18 | Iosevka Fixed 20 |
-| 9 | LIB17 | Iosevka Fixed 20 |
+| 9 | LIB17 | Iosevka Fixed 20 (fx-CG50: Terminus 16 bold) |
 | 10 | SKR24 | Iosevka Fixed 23 |
 | 11 | SKR18 | Iosevka Fixed 20 |
 | 12 | FREE42 | Iosevka Fixed 20 |
@@ -513,6 +516,7 @@ Fonts compiled into the program (flash):
 |---|---|---|
 | FogSans 20, 24, 27, 32, 36 | 16.5, 20.3, 24.5, 31.5, 40.4 KB | boards without font files (`DBX_FONT_RAM_KB` 0: u585), simulators (when `/fonts` is empty) |
 | Iosevka Fixed 20, 23 | 15.4, 18.1 KB | all |
+| Terminus 16 bold | 9.2 KB | fx-CG50, `sim50casio` |
 
 FogSans 54 is only available as a file (`Fog54.dbf`, 82 KB).
 
@@ -526,7 +530,7 @@ Default settings:
 | `MultilineEditorFont` | 25 | 36 | 42 |
 | `CursorFont`, `MultilineCursorFont` | 18 | 20 | 24 |
 | `MenuFont` | 18 | 20 | 24 |
-| `HeaderFont` | 12 (Iosevka 20) | 5 (Iosevka 23) | 5 (Iosevka 23) |
+| `HeaderFont` | 9 (Terminus 16 bold) | 5 (Iosevka 23) | 5 (Iosevka 23) |
 
 Except on the fx-CG50, the default heights are the ones at 200 dpi scaled to
 `DBX_LCD_DPI` (`board_cfg.h`, `src/dmcp/lcd-profile.h` for the simulators).

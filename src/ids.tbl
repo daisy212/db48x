@@ -1176,8 +1176,8 @@ SETTING_BITS(EditorFont,          settings::font_id, 7,   settings::FIRST_FONT, 
 SETTING_BITS(MultilineEditorFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(25, 36))
 SETTING_BITS(CursorFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(18, 20))
 SETTING_BITS(MultilineCursorFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(18, 20))
-// Status bar in Iosevka Fixed: 20 px on the fx-CG50, else 23 px (largest one in ROM)
-SETTING_BITS(HeaderFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, (LCD_W < 400 ? settings::FREE42 : settings::LIB25))
+// Status bar: Terminus 16 bold on the fx-CG50 (number 9), else Iosevka Fixed 23 px
+SETTING_BITS(HeaderFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, (LCD_W < 400 ? settings::LIB17 : settings::LIB25))
 SETTING_BITS(MenuFont,            settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(18, 20))
 #else
 SETTING_BITS(ResultFont,          settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
