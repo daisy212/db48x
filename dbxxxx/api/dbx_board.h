@@ -64,7 +64,7 @@
    #define DBX_HAS_BUZZER        (0)    // buzzer (db48x beep)
 #endif
 #ifndef DBX_CPU_FREQ_MAX
-   #define DBX_CPU_FREQ_MAX      (240)  // CpuFreq setting maximum, MHz (ids.tbl)
+   #define DBX_CPU_FREQ_MAX      (240)  // CPU clock maximum, MHz (board clk_config)
 #endif
 #ifndef DBX_HAS_CRASH_LOG
    #define DBX_HAS_CRASH_LOG     (0)    // Release crash log in BKPSRAM + IWDG (board crash.c)

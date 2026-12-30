@@ -1108,10 +1108,9 @@ FLAG(EchelonFormKeepLastColumn, EchelonFormReduceLastColumn)
 FLAG(ExplicitConstants,         AutomaticConstants)
 FLAG(ExplicitXLibs,             AutomaticXLibs)
 FLAG(HideAmbiguousNames,        ShowAmbiguousNames)
-#if DBxxxx
+// Same settings on every platform, even unused, so that a state can be shared
 FLAG(NiMHBatteries,             AlkalineBatteries)  // board_cfg.h DBX_BAT_*
 FLAG(SwEXE,                     NormalEXE)          // fx-CG50: EXE and AC/ON swapped
-#endif // DBxxxx
 
 SETTING_BITS(ListRecursionDepth, uint, 16, 0U, 65535U,    1U)
 
@@ -1162,20 +1161,24 @@ SETTING_VALUE(Hex, "Hexadecimal",       Base, 16)
 SETTING_BITS(Base, uint,  6,            2, 36, 16)
 
 #if DBxxxx || DBX_FONTS
-#if !DBxxxx && !defined(DBX_LCD_DPI)
-#define DBX_LCD_DPI     0               // simulator : menus in HELP (20 px) by default
+#ifndef DBX_LCD_DPI
+#define DBX_LCD_DPI     200             // board_cfg.h, or lcd-profile.h (simulator)
 #endif
 // DBxxxx : font setting = FogSans line height in px, or MONO + h for Iosevka (7 bits, settings.h)
-// Menu font default depends on the display density (DBX_LCD_DPI, board_cfg.h)
-SETTING_BITS(ResultFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
-SETTING_BITS(StackFont,           settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
-SETTING_BITS(EditorFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
-SETTING_BITS(MultilineEditorFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
-SETTING_BITS(CursorFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::HELP)
-SETTING_BITS(MultilineCursorFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, settings::HELP)
-// Status bar in Iosevka Fixed 23 px, 20 px on screens narrower than 400 px (fx-CG50 396x224)
-SETTING_BITS(HeaderFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, (LCD_W < 400 ? settings::LIB20 : settings::LIB25))
-SETTING_BITS(MenuFont,   settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, (DBX_LCD_DPI >= 225 ? settings::font_id(24) : settings::HELP))
+// Default heights in px: chosen for the fx-CG50 (396x224), else the height at 200 dpi
+// scaled to the display density (DBX_LCD_DPI, rounded up): same size in mm
+#define DBX_FONT_INIT(casio, px)                                        \
+    (LCD_W < 400 ? settings::font_id(casio)                             \
+                 : settings::font_id(((px) * DBX_LCD_DPI + 199) / 200))
+SETTING_BITS(ResultFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(35, 36))
+SETTING_BITS(StackFont,           settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(28, 36))
+SETTING_BITS(EditorFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(30, 36))
+SETTING_BITS(MultilineEditorFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(25, 36))
+SETTING_BITS(CursorFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(18, 20))
+SETTING_BITS(MultilineCursorFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(18, 20))
+// Status bar in Iosevka Fixed: 20 px on the fx-CG50, else 23 px (largest one in ROM)
+SETTING_BITS(HeaderFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, (LCD_W < 400 ? settings::FREE42 : settings::LIB25))
+SETTING_BITS(MenuFont,            settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(18, 20))
 #else
 SETTING_BITS(ResultFont,          settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
 SETTING_BITS(StackFont,           settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
@@ -1307,7 +1310,11 @@ SETTING(ResultGraphingTimeLimit,uint(0),    uint(300000),  uint(1500))
 SETTING(StackGraphingTimeLimit, uint(0),    uint(300000),  uint(250))
 SETTING(TextRenderingSizeLimit, uint(32),   uint(0x10000), uint(256))
 SETTING(GraphRenderingSizeLimit,uint(32),   uint(0x10000), uint(256))
+#if DBxxxx || DBX_FONTS
+SETTING(StatsPlotBins,          uint(2),    uint(640),     uint(25))   // widest screen
+#else
 SETTING(StatsPlotBins,          uint(2),    uint(LCD_W),   uint(25))
+#endif // DBxxxx
 SETTING(XYPlotBins,             uint(2),    uint(512),     uint(64))
 SETTING(PlotRefreshRate,        50U,        1000000U,      500U)
 SETTING(BLlevel,                uint(1),    uint(5),       uint(3))    // Casio levels 1 .. 5
@@ -1316,11 +1323,7 @@ SETTING(TMzone,                 uint(0),    uint(29),      uint(5))
 SETTING(MySetting,              uint(0),    uint(32),      uint(13))
 SETTING(PoffTime,               uint(120),  uint(7200),    uint(600))
 SETTING(FCPU,                   uint(1),    uint(5),       uint(1))    // fx-CG50: Ptune levels F1 .. F5
-#if DBxxxx
-SETTING(CpuFreq,                uint(60),   uint(DBX_CPU_FREQ_MAX), uint(160))   // board_cfg.h
-#else
-SETTING(CpuFreq,                uint(60),   uint(240),     uint(160))
-#endif // DBxxxx
+SETTING(CpuFreq,                uint(60),   uint(240),     uint(160))  // limited by the board (DBX_CPU_FREQ_MAX)
 
 SETTING_ENUM(DateSlash,         nullptr,        DateSeparatorCommand)
 SETTING_ENUM(DateDash,          nullptr,        DateSeparatorCommand)
@@ -1328,8 +1331,13 @@ SETTING_ENUM(DateDot,           nullptr,        DateSeparatorCommand)
 SETTING_ENUM(DateSpace,         nullptr,        DateSeparatorCommand)
 SETTING_BITS(DateSeparatorCommand, id, 2, ID_DateSlash, ID_DateSpace, ID_DateSlash)
 
+#if DBxxxx || DBX_FONTS
+SETTING(MaximumShowWidth,       396U,  16384U,   1280U)                // narrowest screen
+SETTING(MaximumShowHeight,      396U,  16384U,   1280U)
+#else
 SETTING(MaximumShowWidth,       LCD_W, 16384U,   1280U)
 SETTING(MaximumShowHeight,      LCD_W, 16384U,   1280U)
+#endif // DBxxxx
 ALIAS(MaximumShowWidth,  "MaxW")
 ALIAS(MaximumShowHeight, "MaxH")
 

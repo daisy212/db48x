@@ -71,7 +71,7 @@ uint32_t power_check(uint8_t wait_mode, uint32_t max_wait)
     dbx_set_power_params(Settings.PoffTime(), Settings.CpuFreq());
 #endif // DBcg50
 #if DBX_HAS_BACKLIGHT
-    // DBxxxx menu BLlevel (0.1 %), from the state ; BLTime = 0 : backlight always off (user 2026-12-06)
+    // DBxxxx menu BLlevel (1 .. 5), from the state ; BLTime = 0 : backlight always off (user 2026-12-06)
     dbx_lcd_set_backlight(Settings.BLTime() ? Settings.BLlevel() : 0);
     dbx_lcd_set_backlight_time(Settings.BLTime()); // DBxxxx menu BLTime (s), 0 : no backlight hold
 #endif

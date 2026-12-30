@@ -516,12 +516,18 @@ FogSans 54 is only available as a file (`Fog54.dbf`, 82 KB).
 
 Default settings:
 
-| Setting | Default |
-|---|---|
-| `StackFont`, `ResultFont`, `EditorFont`, `MultilineEditorFont` | 2 (FogSans 36) |
-| `CursorFont`, `MultilineCursorFont` | 0 (FogSans 20) |
-| `HeaderFont` | 7 (Iosevka 20) on screens narrower than 400 pixels (fx-CG50), else 5 (Iosevka 23) |
-| `MenuFont` | 24 (FogSans 24) on screens of 225 dpi or more, else 0 (FogSans 20) |
+| Setting | fx-CG50 (180 dpi) | 200 dpi (Lcd_u5g7, u585) | 233 dpi (u5g9) |
+|---|---|---|---|
+| `ResultFont` | 35 | 36 | 42 |
+| `StackFont` | 28 | 36 | 42 |
+| `EditorFont` | 30 | 36 | 42 |
+| `MultilineEditorFont` | 25 | 36 | 42 |
+| `CursorFont`, `MultilineCursorFont` | 18 | 20 | 24 |
+| `MenuFont` | 18 | 20 | 24 |
+| `HeaderFont` | 12 (Iosevka 20) | 5 (Iosevka 23) | 5 (Iosevka 23) |
+
+Except on the fx-CG50, the default heights are the ones at 200 dpi scaled to
+`DBX_LCD_DPI` (`board_cfg.h`, `src/dmcp/lcd-profile.h` for the simulators).
 
 The fonts in use must fit together in the font memory
 (`DBX_FONT_RAM_KB`, 128 KB on the fx-CG50, 256 KB on the Lcd_u5g7), with

@@ -42,18 +42,22 @@
 
 #if   LCD_PROFILE == LCD_PROFILE_536x336_MONO
 #  define LCD_PROFILE_WIDTH             536
+#  define DBX_LCD_DPI                   200     // as Lcd_u5g7 board_cfg.h
 #  define LCD_PROFILE_HEIGHT            336
 #  define LCD_PROFILE_COLOR             0
 #elif LCD_PROFILE == LCD_PROFILE_CASIO_396x224
 #  define LCD_PROFILE_WIDTH             396
+#  define DBX_LCD_DPI                   180     // as cg50 board_cfg.h
 #  define LCD_PROFILE_HEIGHT            224
 #  define LCD_PROFILE_COLOR             1
 #elif LCD_PROFILE == LCD_PROFILE_640x360
 #  define LCD_PROFILE_WIDTH             640
+#  define DBX_LCD_DPI                   250     // no board yet
 #  define LCD_PROFILE_HEIGHT            360
 #  define LCD_PROFILE_COLOR             1
 #elif LCD_PROFILE == LCD_PROFILE_VGA_640x480
 #  define LCD_PROFILE_WIDTH             640
+#  define DBX_LCD_DPI                   233     // as u5g9 board_cfg.h
 #  define LCD_PROFILE_HEIGHT            480
 #  define LCD_PROFILE_COLOR             1
 #else
