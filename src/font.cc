@@ -51,10 +51,13 @@ RECORDER(font_cache,    16, "Font cache data");
 // Iosevka Fixed SemiBold (chasse fixe, OFL), generee par ttf2font -t 80 depuis
 // db48x/fonts/IosevkaFixed-SemiBold-db48x.ttf (sous-ensemble = caracteres de HelpFont).
 // NN = hauteur en pixels. Format sparse (choisi par ttf2font, plus compact).
+#if !DBX_TERMINUS_FONT
 extern const byte IosevkaFixed20Font_sparse_font_data[];
+#endif // !DBX_TERMINUS_FONT
 extern const byte IosevkaFixed23Font_sparse_font_data[];
-#if DBX_TERMINUS_FONT                   // fx-CG50 : status bar
-extern const byte Ter16BoldFont_sparse_font_data[];
+#if DBX_TERMINUS_FONT                   // fx-CG50 : 16 px ROM fonts
+extern const byte Ter16PropFont_sparse_font_data[];
+extern const byte Uni16Font_sparse_font_data[];
 #endif // DBX_TERMINUS_FONT
 
 static font_p dbx_mono_fallback(const font *f)
@@ -63,18 +66,23 @@ static font_p dbx_mono_fallback(const font *f)
 // ----------------------------------------------------------------------------
 {
     font_p alt = nullptr;
+#if DBX_TERMINUS_FONT
+    if (f == (font_p) Ter16PropFont_sparse_font_data)
+        alt = (font_p) Uni16Font_sparse_font_data;
+    else if (f == (font_p) IosevkaFixed23Font_sparse_font_data)
+        alt = Fog24Font;                // Iosevka itself without /fonts
+    if (alt == (font_p) IosevkaFixed23Font_sparse_font_data)
+        alt = (font_p) Uni16Font_sparse_font_data;
+#else
     if (f == (font_p) IosevkaFixed20Font_sparse_font_data)
         alt = HelpFont;                 // 20 px
     else if (f == (font_p) IosevkaFixed23Font_sparse_font_data)
         alt = Fog24Font;                // 24 px
-#if DBX_TERMINUS_FONT
-    else if (f == (font_p) Ter16BoldFont_sparse_font_data)
-        alt = HelpFont;                 // 20 px
-#endif // DBX_TERMINUS_FONT
     // No FogSans font loaded (empty /fonts) : HelpFont may be Iosevka itself
     if (alt == (font_p) IosevkaFixed20Font_sparse_font_data ||
         alt == (font_p) IosevkaFixed23Font_sparse_font_data)
         alt = nullptr;
+#endif // DBX_TERMINUS_FONT
     return alt;
 }
 

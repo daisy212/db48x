@@ -4,7 +4,8 @@
 //  Font settings (ResultFont, StackFont, EditorFont, MultilineEditorFont,
 //  MenuFont, HeaderFont, HelpFont, CursorFont, MultilineCursorFont) hold a
 //  FogSans line height in pixels, or settings::MONO + h for Iosevka Fixed h px
-//  (20/23), MONO + 16 : Terminus 16 bold (fx-CG50, DBX_TERMINUS_FONT).
+//  (20/23). fx-CG50 (DBX_TERMINUS_FONT) : MONO + 16 = Terminus 16,
+//  MONO + 17 = Unifont 16, MONO + 23 = Iosevka 23, nothing else in ROM.
 //
 //  DBX_FONT_RAM_KB > 0 (board_cfg.h) : the FogSans fonts are pre-rendered
 //  files /fonts/FogNN.dbf (NN = line height) loaded into a static RAM arena
@@ -45,10 +46,13 @@
 
 extern settings Settings;
 
+#if !DBX_TERMINUS_FONT
 extern const byte IosevkaFixed20Font_sparse_font_data[];
+#endif // !DBX_TERMINUS_FONT
 extern const byte IosevkaFixed23Font_sparse_font_data[];
-#if DBX_TERMINUS_FONT                   // fx-CG50 : status bar
-extern const byte Ter16BoldFont_sparse_font_data[];
+#if DBX_TERMINUS_FONT                   // fx-CG50 : 16 px ROM fonts
+extern const byte Ter16PropFont_sparse_font_data[]; // number 7, status bar
+extern const byte Uni16Font_sparse_font_data[];     // number 10, menus, help
 #endif // DBX_TERMINUS_FONT
 
 #define FONT_HELP_H     20              // help text font, always needed
@@ -331,15 +335,19 @@ struct font_want
 
 static font_p iosevka(uint h)
 // ----------------------------------------------------------------------------
-//   Iosevka Fixed in STM32 flash, 20 or 23 px
+//   Font in ROM : Iosevka Fixed 20 or 23 px (fx-CG50 : see below)
 // ----------------------------------------------------------------------------
 {
 #if DBX_TERMINUS_FONT
-    if (h < 20)                         // Terminus 16 bold
-        return (font_p) Ter16BoldFont_sparse_font_data;
-#endif // DBX_TERMINUS_FONT
+    // Three ROM fonts : Terminus 16 (id 16), Unifont 16 (id 17 .. 22), Iosevka 23
+    if (h == 16)
+        return (font_p) Ter16PropFont_sparse_font_data;
+    return h >= 23 ? (font_p) IosevkaFixed23Font_sparse_font_data
+                   : (font_p) Uni16Font_sparse_font_data;
+#else
     return h >= 23 ? (font_p) IosevkaFixed23Font_sparse_font_data
                    : (font_p) IosevkaFixed20Font_sparse_font_data;
+#endif // DBX_TERMINUS_FONT
 }
 
 
@@ -356,18 +364,22 @@ uint dbx_font_from_index(uint index)
     {
         20,  27,  36,  36,                       // HELP REDUCED STACK EDITOR
 #if DBX_TERMINUS_FONT
-        123, 123, 123, 120, 120, 116,            // LIB28 .. LIB18, Terminus 16
+        123, 123, 123, 116, 123, 116,            // 7, 9 : Terminus 16
+        117, 123,                                // 10 : Unifont 16
+        123,                                     // FREE42
 #else
         123, 123, 123, 120, 120, 120,            // LIB28 .. LIB17
-#endif // DBX_TERMINUS_FONT
         123, 120,                                // SKR24 SKR18
         120,                                     // FREE42
+#endif // DBX_TERMINUS_FONT
     };
     if (index < sizeof(fonts))
         return fonts[index];
 #if DBX_TERMINUS_FONT
-    if (index == settings::MONO + 16)
+    if (index == settings::MONO + 16 || index == settings::MONO + 17)
         return index;
+    if (index >= settings::MONO)
+        return settings::MONO + 23;
 #endif // DBX_TERMINUS_FONT
     if (index >= settings::MONO)        // Iosevka : 20 or 23 px only
         return index < settings::MONO + 23 ? settings::MONO + 20
@@ -434,6 +446,10 @@ uint dbx_font_smaller(uint id)
 // ----------------------------------------------------------------------------
 {
     id = dbx_font_from_index(id);
+#if DBX_TERMINUS_FONT
+    if (id >= settings::MONO)
+        return id == settings::MONO + 16 ? id : settings::MONO + 17;
+#endif // DBX_TERMINUS_FONT
     if (id >= settings::MONO)
         return settings::MONO + 20;
     uint eff  = effective_height(id);
@@ -571,7 +587,7 @@ static uint help_height(uint num, uint den)
 {
     uint h = dbx_font_from_index(Settings.HelpFont());
     if (h >= settings::MONO)
-        h -= settings::MONO;
+        h = iosevka(h - settings::MONO)->height();
     h = h * num / den;
     return h > FONT_MAX_H ? FONT_MAX_H : h;
 }
@@ -615,7 +631,11 @@ static void globals_refresh()
     HelpItalicFont   = HelpTextFont;
     HelpTitleFont    = dbx_font(HELP_TITLE_H);
     HelpSubTitleFont = dbx_font(HELP_SUBTITLE_H);
+#if DBX_TERMINUS_FONT                   // 16 px : Unifont, else Iosevka 23
+    HelpCodeFont     = iosevka(HelpTextFont->height() < 23 ? 17 : 23);
+#else
     HelpCodeFont     = iosevka(HelpTextFont->height());
+#endif // DBX_TERMINUS_FONT
     MenuFont         = dbx_font(Settings.MenuFont());
     font_cache_clear();
 }

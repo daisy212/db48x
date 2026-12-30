@@ -441,7 +441,8 @@ format:
 | `StackFont.cc` | FogSans | 36 |
 | `EditorFont.cc` | FogSans | 54 (DM42 builds only: not used on DBxxxx) |
 | `IosevkaFixed20Font.cc`, `IosevkaFixed23Font.cc` | Iosevka Fixed | 20, 23 |
-| `Ter16BoldFont.cc` | Terminus 16 bold (8 x 16 bitmap, `fonts/LICENSE_Terminus.md`) | 16 (fx-CG50 and `sim50casio` only) |
+| `Ter16PropFont.cc` | Terminus 16 bold, proportional (`fonts/LICENSE_Terminus.md`) | 16 (fx-CG50 and `sim50casio` only) |
+| `Uni16Font.cc` | GNU Unifont 16, emboldened, proportional (`fonts/LICENSE_Unifont.md`) | 16 (fx-CG50 and `sim50casio` only) |
 
 `make` regenerates `HelpFont`, `ReducedFont`, `StackFont` and `EditorFont`
 from `fonts/FogSans-ddd.ttf` with `tools/ttf2font`.
@@ -473,7 +474,8 @@ How it works (`src/dmcp/dbx_fonts.cc`):
   smaller one if two are equally near). The setting keeps its value: `72
   ResultFont` shows FogSans 54.
 * If `/fonts` has no font at all, the nearest compiled FogSans is used
-  (simulators, `DBX_FONT_ROM_FALLBACK`), else Iosevka Fixed (boards).
+  (simulators, `DBX_FONT_ROM_FALLBACK`), else Iosevka Fixed (boards; on the
+  fx-CG50, Unifont 16 below 23 pixels).
 * If the font asked for makes the fonts too large for the arena, the previous
   fonts and settings are kept and an error is shown.
 * `DBX_FONT_MIN_H` is the smallest height a setting may use (15 in the
@@ -502,10 +504,14 @@ Iosevka Fixed of a close size:
 | 6 | LIB22 | Iosevka Fixed 23 |
 | 7 | LIB20 | Iosevka Fixed 20 |
 | 8 | LIB18 | Iosevka Fixed 20 |
-| 9 | LIB17 | Iosevka Fixed 20 (fx-CG50: Terminus 16 bold) |
+| 9 | LIB17 | Iosevka Fixed 20 |
 | 10 | SKR24 | Iosevka Fixed 23 |
 | 11 | SKR18 | Iosevka Fixed 20 |
 | 12 | FREE42 | Iosevka Fixed 20 |
+
+The fx-CG50 has only three fonts in the program: 7 is Terminus 16 (9 too), 10
+is Unifont 16, and 4, 5, 6, 8, 11 and 12 are Iosevka Fixed 23. The characters
+missing in Terminus are drawn with Unifont.
 
 Numbers 15 to 50, and 54, are FogSans line heights in pixels, read from
 `/fonts/FogNN.dbf` (`make dbf`).
@@ -515,8 +521,10 @@ Fonts compiled into the program (flash):
 | Font | Size | Boards |
 |---|---|---|
 | FogSans 20, 24, 27, 32, 36 | 16.5, 20.3, 24.5, 31.5, 40.4 KB | boards without font files (`DBX_FONT_RAM_KB` 0: u585), simulators (when `/fonts` is empty) |
-| Iosevka Fixed 20, 23 | 15.4, 18.1 KB | all |
-| Terminus 16 bold | 9.2 KB | fx-CG50, `sim50casio` |
+| Iosevka Fixed 23 | 18.1 KB | all |
+| Iosevka Fixed 20 | 15.4 KB | all but the fx-CG50 |
+| Terminus 16 | 9.2 KB | fx-CG50, `sim50casio` |
+| Unifont 16 | 13.7 KB | fx-CG50, `sim50casio` |
 
 FogSans 54 is only available as a file (`Fog54.dbf`, 82 KB).
 
@@ -535,8 +543,8 @@ Default settings:
 
 `HelpFont` is the text of the help. The titles follow it (1.8 and 1.35 times
 higher), and the code uses the monospace font of the closest size: Iosevka
-Fixed 23 from 23 pixels, Iosevka Fixed 20 below (fx-CG50: Terminus 16 bold
-below 20).
+Fixed 23 from 23 pixels, Iosevka Fixed 20 below (fx-CG50: Unifont 16). On the
+fx-CG50, the error messages also use Unifont 16.
 
 Except on the fx-CG50, the default heights are the ones at 200 dpi scaled to
 `DBX_LCD_DPI` (`board_cfg.h`, `src/dmcp/lcd-profile.h` for the simulators).

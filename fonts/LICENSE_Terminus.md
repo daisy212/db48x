@@ -1,8 +1,8 @@
 Copyright (C) 2019 Dimitar Toshkov Zhekov,
 with Reserved Font Name "Terminus Font".
 
-`Ter16BoldFont.cc` holds characters of the 8x16 bold size of this font, converted
-to the DB48X `sparse_font` format.
+`Ter16PropFont.cc` holds characters of the 8x16 bold size of this font, made
+proportional and converted to the DB48X `sparse_font` format.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 
