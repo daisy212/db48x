@@ -89,6 +89,11 @@ EVAL_BODY(symbol)
         }
     }
 notfound:
+#if DBxxxx || DBX_FONTS
+    // DBxxxx : setting of another version in a state file
+    if (setting::restoring && setting::unknown(o))
+        return OK;
+#endif // DBxxxx
     if (object_g eq = expression::make(o))
         if (rt.push(eq))
             return OK;

@@ -764,14 +764,17 @@ void dbx_fonts_check()
 }
 
 
-void dbx_fonts_lenient(bool on)
+bool dbx_fonts_lenient(bool on)
 // ----------------------------------------------------------------------------
 //   Around the state load : fonts loaded once at its end, missing ones skipped
 // ----------------------------------------------------------------------------
+//   Return the previous mode
 {
+    bool previous = lenient;
     lenient = on;
     if (!on)
         fonts_apply(false);
+    return previous;
 }
 
 

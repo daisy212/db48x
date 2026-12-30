@@ -393,12 +393,43 @@ struct setting : command
                         rt.pop();
                         return true;
                     }
+#if DBxxxx || DBX_FONTS
+                    // DBxxxx : state being restored, keep the current value
+                    if (restoring)
+                        return refused("Setting value out of range",
+                                       type, obj, bound(low), bound(high));
+#endif // DBxxxx
                     rt.domain_error();
                 }
+#if DBxxxx || DBX_FONTS
+                else if (restoring)
+                {
+                    rt.clear_error();
+                    return refused("Setting value has the wrong type",
+                                   type, obj, bound(low), bound(high));
+                }
+#endif // DBxxxx
             }
         }
         return false;
     }
+
+#if DBxxxx || DBX_FONTS
+    // DBxxxx : a value refused while a state is restored does not stop the
+    // restoration, { "Setting value out of range" Name value min max } is left
+    // on the stack. Also { "Unknown setting" 'Name' value }.
+    static text_g *restoring;           // text of the state file, or null
+    static bool    refused(cstring msg, id type,
+                           object_r value, object_g min, object_g max);
+    static bool    unknown(symbol_r name);
+    static object_p bound(id value);
+    static object_p bound(ularge value, bool negative);
+    template<typename T>
+    static object_p bound(T value)
+    {
+        return bound(value < 0 ? ularge(-value) : ularge(value), value < 0);
+    }
+#endif // DBxxxx
 
     static cstring label(id ty);
     static cstring printf(cstring format, ...);
@@ -497,6 +528,12 @@ struct Name : setting                                                   \
 
 #include "ids.tbl"
 
+
+
+#if DBxxxx || DBX_FONTS
+// DBxxxx : run a state file, the settings it cannot set do not stop it
+object::result settings_restore(program_r state, text_g text);
+#endif // DBxxxx
 
 
 COMMAND_DECLARE(Modes,0);

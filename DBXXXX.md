@@ -617,9 +617,17 @@ older versions:
 * `fonts/Fog15.dbf` to `Fog19.dbf` and `fonts/Fog54.dbf` from before
   `make dbf`: replace them with the new ones (same method as the other
   heights);
-* in your saved states, change a line such as `250 BLlevel` to a value from
-  1 to 5 (`BLlevel` now uses the Casio levels); otherwise loading the state
-  stops at that line.
+* in your saved states, a line such as `250 BLlevel` is refused, since
+  `BLlevel` now uses the Casio levels 1 to 5: see below.
+
+A setting that cannot be restored from a state does not stop the loading. It
+keeps its value, and a list on the stack tells why:
+
+| List on the stack | Cause |
+|---|---|
+| `{ "Setting value out of range" BLlevel 250 1 5 }` | value, minimum and maximum |
+| `{ "Setting value has the wrong type" PoffTime "abc" 120 7200 }` | value, minimum and maximum |
+| `{ "Unknown setting" 'OldName' 12 }` | no such setting in this version (no value for a flag) |
 
 ### Hardware and OS
 

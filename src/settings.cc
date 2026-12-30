@@ -33,6 +33,7 @@
 #include "bignum.h"
 #include "command.h"
 #include "decimal.h"
+#include "expression.h"
 #include "font.h"
 #include "functions.h"
 #include "graphics.h"
@@ -412,6 +413,113 @@ object::id setting_value<object::id>(object_p obj, object::id UNUSED init)
         return quote->type();
     return obj->type();
 }
+
+
+#if DBxxxx || DBX_FONTS
+// ============================================================================
+//
+//   DBxxxx : restore a state without stopping at a refused setting
+//
+// ============================================================================
+
+text_g *setting::restoring = nullptr;
+
+
+object_p setting::bound(id value)
+// ----------------------------------------------------------------------------
+//   Limit of a setting which is a command name
+// ----------------------------------------------------------------------------
+{
+    return command::static_object(value);
+}
+
+
+object_p setting::bound(ularge value, bool negative)
+// ----------------------------------------------------------------------------
+//   Limit of a numerical setting
+// ----------------------------------------------------------------------------
+{
+    if (negative)
+        return rt.make<neg_integer>(value);
+    return integer::make(value);
+}
+
+
+bool setting::refused(cstring  msg,
+                      id       type,
+                      object_r value,
+                      object_g min,
+                      object_g max)
+// ----------------------------------------------------------------------------
+//   Replace the value with { "Setting value out of range" Name value min max }
+// ----------------------------------------------------------------------------
+//   True if the restoration can go on, the setting keeps its current value
+{
+    text_g   why  = text::make(msg);
+    object_g name = command::static_object(type);
+    list_p   err  = list::make(why, name, value, min, max);
+    return err && rt.top(err);
+}
+
+
+bool setting::unknown(symbol_r name)
+// ----------------------------------------------------------------------------
+//   Name without a value in a state file: setting of another version ?
+// ----------------------------------------------------------------------------
+//   settings::save() writes one setting per line, "Name" or "value Name".
+//   Then leave { "Unknown setting" 'Name' } or { "Unknown setting" 'Name' value }
+//   on the stack and return true. Other names are not settings.
+{
+    size_t len = 0, nlen = 0;
+    utf8   txt = (*restoring)->value(&len);
+    utf8   sym = name->value(&nlen);
+    bool   flag = false, valued = false;
+    for (size_t bol = 0, eol = 0; bol < len && !flag && !valued; bol = eol + 1)
+    {
+        eol = bol;
+        while (eol < len && txt[eol] != '\n')
+            eol++;
+        size_t end = eol;
+        if (end > bol && txt[end-1] == '\r')
+            end--;
+        if (end - bol < nlen || memcmp(txt + end - nlen, sym, nlen))
+            continue;
+        size_t pos = end - nlen;
+        flag = pos == bol;
+        valued = pos > bol + 1 && txt[pos-1] == ' ';
+        for (size_t i = bol; valued && i < pos - 1; i++)
+            valued = txt[i] > ' ';              // only one word before
+    }
+    if (!flag && !valued)
+        return false;
+
+    text_g   why    = text::make("Unknown setting");
+    algebraic_g sym_obj = algebraic_p(+name);
+    object_g    quoted  = expression::make(sym_obj);
+    if (valued)
+    {
+        if (object_g value = rt.top())
+            if (list_p err = list::make(why, quoted, value))
+                return rt.top(err);
+        return false;
+    }
+    list_p err = list::make(why, quoted);
+    return err && rt.push(err);
+}
+
+
+object::result settings_restore(program_r state, text_g text)
+// ----------------------------------------------------------------------------
+//   Run a state file: refused settings listed, fonts loaded once at the end
+// ----------------------------------------------------------------------------
+{
+    save<text_g *> restoring(setting::restoring, &text);
+    bool           lenient = dbx_fonts_lenient(true);
+    object::result result  = state->run();
+    dbx_fonts_lenient(lenient);
+    return result;
+}
+#endif // DBxxxx
 
 
 EVAL_BODY(value_setting)

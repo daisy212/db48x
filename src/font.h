@@ -199,7 +199,7 @@ uint    dbx_font_from_index(uint index);// old font numbers 0..14 -> font_id
 cstring dbx_font_label(uint id);        // "36" or "M23" for Modes menu labels
 void    dbx_fonts_init();               // called by font_defaults()
 void    dbx_fonts_check();              // main loop: reload if settings changed
-void    dbx_fonts_lenient(bool on);     // state load: one font load at its end
+bool    dbx_fonts_lenient(bool on);     // state load: one font load at its end
 void    font_cache_clear();             // font.cc : glyph cache flush after a reload
 #endif // DBxxxx || DBX_FONTS
 

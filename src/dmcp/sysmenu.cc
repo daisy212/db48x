@@ -511,7 +511,11 @@ static int state_load_callback(cstring path, cstring name, void *data)
             {
                 // We successfully parsed the line
                 rt.clear();
+#if DBX_FONTS
+                object::result exec = settings_restore(cmds, edstr);
+#else
                 object::result exec = cmds->run();
+#endif // DBX_FONTS
                 if (exec != object::OK)
                     goto error;
 
