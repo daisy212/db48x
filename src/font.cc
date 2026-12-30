@@ -129,6 +129,9 @@ font_p HelpItalicFont;
 font_p HelpCodeFont;
 font_p HelpTitleFont;
 font_p HelpSubTitleFont;
+#if DBxxxx || DBX_FONTS
+font_p HelpTextFont;                    // set by dbx_fonts.cc
+#endif // DBxxxx
 
 
 void font_defaults()

@@ -183,6 +183,9 @@ extern font_p HelpItalicFont;
 extern font_p HelpCodeFont;
 extern font_p HelpTitleFont;
 extern font_p HelpSubTitleFont;
+#if DBxxxx || DBX_FONTS
+extern font_p HelpTextFont;             // DBxxxx : help text, HelpFont setting
+#endif // DBxxxx
 
 void font_defaults();
 

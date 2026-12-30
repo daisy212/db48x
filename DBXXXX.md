@@ -484,8 +484,8 @@ How it works (`src/dmcp/dbx_fonts.cc`):
 ### Font numbers
 
 The font settings `StackFont`, `ResultFont`, `EditorFont`,
-`MultilineEditorFont`, `CursorFont`, `MultilineCursorFont`, `HeaderFont` and
-`MenuFont` take a font number, for instance `22 StackFont`.
+`MultilineEditorFont`, `CursorFont`, `MultilineCursorFont`, `HeaderFont`,
+`MenuFont` and `HelpFont` take a font number, for instance `22 StackFont`.
 
 Numbers 0 to 12 are the DB48X font numbers. The LIB, SKR and FREE42 fonts of
 the DM42 are not available on the DBxxxx boards, so they are shown in
@@ -530,7 +530,13 @@ Default settings:
 | `MultilineEditorFont` | 25 | 36 | 42 |
 | `CursorFont`, `MultilineCursorFont` | 18 | 20 | 24 |
 | `MenuFont` | 18 | 20 | 24 |
+| `HelpFont` | 20 | 20 | 24 |
 | `HeaderFont` | 9 (Terminus 16 bold) | 5 (Iosevka 23) | 5 (Iosevka 23) |
+
+`HelpFont` is the text of the help. The titles follow it (1.8 and 1.35 times
+higher), and the code uses the monospace font of the closest size: Iosevka
+Fixed 23 from 23 pixels, Iosevka Fixed 20 below (fx-CG50: Terminus 16 bold
+below 20).
 
 Except on the fx-CG50, the default heights are the ones at 200 dpi scaled to
 `DBX_LCD_DPI` (`board_cfg.h`, `src/dmcp/lcd-profile.h` for the simulators).

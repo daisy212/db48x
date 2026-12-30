@@ -2,9 +2,9 @@
 //  dbx_fonts.cc  --  PART 2 : db48x fonts, from /fonts into RAM or from ROM
 // ****************************************************************************
 //  Font settings (ResultFont, StackFont, EditorFont, MultilineEditorFont,
-//  MenuFont, HeaderFont, CursorFont, MultilineCursorFont) hold a FogSans line
-//  height in pixels, or settings::MONO + h for Iosevka Fixed h px (h = 20/23),
-//  and MONO + 16 for Terminus 16 bold (fx-CG50 only, DBX_TERMINUS_FONT).
+//  MenuFont, HeaderFont, HelpFont, CursorFont, MultilineCursorFont) hold a
+//  FogSans line height in pixels, or settings::MONO + h for Iosevka Fixed h px
+//  (20/23), MONO + 16 : Terminus 16 bold (fx-CG50, DBX_TERMINUS_FONT).
 //
 //  DBX_FONT_RAM_KB > 0 (board_cfg.h) : the FogSans fonts are pre-rendered
 //  files /fonts/FogNN.dbf (NN = line height) loaded into a static RAM arena
@@ -12,7 +12,7 @@
 //  heights changes. Needed :
 //    - hard : 20 (help, menus) and every font setting that is not Iosevka
 //    - soft : smaller steps of the stack/result fonts (expressions reduce
-//             their font), help titles 36 and 27 ; loaded if they fit
+//             their font), help titles, 36 and 27 ; loaded if they fit
 //  A hard font missing -> nearest height in /fonts, else in ROM (the setting
 //  keeps its value). Fonts too large -> previous settings kept, error shown.
 //  Only the two Iosevka fonts stay in STM32 flash.
@@ -57,8 +57,8 @@ extern const byte Ter16BoldFont_sparse_font_data[];
 #endif
 #define FONT_MIN_H      DBX_FONT_MIN_H
 #define FONT_MAX_H      54              // largest /fonts/FogNN.dbf
-#define FONT_MAX_WANT   16              // heights wanted at most
-#define FONT_ROLES      8               // font settings
+#define FONT_MAX_WANT   20              // heights wanted at most
+#define FONT_ROLES      9               // font settings
 
 
 // ============================================================================
@@ -486,7 +486,8 @@ static uint role_get(uint r)
     case 3:  return Settings.MultilineEditorFont();
     case 4:  return Settings.MenuFont();
     case 5:  return Settings.HeaderFont();
-    case 6:  return Settings.CursorFont();
+    case 6:  return Settings.HelpFont();
+    case 7:  return Settings.CursorFont();
     default: return Settings.MultilineCursorFont();
     }
 }
@@ -506,7 +507,8 @@ static void role_set(uint r, uint v)
     case 3:  Settings.MultilineEditorFont(f); break;
     case 4:  Settings.MenuFont(f);            break;
     case 5:  Settings.HeaderFont(f);          break;
-    case 6:  Settings.CursorFont(f);          break;
+    case 6:  Settings.HelpFont(f);            break;
+    case 7:  Settings.CursorFont(f);          break;
     default: Settings.MultilineCursorFont(f); break;
     }
 }
@@ -562,19 +564,37 @@ static void want_chain(font_want *w, uint *n, uint h)
 }
 
 
+static uint help_height(uint num, uint den)
+// ----------------------------------------------------------------------------
+//   Height of the help titles, from the HelpFont setting
+// ----------------------------------------------------------------------------
+{
+    uint h = dbx_font_from_index(Settings.HelpFont());
+    if (h >= settings::MONO)
+        h -= settings::MONO;
+    h = h * num / den;
+    return h > FONT_MAX_H ? FONT_MAX_H : h;
+}
+
+#define HELP_TITLE_H    help_height(36, 20)
+#define HELP_SUBTITLE_H help_height(27, 20)
+
+
 static uint want_build(font_want *w)
 // ----------------------------------------------------------------------------
 //   Heights needed by the current settings, hard ones first
 // ----------------------------------------------------------------------------
 {
     uint n = 0;
-    want_add(w, &n, FONT_HELP_H, true);             // help text, menus
-    for (uint r = 0; r <= 5; r++)                   // result .. header
+    want_add(w, &n, FONT_HELP_H, true);             // messages, menus
+    for (uint r = 0; r <= 6; r++)                   // result .. help
         want_add(w, &n, dbx_font_from_index(role_get(r)), true);
     want_chain(w, &n, dbx_font_from_index(Settings.StackFont()));
     want_chain(w, &n, dbx_font_from_index(Settings.ResultFont()));
-    want_add(w, &n, dbx_font_from_index(settings::STACK), false);   // help title
-    want_add(w, &n, dbx_font_from_index(settings::REDUCED), false); // subtitle
+    want_add(w, &n, HELP_TITLE_H, false);
+    want_add(w, &n, HELP_SUBTITLE_H, false);
+    want_add(w, &n, dbx_font_from_index(settings::STACK), false);
+    want_add(w, &n, dbx_font_from_index(settings::REDUCED), false);
     return n;
 }
 
@@ -590,10 +610,12 @@ static void globals_refresh()
     EditorFont       = dbx_font(settings::EDITOR);
     Fog24Font        = dbx_font(24);
     Fog32Font        = dbx_font(32);
-    HelpBoldFont     = HelpFont;
-    HelpItalicFont   = HelpFont;
-    HelpTitleFont    = StackFont;
-    HelpSubTitleFont = ReducedFont;
+    HelpTextFont     = dbx_font(Settings.HelpFont());
+    HelpBoldFont     = HelpTextFont;
+    HelpItalicFont   = HelpTextFont;
+    HelpTitleFont    = dbx_font(HELP_TITLE_H);
+    HelpSubTitleFont = dbx_font(HELP_SUBTITLE_H);
+    HelpCodeFont     = iosevka(HelpTextFont->height());
     MenuFont         = dbx_font(Settings.MenuFont());
     font_cache_clear();
 }
@@ -642,7 +664,7 @@ static bool role_changed(uint h)
 //   Height asked by a setting modified since the last load
 // ----------------------------------------------------------------------------
 {
-    for (uint r = 0; r <= 5; r++)                   // result .. header
+    for (uint r = 0; r <= 6; r++)                   // result .. help
         if (role_get(r) != loaded_roles[r] &&
             dbx_font_from_index(role_get(r)) == h)
             return true;
@@ -846,6 +868,7 @@ bool dbx_fonts_setting(object::id ty)
     case object::ID_MultilineEditorFont:
     case object::ID_MenuFont:
     case object::ID_HeaderFont:
+    case object::ID_HelpFont:
     case object::ID_CursorFont:
     case object::ID_MultilineCursorFont:
         return fonts_apply(true);
@@ -893,7 +916,6 @@ void dbx_fonts_init()
     font_p iosevka20 = iosevka(20);
     font_p iosevka23 = iosevka(23);
     ErrorFont        = iosevka20;
-    HelpCodeFont     = iosevka20;
 
     uint32_t  start = sys_current_ms();
     font_want w[FONT_MAX_WANT];

@@ -1179,6 +1179,7 @@ SETTING_BITS(MultilineCursorFont, settings::font_id, 7,   settings::FIRST_FONT, 
 // Status bar: Terminus 16 bold on the fx-CG50 (number 9), else Iosevka Fixed 23 px
 SETTING_BITS(HeaderFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, (LCD_W < 400 ? settings::LIB17 : settings::LIB25))
 SETTING_BITS(MenuFont,            settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(18, 20))
+SETTING_BITS(HelpFont,            settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(20, 20))   // titles and code follow
 #else
 SETTING_BITS(ResultFont,          settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
 SETTING_BITS(StackFont,           settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)

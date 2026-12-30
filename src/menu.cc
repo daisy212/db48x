@@ -1802,7 +1802,8 @@ MENU(UserInterfaceModesMenu,
      CustomHeaderRefresh::label,                ID_CustomHeaderRefresh,
      CursorBlinkRate::label,                    ID_CursorBlinkRate,
      HeaderFont::label,                         ID_HeaderFont,
-     Speed::label,                              ID_Speed
+     Speed::label,                              ID_Speed,
+     HelpFont::label,                           ID_HelpFont
 );
 #else
 MENU(UserInterfaceModesMenu,

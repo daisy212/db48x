@@ -4255,6 +4255,9 @@ restart:
     if (!showing_help())
         return false;
 
+#if DBxxxx || DBX_FONTS
+    const font_p HelpFont = HelpTextFont;       // DBxxxx : HelpFont setting
+#endif // DBxxxx
     using p                                    = pattern;
     const style_description styles[NUM_STYLES] =
     // -------------------------------------------------------------------------
@@ -5403,7 +5406,11 @@ bool user_interface::handle_help(int &key)
 
     // Help is being shown - Special keyboard mappings
     uint count = shift ? 8 : 1;
+#if DBxxxx || DBX_FONTS
+    size height = HelpTextFont->height();       // DBxxxx : HelpFont setting
+#else
     size height = HelpFont->height();
+#endif // DBxxxx
     switch (key)
     {
     case KEY_F1:
