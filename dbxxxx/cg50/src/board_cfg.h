@@ -53,6 +53,7 @@
 #define DBX_FONT_RAM_KB     (256)   // /fonts/FogNN.dbf in a RAM arena (extra RAM)
 #define DBX_FONT_FALLBACK_KB (128)  // Font arena in the OS stack arena without extra RAM
 #define DBX_TERMINUS_FONT   (1)     // font numbers 7 (Terminus 16) and 10 (Unifont 16)
+#define DBX_CASIO_DEFAULTS  (1)     // default settings of the fx-CG50 (ids.tbl)
 #define DBX_LCD_DPI         (180)   // 2.8in 396x224
 
 // battery : 4 AAA cells, voltage read by the OS. Levels in mV (empty : power

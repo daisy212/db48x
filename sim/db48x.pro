@@ -110,7 +110,7 @@ contains(DEFINES, DBX_FONTS=1) {
         ../fonts/IosevkaFixed23Font.cc
     # fx-CG50 only: 16 px fonts of the status bar and of the help
     contains(DEFINES, LCD_PROFILE=2) {
-        DEFINES += DBX_TERMINUS_FONT=1
+        DEFINES += DBX_TERMINUS_FONT=1 DBX_CASIO_DEFAULTS=1
         SOURCES += ../fonts/Ter16PropFont.cc ../fonts/Uni16Font.cc
     }
     # /fonts/FogNN.dbf, copied with the other files at the first start

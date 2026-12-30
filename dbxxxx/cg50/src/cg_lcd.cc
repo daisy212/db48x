@@ -253,7 +253,7 @@ static bool     lcd_dcs;                // MIPI DCS controller, else R61524
 static bool     lcd_mirrored;
 static int      bl_os;                  // OS backlight level (1 .. 5) at start
 static uint16_t bl_level  = 3;          // DB48x BLlevel, 1 .. 5 (ids.tbl default)
-static int32_t  bl_time_s = 10;         // DB48x BLTime, s (ids.tbl default)
+static int32_t  bl_time_s = 15;         // DB48x BLTime, s (ids.tbl default)
 static int      bl_set;                 // Level set by DB48x, 0 : the OS level
 
 

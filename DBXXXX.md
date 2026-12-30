@@ -532,14 +532,24 @@ Default settings:
 
 | Setting | fx-CG50 (180 dpi) | 200 dpi (Lcd_u5g7, u585) | 233 dpi (u5g9) |
 |---|---|---|---|
-| `ResultFont` | 35 | 36 | 42 |
+| `ResultFont` | 32 | 36 | 42 |
 | `StackFont` | 28 | 36 | 42 |
-| `EditorFont` | 30 | 36 | 42 |
-| `MultilineEditorFont` | 25 | 36 | 42 |
+| `EditorFont` | 32 | 36 | 42 |
+| `MultilineEditorFont` | 28 | 36 | 42 |
 | `CursorFont`, `MultilineCursorFont` | 18 | 20 | 24 |
 | `MenuFont` | 18 | 20 | 24 |
-| `HelpFont` | 20 | 20 | 24 |
-| `HeaderFont` | 9 (Terminus 16 bold) | 5 (Iosevka 23) | 5 (Iosevka 23) |
+| `HelpFont` | 10 (Unifont 16) | 20 | 24 |
+| `HeaderFont` | 7 (Terminus 16) | 5 (Iosevka 23) | 5 (Iosevka 23) |
+
+Other default settings of the fx-CG50 (`DBX_CASIO_DEFAULTS`):
+
+| Setting | fx-CG50 | Other platforms |
+|---|---|---|
+| Menus | `SquareMenus` | `RoundedMenus` |
+| Voltage in the status bar | `HideVoltage` | `ShowVoltage` |
+| `TMzone` | 3 (Paris) | 5 |
+| `BLTime` | 15 s | 10 s |
+| `PoffTime` | 300 s | 600 s |
 
 `HelpFont` is the text of the help. The titles follow it (1.8 and 1.35 times
 higher), and the code uses the monospace font of the closest size: Iosevka

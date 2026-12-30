@@ -1045,7 +1045,11 @@ FLAG(HideBuiltinEquations,      ShowBuiltinEquations)
 FLAG(ShowBuiltinLibrary,        HideBuiltinLibrary)
 FLAG(HideBuiltinCharacters,     ShowBuiltinCharacters)
 FLAG(HideEquationBody,          ShowEquationBody)
+#if DBX_CASIO_DEFAULTS                  // The second name of a flag is its default
+FLAG(RoundedMenus,              SquareMenus)
+#else
 FLAG(SquareMenus,               RoundedMenus)
+#endif // DBX_CASIO_DEFAULTS
 FLAG(TextStackDisplay,          GraphicStackDisplay)
 FLAG(TextResultDisplay,         GraphicResultDisplay)
 FLAG(SingleLineResult,          MultiLineResult)
@@ -1061,7 +1065,11 @@ FLAG(MonthBeforeDay,            DayBeforeMonth)
 FLAG(YearFirst,                 YearLast)
 FLAG(TwoDigitYear,              FourDigitYear)
 FLAG(HideDayOfWeek,             ShowDayOfWeek)
+#if DBX_CASIO_DEFAULTS
+FLAG(ShowVoltage,               HideVoltage)
+#else
 FLAG(HideVoltage,               ShowVoltage)
+#endif // DBX_CASIO_DEFAULTS
 FLAG(BeepOff,                   BeepOn)
 FLAG(SilentBeepOn,              SilentBeepOff)
 FLAG(LinearFitSums,             CurrentFitSums)
@@ -1170,16 +1178,16 @@ SETTING_BITS(Base, uint,  6,            2, 36, 16)
 #define DBX_FONT_INIT(casio, px)                                        \
     (LCD_W < 400 ? settings::font_id(casio)                             \
                  : settings::font_id(((px) * DBX_LCD_DPI + 199) / 200))
-SETTING_BITS(ResultFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(35, 36))
+SETTING_BITS(ResultFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(32, 36))
 SETTING_BITS(StackFont,           settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(28, 36))
-SETTING_BITS(EditorFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(30, 36))
-SETTING_BITS(MultilineEditorFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(25, 36))
+SETTING_BITS(EditorFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(32, 36))
+SETTING_BITS(MultilineEditorFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(28, 36))
 SETTING_BITS(CursorFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(18, 20))
 SETTING_BITS(MultilineCursorFont, settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(18, 20))
-// Status bar: Terminus 16 bold on the fx-CG50 (number 9), else Iosevka Fixed 23 px
-SETTING_BITS(HeaderFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, (LCD_W < 400 ? settings::LIB17 : settings::LIB25))
+// Status bar: Terminus 16 on the fx-CG50 (number 7), else Iosevka Fixed 23 px
+SETTING_BITS(HeaderFont,          settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, (LCD_W < 400 ? settings::LIB20 : settings::LIB25))
 SETTING_BITS(MenuFont,            settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(18, 20))
-SETTING_BITS(HelpFont,            settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(20, 20))   // titles and code follow
+SETTING_BITS(HelpFont,            settings::font_id, 7,   settings::FIRST_FONT, settings::LAST_FONT, DBX_FONT_INIT(10, 20))   // titles and code follow
 #else
 SETTING_BITS(ResultFont,          settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
 SETTING_BITS(StackFont,           settings::font_id, 4,   settings::FIRST_FONT, settings::LAST_FONT, settings::STACK)
@@ -1318,11 +1326,16 @@ SETTING(StatsPlotBins,          uint(2),    uint(LCD_W),   uint(25))
 #endif // DBxxxx
 SETTING(XYPlotBins,             uint(2),    uint(512),     uint(64))
 SETTING(PlotRefreshRate,        50U,        1000000U,      500U)
+#if DBX_CASIO_DEFAULTS                  // fx-CG50 and its simulator
+#define DBX_INIT(casio, other)  uint(casio)
+#else
+#define DBX_INIT(casio, other)  uint(other)
+#endif // DBX_CASIO_DEFAULTS
 SETTING(BLlevel,                uint(1),    uint(5),       uint(3))    // Casio levels 1 .. 5
-SETTING(BLTime,                 uint(0),    uint(60),      uint(10))
-SETTING(TMzone,                 uint(0),    uint(29),      uint(5))
+SETTING(BLTime,                 uint(0),    uint(60),      DBX_INIT(15, 10))     // s
+SETTING(TMzone,                 uint(0),    uint(29),      DBX_INIT(3, 5))       // 3 : Paris
 SETTING(MySetting,              uint(0),    uint(32),      uint(13))
-SETTING(PoffTime,               uint(120),  uint(7200),    uint(600))
+SETTING(PoffTime,               uint(120),  uint(7200),    DBX_INIT(300, 600))   // s
 SETTING(FCPU,                   uint(1),    uint(5),       uint(1))    // fx-CG50: Ptune levels F1 .. F5
 SETTING(CpuFreq,                uint(60),   uint(240),     uint(160))  // limited by the board (DBX_CPU_FREQ_MAX)
 
