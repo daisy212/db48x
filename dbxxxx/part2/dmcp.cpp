@@ -145,6 +145,7 @@ char *get_reset_state_file()
     file kcfg("state/state.cfg", file::READING);
     if (kcfg.valid())
     {
+        memset(StName, 0, sizeof(StName));  // read() adds no end of string
         kcfg.read(StName, sizeof(StName)-1);
         for (size_t i = 0; i < sizeof(StName); i++){
             if (StName[i] == '\n')

@@ -49,6 +49,23 @@ COMMAND_BODY(About){
 
 int state_load_callback(cstring path, cstring name, void *merge);
 
+static bool state_file_exists(cstring path)
+// ----------------------------------------------------------------------------
+//   Check that a state file can be opened, else "File not found"
+// ----------------------------------------------------------------------------
+//   To be called before anything is changed: state_load_callback() clears the
+//   state before it opens the file, and the next save would then replace the
+//   current state file with an empty state
+{
+    file f(path, file::READING);
+    if (f.valid())
+        return true;
+    if (!rt.error())
+        rt.file_not_found_error();
+    return false;
+}
+
+
 COMMAND_BODY(LoadState){
     object_p name = rt.stack(0);
     if (!name)
@@ -57,7 +74,6 @@ COMMAND_BODY(LoadState){
     if (ID_text!=nty)
         return ERROR;
 
-    rt.drop();
     text_g n_name =   name->as_text();
      text_g nmg =   name->as_text();
 
@@ -79,11 +95,15 @@ COMMAND_BODY(LoadState){
     }
     len  = 0;
     utf8   n_utf8 = nmg->value(&len);
-    if (len)
+    char   file_path[256];              // StName stays the current state
+    if (len && len < sizeof(file_path))
     {
-        strncpy(StName, (cstring)n_utf8, len);
-        StName[len] = 0;
-        int result=     state_load_callback( StName, StName, NULL);
+        memcpy(file_path, n_utf8, len);
+        file_path[len] = 0;
+        if (!state_file_exists(file_path))
+            return ERROR;               // the name stays on the stack
+        rt.drop();
+        int result=     state_load_callback( file_path, file_path, NULL);
         if ( MRET_EXIT == result) return OK;
     }
     return ERROR;
@@ -100,7 +120,6 @@ COMMAND_BODY(MergeState){
     if (ID_text!=nty)
         return ERROR;
 
-    rt.drop();
     text_g n_name =   name->as_text();
      text_g nmg =   name->as_text();
 
@@ -124,11 +143,15 @@ COMMAND_BODY(MergeState){
 
     len  = 0;
     utf8   n_utf8 = nmg->value(&len);
-    if (len)
+    char   file_path[256];              // StName stays the current state
+    if (len && len < sizeof(file_path))
     {
-        strncpy(StName, (cstring)n_utf8, len);
-        StName[len] = 0;
-        int result=     state_load_callback( StName, StName, (void*)&merge);
+        memcpy(file_path, n_utf8, len);
+        file_path[len] = 0;
+        if (!state_file_exists(file_path))
+            return ERROR;               // the name stays on the stack
+        rt.drop();
+        int result=     state_load_callback( file_path, file_path, (void*)&merge);
         if ( MRET_EXIT == result) return OK;
     }
     return ERROR;
